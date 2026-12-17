@@ -59,8 +59,12 @@ function villager(i,x,y){const hat=[`<path d="M-16 -112 Q-18 -132 0 -134 Q18 -13
  const liar=S().done.meydan&&P().liar===i;
  return `<g transform="translate(${x},${y}) scale(.9)"><path d="M-24 0 Q-30 -60 -14 -84 Q0 -94 14 -84 Q30 -60 24 0Z" fill="${G}" stroke="${liar?'#ff7a5a':RIM}" stroke-width="1.2"/><circle cx="0" cy="-100" r="15" fill="${G}" stroke="${liar?'#ff7a5a':RIM}" stroke-width="1.2"/>${hat}<g transform="translate(0,-176)"><path d="M-18 -18 H18 Q26 -18 26 -10 V6 Q26 14 18 14 H6 L0 24 L-6 14 H-18 Q-26 14 -26 6 V-10 Q-26 -18 -18 -18Z" fill="#0c1428" stroke="#7fd8e6" stroke-width="1.2"/><text x="0" y="4" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="17" fill="#c8f7ff">${i+1}</text></g></g>`}
 
+const OILART=(x,y)=>`<g transform="translate(${x},${y})"><path d="M-12 8 Q-14 -6 0 -8 Q14 -6 12 8Z" fill="#5a4020" stroke="#ffcf6b" stroke-width="1"/><path d="M10 -2 L22 -8" stroke="#ffcf6b" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="-9" r="3" fill="#ffcf6b" filter="url(#gl)"/></g>`;
+const PAWS=(()=>{let o='';const pts=[[60,400],[90,410],[120,404],[150,418],[180,410],[210,424],[240,416],[270,430],[300,436],[326,448]];pts.forEach(([x,y],i)=>{const r=i%2?-1:1;o+=`<g transform="translate(${x},${y+r*4}) rotate(80)" fill="#ff4a3a"><ellipse cx="0" cy="3" rx="5" ry="4"/><circle cx="-5" cy="-3" r="1.8"/><circle cx="-1.5" cy="-5.5" r="1.8"/><circle cx="2.5" cy="-5.5" r="1.8"/><circle cx="5.5" cy="-2.5" r="1.8"/></g>`});return o+`<text x="345" y="486" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="13" fill="#ff8a7a">Rıza'nın evi</text>`})();
 const scenes={
- map:{
+ map:{hid:()=>[{id:'pence',card:'pence',x:250,y:420,kind:'card',lens:'kirmizi',art:PAWS},{id:'yag1',x:565,y:770,kind:'oil',art:OILART(565,770)}],
+  sky:['#050820','#14305a','#3f7c88'],
+  sound:()=>({wind:[380,.035],drone:[110,164.8],ev:[['cricket',.4,1.6],['owl',9,18],['howl',20,40,()=>!S().done.orman]]}),
   art:()=>A.sky(3,480,105)+A.hills(330,70,'#1a3356',5)+A.fog(250,90,.9)+A.pines(390,16,'#10223f',8,40,95)+A.fog(330,80,.7)+A.ground(400)+
    `<path d="M300 800 C120 740 520 690 380 620 S120 540 300 480 S470 400 500 350" stroke="#0e1a30" stroke-width="26" fill="none"/><path d="M300 800 C120 740 520 690 380 620 S120 540 300 480 S470 400 500 350" stroke="${RIM}" stroke-width="1" fill="none" opacity=".25"/>`+
    `${A.house(20,760,80,56)}${A.house(500,720,80,56)}${A.house(240,610,60,40,0)}${A.house(500,560,70,48)}${A.house(320,465,50,34)}`+
@@ -73,22 +77,26 @@ const scenes={
    return o},
   panel:()=>{const n=LOC.filter(l=>S().done[l[0]]).length;
    const s=S(),ready=s.done.q1&&s.done.q2;
-   return `<h2>Köy, gece yarısı</h2><p>${ready?"Pano'daki çıkarımların tamam: değirmenci nereye gitti, kurt kim, biliyorsun. Değirmene git. Kilidi açmak için Defter'deki mektubu birleştirmiş olman gerekecek.":allDone()?"Bütün yerleri gezdin. Şimdi <b>Pano</b>'yu aç ve kanıtları birleştir: değirmenci hangi yoldan gitti, köyü dolaşan kurt kim? Kanıtın eksikse meydandaki köylülerle konuş.":'Değirmenci Rıza üç gecedir kayıp. Köyde beş yerde iz var: her birinde bir bulmaca, her bulmacada bir parça ya da kanıt. Parlayan noktalara dokun.'}</p><p class="muted">${n}/5 yer çözüldü · Parmağını sahnede sürükle: fenerin ışığı gizli şeyleri gösterir.</p><div class="row"><button class="btn amb" data-k="board">Panoyu aç</button><button class="btn" data-k="book">Defteri aç</button></div>`}},
+   return `<h2>Köy, gece yarısı</h2><p>${ready?"Pano'daki çıkarımların tamam: değirmenci nereye gitti, kurt kim, biliyorsun. Değirmene git. Kilidi açmak için Defter'deki mektubu birleştirmiş olman gerekecek.":allDone()?"Bütün yerleri gezdin. Şimdi <b>Pano</b>'yu aç ve kanıtları birleştir: değirmenci hangi yoldan gitti, köyü dolaşan kurt kim? Kanıtın eksikse meydandaki köylülerle konuş.":'Değirmenci Rıza üç gecedir kayıp. Köyde beş yerde iz var: her birinde bir bulmaca, her bulmacada bir parça ya da kanıt. Parlayan noktalara dokun.'}</p><p class="muted">${n}/5 yer çözüldü · Parmağını sahnede sürükle: fenerin ışığı gizli şeyleri gösterir.</p><div class="row"><button class="btn amb" data-k="board">Panoyu aç</button><button class="btn" data-k="book">Defteri aç</button>${s.oil<70?`<button class="btn" data-k="refill"${s.ff<1?' disabled':''}>Yağ doldur (1 ateş böceği)</button>`:''}</div>`}},
 
- kuyu:{
-  hid:()=>[{id:'yazi',x:300,y:574,kind:'clue',art:`<text x="300" y="580" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="17" fill="#ffe0a0" letter-spacing="1">her ses tersinden döner</text>`},
+ kuyu:{sky:['#03101c','#0f3550','#2f7f8a'],
+  sound:()=>({wind:[300,.025],drone:[98,146.8],ev:[['drip',1.2,3.5],['cricket',1,3]]}),
+  hid:()=>[{id:'yansima',x:300,y:532,kind:'secret',lens:'mavi',art:`<g transform="translate(300,532)"><ellipse rx="70" ry="8" fill="#3aa0ff" opacity=".35"/><circle cx="0" cy="-1" r="6" fill="none" stroke="#bfe8ff" stroke-width="1.2"/><circle cx="-2" cy="-2" r="1" fill="#bfe8ff"/><circle cx="2" cy="-2" r="1" fill="#bfe8ff"/><path d="M-8 4 q8 5 16 0" stroke="#bfe8ff" stroke-width="1" fill="none"/></g>`},
+   {id:'yazi',x:300,y:574,kind:'clue',art:`<text x="300" y="580" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="17" fill="#ffe0a0" letter-spacing="1">her ses tersinden döner</text>`},
    {id:'baykus',x:135,y:232,kind:'secret',art:`<g transform="translate(135,232)"><path d="M-18 22 Q-22 -8 -10 -18 L-12 -30 L-2 -20 L2 -20 L12 -30 L10 -18 Q22 -8 18 22Z" fill="#1a2438"/><circle cx="-7" cy="-6" r="6" fill="#ffd23f"/><circle cx="7" cy="-6" r="6" fill="#ffd23f"/><circle cx="-7" cy="-6" r="2.6" fill="${G}"/><circle cx="7" cy="-6" r="2.6" fill="${G}"/><path d="M-3 2 L0 7 L3 2Z" fill="#c9a24a"/></g>`}],
   art:()=>A.sky(11,470,95)+A.hills(390,60,'#15294a',3)+A.fog(310,90)+A.pines(460,12,'#0d1c36',12,50,110)+A.fog(400,90,.8)+
    `<path d="M70 620 Q62 480 70 360 M70 400 Q110 340 160 330 M70 360 Q55 300 70 250 M70 300 Q100 262 140 255 M70 450 Q30 420 0 420" stroke="${G}" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M60 620 L64 420 L78 420 L84 620Z" fill="${G}"/>`+
    A.ground(615)+A.grass(615,50,9)+
    `<ellipse cx="300" cy="612" rx="128" ry="18" fill="#000" opacity=".4"/><path d="M190 612 L194 530 Q300 515 406 530 L410 612Z" fill="#141c2e"/><path d="M190 612 L194 530 Q300 515 406 530 L410 612Z" fill="url(#stone)" opacity=".7"/><ellipse cx="300" cy="530" rx="106" ry="14" fill="#0a1020" stroke="${RIM}" stroke-width="1.5" opacity=".9"/><ellipse cx="300" cy="532" rx="88" ry="9" fill="#000"/><path d="M210 530 V380 M390 530 V380" stroke="${G}" stroke-width="12"/><path d="M170 392 L300 330 L430 392 L420 402 L300 344 L180 402Z" fill="${G}" stroke="${RIM}" stroke-width="1.2"/><path d="M210 425 H390" stroke="${G}" stroke-width="6"/><path d="M300 425 V485" stroke="#6a5a40" stroke-width="1.5"/><path d="M288 485 h24 l-3 18 h-18Z" fill="${G}" stroke="${RIM}" stroke-width="1"/>`+A.flies(10,4,40,380,520,200),
   ui:()=>STX.map((x,i)=>{const on=litStone===i;return `<g data-k="st:${i}" style="cursor:pointer"><ellipse cx="${x}" cy="740" rx="54" ry="16" fill="#000" opacity=".5"/><path d="M${x-48} 740 Q${x-50} 688 ${x} 680 Q${x+50} 688 ${x+48} 740Z" fill="#141c2e" stroke="${on?'#9ff3ff':RIM}" stroke-width="${on?3:1.4}"/>${on?`<circle cx="${x}" cy="712" r="44" fill="#7fd8e6" opacity=".35" filter="url(#bl)"/>`:''}<path d="${glyph[i]}" transform="translate(${x},712) scale(1.2)" stroke="${on?'#e8ffff':'#7fd8e6'}" stroke-width="2.4" fill="none"${on?' filter="url(#gl)"':''}/></g>`}).join('')+(S().done.kuyu?`<g filter="url(#gl)" transform="translate(300,470) scale(1.4)">${A.rune('su','#9ff3ff',3)}</g>`:''),
-  panel:()=>S().done.kuyu?`<h2>Kuyu</h2><p>Kuyunun dibinden <b>Su rünü</b> ve ıslak bir mektup parçası çıktı.</p><div class="row">${back}</div>`:
+  panel:()=>S().done.kuyu?`<h2>Kuyu</h2><p>Kuyunun dibinden <b>Su rünü</b>, ıslak bir mektup parçası ve <b>mavi bir cam</b> çıktı. Sahnenin köşesindeki mavi daireye dokunarak fenerine takabilirsin: mavi ışık sudaki ve mürekkepteki gizli şeyleri gösterir.</p><div class="row">${back}</div>`:
    `<h2>Kuyu</h2><p>Kuyunun önünde dört taş var. "Dinle"ye basınca kuyu bir ses dizisi yankılar. Kuyu, doğru diziyi taşlara çaldığında sırrını verir.</p><p class="muted">Çaldığın: ${S().st.well.length?S().st.well.map(()=>'●').join(' '):'—'} (${S().st.well.length}/5)</p><div class="row"><button class="btn pri" data-k="listen">Dinle</button><button class="btn" data-k="wreset">Baştan çal</button>${E.hintBtn('kuyu')}${back}</div>`},
 
  ahir:{
+  sound:()=>({wind:[220,.03],drone:[87.3,130.8],ev:[['creak',3,8],['cricket',2,5]]}),
   hid:()=>[{id:'hedef',x:510,y:330,kind:'clue',base:.22,art:`<g transform="translate(510,330) scale(-1.1,1.1)" fill="none" stroke="#ffe0a0" stroke-width="2" stroke-dasharray="4 3">${composite([0,0,0])}</g>`},
    {id:'tasma',card:'tasma',x:530,y:720,kind:'card',art:`<g transform="translate(530,720)"><ellipse cx="-14" cy="6" rx="18" ry="7" fill="#3a2a14" stroke="#c9a46a"/><ellipse cx="-14" cy="3" rx="13" ry="4" fill="#5a4020"/><circle cx="16" cy="0" r="13" fill="none" stroke="#a0302a" stroke-width="4"/><circle cx="16" cy="13" r="3" fill="#ffd23f"/></g>`},
+   {id:'yag3',x:90,y:715,kind:'oil',art:OILART(90,715)},
    {id:'oyma',x:80,y:65,kind:'secret',art:`<g transform="translate(80,65)">${A.rune('yildiz','#ffe0a0',2.2)}</g>`}],
   art:()=>{let s=`<rect width="600" height="800" fill="#0a0f1c"/>`;for(let x=0;x<600;x+=50)s+=`<rect x="${x}" y="0" width="48" height="640" fill="#121a2a"/><path d="M${x+10} ${120+(x%7)*40} q6 4 2 12" stroke="#0a0f1c" stroke-width="2" fill="none"/>`;
    s+=`<rect x="0" y="48" width="600" height="34" fill="#0a0e18" stroke="${RIM}" stroke-width="1" opacity=".9"/><path d="M0 82 L90 180" stroke="#0a0e18" stroke-width="18"/>`;
@@ -104,8 +112,11 @@ const scenes={
   panel:()=>S().done.ahir?`<h2>Ahır</h2><p>Gölge kapıdaki çizikle birleşince duvardaki tahta yerinden oynadı: arkasında <b>Ateş rünü</b> ve bir mektup parçası vardı.</p><div class="row">${back}</div>`:
    `<h2>Ahır</h2><p>Rafta üç oyma tahta var; fener arkalarından vurunca duvara gölgeleri düşüyor. Tahtalar iplerle bağlı: birini çevirince ipteki komşusu da döner.</p><p class="muted">Bir tahtaya dokun: o ve bağlı olduğu tahta 90° döner. Ahırda bir yerde bu gölgenin olması gereken şekli çizilmiş.</p><div class="row">${E.hintBtn('ahir')}${back}</div>`},
 
- tarla:{
-  hid:()=>[{id:'kavanoz',x:540,y:705,kind:'secret',art:`<g transform="translate(540,705)"><rect x="-12" y="-16" width="24" height="30" rx="5" fill="#2a3a4a" opacity=".8" stroke="#9ff3ff" stroke-width="1"/><circle cx="-3" cy="-2" r="3" fill="#ffe08a" filter="url(#gl)"/><circle cx="4" cy="6" r="2.5" fill="#ffe08a" filter="url(#gl)"/><rect x="-9" y="-20" width="18" height="5" fill="#5a4030"/></g>`}],
+ tarla:{sky:['#0c0620','#2a2458','#6a6a88'],
+  sound:()=>({wind:[650,.045],drone:[110,130.8],ev:[['crow',2.5,6,()=>!S().st.crowsGone],['cricket',.8,2.5]]}),
+  hid:()=>[{id:'kcam',give:'kirmizi',x:90,y:655,kind:'lens',art:`<g transform="translate(90,655) rotate(-20)"><path d="M-14 -8 L14 -10 L10 10 L-12 8Z" fill="#ff3a2a" opacity=".85" stroke="#ffb0a0" stroke-width="1"/><path d="M-8 -4 L2 -5" stroke="#fff" stroke-width="1.5" opacity=".7"/></g>`},
+   {id:'yag2',x:430,y:650,kind:'oil',art:OILART(430,650)},
+   {id:'kavanoz',x:540,y:705,kind:'secret',art:`<g transform="translate(540,705)"><rect x="-12" y="-16" width="24" height="30" rx="5" fill="#2a3a4a" opacity=".8" stroke="#9ff3ff" stroke-width="1"/><circle cx="-3" cy="-2" r="3" fill="#ffe08a" filter="url(#gl)"/><circle cx="4" cy="6" r="2.5" fill="#ffe08a" filter="url(#gl)"/><rect x="-9" y="-20" width="18" height="5" fill="#5a4030"/></g>`}],
   art:()=>{let s=A.sky(21,110,100)+A.hills(430,50,'#16304c',7)+A.fog(360,80)+A.pines(480,12,'#0d1c36',3,30,70)+A.ground(600,'#060a16');
    for(let r=0;r<6;r++){const y=620+r*30;for(let x=10+r*6;x<600;x+=24+r*3)s+=`<path d="M${x} ${y} l-3 -${14+r*3} M${x} ${y} l3 -${12+r*3} M${x} ${y} l0 -${18+r*3}" stroke="#0a1220" stroke-width="${1.5+r*.4}"/>`}
    s+=`<path d="M470 600 Q462 470 472 330 M472 400 Q430 335 376 318 M472 360 Q520 315 575 306 M472 330 Q462 270 480 236 M472 450 Q530 430 600 430" stroke="${G}" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M460 600 L466 400 L480 400 L486 600Z" fill="${G}"/>`;
@@ -119,7 +130,8 @@ const scenes={
    S().st.crowsGone?`<h2>Tarla</h2><p>Kargalar kaçarken kağıdı düşürdü! Yerde parlayan parçaya dokun.</p>`:
    `<h2>Tarla</h2><p>Kargalar parlak bir kağıt parçasını ağaca taşımış. Fenerinin mühürleri kelimeleri değiştirir: parçayı geri almak için doğru kelimeye doğru eki bas.</p>${cardRow(P().cards)}<p class="muted" style="margin-top:10px">Önce bir mühür seç, sonra sahnedeki bir kelimeye dokun. Yanlış ek puan kaybettirir.</p><div class="row">${E.hintBtn('tarla')}${back}</div>`},
 
- meydan:{
+ meydan:{sky:['#040a24','#16306a','#4a6fa0'],
+  sound:()=>({water:[1500,.03],drone:[123.5,185],ev:[['cricket',.5,1.8],['owl',10,20]]}),
   art:()=>A.sky(31,300,85)+A.hills(420,50,'#15294a',9)+A.fog(350,70)+`${A.house(-10,600,130,170)}${A.house(140,600,80,100,0)}${A.house(390,600,80,110)}${A.house(490,600,120,160)}`+A.ground(600,'#070b17')+
    `<g transform="translate(300,610)"><ellipse cx="0" cy="0" rx="80" ry="14" fill="#141c2e" stroke="${RIM}" stroke-width="1"/><path d="M-10 0 V-50 H10 V0Z" fill="${G}"/><ellipse cx="0" cy="-50" rx="34" ry="7" fill="#141c2e" stroke="${RIM}" stroke-width="1"/></g>`+A.grass(600,30,2),
   ui:()=>[75,225,375,525].map((x,i)=>villager(i,x,730)+(S().done.meydan?`<rect data-k="talk:${i}" x="${x-55}" y="540" width="110" height="200" fill="transparent" style="cursor:pointer"/>`:'')).join('')+(S().done.meydan?`<text x="300" y="784" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="19" fill="#ffe08a" filter="url(#gl)">${cap(PN[P().path])} yoluna gitti</text>`:''),
@@ -128,6 +140,7 @@ const scenes={
    `<div class="row">${PATHS.map(k=>`<button class="btn amb" data-k="path:${k}">${cap(PN[k])} yolu</button>`).join('')}</div><div class="row" style="margin-top:10px">${E.hintBtn('meydan')}${back}</div>`)},
 
  orman:{noDark:1,
+  sound:()=>({wind:[280,.05],drone:[73.4,110],ev:[['owl',7,14]],heart:()=>{const s=S();if(s.done.orman||!s.st.grid)return 0;const pt=patrol(),g=s.st.grid,d=Math.min(...[pt[g.w],...seen(pt,g.w)].map(([x,y])=>Math.abs(x-g.p[0])+Math.abs(y-g.p[1])));return d<=1?.5:d<=2?.75:d<=3?1.1:0}}),
   art:()=>{let s=`<rect width="600" height="800" fill="#06100f"/>`;
    for(let i=0;i<70;i++){const x=(i*97)%600,y=(i*53+i*i*7)%800;s+=`<circle cx="${x}" cy="${y}" r="${4+i%12}" fill="#0d2224" opacity=".7"/>`}
    s+=`<rect x="${OX-16}" y="${OY-16}" width="${CW*5+32}" height="${CH*8+32}" rx="18" fill="#0b1a1c" opacity=".9"/>`;
@@ -146,7 +159,9 @@ const scenes={
   panel:()=>S().done.orman?`<h2>Orman kenarı</h2><p>Sandıkta <b>Ay rünü</b> ve son mektup parçası vardı. Kurt ağaçların arasına çekildi. Sana bakarken gözlerinde garip bir hüzün vardı.</p><div class="row">${back}</div>`:
    `<h2>Orman kenarı</h2><p>Sandık, kurdun devriye attığı açıklığın ötesinde. Kurt baktığı yöne doğru <b>3 kare</b> görür (kırmızı alan). Ağaçlar ve çalılar görüşünü keser; çalının içindeyken seni göremez.</p><p class="muted">Yanındaki parlak karelere dokun (klavyede ok tuşları). Senin her hamlende kurt da bir adım atar.</p><div class="row"><button class="btn" data-k="gwait">Bekle</button>${E.hintBtn('orman')}${back}</div>`},
 
- kapi:{
+ kapi:{hid:()=>[{id:'yag4',x:110,y:705,kind:'oil',art:OILART(110,705)}],
+  sky:['#02121a','#0d3a48','#2f6f78'],
+  sound:()=>({water:[900,.035],drone:[82.4,123.5],ev:[['wheel',1.6,1.7],['howl',14,26]]}),
   art:()=>A.sky(51,110,90)+A.hills(380,60,'#15294a',13)+A.fog(300,90)+`<path d="M0 720 Q300 700 600 730 V800 H0Z" fill="#0a1830"/>`+
    `<g transform="translate(530,610)"><g class="spin">${[...Array(12)].map((_,i)=>`<rect x="-6" y="-110" width="12" height="36" fill="${G}" stroke="${RIM}" stroke-width=".8" transform="rotate(${i*30})"/>`).join('')}<circle r="78" fill="none" stroke="${G}" stroke-width="10"/><circle r="14" fill="${G}" stroke="${RIM}"/></g></g>`+
    `<path d="M150 720 L175 260 L425 260 L450 720Z" fill="${G}" stroke="${RIM}" stroke-width="1.4"/><path d="M130 270 L300 140 L470 270Z" fill="${G}" stroke="${RIM}" stroke-width="1.2"/><rect x="280" y="190" width="40" height="30" fill="#ffcf6b" opacity=".15"/>`+
@@ -158,6 +173,7 @@ const scenes={
   panel:()=>`<h2>Değirmenin kapısı</h2><p>Kapıda beş rün var, ortada üç boş yuva. Doğru üç rünü doğru sırayla bas.</p><p class="muted">Arkanda, sisin içinde iki kızıl göz seni izliyor.</p><div class="row"><button class="btn" data-k="lreset">Yuvaları temizle</button><button class="btn" data-k="book">Defteri aç</button>${E.hintBtn('kapi')}</div>`},
 
  lanet:{
+  sound:()=>S().done.lanet?{drone:[130.8,164.8,196]}:{drone:[65.4,98,103.8],heart:()=>.9,ev:[['creak',4,9]]},
   art:()=>{let s=`<rect width="600" height="800" fill="#080c18"/>`;for(let x=0;x<600;x+=50)s+=`<rect x="${x}" y="0" width="48" height="650" fill="#0e1424"/>`;
    s+=`<ellipse cx="360" cy="360" rx="260" ry="240" fill="url(#lamp)"/><rect x="0" y="650" width="600" height="150" fill="#05070f"/>`;
    if(!S().done.lanet)s+=`<g transform="translate(420,650) scale(2.7)" fill="#010205" opacity=".85"><path d="M-14 0 L-12 -40 L-20 -44 Q-22 -70 0 -76 Q22 -70 20 -44 L12 -40 L14 0Z"/><circle cx="0" cy="-86" r="10"/><path d="M-16 -92 H16 L12 -98 L8 -112 H-8 L-12 -98Z"/></g>`;
@@ -171,7 +187,7 @@ const scenes={
 // ---------- eylemler ----------
 async function listen(){if(wellPlaying)return;wellPlaying=1;S().st.well=[];E.render();for(const i of SEQ()){litStone=i;E.renderUI();SFX.note(i);await E.sleep(620);litStone=-1;E.renderUI();await E.sleep(160)}wellPlaying=0}
 async function stoneTap(i){const s=S();if(wellPlaying||s.done.kuyu)return;SFX.note(i);litStone=i;s.st.well.push(i);E.render();await E.sleep(300);litStone=-1;E.renderUI();
- if(s.st.well.length===5){const w=s.st.well;if(w.every((v,j)=>v===ANS()[j])){s.done.kuyu=1;E.pts(100,300,450);E.gain(['su','m1'],"Su rünü ve 1. mektup parçası Defter'e eklendi.");E.render()}
+ if(s.st.well.length===5){const w=s.st.well;if(w.every((v,j)=>v===ANS()[j])){s.done.kuyu=1;E.pts(100,300,450);E.gain(['su','m1'],"Su rünü ve 1. mektup parçası Defter'e eklendi.");setTimeout(()=>E.gainLens('mavi'),2400);E.render()}
   else{SFX.bad();E.pts(-20,300,640);E.toast(w.every((v,j)=>v===SEQ()[j])?'Kuyu sessiz kaldı. Duyduğunu aynen çaldın; kuyunun ağzına fenerle bak.':'Kuyu sessiz kaldı. Dizi yanlış.');s.st.well=[];E.render()}}}
 function piece(i){const s=S();if(s.done.ahir)return;SFX.click();LINK[i].forEach(j=>s.st.rot[j]=(s.st.rot[j]+1)%4);E.render();
  if(s.st.rot.every(r=>r===0)){s.done.ahir=1;setTimeout(()=>{E.pts(100,230,300);E.gain(['ates','m2'],"Ateş rünü ve 2. mektup parçası Defter'e eklendi.");E.render()},500)}}
@@ -205,6 +221,7 @@ const CARDS_={
  iz:{t:"Bekçi'nin gördüğü izler",x:'Kurt izleri değirmenin kapısında çizme izine dönüşüyor.',src:'Bekçi',sup:{q2:'riza'}},
  et:{t:'Çiğ et',x:'Rıza son hafta fırından ekmek değil, çiğ et almış.',src:'Fırıncı',sup:{q2:'riza'}},
  lanet:{t:'Ailenin sırrı',x:'Rıza\'nın annesi de dolunay gecelerinde kaybolurmuş. "Kurt laneti" derlermiş.',src:'Ebe Nine',sup:{q2:'riza'}},
+ pence:{t:'Pençe izleri',x:'Kırmızı ışıkta görünen kanlı izler ormandan çıkıp Rıza\'nın evinin kapısında bitiyor.',src:'Köy (kırmızı cam)',sup:{q2:'riza'}},
  karabas:{t:'Kayıp köpek',x:"Çoban'ın köpeği Karabaş üç gecedir kayıp.",src:'Çoban',sup:{q2:'kopek'}},
  han:{t:'Boş nöbet yeri',x:"Bekçi geceleri nöbeti bırakıp hana gidiyormuş.",src:'Fırıncı',sup:{q2:'bekci'}},
  uluma:{t:'Tanıdık uluma',x:'"O ses bir kurdun değil, bir insanın ağlaması gibiydi."',src:'Ebe Nine'},
@@ -239,7 +256,10 @@ EK.run({
  cards:CARDS_,questions:QUESTIONS,
  onLetter:()=>E.card('mektup'),
  fixState:(s,o)=>{s.st.asked=s.st.asked||{};if(s.done.tarla)s.cards.harita=1;if(s.done.meydan)s.cards.tanik=1;if(s.done.orman)s.cards.unizi=1;if(s.ltr.ok)s.cards.mektup=1;if(s.scene==='yol')s.scene='map'},
- secrets:{baykus:{name:'Kuyudaki baykuş',msg:'Ağaçta seni izleyen bir baykuş.'},oyma:{name:'Ahırdaki yıldız oyması',msg:'Kirişe oyulmuş bir yıldız.'},kavanoz:{name:'Tarladaki ateş böceği kavanozu',msg:'Ateş böceği kavanozu: +2 ateş böceği.',reward:s=>s.ff+=2}},
+ lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık sudaki ve mürekkepteki gizli şeyleri gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık kan ve pençe izlerini gösterir.'}},
+ inkLens:'mavi',oilRate:.25,oilPanelAt:70,
+ soundKey:s=>(s.st.crowsGone?'c':'')+(s.done.lanet?'l':'')+(s.done.orman?'o':''),
+ secrets:{yansima:{name:'Kuyudaki yansıma',msg:'Mavi ışıkta kuyunun suyunda biri sana gülümsüyor…'},baykus:{name:'Kuyudaki baykuş',msg:'Ağaçta seni izleyen bir baykuş.'},oyma:{name:'Ahırdaki yıldız oyması',msg:'Kirişe oyulmuş bir yıldız.'},kavanoz:{name:'Tarladaki ateş böceği kavanozu',msg:'Ateş böceği kavanozu: +2 ateş böceği.',reward:s=>s.ff+=2}},
  ranks:[[1300,'Efsane Fenerci'],[900,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
  endText:'Değirmenci Rıza evine döndü. Köyde kelimeler yeniden yerinde… ama hepsi değil.',
  teaser:'Değirmencinin günlüğünün arkasında bir isim daha var: "Kuyucu Hatice de duydu o sesi…"',
@@ -264,8 +284,8 @@ EK.run({
   tarla:'Kargaları yok etmek kağıdı da yok eder. Onları korkutmak lazım: korkudan bir eşya yap.',
   meydan:o=>`Her yolu tek tek varsay ve kaç kişinin yalan söylediğini say. Yalnızca bir kişinin yalan söylediği tek yol doğrudur. Bir yol eleyeyim: değirmenci ${PN[PATHS.find(p=>p!==o.path)]} yoluna gitmedi.`,
   orman:'Kurt arkasını görmez. Çalıda bekle, kurt sana arkasını dönünce ilerle. "Bekle" de bir hamledir.',
-  pano:o=>`Yol sorusu için harita parçasını ve meydandaki tanıklığı bağla. Kurt sorusu için değirmencinin kendisini gösteren iki kart seç; kayıp köpek ve nöbeti asan Bekçi seni yanıltmak için orada. Elindeki kartları köylülere göstermeyi unutma.`,
-  kapi:"Mektubun en altını fenerle tara: görünmez mürekkeple yazılmış bir satır var. (Bu ipucuyla satır Defter'de görünür oldu.)",
+  pano:o=>`Kırmızı camı bulduysan köyün haritasında fenerini gezdir: bazı izler ancak kırmızı ışıkta görünür. Yol sorusu için harita parçasını ve meydandaki tanıklığı bağla. Kurt sorusu için değirmencinin kendisini gösteren iki kart seç; kayıp köpek ve nöbeti asan Bekçi seni yanıltmak için orada. Elindeki kartları köylülere göstermeyi unutma.`,
+  kapi:"Mektubun en altında görünmez mürekkeple yazılmış bir satır var; kuyudan çıkan mavi camla görünür. (Bu ipucuyla satır Defter'de görünür oldu.)",
   lanet:'Değirmenciyi geri getirmek için kelimeden kurdu çıkarmak, kurdu yok etmek gerek.'},
  onHint:(k,s)=>{if(k==='kapi')s.ltr.ink=1},
  onEnter:n=>{const s=S();if(n==='orman'&&!s.done.orman)s.st.grid={p:[...START],w:P().w0};if(n==='kuyu')s.st.well=[]},

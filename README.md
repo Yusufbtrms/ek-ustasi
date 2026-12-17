@@ -12,6 +12,8 @@ parçaları Defter'de birleştirip değirmenin kilidini açar, değirmencinin s�
 - **Çıkarım Panosu:** Bulmacalardan, gizli yerlerden ve köylülerle konuşmalardan **kanıt kartları** toplarsın; bazıları yanıltıcıdır.
   Panoda soruları cevaplayıp her cevabı iki kartla kanıtlarsın: değirmenci hangi yoldan gitti, köyü dolaşan kurt kim?
 - **Köylülerle konuşma:** Elindeki kanıtı gösterince yeni sorular açılır.
+- **Fener:** Mavi cam (sudaki ve mürekkepteki gizli şeyler) ve kırmızı cam (kan ve pençe izleri). Fenerin yağı karanlık sahnelerde azalır, ışık daralır; yağ kandilleri gizli yerlerde, ateş böceğiyle de doldurulabilir.
+- **Ses ve renk:** Her sahnenin kendi ortam sesi (cırcır, baykuş, su damlası, karga, çeşme, değirmen çarkı) ve renk tonu var; ormanda kurt yaklaştıkça kalp atışı hızlanır.
 - Her **vaka kodunda** cevaplar farklıdır. Aynı kodu paylaşan herkes aynı vakayı oynar.
 - **Günün vakası**: o gün herkes aynı bulmacayı çözer.
 - Puan, rütbe (Çırak / Usta / Efsane), gizli noktalar ve bu cihazdaki sıralama.
