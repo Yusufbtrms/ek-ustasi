@@ -210,7 +210,22 @@ function fresh(code){P=gen(code);return{code,started:0,scene:C.start,score:0,pen
 
 // ---------- ses ----------
 let AC=null;
-function unlock(){try{const was=!!AC;AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();if(!was&&S)ambFor(true)}catch(e){}}
+// iPhone: web sesi normalde "ortam" sesidir ve sessiz modda kısılır. Sesi "çalma" türüne çevirip
+// sessiz bir HTML ses döngüsü başlatıyoruz; böylece sessiz modda da duyulur. Hepsi bir dokunuşun içinde olmalı.
+let HA=null;
+function silentUrl(){const n=800,b=new ArrayBuffer(44+n),v=new DataView(b),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+ w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);for(let i=0;i<n;i++)v.setUint8(44+i,128);
+ return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+function unlock(){if(!SET.snd)return;try{
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ if(!HA){HA=new Audio(silentUrl());HA.loop=true;HA.setAttribute('playsinline','');HA.volume=.01}
+ if(HA.paused)HA.play().catch(()=>{});
+ const was=!!AC;AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+ if(AC.state!=='running')AC.resume().catch(()=>{});
+ if(!was){const src=AC.createBufferSource();src.buffer=AC.createBuffer(1,1,22050);src.connect(AC.destination);src.start(0)}
+ if(!was&&S)ambFor(true)}catch(e){}}
+['touchend','click','keydown'].forEach(t=>document.addEventListener(t,unlock,{passive:true,capture:true}));
+document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden){AC.suspend().catch(()=>{});HA&&HA.pause()}});
 function tone(f,d,type='sine',g=.18,to){if(!AC||!SET.snd)return;const n=AC.currentTime,o=AC.createOscillator(),v=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+d);v.gain.setValueAtTime(.0001,n);v.gain.exponentialRampToValueAtTime(g,n+.02);v.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(v).connect(AC.destination);o.start(n);o.stop(n+d+.05)}
 const NOTES=[262,330,392,494];
 const SFX={tone,note:i=>{tone(NOTES[i],1.1,'sine',.2);tone(NOTES[i]*2,.8,'sine',.05)},good:()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.6,'triangle',.12),i*110)),
@@ -224,20 +239,20 @@ const rnd=(a,b)=>a+Math.random()*(b-a);
 function noise(){if(NB)return NB;NB=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return NB}
 function blip(out,f,d,type,g,to,at=0){const n=AC.currentTime+at,o=AC.createOscillator(),v=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+d);v.gain.setValueAtTime(.0001,n);v.gain.exponentialRampToValueAtTime(g,n+.015);v.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(v).connect(out);o.start(n);o.stop(n+d+.05)}
 const EV={
- cricket:o=>{for(let i=0;i<3;i++)blip(o,4300,.035,'sine',.012,0,i*.07)},
- owl:o=>{blip(o,390,.45,'sine',.045,340);blip(o,370,.6,'sine',.04,320,.6)},
- drip:o=>{blip(o,1500,.12,'sine',.05,500);blip(o,1500,.12,'sine',.018,500,.28)},
- crow:o=>{blip(o,720,.22,'sawtooth',.018,480);blip(o,690,.22,'sawtooth',.015,470,.32)},
- creak:o=>blip(o,95,.7,'sawtooth',.02,135),
- wheel:o=>{blip(o,70,.35,'sine',.09,38);blip(o,1100,.08,'sine',.01,600,.1)},
- howl:o=>{blip(o,300,1.6,'sine',.025,520);blip(o,520,1.3,'sine',.02,260,1)},
- heart:o=>{blip(o,58,.14,'sine',.16,40);blip(o,52,.14,'sine',.12,38,.24)}};
+ cricket:o=>{for(let i=0;i<3;i++)blip(o,4300,.035,'sine',.03,0,i*.07)},
+ owl:o=>{blip(o,420,.45,'sine',.09,360);blip(o,400,.6,'sine',.08,340,.6)},
+ drip:o=>{blip(o,1500,.12,'sine',.09,500);blip(o,1500,.12,'sine',.035,500,.28)},
+ crow:o=>{blip(o,720,.22,'sawtooth',.04,480);blip(o,690,.22,'sawtooth',.035,470,.32)},
+ creak:o=>{blip(o,190,.7,'sawtooth',.035,270);blip(o,380,.5,'sawtooth',.015,520)},
+ wheel:o=>{blip(o,140,.35,'triangle',.12,80);blip(o,900,.08,'square',.02,500,.05)},
+ howl:o=>{blip(o,300,1.6,'sine',.05,520);blip(o,520,1.3,'sine',.04,260,1)},
+ heart:o=>{blip(o,58,.14,'sine',.2,40);blip(o,170,.1,'triangle',.12,90);blip(o,52,.14,'sine',.15,38,.24);blip(o,150,.1,'triangle',.09,80,.24)}};
 function ambStop(){if(!AMB)return;const A=AMB;AMB=null;A.timers.forEach(clearTimeout);try{A.g.gain.cancelScheduledValues(AC.currentTime);A.g.gain.setTargetAtTime(0,AC.currentTime,.3)}catch(e){}setTimeout(()=>A.nodes.forEach(n=>{try{n.stop()}catch(e){}}),1500)}
 function ambStart(sp){ambStop();if(!AC||!SET.snd||!SET.amb||!sp)return;const g=AC.createGain();g.gain.value=0;g.connect(AC.destination);g.gain.setTargetAtTime(1,AC.currentTime,.6);const A={g,nodes:[],timers:[]};AMB=A;
  const nz=(type,f,v,q,lfo)=>{const n=AC.createBufferSource();n.buffer=noise();n.loop=true;const fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;if(q)fl.Q.value=q;const vg=AC.createGain();vg.gain.value=v;n.connect(fl).connect(vg).connect(g);n.start();A.nodes.push(n);if(lfo){const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=lfo;lg.gain.value=v*.7;l.connect(lg).connect(vg.gain);l.start();A.nodes.push(l)}};
- if(sp.wind)nz('lowpass',sp.wind[0],sp.wind[1],0,.07);
- if(sp.water)nz('bandpass',sp.water[0],sp.water[1],.8,.3);
- (sp.drone||[]).forEach((f,i)=>{for(const dt of [-4,4]){const o=AC.createOscillator(),v=AC.createGain();o.type=i?'sine':'triangle';o.frequency.value=f;o.detune.value=dt;v.gain.value=.009;o.connect(v).connect(g);o.start();A.nodes.push(o)}});
+ if(sp.wind)nz('lowpass',sp.wind[0]*1.6,sp.wind[1]*1.8,0,.07);
+ if(sp.water)nz('bandpass',sp.water[0],sp.water[1]*1.8,.8,.3);
+ (sp.drone||[]).forEach((f,i)=>{for(const dt of [-4,4]){const o=AC.createOscillator(),v=AC.createGain();o.type=i?'sine':'triangle';o.frequency.value=f*2;o.detune.value=dt;v.gain.value=.016;o.connect(v).connect(g);o.start();A.nodes.push(o)}});
  for(const [t,a,b,cond] of sp.ev||[]){const loop=()=>{A.timers.push(setTimeout(()=>{if(AMB!==A)return;if(!cond||cond())EV[t](g);loop()},rnd(a,b)*1000))};loop()}
  if(sp.heart){const beat=()=>{if(AMB!==A)return;const iv=sp.heart();if(iv)EV.heart(g);A.timers.push(setTimeout(beat,(iv||.4)*1000))};beat()}}
 function ambFor(force){if(!S)return;const k=S.scene+(SET.snd&&SET.amb?'1':'0')+(C.soundKey?C.soundKey(S):'');if(!force&&k===ambKey)return;ambKey=k;const s=sc();ambStart(s.sound&&s.sound())}
@@ -364,7 +379,7 @@ ${cur?`<button class="btn pri" data-k="close">Devam et<small>Vaka kodu ${S.code}
 <button class="btn amb" data-k="daily">Günün vakası (${dd})<small>Bugün herkes aynı bulmacayı çözer</small></button>
 <div class="row" style="flex-wrap:nowrap"><input id="codeIn" maxlength="10" placeholder="Vaka kodu" autocomplete="off" autocapitalize="characters" aria-label="Vaka kodu"><button class="btn" data-k="code">Kodla oyna</button></div>
 ${cur?'<p class="muted">Yeni vaka başlatırsan devam eden vaka silinir.</p>':''}
-<h3>Ayarlar</h3><div class="row"><button class="btn" data-k="snd">Ses: ${SET.snd?'açık':'kapalı'}</button><button class="btn" data-k="amb">Ortam sesi: ${SET.amb?'açık':'kapalı'}</button><button class="btn" data-k="q">Görüntü: ${SET.q?'yüksek':'düşük'}</button></div></div>`)}
+<h3>Ayarlar</h3><div class="row"><button class="btn" data-k="snd">Ses: ${SET.snd?'açık':'kapalı'}</button><button class="btn" data-k="stest">Sesi dene</button><button class="btn" data-k="amb">Ortam sesi: ${SET.amb?'açık':'kapalı'}</button><button class="btn" data-k="q">Görüntü: ${SET.q?'yüksek':'düşük'}</button></div></div>`)}
 function startCase(code){S=fresh(code);S.started=1;S.t0=Date.now();$('ov').hidden=true;go(C.start)}
 
 // ---------- tıklamalar ----------
@@ -385,7 +400,8 @@ function act(k){unlock();const i=k.indexOf(':'),a=i<0?k:k.slice(0,i),b=i<0?'':k.
   case 'new':return startCase(newCode());
   case 'daily':return startCase(dailyCode());
   case 'code':{const v=($('codeIn').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,10);if(v.length<3)return toast('Vaka kodu en az 3 karakter olmalı.');return startCase(v)}
-  case 'snd':SET.snd^=1;save();ambFor(true);return menu();
+  case 'snd':SET.snd^=1;save();if(SET.snd)unlock();else HA&&HA.pause();ambFor(true);return menu();
+  case 'stest':unlock();SFX.good();setTimeout(()=>{SFX.note(0);SFX.note(2)},600);return toast(SET.snd?'Ses çalınıyor… Duymuyorsan telefonun ses düzeyini aç.':'Ses kapalı: önce sesi aç.');
   case 'amb':SET.amb^=1;save();ambFor(true);return menu();
   case 'lens':{const [l,ret]=b.split(':');SFX.click();setLens(l);return ret==='book'?book():render()}
   case 'refill':return refill();
