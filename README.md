@@ -9,6 +9,9 @@ Sen **Fenerci**sin: fenerinin ışığı gizli izleri gösterir, mühürlerin ke
 Köyde beş yerde bulmaca var (kuyu, ahır, tarla, meydan, orman kenarı). Her bulmaca bir parça verir;
 parçaları Defter'de birleştirip değirmenin kilidini açar, değirmencinin sırrını çözersin.
 
+- **Çıkarım Panosu:** Bulmacalardan, gizli yerlerden ve köylülerle konuşmalardan **kanıt kartları** toplarsın; bazıları yanıltıcıdır.
+  Panoda soruları cevaplayıp her cevabı iki kartla kanıtlarsın: değirmenci hangi yoldan gitti, köyü dolaşan kurt kim?
+- **Köylülerle konuşma:** Elindeki kanıtı gösterince yeni sorular açılır.
 - Her **vaka kodunda** cevaplar farklıdır. Aynı kodu paylaşan herkes aynı vakayı oynar.
 - **Günün vakası**: o gün herkes aynı bulmacayı çözer.
 - Puan, rütbe (Çırak / Usta / Efsane), gizli noktalar ve bu cihazdaki sıralama.

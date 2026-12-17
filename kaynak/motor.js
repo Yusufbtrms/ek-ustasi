@@ -45,7 +45,7 @@ const KEY='ek-ustasi-v2';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,LB,SET}))}catch(e){}};
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}};
 const gen=code=>C.generate(RNG(C.id+':'+code));
-function fresh(code){P=gen(code);return{code,started:0,scene:C.start,score:0,pen:0,ff:3,fr:{},done:{},sec:{},miss:0,hints:0,t0:Date.now(),hinted:{},sel:null,final:null,
+function fresh(code){P=gen(code);return{code,started:0,scene:C.start,score:0,pen:0,ff:3,fr:{},done:{},sec:{},miss:0,hints:0,t0:Date.now(),hinted:{},sel:null,final:null,cards:{},bd:{q:null,ans:{},ev:{},seen:0},
  ltr:{ord:[...P.ltrOrd],flip:[...P.ltrFlip],ok:0,ink:0},st:C.freshState(P)}}
 
 // ---------- ses ----------
@@ -60,7 +60,7 @@ const SFX={tone,note:i=>{tone(NOTES[i],1.1,'sine',.2);tone(NOTES[i]*2,.8,'sine',
 // ---------- puan, bildirim ----------
 let toastT;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),3600)}
 function pts(n,x=300,y=400){S.score+=n;if(n<0){S.miss++;S.pen-=n}const d=document.createElement('div');d.className='pts '+(n>=0?'p':'n');d.textContent=(n>0?'+':'')+n;d.style.left=x/W*100+'%';d.style.top=y/H*100+'%';$('float').append(d);setTimeout(()=>d.remove(),1300);hud();save()}
-function hud(){$('hScore').textContent=S.score;$('hFf').textContent=S.ff;$('hFr').textContent=C.fragments.filter(k=>S.fr[k]).length+'/'+C.fragments.length;$('hSe').textContent=Object.keys(S.sec).length+'/'+Object.keys(C.secrets).length}
+function hud(){const nc=Object.keys(S.cards||{}).length,bb=$('bBoard');bb.innerHTML=nc?`Pano<span class="bdg">${nc}</span>`:'Pano';bb.classList.toggle('new',nc>(S.bd?S.bd.seen:0));$('hScore').textContent=S.score;$('hFf').textContent=S.ff;$('hFr').textContent=C.fragments.filter(k=>S.fr[k]).length+'/'+C.fragments.length;$('hSe').textContent=Object.keys(S.sec).length+'/'+Object.keys(C.secrets).length}
 function gain(keys,msg){keys.forEach(k=>S.fr[k]=1);SFX.good();setTimeout(()=>toast(msg),300);hud();save()}
 
 // ---------- sahne ----------
@@ -84,12 +84,12 @@ let lx=300,ly=450,curH=[];
 const sc=()=>C.scenes[S.scene];
 function renderUI(){const s=sc();$('ui').innerHTML=s.ui?s.ui():''}
 function render(){const s=sc();$('bg').innerHTML=s.art();renderUI();curH=s.hid?s.hid():[];
- $('hid').innerHTML=curH.map(h=>{const open=h.kind==='secret'&&!S.sec[h.id];return `<g data-h="${h.id}"${open?` data-k="sec:${h.id}" style="cursor:pointer"`:''}>${open?`<circle cx="${h.x}" cy="${h.y}" r="36" fill="transparent"/>`:''}${h.art}</g>`}).join('');
+ $('hid').innerHTML=curH.map(h=>{const open=(h.kind==='secret'&&!S.sec[h.id])||(h.kind==='card'&&!S.cards[h.card]);return `<g data-h="${h.id}"${open?` data-k="sec:${h.id}" style="cursor:pointer"`:''}>${open?`<circle cx="${h.x}" cy="${h.y}" r="36" fill="transparent"/>`:''}${h.art}</g>`}).join('');
  const dark=!s.noDark;$('dark').style.display=dark?'':'none';$('lglow').style.display=dark?'':'none';lamp();
  $('panel').innerHTML=s.panel();hud();save()}
 function panel(){$('panel').innerHTML=sc().panel()}
 function lamp(){$('lc').setAttribute('cx',lx);$('lc').setAttribute('cy',ly);$('lglow').setAttribute('cx',lx);$('lglow').setAttribute('cy',ly);
- for(const h of curH){const el=$('hid').querySelector(`[data-h="${h.id}"]`);if(!el)continue;const found=h.kind==='secret'&&S.sec[h.id];const d=Math.hypot(h.x-lx,h.y-ly),b=h.base||0,o=found?.9:Math.min(1,b+(1-b)*Math.max(0,1-(d-40)/110));el.setAttribute('opacity',o.toFixed(2));el.dataset.vis=o>.5?1:0}}
+ for(const h of curH){const el=$('hid').querySelector(`[data-h="${h.id}"]`);if(!el)continue;const found=(h.kind==='secret'&&S.sec[h.id])||(h.kind==='card'&&S.cards[h.card]);const d=Math.hypot(h.x-lx,h.y-ly),b=h.base||0,o=found?.9:Math.min(1,b+(1-b)*Math.max(0,1-(d-40)/110));el.setAttribute('opacity',o.toFixed(2));el.dataset.vis=o>.5?1:0}}
 function toSvg(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
 // Fare: fener imleçte. Dokunmatik: sürüklerken fener parmağın biraz üstünde durur, dokunmak feneri oynatmaz.
 let downAt=null;
@@ -98,9 +98,10 @@ svg.addEventListener('pointerdown',e=>{unlock();if(e.pointerType==='mouse')setLa
 svg.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')return setLamp(e,0);if(!(e.buttons||e.pressure))return;if(downAt&&Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])<10)return;downAt=null;setLamp(e,95)});
 svg.addEventListener('pointerup',()=>downAt=null);
 function go(n){S.scene=n;S.sel=null;C.onEnter&&C.onEnter(n);lx=300;ly=450;render();window.scrollTo({top:0,behavior:'smooth'})}
-function overlay(h){$('box').innerHTML=h;$('ov').hidden=false;const b=$('box').querySelector('button');b&&b.focus({preventScroll:true})}
+function overlay(h){const bx=$('box'),same=!$('ov').hidden,st=bx.scrollTop;bx.innerHTML=h;$('ov').hidden=false;if(same)bx.scrollTop=st;else{bx.scrollTop=0;bx.focus({preventScroll:true})}}
 function closeOv(){if(!S.started)return;$('ov').hidden=true}
 function secret(id){const el=$('hid').querySelector(`[data-h="${id}"]`);if(!el||el.dataset.vis!=='1')return toast('Burada bir şey var gibi… Fenerini tam üstüne getir.');
+ const hh=curH.find(x=>x.id===id);if(hh&&hh.kind==='card'){card(hh.card);return render()}
  const d=C.secrets[id];S.sec[id]=1;d.reward&&d.reward(S);toast('Gizli nokta! '+d.msg);SFX.secret();const h=curH.find(x=>x.id===id);pts(150,h.x,h.y);render()}
 
 // ---------- ipucu ----------
@@ -120,7 +121,26 @@ function book(){SFX.page();const f=S.fr,L=S.ltr,LT=C.letter(P),have=C.letterFr.m
 <h3>Gizli noktalar · ${sec.length}/${Object.keys(C.secrets).length}</h3><p class="muted">${sec.length?sec.map(k=>C.secrets[k].name).join(' · '):'Fenerin ışığı bazı şeyleri ancak tam üstlerine gelince gösterir.'}</p>
 <button class="btn pri" data-k="close">Kapat</button>`);
  const ink=$('ink');if(ink&&!L.ink){let acc=0;const mv=e=>{const r=ink.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;ink.style.setProperty('--x',x+'px');ink.style.setProperty('--y',y+'px');if(x>0&&x<r.width&&y>-24&&y<r.height+24){acc++;if(acc>25&&!L.ink){L.ink=1;SFX.secret();save();setTimeout(book,600)}}};$('letter').addEventListener('pointermove',mv);$('letter').addEventListener('pointerdown',mv)}}
-function lcheck(){const L=S.ltr;if(L.ord.join()===L.ord.map((_,i)=>i).join()&&L.flip.every(v=>!v)){L.ok=1;SFX.good();pts(50,300,300);toast('Mektup birleşti!')}save();book()}
+function lcheck(){const L=S.ltr;if(L.ord.join()===L.ord.map((_,i)=>i).join()&&L.flip.every(v=>!v)){L.ok=1;SFX.good();pts(50,300,300);toast('Mektup birleşti!');C.onLetter&&C.onLetter()}save();book()}
+
+// ---------- kanıt kartları ve Çıkarım Panosu ----------
+const val=v=>typeof v==='function'?v(P):v;
+function card(id,quiet){if(S.cards[id])return;S.cards[id]=1;if(!quiet){SFX.secret();setTimeout(()=>toast('Yeni kanıt kartı: '+C.cards[id].t),350)}hud();save()}
+function board(){const B=S.bd,have=Object.keys(C.cards).filter(k=>S.cards[k]);B.seen=have.length;hud();
+ const qs=C.questions.map(q=>{const done=S.done[q.id],act=B.q===q.id,ans=B.ans[q.id],ev=B.ev[q.id]||[];
+  if(done)return `<div class="q done"><div class="qq">✓ ${q.q}</div><div class="qa">${val(q.opts).find(o=>o[0]===q.answer(P))[1]}</div></div>`;
+  if(!act)return `<button class="q" data-k="bq:${q.id}"><div class="qq">${q.q}</div><div class="muted">Dokun ve çöz</div></button>`;
+  return `<div class="q act"><div class="qq">${q.q}</div><div class="row">${val(q.opts).map(([k,l])=>`<button class="opt${ans===k?' sel':''}" data-k="bans:${q.id}:${k}">${l}</button>`).join('')}</div>
+<p class="muted" style="margin:8px 0">Kanıt: ${ev.length}/${q.need} kart seçildi. Aşağıdaki panodan kartlara dokun.</p><button class="btn pri" data-k="bsub:${q.id}"${ans&&ev.length===q.need?'':' disabled'}>Çıkarımı sabitle</button></div>`}).join('');
+ const sel=B.q?(B.ev[B.q]||[]):[];
+ const cards=have.length?have.map((k,i)=>{const c=C.cards[k],n=sel.indexOf(k);return `<button class="ev${n>=0?' sel':''}" style="--r:${(i%3-1)*1.2}deg" data-k="bev:${k}"${B.q?'':' disabled'}>${n>=0?`<span class="pin">${n+1}</span>`:'<span class="pin o"></span>'}<b>${c.t}</b>${val(c.x)}<small>${c.src}</small></button>`}).join(''):'<p class="muted" style="grid-column:1/-1;color:#e9dcbc">Henüz kanıt kartın yok. Bulmacaları çöz, fenerle ara, köylülerle konuş.</p>';
+ overlay(`<h2>Çıkarım Panosu</h2><p class="muted">Bir soruya dokun, cevabını seç, sonra onu kanıtlayan ${C.questions[0].need} kartı işaretle. Bazı kartlar yanıltıcı.</p>${qs}
+<h3>Kanıt kartları · ${have.length}</h3><div class="cork">${cards}</div><div class="row" style="margin-top:12px">${hintBtn('pano')}<button class="btn" data-k="close">Kapat</button></div>`)}
+function bsub(qid){const q=C.questions.find(x=>x.id===qid),B=S.bd,ans=B.ans[qid],ev=B.ev[qid]||[],right=q.answer(P);
+ if(S.done[qid]||!ans||ev.length!==q.need)return;
+ if(ans!==right){SFX.bad();pts(-30);toast((q.wrong&&q.wrong(ans,S,P))||'Bu çıkarım tutmuyor.');B.ans[qid]=null;B.ev[qid]=[];return board()}
+ if(!ev.every(c=>C.cards[c].sup&&val(C.cards[c].sup[qid])===right)){SFX.bad();pts(-15);toast('Doğru düşünüyorsun ama bu kartlar bunu kanıtlamıyor.');B.ev[qid]=[];return board()}
+ S.done[qid]=1;B.q=null;pts(100);SFX.good();toast(q.ok);panel();renderUI();board()}
 
 // ---------- son ----------
 function ending(){const mins=Math.max(1,Math.round((Date.now()-S.t0)/60000)),sec=Object.keys(S.sec).length,ns=Object.keys(C.secrets).length,np=C.puzzles.filter(k=>S.done[k]).length;
@@ -154,6 +174,11 @@ function act(k){unlock();const i=k.indexOf(':'),a=i<0?k:k.slice(0,i),b=i<0?'':k.
   case 'lup':{const o=S.ltr.ord,p=+b;[o[p-1],o[p]]=[o[p],o[p-1]];SFX.page();return lcheck()}
   case 'card':S.sel=S.sel===b?null:b;SFX.click();return render();
   case 'end':return ending();
+  case 'board':return board();
+  case 'bq':S.bd.q=b;SFX.click();return board();
+  case 'bans':{const [q,v]=b.split(':');S.bd.ans[q]=v;SFX.click();return board()}
+  case 'bev':{const q=S.bd.q;if(!q)return;const e=S.bd.ev[q]=S.bd.ev[q]||[],j=e.indexOf(b),need=C.questions.find(x=>x.id===q).need;if(j>=0)e.splice(j,1);else{if(e.length>=need)e.shift();e.push(b)}SFX.page();return board()}
+  case 'bsub':return bsub(b);
   case 'new':return startCase(newCode());
   case 'daily':return startCase(dailyCode());
   case 'code':{const v=($('codeIn').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,10);if(v.length<3)return toast('Vaka kodu en az 3 karakter olmalı.');return startCase(v)}
@@ -162,14 +187,14 @@ function act(k){unlock();const i=k.indexOf(':'),a=i<0?k:k.slice(0,i),b=i<0?'':k.
   default:{const f=C.actions[a];if(f)return f(b)}
  }}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t&&!t.disabled)act(t.dataset.k)});
-$('bBook').onclick=()=>{unlock();book()};$('bMenu').onclick=()=>{unlock();menu()};
+$('bBook').onclick=()=>{unlock();book()};$('bBoard').onclick=()=>{unlock();board()};$('bMenu').onclick=()=>{unlock();menu()};
 addEventListener('keydown',e=>{if(!$('ov').hidden){if(e.key==='Escape')closeOv();if(e.key==='Enter'&&e.target.id==='codeIn')act('code');return}C.onKey&&C.onKey(e)});
 
 function boot(d){const nj=$('nojs');if(nj)nj.remove();d=d&&d.S?d:load();if(d.SET)SET=Object.assign(SET,d.SET);if(d.LB)LB=d.LB;applyQ();
- if(d.S&&d.S.code&&d.S.st){try{P=gen(d.S.code);S=d.S}catch(e){S=null}}
+ if(d.S&&d.S.code&&d.S.st){try{P=gen(d.S.code);S=d.S;if(!S.cards)S.cards={};if(!S.bd)S.bd={q:null,ans:{},ev:{},seen:0};C.fixState&&C.fixState(S,P)}catch(e){S=null}}
  if(!S)S=fresh(dailyCode());
  render();if(!S.started)menu(1);hot&&hot.snapshot&&hot.snapshot(()=>({S,LB,SET}))}
-return{Art,SFX,sleep,toast,pts,gain,hud,render,renderUI,panel,go,overlay,hintBtn,
+return{Art,SFX,sleep,toast,pts,gain,hud,card,board,render,renderUI,panel,go,overlay,hintBtn,
  get S(){return S},get P(){return P},get busy(){return busy},set busy(v){busy=v},
  run(def){C=def;if(hot&&hot.ready)hot.ready(boot);else boot(null)}};
 })();

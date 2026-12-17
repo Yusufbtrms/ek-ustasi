@@ -69,10 +69,11 @@ const scenes={
    A.grass(400,40,4)+A.flies(12,6,0,380,600,400),
   ui:()=>{let o='';
    for(const [k,n,x,y] of LOC){const d=S().done[k];o+=`<g data-k="go:${k}" style="cursor:pointer"${d?'':' class="bob"'}><circle cx="${x}" cy="${y-50}" r="44" fill="transparent"/><circle cx="${x}" cy="${y-50}" r="${d?14:22}" fill="${d?'#1a3356':'#ffb547'}" opacity="${d?.9:.3}" filter="url(#gl)"/><circle cx="${x}" cy="${y-50}" r="${d?12:8}" fill="${d?'#0c1a30':'#ffcf6b'}" stroke="${d?'#7fd8e6':'none'}" stroke-width="1.5"/>${d?`<path d="${CHECK}" transform="translate(${x},${y-50})" stroke="#7fd8e6" stroke-width="2.5" fill="none"/>`:''}<text x="${x}" y="${y-12}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="19" fill="${d?'#7f9fb8':'#e8f2ff'}">${n}</text></g>`}
-   if(allDone())o+=`<g data-k="go:yol" style="cursor:pointer" class="bob"><circle cx="505" cy="260" r="44" fill="transparent"/><circle cx="505" cy="260" r="24" fill="#7fd8e6" opacity=".3" filter="url(#gl)"/><circle cx="505" cy="260" r="9" fill="#c8f7ff"/><text x="470" y="267" text-anchor="end" font-family="Cinzel,serif" font-weight="700" font-size="21" fill="#c8f7ff">Değirmene git</text></g>`;
+   if(S().done.q1&&S().done.q2)o+=`<g data-k="mill" style="cursor:pointer" class="bob"><circle cx="505" cy="260" r="44" fill="transparent"/><circle cx="505" cy="260" r="24" fill="#7fd8e6" opacity=".3" filter="url(#gl)"/><circle cx="505" cy="260" r="9" fill="#c8f7ff"/><text x="470" y="267" text-anchor="end" font-family="Cinzel,serif" font-weight="700" font-size="21" fill="#c8f7ff">Değirmene git</text></g>`;
    return o},
   panel:()=>{const n=LOC.filter(l=>S().done[l[0]]).length;
-   return `<h2>Köy, gece yarısı</h2><p>${allDone()?"Bütün izleri topladın. Değirmencinin sırrı köyün dışında, değirmende. Yola çıkmadan önce Defter'deki mektubu birleştir: kilidi nasıl açacağın orada yazıyor.":'Değirmenci Rıza üç gecedir kayıp. Köyde beş yerde iz var: her birinde bir bulmaca, her bulmacada bir parça. Parlayan noktalara dokun.'}</p><p class="muted">${n}/5 yer çözüldü · Parmağını sahnede sürükle: fenerin ışığı gizli şeyleri gösterir.</p><div class="row"><button class="btn amb" data-k="book">Defteri aç</button></div>`}},
+   const s=S(),ready=s.done.q1&&s.done.q2;
+   return `<h2>Köy, gece yarısı</h2><p>${ready?"Pano'daki çıkarımların tamam: değirmenci nereye gitti, kurt kim, biliyorsun. Değirmene git. Kilidi açmak için Defter'deki mektubu birleştirmiş olman gerekecek.":allDone()?"Bütün yerleri gezdin. Şimdi <b>Pano</b>'yu aç ve kanıtları birleştir: değirmenci hangi yoldan gitti, köyü dolaşan kurt kim? Kanıtın eksikse meydandaki köylülerle konuş.":'Değirmenci Rıza üç gecedir kayıp. Köyde beş yerde iz var: her birinde bir bulmaca, her bulmacada bir parça ya da kanıt. Parlayan noktalara dokun.'}</p><p class="muted">${n}/5 yer çözüldü · Parmağını sahnede sürükle: fenerin ışığı gizli şeyleri gösterir.</p><div class="row"><button class="btn amb" data-k="board">Panoyu aç</button><button class="btn" data-k="book">Defteri aç</button></div>`}},
 
  kuyu:{
   hid:()=>[{id:'yazi',x:300,y:574,kind:'clue',art:`<text x="300" y="580" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="17" fill="#ffe0a0" letter-spacing="1">her ses tersinden döner</text>`},
@@ -87,6 +88,7 @@ const scenes={
 
  ahir:{
   hid:()=>[{id:'hedef',x:510,y:330,kind:'clue',base:.22,art:`<g transform="translate(510,330) scale(-1.1,1.1)" fill="none" stroke="#ffe0a0" stroke-width="2" stroke-dasharray="4 3">${composite([0,0,0])}</g>`},
+   {id:'tasma',card:'tasma',x:530,y:720,kind:'card',art:`<g transform="translate(530,720)"><ellipse cx="-14" cy="6" rx="18" ry="7" fill="#3a2a14" stroke="#c9a46a"/><ellipse cx="-14" cy="3" rx="13" ry="4" fill="#5a4020"/><circle cx="16" cy="0" r="13" fill="none" stroke="#a0302a" stroke-width="4"/><circle cx="16" cy="13" r="3" fill="#ffd23f"/></g>`},
    {id:'oyma',x:80,y:65,kind:'secret',art:`<g transform="translate(80,65)">${A.rune('yildiz','#ffe0a0',2.2)}</g>`}],
   art:()=>{let s=`<rect width="600" height="800" fill="#0a0f1c"/>`;for(let x=0;x<600;x+=50)s+=`<rect x="${x}" y="0" width="48" height="640" fill="#121a2a"/><path d="M${x+10} ${120+(x%7)*40} q6 4 2 12" stroke="#0a0f1c" stroke-width="2" fill="none"/>`;
    s+=`<rect x="0" y="48" width="600" height="34" fill="#0a0e18" stroke="${RIM}" stroke-width="1" opacity=".9"/><path d="M0 82 L90 180" stroke="#0a0e18" stroke-width="18"/>`;
@@ -120,9 +122,9 @@ const scenes={
  meydan:{
   art:()=>A.sky(31,300,85)+A.hills(420,50,'#15294a',9)+A.fog(350,70)+`${A.house(-10,600,130,170)}${A.house(140,600,80,100,0)}${A.house(390,600,80,110)}${A.house(490,600,120,160)}`+A.ground(600,'#070b17')+
    `<g transform="translate(300,610)"><ellipse cx="0" cy="0" rx="80" ry="14" fill="#141c2e" stroke="${RIM}" stroke-width="1"/><path d="M-10 0 V-50 H10 V0Z" fill="${G}"/><ellipse cx="0" cy="-50" rx="34" ry="7" fill="#141c2e" stroke="${RIM}" stroke-width="1"/></g>`+A.grass(600,30,2),
-  ui:()=>[75,225,375,525].map((x,i)=>villager(i,x,730)).join('')+(S().done.meydan?`<text x="300" y="784" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="19" fill="#ffe08a" filter="url(#gl)">${cap(PN[P().path])} yoluna gitti</text>`:''),
+  ui:()=>[75,225,375,525].map((x,i)=>villager(i,x,730)+(S().done.meydan?`<rect data-k="talk:${i}" x="${x-55}" y="540" width="110" height="200" fill="transparent" style="cursor:pointer"/>`:'')).join('')+(S().done.meydan?`<text x="300" y="784" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="19" fill="#ffe08a" filter="url(#gl)">${cap(PN[P().path])} yoluna gitti</text>`:''),
   panel:()=>`<h2>Meydan</h2><p>Dün gece değirmenciyi gören dört kişi var. <b>İçlerinden tam olarak biri yalan söylüyor.</b> Değirmenci hangi yoldan gitti?</p><ul class="say">${P().st.map((s,i)=>`<li><b>${i+1}. ${PEOPLE[i]}:</b> "${say(s)}"</li>`).join('')}</ul>`+
-   (S().done.meydan?`<p><b>Doğru.</b> Yalancı ${PEOPLE_DI[P().liar]}; değirmenci ${PN[P().path]} yoluna gitti. Bu tanıklık Defter'e yazıldı.</p><div class="row">${back}</div>`:
+   (S().done.meydan?`<p><b>Doğru.</b> Yalancı ${PEOPLE_DI[P().liar]}; değirmenci ${PN[P().path]} yoluna gitti.</p><p>Artık köylüler seninle konuşuyor. <b>Birine dokun</b> ya da seç: elindeki kanıtlara göre yeni sorular açılır.</p><div class="row">${PEOPLE.map((n,i)=>`<button class="btn amb" data-k="talk:${i}">${n}</button>`).join('')}</div><div class="row" style="margin-top:8px">${back}</div>`:
    `<div class="row">${PATHS.map(k=>`<button class="btn amb" data-k="path:${k}">${cap(PN[k])} yolu</button>`).join('')}</div><div class="row" style="margin-top:10px">${E.hintBtn('meydan')}${back}</div>`)},
 
  orman:{noDark:1,
@@ -143,12 +145,6 @@ const scenes={
    const inB=cell(px,py)==='B';o+=`<g transform="translate(${OX+px*CW+CW/2},${OY+py*CH+CH/2})" opacity="${inB?.6:1}"><circle r="52" fill="#ffb547" opacity="${inB?.08:.2}" filter="url(#bl)"/><circle r="16" fill="${G}" stroke="#ffb547" stroke-width="1.5"/><circle cx="10" cy="10" r="6" fill="#ffcf6b" filter="url(#gl)"/></g>`;return o},
   panel:()=>S().done.orman?`<h2>Orman kenarı</h2><p>Sandıkta <b>Ay rünü</b> ve son mektup parçası vardı. Kurt ağaçların arasına çekildi. Sana bakarken gözlerinde garip bir hüzün vardı.</p><div class="row">${back}</div>`:
    `<h2>Orman kenarı</h2><p>Sandık, kurdun devriye attığı açıklığın ötesinde. Kurt baktığı yöne doğru <b>3 kare</b> görür (kırmızı alan). Ağaçlar ve çalılar görüşünü keser; çalının içindeyken seni göremez.</p><p class="muted">Yanındaki parlak karelere dokun (klavyede ok tuşları). Senin her hamlende kurt da bir adım atar.</p><div class="row"><button class="btn" data-k="gwait">Bekle</button>${E.hintBtn('orman')}${back}</div>`},
-
- yol:{
-  art:()=>A.sky(41,110,90)+A.hills(380,70,'#15294a',12)+A.fog(320,90)+A.pines(440,10,'#0d1c36',2,50,100)+A.ground(450)+
-   `<path d="M300 800 Q240 640 150 560 M300 800 Q380 640 450 560 M300 800 Q220 760 150 740 M300 800 Q380 760 450 740" stroke="#0c1424" stroke-width="32" fill="none"/>`+A.grass(450,40,6),
-  ui:()=>[['mezarlik',150,560],['orman',450,560],['tepe',150,740],['dere',450,740]].map(([k,x,y])=>`<g data-k="yol:${k}" style="cursor:pointer"><rect x="${x-80}" y="${y-150}" width="160" height="170" fill="transparent"/><g transform="translate(${x},${y-118})">${lm(k,'#3f6f84')}</g><path d="M${x} ${y+10} V${y-80}" stroke="${G}" stroke-width="6"/><path d="M${x-60} ${y-88} H${x+50} L${x+66} ${y-72} L${x+50} ${y-56} H${x-60}Z" fill="#141c2e" stroke="${RIM}" stroke-width="1.2"/><text x="${x-2}" y="${y-66}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="18" fill="#c8f7ff">${cap(PN[k])}</text></g>`).join(''),
-  panel:()=>`<h2>Köyün dışı</h2><p>Dört yol karanlığa uzanıyor. Harita parçası ve tanıklık sana hangisini göstermişti?</p><div class="row">${E.hintBtn('yol')}<button class="btn" data-k="book">Defteri aç</button>${back}</div>`},
 
  kapi:{
   art:()=>A.sky(51,110,90)+A.hills(380,60,'#15294a',13)+A.fog(300,90)+`<path d="M0 720 Q300 700 600 730 V800 H0Z" fill="#0a1830"/>`+
@@ -192,7 +188,7 @@ function curse(){const s=S(),c=s.sel;if(!c)return E.toast('Önce aşağıdan bir
  else{SFX.bad();SFX.howl();E.pts(-20,300,500);E.toast('kurt + çu → KURTÇU. Lanet güçlendi, kurt hırladı!');E.render()}}
 function gmove(nx,ny){const s=S();if(s.done.orman||s.scene!=='orman'||E.busy)return;const g=s.st.grid,pt=patrol();
  if(nx!=null){const c=cell(nx,ny);if(!c||c==='T'||Math.abs(nx-g.p[0])+Math.abs(ny-g.p[1])!==1)return;g.p=[nx,ny];SFX.click();
-  if(c==='C'){s.done.orman=1;E.render();E.pts(100,OX+nx*CW+CW/2,OY+ny*CH+CH/2);E.gain(['ay','m3'],"Ay rünü ve 3. mektup parçası Defter'e eklendi.");return}
+  if(c==='C'){s.done.orman=1;E.render();E.pts(100,OX+nx*CW+CW/2,OY+ny*CH+CH/2);E.gain(['ay','m3'],"Ay rünü ve 3. mektup parçası Defter'e eklendi.");setTimeout(()=>E.card('unizi'),2600);return}
   if(caught(pt,g.p,g.w))return gcaught()}
  g.w=(g.w+1)%pt.length;if(caught(pt,g.p,g.w))return gcaught();E.render()}
 function gcaught(){E.busy=1;E.renderUI();SFX.howl();E.pts(-20,300,400);E.toast('Kurt seni gördü! Başa döndün.');setTimeout(()=>{S().st.grid={p:[...START],w:P().w0};E.busy=0;E.render()},700)}
@@ -200,11 +196,49 @@ function rune(k){const s=S();if(s.done.kapi||s.st.lock.length>=3)return;SFX.clic
  if(s.st.lock.length===3)setTimeout(()=>{const ok=[...P().order].reverse();if(s.st.lock.join()===ok.join()){s.done.kapi=1;E.pts(100,300,640);SFX.good();E.toast('Kilit döndü. Kapı gıcırdayarak açıldı…');E.render();setTimeout(()=>E.go('lanet'),1600)}
   else{SFX.bad();E.pts(-30,300,640);E.toast(s.st.lock.join()===P().order.join()?'Rünler bir an parladı, sonra söndü. Mektupta bir şeyi kaçırıyorsun.':'Kilit kıpırdamadı.');s.st.lock=[];E.render()}},400)}
 
+// ---------- kanıt kartları, sorular, konuşmalar ----------
+const CARDS_={
+ harita:{t:'Harita parçası',x:o=>`Kargaların kaptığı parça: değirmen ${LM[o.path][0]}.`,src:'Tarla',sup:{q1:o=>o.path}},
+ tanik:{t:'Meydandaki tanıklık',x:o=>`Yalancıyı ayıkladın: değirmenci ${PN[o.path]} yoluna gitti.`,src:'Meydan',sup:{q1:o=>o.path}},
+ mektup:{t:"Rıza'nın mektubu",x:'"Geceleri içimde bir şey uyanıyor. Kokumu takip eden beni bulur."',src:'Defter',sup:{q2:'riza'}},
+ unizi:{t:'Un serpintisi',x:'Sandığın yanında taze un. Kurdun postuna un bulaşmış, kaçarken dökülmüş.',src:'Orman kenarı',sup:{q2:'riza'}},
+ iz:{t:"Bekçi'nin gördüğü izler",x:'Kurt izleri değirmenin kapısında çizme izine dönüşüyor.',src:'Bekçi',sup:{q2:'riza'}},
+ et:{t:'Çiğ et',x:'Rıza son hafta fırından ekmek değil, çiğ et almış.',src:'Fırıncı',sup:{q2:'riza'}},
+ lanet:{t:'Ailenin sırrı',x:'Rıza\'nın annesi de dolunay gecelerinde kaybolurmuş. "Kurt laneti" derlermiş.',src:'Ebe Nine',sup:{q2:'riza'}},
+ karabas:{t:'Kayıp köpek',x:"Çoban'ın köpeği Karabaş üç gecedir kayıp.",src:'Çoban',sup:{q2:'kopek'}},
+ han:{t:'Boş nöbet yeri',x:"Bekçi geceleri nöbeti bırakıp hana gidiyormuş.",src:'Fırıncı',sup:{q2:'bekci'}},
+ uluma:{t:'Tanıdık uluma',x:'"O ses bir kurdun değil, bir insanın ağlaması gibiydi."',src:'Ebe Nine'},
+ tasma:{t:'Ahırdaki tasma',x:'Karabaş\'ın tasması ve yarısı yenmiş bir mama kabı. Biri köpeği ahırda besliyor.',src:'Ahır'},
+ kopek:{t:'Karabaş bulundu',x:'Karabaş ahırda saklanıyormuş. Köpek kurt olamaz.',src:'Çoban'}};
+const QUESTIONS=[
+ {id:'q1',q:'Değirmenci hangi yoldan gitti?',need:2,opts:()=>PATHS.map(k=>[k,cap(PN[k])+' yolu']),answer:o=>o.path,ok:'Yol belli: değirmen o yolun sonunda.',wrong:()=>'Kanıtların bu yolu göstermiyor. Harita ve tanıklık ne diyor?'},
+ {id:'q2',q:'Geceleri köyü dolaşan kurt kim?',need:2,opts:()=>[['yabani','Ormandan inen yabani bir kurt'],['kopek',"Çoban'ın köpeği Karabaş"],['bekci','Bekçi'],['riza','Değirmenci Rıza']],answer:()=>'riza',
+  ok:'Kurt, değirmencinin kendisi. Onu kurtarmak için değirmene gitmelisin.',
+  wrong:(a,s)=>({yabani:'Yabani bir kurt un taşımaz, mektup bırakmaz. Kanıtlar başka birini gösteriyor.',kopek:s.cards.kopek?'Karabaş ahırda saklanırken bulundu; o olamaz.':'Karabaş kayıp, ama kayıp olmak kurt olmak demek değil.',bekci:'Bekçi nöbeti asmış olabilir; ama kurt olduğuna dair tek kanıt yok.'})[a]}];
+const TALK=[
+ [{id:'gece',q:'Dün gece ne gördün?',a:'Fırını yakmak için erkenden kalktım. Bekçi yine nöbetini bırakıp hana gidiyordu, gözümle gördüm.',card:'han'},
+  {id:'un',need:'unizi',q:'Ormandaki unu sor',a:'Bu un benim fırının unu değil; değirmenin iri öğütülmüş unu. Bir de… Rıza son hafta benden ekmek değil, çiğ et aldı. Garibime gitmişti.',card:'et'}],
+ [{id:'gece',q:'Dün gece ne duydun?',a:'Uluma sesini duyunca içim cız etti. O ses bir kurdun değil, bir insanın ağlaması gibiydi.',card:'uluma'},
+  {id:'mektup',need:'mektup',q:"Rıza'nın mektubunu göster",a:'Ah evladım… Rıza\'nın annesi de dolunay gecelerinde kaybolurdu. Ailesine "kurt laneti" derlerdi, kimse yüksek sesle söylemezdi.',card:'lanet'}],
+ [{id:'gece',q:'Dün gece ne gördün?',a:'Köpeğim Karabaş üç gecedir kayıp. Kurt dediğiniz o olmasın? Ama Karabaş sineği incitmez…',card:'karabas'},
+  {id:'tasma',need:'tasma',q:'Ahırdaki tasmayı göster',a:'Karabaş\'ın tasması bu! Demek ahırda saklanıyormuş, ödlek şey. Uluma sesinden korkup kaçmış. Kurt o olamaz.',card:'kopek'}],
+ [{id:'gece',q:'Dün gece ne gördün?',a:'Nöbetteydim, kim ne derse desin! Kurdun izlerini değirmene kadar takip ettim. Kapının önünde izler… çizme izine dönüştü.',card:'iz'},
+  {id:'han',need:'han',q:'Hana gittiğin söyleniyor',a:'Peki… bir kadeh için uğradım. Ama izleri ondan sonra gördüm, yemin ederim. Bu gözler yanılmaz.'}]];
+let lastSaid=null;
+function talk(i){const s=S();const tp=TALK[i].filter(t=>!t.need||s.cards[t.need]);
+ E.overlay(`<h2>${PEOPLE[i]}</h2>${lastSaid&&lastSaid[0]===i?`<p class="talkq">"${lastSaid[1]}"</p>`:'<p class="muted">Ne sormak istersin?</p>'}
+<div class="menu">${tp.map(t=>{const k=i+':'+t.id,done=s.st.asked[k];return `<button class="btn ${done?'':'amb'}" data-k="ask:${k}">${t.q}${done?'<small>Soruldu</small>':t.need?'<small>Yeni: elindeki kanıtla açıldı</small>':''}</button>`}).join('')}</div>
+<div class="row" style="margin-top:12px">${PEOPLE.map((n,j)=>j===i?'':`<button class="btn" data-k="talk:${j}">${n}</button>`).join('')}<button class="btn pri" data-k="close">Kapat</button></div>`)}
+function ask(b){const [i,id]=b.split(':');const t=TALK[+i].find(x=>x.id===id);S().st.asked[b]=1;lastSaid=[+i,t.a];SFX.page();talk(+i);if(t.card)E.card(t.card)}
+
 EK.run({
  id:'vaka1',start:'map',scenes,
  fragments:['su','ates','ay','m1','m2','m3','map','wit'],
- puzzles:['kuyu','ahir','tarla','meydan','orman','yol','kapi','lanet'],
+ puzzles:['kuyu','ahir','tarla','meydan','orman','q1','q2','kapi','lanet'],
  runes:['su','ates','ay'],letterFr:['m1','m2','m3'],
+ cards:CARDS_,questions:QUESTIONS,
+ onLetter:()=>E.card('mektup'),
+ fixState:(s,o)=>{s.st.asked=s.st.asked||{};if(s.done.tarla)s.cards.harita=1;if(s.done.meydan)s.cards.tanik=1;if(s.done.orman)s.cards.unizi=1;if(s.ltr.ok)s.cards.mektup=1;if(s.scene==='yol')s.scene='map'},
  secrets:{baykus:{name:'Kuyudaki baykuş',msg:'Ağaçta seni izleyen bir baykuş.'},oyma:{name:'Ahırdaki yıldız oyması',msg:'Kirişe oyulmuş bir yıldız.'},kavanoz:{name:'Tarladaki ateş böceği kavanozu',msg:'Ateş böceği kavanozu: +2 ateş böceği.',reward:s=>s.ff+=2}},
  ranks:[[1300,'Efsane Fenerci'],[900,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
  endText:'Değirmenci Rıza evine döndü. Köyde kelimeler yeniden yerinde… ama hepsi değil.',
@@ -220,7 +254,7 @@ EK.run({
   o.order=R.shuffle(['su','ates','ay']);o.lockr=R.shuffle(['su','yildiz','ates','tas','ay']);
   do{o.ltrOrd=R.shuffle([0,1,2])}while(o.ltrOrd.join()==='0,1,2');do{o.ltrFlip=[0,1,2].map(()=>R.int(2))}while(!o.ltrFlip.some(Boolean));
   o.cards=R.shuffle(['luk','siz','ci']);o.lcards=R.shuffle(['cik','suz','cu']);return o},
- freshState:o=>({well:[],rot:[...o.rot],crowsGone:0,grid:{p:[...START],w:o.w0},lock:[]}),
+ freshState:o=>({well:[],rot:[...o.rot],crowsGone:0,grid:{p:[...START],w:o.w0},lock:[],asked:{}}),
  letter:o=>['"Bu mektubu kim bulursa: ben değirmenci Rıza."',`"Değirmenin kapısını üç rün açar: önce ${A.RNAME[o.order[0]]}, sonra ${A.RNAME[o.order[1]]}, en son ${A.RNAME[o.order[2]]}."`,'"Geceleri içimde bir şey uyanıyor. Kokumu takip eden beni bulur."'],
  ink:()=>'Ama kurt kapındaysa, rünleri ters sırayla gir.',
  evidence:(o,s)=>`<h3>Harita parçası</h3>${s.fr.map?`<div class="row"><svg viewBox="0 0 200 90" width="210" style="background:#e9dcbc;border-radius:4px"><path d="M10 80 Q60 70 110 50" stroke="#8a6a3a" stroke-width="2" stroke-dasharray="4 3" fill="none"/><g transform="translate(150,52)">${lm(o.path,'#3a5a6a')}</g><g transform="translate(118,40)"><path d="M-7 0 L-5 -18 H5 L7 0Z" fill="#2e1d0e"/><path d="M0 -18 l-9 -9 M0 -18 l9 -9 M0 -18 l-9 9 M0 -18 l9 9" stroke="#2e1d0e" stroke-width="2"/></g><text x="10" y="20" font-family="Georgia" font-size="12" fill="#2e1d0e">köy</text></svg><span class="muted">Değirmen, ${LM[o.path][0]}.</span></div>`:'<p class="muted">Henüz yok.</p>'}
@@ -230,7 +264,7 @@ EK.run({
   tarla:'Kargaları yok etmek kağıdı da yok eder. Onları korkutmak lazım: korkudan bir eşya yap.',
   meydan:o=>`Her yolu tek tek varsay ve kaç kişinin yalan söylediğini say. Yalnızca bir kişinin yalan söylediği tek yol doğrudur. Bir yol eleyeyim: değirmenci ${PN[PATHS.find(p=>p!==o.path)]} yoluna gitmedi.`,
   orman:'Kurt arkasını görmez. Çalıda bekle, kurt sana arkasını dönünce ilerle. "Bekle" de bir hamledir.',
-  yol:o=>`Harita parçasında değirmen ${LM[o.path][0]}. Meydandaki tanıklık da aynı yolu söylüyor.`,
+  pano:o=>`Yol sorusu için harita parçasını ve meydandaki tanıklığı bağla. Kurt sorusu için değirmencinin kendisini gösteren iki kart seç; kayıp köpek ve nöbeti asan Bekçi seni yanıltmak için orada. Elindeki kartları köylülere göstermeyi unutma.`,
   kapi:"Mektubun en altını fenerle tara: görünmez mürekkeple yazılmış bir satır var. (Bu ipucuyla satır Defter'de görünür oldu.)",
   lanet:'Değirmenciyi geri getirmek için kelimeden kurdu çıkarmak, kurdu yok etmek gerek.'},
  onHint:(k,s)=>{if(k==='kapi')s.ltr.ink=1},
@@ -239,10 +273,11 @@ EK.run({
   if(d){e.preventDefault();gmove(s.st.grid.p[0]+d[0],s.st.grid.p[1]+d[1])}else if(e.key===' '){e.preventDefault();gmove()}},
  actions:{listen,wreset:()=>{S().st.well=[];E.render()},st:b=>stoneTap(+b),pc:b=>piece(+b),
   w:b=>S().scene==='lanet'?curse():stampWord(b),
-  mappiece:()=>{const s=S();if(s.done.tarla)return;s.done.tarla=1;E.pts(100,330,690);E.gain(['map'],"Harita parçası Defter'e eklendi.");E.render()},
-  path:k=>{const s=S();if(s.done.meydan)return;if(k===P().path){s.done.meydan=1;E.pts(100,300,500);E.gain(['wit'],"Tanıklık Defter'e eklendi.");E.render()}else{SFX.bad();E.pts(-30,300,500);E.toast('Bu yol tutmuyor: o zaman yalancı sayısı bir olmuyor.')}},
+  mappiece:()=>{const s=S();if(s.done.tarla)return;s.done.tarla=1;E.pts(100,330,690);E.gain(['map'],"Harita parçası Defter'e eklendi.");E.card('harita',1);E.render()},
+  path:k=>{const s=S();if(s.done.meydan)return;if(k===P().path){s.done.meydan=1;E.pts(100,300,500);E.gain(['wit'],"Tanıklık eklendi. Köylüler artık konuşuyor.");E.card('tanik',1);E.render()}else{SFX.bad();E.pts(-30,300,500);E.toast('Bu yol tutmuyor: o zaman yalancı sayısı bir olmuyor.')}},
   mv:b=>{const [x,y]=b.split(',').map(Number);gmove(x,y)},gwait:()=>gmove(),
-  yol:k=>{if(E.busy)return;const s=S();if(k===P().path){s.done.yol=1;E.pts(100,300,500);SFX.good();E.go('kapi');setTimeout(()=>{SFX.howl();E.toast('Arkandan bir uluma… Kurt seni değirmene kadar takip etmiş.')},900)}else{SFX.bad();E.pts(-30,300,500);E.toast('Bütün gece yürüdün ama bu yol değirmene çıkmadı. Kavşağa geri döndün.')}},
+  mill:()=>{const s=S();if(!(s.done.q1&&s.done.q2))return;E.go('kapi');setTimeout(()=>{SFX.howl();E.toast(`${cap(PN[P().path])} yolunu yürüdün. Arkandan bir uluma… Kurt seni değirmene kadar takip etmiş.`)},700)},
+  talk:b=>talk(+b),ask,
   rn:rune,lreset:()=>{S().st.lock=[];E.render()}}
 });
 })();
