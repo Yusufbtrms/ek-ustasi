@@ -5,17 +5,20 @@ Sen **Fenerci**sin: fenerinin ışığı gizli izleri gösterir, mühürlerin ke
 
 **Oyna:** https://yusufbtrms.github.io/ek-ustasi/
 
+## Giriş ekranı
+Sade bir giriş: Devam et, Oyna (vaka ve zorluk seçimi), Harita, Rozetler, Ayarlar. Vaka kodu "Oyna" ekranında, isteğe bağlı.
+
 ## Zorluk seviyeleri
 Her vaka üç seviyede oynanır; hikâye aynı, bulmacalar değişir:
-- **Hikâye** (puan ×0,7): kısa diziler, kolay çizelgeler, bol mürekkep, yağ yavaş biter.
+- **Kolay** (puan ×0,7): kısa diziler, kolay çizelgeler, bol mürekkep, yağ yavaş biter.
 - **Normal** (puan ×1)
 - **Usta** (puan ×1,5): uzun diziler, 5×5 mantık çizelgesi, değişmeyen şifre tahtası, sahte delikli harita, 6 kavşaklı kanal, yağ hızlı biter.
 
 Aynı kod farklı seviyede farklı bulmacalar verir. Sıralama her vaka ve seviye için ayrıdır.
 
 ## Rozetler ve vaka haritası
-- **Rozetler:** 11 genel rozet (ipucusuz, hatasız, bütün gizli noktalar, 15 dakikanın altında, yağ hiç bitmeden, günün vakası, Usta seviye, üç seviyede çözmek…) ve her vakaya özel bir rozet.
-- **Vaka haritası:** Vakalar bir yolculuk haritasında dizili; her vakanın altındaki üç fener Hikâye, Normal ve Usta seviyelerinde yanar.
+- **Rozetler:** 10 genel rozet (ipucusuz, hatasız, bütün gizli noktalar, 15 dakikanın altında, yağ hiç bitmeden, Usta seviye, üç seviyede çözmek…) ve her vakaya özel bir rozet.
+- **Vaka haritası:** Vakalar bir yolculuk haritasında dizili; her vakanın altındaki üç fener Kolay, Normal ve Usta seviyelerinde yanar.
 - **Fenerci rütbesi:** Her vakadaki en iyi puanların toplamıyla Çırak → Kalfa → Usta → Usta-başı → Efsane.
 
 ## Vaka 1: Değirmencinin Kaybı
@@ -28,7 +31,6 @@ parçaları Defter'de birleştirip değirmenin kilidini açar, değirmencinin s�
 - **Fener:** Mavi cam (sudaki ve mürekkepteki gizli şeyler) ve kırmızı cam (kan ve pençe izleri). Fenerin yağı karanlık sahnelerde azalır, ışık daralır; yağ kandilleri gizli yerlerde, ateş böceğiyle de doldurulabilir.
 - **Ses ve renk:** Her sahnenin kendi ortam sesi (cırcır, baykuş, su damlası, karga, çeşme, değirmen çarkı) ve renk tonu var; ormanda kurt yaklaştıkça kalp atışı hızlanır.
 - Her **vaka kodunda** cevaplar farklıdır. Aynı kodu paylaşan herkes aynı vakayı oynar.
-- **Günün vakası**: o gün herkes aynı bulmacayı çözer.
 - Puan, rütbe (Çırak / Usta / Efsane), gizli noktalar ve bu cihazdaki sıralama.
 
 ## Vaka 2: Kuyudaki Ses

@@ -315,7 +315,7 @@ EK.add({
  endText:'Cemil anasına kavuştu, Hatice\'nin kuyusu sustu. Muhtar köy meclisine hesap verecek.',
  teaser:'Bakır paraların üstünde tuhaf harfler var. Hiçbiri alfabede yok… "Kayıp Harfler" yakında.',
  next:'Kayıp Harfler',
- intro:`<h2>Kuyudaki Ses</h2><p>Kuyucu Hatice'nin kuyusundan iki gecedir bir ses yükseliyor: <i>"Su… su…"</i> Köylüler cin diyor. Hatice'nin çırağı Cemil iki gündür ortada yok; Muhtar "şehre gitti" diyor.</p><p>Bu vakada <b>Dinleme borusu</b> var: fenerini gezdirerek sesin nereden geldiğini bulursun. Kulaklıkla daha iyi; sesi kapalıysan sol üstteki göstergeye bak.</p><p class="muted">Mavi ve kırmızı camlar baştan sende. Her vaka kodunda cevaplar farklı.</p>`,
+ intro:`<h2>Kuyudaki Ses</h2><p>Kuyucu Hatice'nin kuyusundan iki gecedir bir ses yükseliyor: <i>"Su… su…"</i> Köylüler cin diyor. Hatice'nin çırağı Cemil iki gündür ortada yok; Muhtar "şehre gitti" diyor.</p><p>Bu vakada <b>Dinleme borusu</b> var: fenerini gezdirerek sesin nereden geldiğini bulursun. Kulaklıkla daha iyi.</p>`,
  generate(R,lv='normal'){const o={};o.well=R.pick(WELLS);
   const dv=R.shuffle({kolay:[1.0,1.6,2.2,2.8,3.4],normal:[1.0,1.4,1.8,2.2,2.6],usta:[1.2,1.45,1.7,1.95,2.2]}[lv]);o.dep={hatice:dv[0],[o.well]:dv[0]};WELLS.filter(k=>k!==o.well).forEach((k,i)=>o.dep[k]=dv[i+1]);
   o.shift=3+R.int(24);

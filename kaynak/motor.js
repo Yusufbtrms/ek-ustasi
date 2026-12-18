@@ -47,7 +47,7 @@ const KEY='ek-ustasi-v2';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,LB,SET}))}catch(e){}};
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}};
 // Zorluk: [anahtar, ad, puan çarpanı, yağ tüketimi, açıklama]
-const DIFF=[['kolay','Hikâye',.7,.6,'Bulmacalar yumuşak, yağ yavaş biter'],['normal','Normal',1,1,'Dengeli'],['usta','Usta',1.5,1.4,'Daha zor bulmacalar, yağ hızlı biter']];
+const DIFF=[['kolay','Kolay',.7,.6,'Rahat bulmacalar'],['normal','Normal',1,1,'Dengeli'],['usta','Usta',1.5,1.4,'Zorlu bulmacalar']];
 const DF=k=>DIFF.find(d=>d[0]===k)||DIFF[1];
 const gen=(code,d='normal')=>{const o=C.generate(RNG(C.id+':'+code+(d==='normal'?'':':'+d)),d);o.diff=d;return o};
 const setSub=()=>{$('hSub').textContent=C.title+(S&&S.diff&&S.diff!=='normal'?' · '+DF(S.diff)[1]:'')};
@@ -244,7 +244,7 @@ ${NB.length?`<h3>Yeni rozet${NB.length>1?'ler':''}</h3><div class="bdgs">${NB.ma
 ${sec===ns?`<p><b>Gizli sayfa açıldı:</b> ${C.teaser}</p>`:'<p class="muted">Bütün gizli noktaları bulursan gizli bir sayfa açılır.</p>'}
 <h3>Sıralama (bu cihaz · ${dz[1]})</h3><table class="lb"><tr><th>#</th><th>Kod</th><th>Tarih</th><th>Puan</th></tr>${LBC.map((e,i)=>`<tr class="${e.me?'me':''}"><td>${i+1}</td><td>${e.c||'—'}</td><td>${e.d}</td><td>${e.s}</td></tr>`).join('')}</table>
 <p class="muted">Aynı kodu arkadaşına ver, aynı vakayı o da çözsün: puanlarınızı karşılaştırın. ${nx?`<b>${CASES[nx].title}</b> açıldı!`:`Sonraki vaka: <b>${C.next}</b> (yakında).`}</p>
-<div class="row">${nx?`<button class="btn pri" data-k="case:${nx}">${CASES[nx].title.split(' · ')[0]}'ye geç</button>`:''}<button class="btn ${nx?'':'pri'}" data-k="new">Yeni vaka</button><button class="btn amb" data-k="daily">Günün vakası</button><button class="btn" data-k="cmap">Vaka haritası</button><button class="btn" data-k="close">Kapat</button></div>`)}
+<div class="row">${nx?`<button class="btn pri" data-k="case:${nx}">${CASES[nx].title.split(' · ')[0]}'ye geç</button>`:''}<button class="btn ${nx?'':'pri'}" data-k="new">Yeni vaka</button><button class="btn amb" data-k="cmap">Vaka haritası</button><button class="btn" data-k="menu">Menü</button><button class="btn" data-k="close">Kapat</button></div>`)}
 
 // ---------- rozetler, rütbe, vaka haritası ----------
 // Rozetler vaka bitince kontrol edilir. Vakalar kendi rozetlerini C.badges ile ekleyebilir.
@@ -260,7 +260,6 @@ const BADGES=[
  {id:'gizli',n:'Gölge Avcısı',d:'Bir vakada bütün gizli noktaları bul.',g:'eye',t:s=>Object.keys(s.sec).length===Object.keys(C.secrets).length},
  {id:'hizli',n:'Rüzgâr Gibi',d:'Bir vakayı 15 dakikadan kısa sürede çöz.',g:'clock',t:s=>s.final.mins<15},
  {id:'yag',n:'Hiç Sönmeyen',d:'Fenerin yağı hiç bitmeden bir vaka çöz.',g:'drop',t:s=>!s.dark},
- {id:'gunun',n:'Günün Kâşifi',d:'Günün vakasını çöz.',g:'yildiz',t:s=>daily(s.code)},
  {id:'usta',n:'Usta Eli',d:'Usta seviyede bir vaka çöz.',g:'tas',t:s=>s.diff==='usta'},
  {id:'efsane',n:'Efsane',d:'Bir vakada Efsane Fenerci rütbesi al.',g:'crown',t:s=>(s.final.raw||s.final.total)>=C.ranks[0][0]},
  {id:'uc',n:'Üç Fener',d:'Bir vakayı üç seviyede de çöz.',g:'three',t:()=>DIFF.every(d=>SET.stars[C.id+':'+d[0]])},
@@ -284,20 +283,27 @@ function caseMap(){SFX.page();const st=SET.stars||{},L=lvl(),last=CASES[ORDER[OR
 ${DIFF.map((d,j)=>{const on=st[n.id+':'+d[0]];return `<g transform="translate(${x-22+j*22},${y+72})"><circle r="${on?7:5}" fill="${on?'#ffcf6b':'#1a2236'}" stroke="${on?'#fff3cf':'#3a4a5a'}"${on?' filter="url(#gl)"':''}/></g>`}).join('')}${u?'':`<text x="${x+30}" y="${y-22}" font-size="16">🔒</text>`}</g>`}).join('');
  overlay(`<h2>Vaka haritası</h2><div class="lvl"><div><b>Fenerci rütbesi: ${L.name}</b><small>${L.tot} puan${L.nx?` · ${L.nx[1]} için ${L.nx[0]-L.tot} puan daha`:''}</small></div><span class="lb2"><i style="width:${Math.round(L.p*100)}%"></i></span></div>
 <svg class="cmap" viewBox="0 ${y0} 340 ${500-y0}"><defs><radialGradient id="cmg"><stop offset="0" stop-color="#1a2a4a"/><stop offset="1" stop-color="#060a18"/></radialGradient></defs><rect x="0" y="${y0}" width="340" height="${500-y0}" rx="14" fill="url(#cmg)"/>${A_STARS(y0)}${path}${nodes}</svg>
-<p class="muted">Her vakanın altındaki üç fener Hikâye, Normal ve Usta seviyesi: o seviyede çözünce yanar. Rütben her vakadaki en iyi puanınla yükselir. Bir vakaya dokun, seç.</p><div class="row"><button class="btn pri" data-k="menu">Menüye dön</button><button class="btn" data-k="badges">Rozetler</button></div>`)}
+<p class="muted">Her vakanın altındaki üç fener Kolay, Normal ve Usta seviyesi: o seviyede çözünce yanar. Rütben her vakadaki en iyi puanınla yükselir. Bir vakaya dokun, seç.</p><div class="row"><button class="btn pri" data-k="menu">Menüye dön</button><button class="btn" data-k="badges">Rozetler</button></div>`)}
 
 // ---------- menü ----------
-function menu(first){MC=MC||C.id;const M=CASES[MC],cur=S.started&&!S.final&&S.case===MC,dc=dailyCode(),dd=`${dc.slice(7)}.${dc.slice(5,7)}`;
+// Giriş ekranı: sade. Vaka ve zorluk seçimi "Oyna"da, ayarlar ayrı ekranda.
+const LOGO=`<svg viewBox="0 0 200 150" width="170" aria-hidden="true"><defs><radialGradient id="lgG"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".55"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></radialGradient></defs>
+<circle cx="100" cy="86" r="62" fill="url(#lgG)"/><circle cx="160" cy="28" r="11" fill="#f6eed4" opacity=".85"/><path d="M100 16 v14 M86 30 h28" stroke="#c9a46a" stroke-width="3" fill="none"/><path d="M84 30 Q100 22 116 30 L120 40 H80Z" fill="#2a1d0e" stroke="#ffb547" stroke-width="1.5"/>
+<path d="M82 40 H118 L114 104 H86Z" fill="#ffcf6b" opacity=".9" class="flick"/><path d="M82 40 H118 L114 104 H86Z M100 40 V104 M84 72 H116" fill="none" stroke="#2a1d0e" stroke-width="3"/><path d="M80 104 H120 L116 114 H84Z" fill="#2a1d0e" stroke="#ffb547" stroke-width="1.5"/>
+<path d="M0 140 Q50 124 100 136 T200 132 V150 H0Z" fill="#0b1328"/></svg>`;
+function menu(){MC=MC||C.id;const cur=S.started&&!S.final,L=lvl(),nb=Object.keys(SET.badges||{}).length;
+ overlay(`<div class="home">${LOGO}<h1>Ek Ustası</h1><p>Fenerin ışığında gizemler, kelimelerde sırlar.</p></div><div class="menu">
+${cur?`<button class="btn pri" data-k="close">Devam et<small>${C.title} · ${DF(S.diff)[1]}</small></button>`:''}
+<button class="btn ${cur?'':'pri'}" data-k="play">${cur?'Yeni vaka':'Oyna'}<small>Vaka ve zorluk seç</small></button>
+<div class="hrow"><button class="btn" data-k="cmap">Harita<small>${L.name}</small></button><button class="btn" data-k="badges">Rozetler<small>${nb}/${allBadges().length}</small></button><button class="btn" data-k="sets">Ayarlar<small>Ses, görüntü</small></button></div></div>`)}
+function pick(){MC=MC||C.id;const M=CASES[MC],cd=SET.diff||'normal';
  const tabs=ORDER.length>1?`<div class="tabs">${ORDER.map(id=>{const d=CASES[id],u=unlocked(id);return `<button class="tab${id===MC?' on':''}${u?'':' lock'}" data-k="case:${id}">${d.title.split(' · ')[0]}<small>${u?d.title.split(' · ')[1]:'Kilitli'}</small></button>`}).join('')}</div>`:'';
- const cd=SET.diff||'normal',diffs=`<h3>Zorluk</h3><div class="tabs d3">${DIFF.map(([k,n,m,,t])=>{const best=SET.stars&&SET.stars[MC+':'+k];return `<button class="tab${k===cd?' on':''}" data-k="diff:${k}">${n}<small>${t} · puan ×${String(m).replace('.',',')}${best?' · en iyi '+best:''}</small></button>`}).join('')}</div>`;
- overlay(`${tabs}${first||MC!==C.id||!S.started?M.intro:'<h2>Menü</h2>'}${diffs}<div class="menu">
-${cur?`<button class="btn pri" data-k="close">Devam et<small>Vaka kodu ${S.code} · ${DF(S.diff)[1]}</small></button>`:''}
-<button class="btn ${cur?'':'pri'}" data-k="new">Yeni vaka · ${DF(cd)[1]}<small>Her vaka kodunda ve zorlukta cevaplar farklı</small></button>
-<button class="btn amb" data-k="daily">Günün vakası (${dd})<small>Bugün herkes aynı bulmacayı çözer</small></button>
-<div class="row"><button class="btn" data-k="cmap">Vaka haritası<small>Rütben: ${lvl().name}</small></button><button class="btn" data-k="badges">Rozetler<small>${Object.keys(SET.badges||{}).length}/${allBadges().length}</small></button></div>
-<div class="row" style="flex-wrap:nowrap"><input id="codeIn" maxlength="10" placeholder="Vaka kodu" autocomplete="off" autocapitalize="characters" aria-label="Vaka kodu"><button class="btn" data-k="code">Kodla oyna</button></div>
+ const diffs=`<h3>Zorluk</h3><div class="tabs d3">${DIFF.map(([k,n,m,,t])=>{const best=SET.stars&&SET.stars[MC+':'+k];return `<button class="tab${k===cd?' on':''}" data-k="diff:${k}">${n}<small>${t} · ×${String(m).replace('.',',')}${best?`<br>en iyi ${best}`:''}</small></button>`}).join('')}</div>`;
+ overlay(`${tabs}${M.intro}${diffs}<div class="menu"><button class="btn pri" data-k="new">Başla<small>${M.title.split(' · ')[1]} · ${DF(cd)[1]}</small></button>
 ${S.started&&!S.final?'<p class="muted">Yeni vaka başlatırsan devam eden vaka silinir.</p>':''}
-<h3>Ayarlar</h3><div class="row"><button class="btn" data-k="snd">Ses: ${SET.snd?'açık':'kapalı'}</button><button class="btn" data-k="stest">Sesi dene</button><button class="btn" data-k="amb">Ortam sesi: ${SET.amb?'açık':'kapalı'}</button><button class="btn" data-k="q">Görüntü: ${SET.q?'yüksek':'düşük'}</button></div></div>`)}
+<details class="code"><summary>Arkadaşından vaka kodu mu aldın?</summary><div class="row" style="flex-wrap:nowrap;margin-top:8px"><input id="codeIn" maxlength="10" placeholder="Vaka kodu" autocomplete="off" autocapitalize="characters" aria-label="Vaka kodu"><button class="btn" data-k="code">Kodla oyna</button></div><p class="muted">Aynı kod ve aynı zorlukta herkes aynı bulmacaları çözer.</p></details>
+<button class="btn" data-k="menu">Geri</button></div>`)}
+function sets(){overlay(`<h2>Ayarlar</h2><div class="menu"><button class="btn" data-k="snd">Ses: ${SET.snd?'açık':'kapalı'}</button><button class="btn" data-k="amb">Ortam sesi: ${SET.amb?'açık':'kapalı'}</button><button class="btn" data-k="stest">Sesi dene<small>Duymuyorsan telefonun ses düzeyini aç</small></button><button class="btn" data-k="q">Görüntü: ${SET.q?'yüksek':'düşük'}<small>Eski telefonlarda düşük seç</small></button><button class="btn pri" data-k="menu">Geri</button></div>`)}
 function startCase(code){if(MC&&MC!==C.id){if(!unlocked(MC))return;C=CASES[MC]}stopVoice();S=fresh(code);S.started=1;S.t0=Date.now();setSub();$('ov').hidden=true;go(C.start)}
 
 // ---------- tıklamalar ----------
@@ -315,18 +321,19 @@ function act(k){unlock();const i=k.indexOf(':'),a=i<0?k:k.slice(0,i),b=i<0?'':k.
   case 'bans':{const [q,v]=b.split(':');S.bd.ans[q]=v;SFX.click();return board()}
   case 'bev':{const q=S.bd.q;if(!q)return;const e=S.bd.ev[q]=S.bd.ev[q]||[],j=e.indexOf(b),need=C.questions.find(x=>x.id===q).need;if(j>=0)e.splice(j,1);else{if(e.length>=need)e.shift();e.push(b)}SFX.page();return board()}
   case 'bsub':return bsub(b);
-  case 'case':{if(!unlocked(b)){SFX.bad();return toast(`Bu vaka kilitli: önce ${CASES[CASES[b].requires].title.split(' · ')[0]}'i çöz.`)}MC=b;SFX.page();return menu(!S.started)}
+  case 'case':{if(!unlocked(b)){SFX.bad();return toast(`Bu vaka kilitli: önce ${CASES[CASES[b].requires].title.split(' · ')[0]}'i çöz.`)}MC=b;SFX.page();return pick()}
   case 'cmap':return caseMap();case 'badges':return badges();
-  case 'diff':SET.diff=b;save();SFX.click();return menu(!S.started);
+  case 'diff':SET.diff=b;save();SFX.click();return pick();
+  case 'play':SFX.page();return pick();case 'sets':SFX.page();return sets();
   case 'new':return startCase(newCode());
   case 'daily':return startCase(dailyCode());
   case 'code':{const v=($('codeIn').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,10);if(v.length<3)return toast('Vaka kodu en az 3 karakter olmalı.');return startCase(v)}
-  case 'snd':SET.snd^=1;save();if(SET.snd)unlock();else HA&&HA.pause();ambFor(true);return menu();
+  case 'snd':SET.snd^=1;save();if(SET.snd)unlock();else HA&&HA.pause();ambFor(true);return sets();
   case 'stest':unlock();SFX.good();setTimeout(()=>{SFX.note(0);SFX.note(2)},600);return toast(SET.snd?'Ses çalınıyor… Duymuyorsan telefonun ses düzeyini aç.':'Ses kapalı: önce sesi aç.');
-  case 'amb':SET.amb^=1;save();ambFor(true);return menu();
+  case 'amb':SET.amb^=1;save();ambFor(true);return sets();
   case 'lens':{const [l,ret]=b.split(':');SFX.click();setLens(l);return ret==='book'?book():render()}
   case 'refill':return refill();
-  case 'q':SET.q^=1;applyQ();save();return menu();
+  case 'q':SET.q^=1;applyQ();save();return sets();
   default:{const f=C.actions[a];if(f)return f(b)}
  }}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t&&!t.disabled)act(t.dataset.k)});
@@ -337,7 +344,7 @@ function boot(d){const nj=$('nojs');if(nj)nj.remove();d=d&&d.S?d:load();if(d.SET
  C=CASES[(d.S&&d.S.case)||ORDER[0]]||CASES[ORDER[0]];MC=C.id;
  if(d.S&&d.S.code&&d.S.st){try{P=gen(d.S.code,d.S.diff||'normal');S=d.S;if(!S.cards)S.cards={};if(!S.bd)S.bd={q:null,ans:{},ev:{},seen:0};if(S.oil==null){S.oil=100;S.lens='normal';S.lenses={};S.got={}}if(!S.tools)S.tools={};if(!S.case)S.case=C.id;C.fixState&&C.fixState(S,P)}catch(e){S=null}}
  if(!S)S=fresh(dailyCode());
- setSub();render();if(!S.started)menu(1);hot&&hot.snapshot&&hot.snapshot(()=>({S,LB,SET}))}
+ setSub();render();if(!S.started)menu();hot&&hot.snapshot&&hot.snapshot(()=>({S,LB,SET}))}
 return{Art,SFX,sleep,toast,pts,gain,hud,card,board,gainLens,setLens,ambFor,gainTool,lamp,render,renderUI,panel,go,overlay,hintBtn,
  get S(){return S},get P(){return P},get busy(){return busy},set busy(v){busy=v},
  add(def){CASES[def.id]=def;ORDER.push(def.id)},

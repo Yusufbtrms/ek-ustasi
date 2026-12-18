@@ -266,7 +266,7 @@ EK.add({
  endText:'Değirmenci Rıza evine döndü. Köyde kelimeler yeniden yerinde… ama hepsi değil.',
  teaser:'Değirmencinin günlüğünün arkasında bir isim daha var: "Kuyucu Hatice de duydu o sesi…"',
  next:'Kuyudaki Ses',
- intro:`<h2>Değirmencinin Kaybı</h2><p>Üç gecedir köyde tuhaf şeyler oluyor. Tabelalardaki harfler siliniyor, geceleri ormandan bir uluma geliyor. Ve değirmenci Rıza ortadan kayboldu.</p><p>Sen <b>Fenerci</b>sin. Fenerinin ışığı başkalarının göremediği izleri gösterir, mühürlerin kelimeleri değiştirir.</p><p class="muted">Her vaka kodunda bulmacaların cevapları farklı. Hızlı ol, ipucunu az kullan, gizli noktaları bul: puanın yükselsin.</p>`,
+ intro:`<h2>Değirmencinin Kaybı</h2><p>Üç gecedir köyde tuhaf şeyler oluyor. Tabelalardaki harfler siliniyor, geceleri ormandan bir uluma geliyor. Ve değirmenci Rıza ortadan kayboldu.</p><p>Sen <b>Fenerci</b>sin. Fenerinin ışığı başkalarının göremediği izleri gösterir, mühürlerin kelimeleri değiştirir.</p>`,
  generate(R,lv='normal'){const o={};const L={kolay:[4,2,2,7],normal:[5,3,3,9],usta:[6,4,3,11]}[lv];o.sight=L[2];
   do{o.seq=Array.from({length:L[0]},()=>R.int(4))}while(o.seq.some((v,i)=>i&&v===o.seq[i-1])||o.seq.join()===[...o.seq].reverse().join()||new Set(o.seq).size<3);
   do{o.rot=[0,0,0];const n=4+R.int(5);for(let i=0;i<n;i++)LINK[R.int(3)].forEach(j=>o.rot[j]=(o.rot[j]+1)%4)}while(ahirDist(o.rot)<L[1]);
