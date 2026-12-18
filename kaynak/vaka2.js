@@ -245,7 +245,7 @@ function junction(i){const s=S(),o=P();if(s.done.kanal||E.busy)return;
  if(i===o.route[s.st.j]){s.st.water++;s.st.dead=-1;s.st.j++;SFX.splash();
   if(s.st.j>=o.route.length){s.done.kanal=1;E.pts(100,300,330);SFX.good();E.toast('Işık! Cemil karşında, suyun içinde bir taşa tutunmuş.');E.render();setTimeout(()=>E.go('son'),1800);return}
   E.toast(`Doğru ağız. Ses yaklaşıyor… (${s.st.j}/${o.route.length})`)}
- else{s.st.water+=o.ww||2;s.st.dead=i;SFX.bad();E.toast('Çıkmaz! Geri dönerken su hızla yükseldi.')}
+ else{s.st.water+=o.ww||2;s.st.dead=i;s.st.deads=(s.st.deads||0)+1;SFX.bad();E.toast('Çıkmaz! Geri dönerken su hızla yükseldi.')}
  if(s.st.water>=10){E.busy=1;E.pts(-40,300,400);E.toast('Su boğazına geldi! Kanalın başına geri çekildin.');setTimeout(()=>{s.st.water=0;s.st.j=0;s.st.dead=-1;E.busy=0;E.render()},1500)}
  E.render()}
 
@@ -295,6 +295,8 @@ function ask(b){const [i,id]=b.split(':');const t=TALK[+i].find(x=>x.id===id);S(
 
 EK.add({
  id:'vaka2',title:'Vaka 2 · Kuyudaki Ses',start:'map',scenes,
+ region:'Sazlık ve eski kuyular',color:'#7fe0b8',
+ badges:[{id:'kanal',n:'Sesin İzinde',d:'Kanallarda hiç çıkmaza girmeden Cemil\'e ulaş.',g:'su',t:s=>!s.st.deads}],
  // Geliştirme sürecinde bütün vakalar açık. Kilit için: requires:'vaka1'
  fragments:['m1','m2','m3','boru','anahtar','yanki','mesaj','kanal','cizelge'],
  puzzles:['hkuyu','eski','konak','cesme','sazlik','q1','q2','q3','kanal'],

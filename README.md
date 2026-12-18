@@ -13,6 +13,11 @@ Her vaka üç seviyede oynanır; hikâye aynı, bulmacalar değişir:
 
 Aynı kod farklı seviyede farklı bulmacalar verir. Sıralama her vaka ve seviye için ayrıdır.
 
+## Rozetler ve vaka haritası
+- **Rozetler:** 11 genel rozet (ipucusuz, hatasız, bütün gizli noktalar, 15 dakikanın altında, yağ hiç bitmeden, günün vakası, Usta seviye, üç seviyede çözmek…) ve her vakaya özel bir rozet.
+- **Vaka haritası:** Vakalar bir yolculuk haritasında dizili; her vakanın altındaki üç fener Hikâye, Normal ve Usta seviyelerinde yanar.
+- **Fenerci rütbesi:** Her vakadaki en iyi puanların toplamıyla Çırak → Kalfa → Usta → Usta-başı → Efsane.
+
 ## Vaka 1: Değirmencinin Kaybı
 Köyde beş yerde bulmaca var (kuyu, ahır, tarla, meydan, orman kenarı). Her bulmaca bir parça verir;
 parçaları Defter'de birleştirip değirmenin kilidini açar, değirmencinin sırrını çözersin.

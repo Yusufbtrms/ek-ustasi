@@ -207,7 +207,7 @@ function gmove(nx,ny){const s=S();if(s.done.orman||s.scene!=='orman'||E.busy)ret
   if(c==='C'){s.done.orman=1;E.render();E.pts(100,OX+nx*CW+CW/2,OY+ny*CH+CH/2);E.gain(['ay','m3'],"Ay rünü ve 3. mektup parçası Defter'e eklendi.");setTimeout(()=>E.card('unizi'),2600);return}
   if(caught(pt,g.p,g.w))return gcaught()}
  g.w=(g.w+1)%pt.length;if(caught(pt,g.p,g.w))return gcaught();E.render()}
-function gcaught(){E.busy=1;E.renderUI();SFX.howl();E.pts(-20,300,400);E.toast('Kurt seni gördü! Başa döndün.');setTimeout(()=>{S().st.grid={p:[...START],w:P().w0};E.busy=0;E.render()},700)}
+function gcaught(){S().st.caught=(S().st.caught||0)+1;E.busy=1;E.renderUI();SFX.howl();E.pts(-20,300,400);E.toast('Kurt seni gördü! Başa döndün.');setTimeout(()=>{S().st.grid={p:[...START],w:P().w0};E.busy=0;E.render()},700)}
 function rune(k){const s=S();if(s.done.kapi||s.st.lock.length>=3)return;SFX.click();s.st.lock.push(k);E.renderUI();
  if(s.st.lock.length===3)setTimeout(()=>{const ok=[...P().order].reverse();if(s.st.lock.join()===ok.join()){s.done.kapi=1;E.pts(100,300,640);SFX.good();E.toast('Kilit döndü. Kapı gıcırdayarak açıldı…');E.render();setTimeout(()=>E.go('lanet'),1600)}
   else{SFX.bad();E.pts(-30,300,640);E.toast(s.st.lock.join()===P().order.join()?'Rünler bir an parladı, sonra söndü. Mektupta bir şeyi kaçırıyorsun.':'Kilit kıpırdamadı.');s.st.lock=[];E.render()}},400)}
@@ -249,7 +249,9 @@ function talk(i){const s=S();const tp=TALK[i].filter(t=>!t.need||s.cards[t.need]
 function ask(b){const [i,id]=b.split(':');const t=TALK[+i].find(x=>x.id===id);S().st.asked[b]=1;lastSaid=[+i,t.a];SFX.page();talk(+i);if(t.card)E.card(t.card)}
 
 EK.add({
- id:'vaka1',title:'Vaka 1 · Değirmencinin Kaybı',start:'map',scenes,
+ id:'vaka1',title:'Vaka 1 · Değirmencinin Kaybı',
+ region:'Değirmen köyü',color:'#7fd8e6',
+ badges:[{id:'kurt',n:'Kurtla Dans',d:'Ormanda kurda hiç yakalanmadan sandığa ulaş.',g:'ay',t:s=>!s.st.caught}],start:'map',scenes,
  fragments:['su','ates','ay','m1','m2','m3','map','wit'],
  puzzles:['kuyu','ahir','tarla','meydan','orman','q1','q2','kapi','lanet'],
  runes:['su','ates','ay'],letterFr:['m1','m2','m3'],
