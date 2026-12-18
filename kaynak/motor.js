@@ -96,6 +96,9 @@ const EV={
  howl:o=>{blip(o,300,1.6,'sine',.05,520);blip(o,520,1.3,'sine',.04,260,1)},
  frog:o=>{blip(o,210,.16,'square',.025,160);blip(o,190,.2,'square',.022,150,.22)},
  tick:o=>blip(o,2200,.03,'square',.02),
+ bell:o=>{blip(o,660,2.2,'sine',.07);blip(o,990,1.6,'sine',.03);blip(o,1320,1.2,'sine',.015)},
+ coo:o=>{blip(o,340,.28,'sine',.06,280);blip(o,320,.4,'sine',.05,260,.34)},
+ clack:o=>{blip(o,140,.08,'square',.05,90);blip(o,180,.06,'square',.04,100,.14)},
  heart:o=>{blip(o,58,.14,'sine',.2,40);blip(o,170,.1,'triangle',.12,90);blip(o,52,.14,'sine',.15,38,.24);blip(o,150,.1,'triangle',.09,80,.24)}};
 function ambStop(){if(!AMB)return;const A=AMB;AMB=null;A.timers.forEach(clearTimeout);try{A.g.gain.cancelScheduledValues(AC.currentTime);A.g.gain.setTargetAtTime(0,AC.currentTime,.3)}catch(e){}setTimeout(()=>A.nodes.forEach(n=>{try{n.stop()}catch(e){}}),1500)}
 function ambStart(sp){ambStop();if(!AC||!SET.snd||!SET.amb||!sp)return;const g=AC.createGain();g.gain.value=0;g.connect(AC.destination);g.gain.setTargetAtTime(1,AC.currentTime,.6);const A={g,nodes:[],timers:[]};AMB=A;
@@ -136,7 +139,7 @@ function renderUI(){const s=sc();$('ui').innerHTML=s.ui?s.ui():''}
 function render(){const s=sc();$('bg').innerHTML=s.art();renderUI();curH=s.hid?s.hid():[];
  $('hid').innerHTML=curH.map(h=>{const open=isOpen(h);return `<g data-h="${h.id}"${open?` data-k="sec:${h.id}" style="cursor:pointer"`:''}>${open?`<circle cx="${h.x}" cy="${h.y}" r="36" fill="transparent"/>`:''}${h.art}</g>`}).join('');
  const pal=s.sky||['#050820','#14305a','#3f7c88'];document.querySelectorAll('#sky stop').forEach((e,i)=>e.setAttribute('stop-color',pal[i]));ambFor();
- const dark=!s.noDark;$('dark').style.display=dark?'':'none';$('lglow').style.display=dark?'':'none';lamp();
+ const dark=!s.noDark;$('dark').style.display=dark?'':'none';$('dark').setAttribute('opacity',s.dark??C.dark??.5);$('lglow').style.display=dark?'':'none';lamp();
  $('panel').innerHTML=s.panel();hud();save()}
 function panel(){$('panel').innerHTML=sc().panel()}
 const isOpen=h=>(h.kind==='secret'&&!S.sec[h.id])||(h.kind==='card'&&!S.cards[h.card])||(h.kind==='oil'&&!S.got[h.id])||(h.kind==='lens'&&!S.lenses[h.give]);
@@ -315,7 +318,10 @@ function pick(){MC=MC||C.id;const cd=SET.diff||'normal',st=SET.stars||{},last=CA
   return o}).join('')+(last.next?`<div class="chap soon"><svg class="th" viewBox="0 0 80 80">${DEFTH}</svg><span class="ci"><small>Bölüm ${ORDER.length+1}</small><b>${last.next}</b><span class="lamps"><i></i><i></i><i></i></span></span><em class="st lock">Yakında</em></div>`:'');
  overlay(`<h2>Bölümler</h2><p class="muted">Bir bölüm seç. Her bölümün altındaki üç fener Kolay, Normal ve Usta seviyesi: çözünce yanar.</p><div class="chaps">${cards}</div><div class="row" style="margin-top:12px"><button class="btn" data-k="menu">Geri</button></div>`,1)}
 function sets(){overlay(`<div style="height:12vh"></div><h2>Ayarlar</h2><div class="menu"><button class="btn" data-k="snd">Ses: ${SET.snd?'açık':'kapalı'}</button><button class="btn" data-k="amb">Ortam sesi: ${SET.amb?'açık':'kapalı'}</button><button class="btn" data-k="stest">Sesi dene<small>Duymuyorsan telefonun ses düzeyini aç</small></button><button class="btn" data-k="q">Görüntü: ${SET.q?'yüksek':'düşük'}<small>Eski telefonlarda düşük seç</small></button><button class="btn pri" data-k="menu">Geri</button></div>`,1)}
-function startCase(code){if(MC&&MC!==C.id){if(!unlocked(MC))return;C=CASES[MC]}stopVoice();S=fresh(code);S.started=1;S.t0=Date.now();setSub();$('ov').hidden=true;go(C.start)}
+function startCase(code){if(MC&&MC!==C.id){if(!unlocked(MC))return;C=CASES[MC]}stopVoice();S=fresh(code);S.started=1;S.t0=Date.now();setSub();$('ov').hidden=true;go(C.start);if(C.opening)opening(0)}
+// Bölüm girişi: her vakanın kendi resimli kısa hikâyesi.
+function opening(i){const L=C.opening,o=L[i],n=L.length,last=i+1>=n;SFX.page();
+ overlay(`<div class="op"><svg viewBox="0 0 300 170" aria-hidden="true">${o.art}</svg><p>${o.t}</p><div class="dots">${L.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><div class="row">${last?'':'<button class="btn" data-k="close">Atla</button>'}<button class="btn pri" data-k="${last?'close':'op:'+(i+1)}">${last?'Başla':'İleri'}</button></div></div>`)}
 
 // ---------- tıklamalar ----------
 function act(k){unlock();const i=k.indexOf(':'),a=i<0?k:k.slice(0,i),b=i<0?'':k.slice(i+1);
@@ -335,6 +341,7 @@ function act(k){unlock();const i=k.indexOf(':'),a=i<0?k:k.slice(0,i),b=i<0?'':k.
   case 'case':{if(!unlocked(b)){SFX.bad();return toast(`Bu vaka kilitli: önce ${CASES[CASES[b].requires].title.split(' · ')[0]}'i çöz.`)}MC=b;SFX.page();return pick()}
   case 'cmap':return caseMap();case 'badges':return badges();
   case 'diff':SET.diff=b;save();SFX.click();return pick();
+  case 'op':return opening(+b);
   case 'play':SFX.page();return pick();case 'sets':SFX.page();return sets();
   case 'new':return startCase(newCode());
   case 'daily':return startCase(dailyCode());

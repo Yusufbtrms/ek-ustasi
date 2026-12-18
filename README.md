@@ -7,7 +7,7 @@ Sen **Fenerci**sin: fenerinin ışığı gizli izleri gösterir, mühürlerin ke
 
 ## Giriş ekranı ve bölümler
 Oyun tam ekran bir giriş ekranıyla açılır: gece köyü manzarası, fener logosu; Devam et, Bölümler, Harita, Rozetler, Ayarlar.
-**Bölümler** ekranında vakalar sırayla dizilir: her bölümün resmi, durumu (Yeni / Devam ediyor / Çözüldü / Kilitli / Yakında) ve üç seviye feneri. Bölüme dokununca kısa tanıtım, zorluk seçimi ve Başla açılır. Vaka kodu isteğe bağlı.
+**Bölümler** ekranında vakalar sırayla dizilir: her bölümün resmi, durumu (Yeni / Devam ediyor / Çözüldü / Kilitli / Yakında) ve üç seviye feneri. Bölüme dokununca kısa tanıtım, zorluk seçimi ve Başla açılır. Vaka kodu isteğe bağlı. Her bölüm resimli kısa bir giriş hikâyesiyle başlar ve kendi renk tonuna sahiptir.
 
 ## Zorluk seviyeleri
 Her vaka üç seviyede oynanır; hikâye aynı, bulmacalar değişir:
@@ -43,6 +43,17 @@ Sazlık ve eski kuyular bölgesi, yeşil-turkuaz renkler, kurbağa ve su sesleri
   "o gece kim neredeydi?" mantık çizelgesi, sazlıkta silgiyle **ek silme** ve suyu yükselen kanallarda sesi takip etme.
 - Panoda üç soru: ses kimin, Cemil hangi kuyunun altında, gerçeği kim saklıyor?
 
+## Vaka 3: Kayıp Harfler
+Alacakaranlıkta Yazıcılar Çarşısı: lila, pembe ve şeftali tonları, güvercin ve kule çanı sesleri.
+Tabelalardan harfler çalınıyor, önce de dükkân sahiplerinin isimleri.
+
+- **Farklı giriş:** Haritada parlayan noktalar yok; yerlere çarşı sokağındaki sallanan dükkân tabelalarından girilir.
+- **Bulmacalar:** eksik harfli tabelaları tamamlama (aralarında tuzak harfler var), matbaada kökün arkasına doğru ekleri sırayla dizme,
+  saat kulesini saatçinin söylediğine göre gerçek saate ayarlama, ünlüleri kazınmış güvercin mesajını okuma,
+  harf çarklı sandık ve son olarak sahte ekler eklenmiş tapu defterini **silgi ve mühürle** düzeltme.
+- Panoda üç soru: harfleri kim çalıyor, neden, kalıplar nerede? Üçü çözülünce sokakta saklanma yerine götüren tabela belirir.
+- Özel rozet: **Ünlü Uyumu** (matbaada ve defterde hiç yanlış ek basmadan bitir).
+
 ## Telefona kurmak
 - **iPhone (Safari):** Paylaş → Ana Ekrana Ekle
 - **Android (Chrome):** Menü → Uygulamayı yükle / Ana ekrana ekle
@@ -55,6 +66,7 @@ Sazlık ve eski kuyular bölgesi, yeşil-turkuaz renkler, kurbağa ve su sesleri
 | `kaynak/motor.js` | Oyun motoru: fener, sahne, Defter, puan, menü, kayıt. Bütün vakalarda ortak. |
 | `kaynak/vaka1.js` | Vaka 1'in hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka2.js` | Vaka 2'nin hikâyesi, sahneleri ve bulmacaları. |
+| `kaynak/vaka3.js` | Vaka 3'ün hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/sayfa.html` | Sayfa iskeleti ve görünüm (CSS). |
 | `build.py` | Kaynak dosyaları tek dosyalık `index.html` içinde birleştirir. |
 | `index.html` | Oynanan dosya (üretilir, elle düzenlenmez). |
