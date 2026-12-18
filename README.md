@@ -88,6 +88,17 @@ Sisli gecede fener söndü, Martı gemisi kayalıklara oturdu, ama yükünden te
 - Panoda üç soru: feneri kim söndürdü, neden, yük nerede?
 - Özel rozet: **Pusula Ustası** (kaptanın rotasını ilk denemede bul).
 
+## Vaka 7: Kum Saati
+Çöl kervansarayı: kum altını, turkuaz ve kiremit tonları; rüzgâr ve deve çanı sesleri.
+Kervansarayın yüz yıllık Gümüş Kum Saati yerinde duruyor, ama kumu akmıyor.
+
+- **Farklı giriş:** Harita bir kervan yolu: bir durağa dokununca kervan yol boyunca oraya yürür. Sahnelere girerken kum savrulur.
+- **Bulmacalar:** yarısı sökülmüş halıyı simetriyle tamamlama (Usta'da ortadan döndürme simetrisi), çarşının takas tablosunu zincirleyerek hesap,
+  kuyu yazıtında **ünlü düşmesi** (ağız → ağzı, ama kadın → kadını), ipuçlarına göre develeri sıraya dizme,
+  gerçek ve sahte kum saati arasındaki farkları bulma ve finalde kum fırtınasında yalnız fenerin aydınlattığı labirentten çıkma.
+- Panoda üç soru: kum saatini kim aldı, nasıl, nerede?
+- Özel rozet: **Kervanbaşı** (develeri ilk denemede doğru diz).
+
 ## Telefona kurmak
 - **iPhone (Safari):** Paylaş → Ana Ekrana Ekle
 - **Android (Chrome):** Menü → Uygulamayı yükle / Ana ekrana ekle
@@ -104,6 +115,7 @@ Sisli gecede fener söndü, Martı gemisi kayalıklara oturdu, ama yükünden te
 | `kaynak/vaka4.js` | Vaka 4'ün hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka5.js` | Vaka 5'in hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka6.js` | Vaka 6'nın hikâyesi, sahneleri ve bulmacaları. |
+| `kaynak/vaka7.js` | Vaka 7'nin hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/sayfa.html` | Sayfa iskeleti ve görünüm (CSS). |
 | `build.py` | Kaynak dosyaları tek dosyalık `index.html` içinde birleştirir. |
 | `index.html` | Oynanan dosya (üretilir, elle düzenlenmez). |
