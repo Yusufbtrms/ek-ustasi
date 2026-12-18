@@ -250,6 +250,8 @@ function ask(b){const [i,id]=b.split(':');const t=TALK[+i].find(x=>x.id===id);S(
 
 EK.add({
  id:'vaka1',title:'Vaka 1 · Değirmencinin Kaybı',
+ thumb:`<rect width="80" height="80" fill="#14305a"/><circle cx="60" cy="18" r="8" fill="#f6eed4"/><path d="M0 62 Q40 50 80 60 V80 H0Z" fill="#04060f"/><path d="M30 66 L33 36 H43 L46 66Z" fill="#04060f" stroke="#5fb3c0" stroke-width=".8"/><g stroke="#04060f" stroke-width="4"><path d="M38 36 l-14 -14 M38 36 l14 -14 M38 36 l-14 14 M38 36 l14 14"/></g><circle cx="12" cy="56" r="1.6" fill="#ff5a3a"/><circle cx="16" cy="56" r="1.6" fill="#ff5a3a"/>`,
+ blurb:`Değirmenci Rıza üç gecedir kayıp. Geceleri ormandan bir uluma geliyor, tabelalardaki harfler siliniyor.`,
  region:'Değirmen köyü',color:'#7fd8e6',
  badges:[{id:'kurt',n:'Kurtla Dans',d:'Ormanda kurda hiç yakalanmadan sandığa ulaş.',g:'ay',t:s=>!s.st.caught}],start:'map',scenes,
  fragments:['su','ates','ay','m1','m2','m3','map','wit'],

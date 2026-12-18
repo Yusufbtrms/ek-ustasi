@@ -5,8 +5,9 @@ Sen **Fenerci**sin: fenerinin ışığı gizli izleri gösterir, mühürlerin ke
 
 **Oyna:** https://yusufbtrms.github.io/ek-ustasi/
 
-## Giriş ekranı
-Sade bir giriş: Devam et, Oyna (vaka ve zorluk seçimi), Harita, Rozetler, Ayarlar. Vaka kodu "Oyna" ekranında, isteğe bağlı.
+## Giriş ekranı ve bölümler
+Oyun tam ekran bir giriş ekranıyla açılır: gece köyü manzarası, fener logosu; Devam et, Bölümler, Harita, Rozetler, Ayarlar.
+**Bölümler** ekranında vakalar sırayla dizilir: her bölümün resmi, durumu (Yeni / Devam ediyor / Çözüldü / Kilitli / Yakında) ve üç seviye feneri. Bölüme dokununca kısa tanıtım, zorluk seçimi ve Başla açılır. Vaka kodu isteğe bağlı.
 
 ## Zorluk seviyeleri
 Her vaka üç seviyede oynanır; hikâye aynı, bulmacalar değişir:

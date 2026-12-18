@@ -295,6 +295,8 @@ function ask(b){const [i,id]=b.split(':');const t=TALK[+i].find(x=>x.id===id);S(
 
 EK.add({
  id:'vaka2',title:'Vaka 2 · Kuyudaki Ses',start:'map',scenes,
+ thumb:`<rect width="80" height="80" fill="#0b3a34"/><circle cx="18" cy="16" r="7" fill="#f6eed4"/><path d="M0 60 Q40 52 80 62 V80 H0Z" fill="#04110e"/><path d="M26 62 L27 46 Q40 43 53 46 L54 62Z" fill="#142a26" stroke="#7fe0b8" stroke-width="1"/><path d="M30 46 V30 M50 46 V30 M24 32 L40 22 L56 32" stroke="#04110e" stroke-width="3" fill="none"/><path d="M62 72 q2 -14 0 -22 M68 74 q-1 -16 2 -26 M8 74 q1 -12 -2 -20" stroke="#04110e" stroke-width="2" fill="none"/><text x="40" y="76" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="9" fill="#9fe0c8">su… su…</text>`,
+ blurb:`Kuyucu Hatice'nin kuyusundan bir ses yükseliyor: "Su… su…" Çırağı Cemil iki gündür yok. Dinleme borusuyla sesin peşine düş.`,
  region:'Sazlık ve eski kuyular',color:'#7fe0b8',
  badges:[{id:'kanal',n:'Sesin İzinde',d:'Kanallarda hiç çıkmaza girmeden Cemil\'e ulaş.',g:'su',t:s=>!s.st.deads}],
  // Geliştirme sürecinde bütün vakalar açık. Kilit için: requires:'vaka1'

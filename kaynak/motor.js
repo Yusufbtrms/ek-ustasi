@@ -172,7 +172,7 @@ svg.addEventListener('pointerdown',e=>{unlock();if(e.pointerType==='mouse')setLa
 svg.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')return setLamp(e,0);if(!(e.buttons||e.pressure))return;if(downAt&&Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])<10)return;downAt=null;setLamp(e,95)});
 svg.addEventListener('pointerup',()=>downAt=null);
 function go(n){S.scene=n;S.sel=null;C.onEnter&&C.onEnter(n);lx=300;ly=450;render();window.scrollTo({top:0,behavior:'smooth'})}
-function overlay(h){setTimeout(voiceUpdate,0);const bx=$('box'),same=!$('ov').hidden,st=bx.scrollTop;bx.innerHTML=h;$('ov').hidden=false;if(same)bx.scrollTop=st;else{bx.scrollTop=0;bx.focus({preventScroll:true})}}
+function overlay(h,full){setTimeout(voiceUpdate,0);const ov=$('ov');ov.classList.toggle('full',!!full);if(full&&!$('ovbg').innerHTML)$('ovbg').innerHTML=titleBg();const bx=$('box'),same=!$('ov').hidden,st=bx.scrollTop;bx.innerHTML=h;$('ov').hidden=false;if(same)bx.scrollTop=st;else{bx.scrollTop=0;bx.focus({preventScroll:true})}}
 function closeOv(){if(!S.started)return;$('ov').hidden=true;voiceUpdate()}
 function secret(id){const el=$('hid').querySelector(`[data-h="${id}"]`);if(!el||el.dataset.vis!=='1')return toast('Burada bir şey var gibi… Fenerini tam üstüne getir.');
  const hh=curH.find(x=>x.id===id);if(hh&&hh.kind==='card'){card(hh.card);return render()}
@@ -268,7 +268,7 @@ const allBadges=()=>[...BADGES,...ORDER.flatMap(id=>(CASES[id].badges||[]).map(b
 function checkBadges(){SET.badges=SET.badges||{};const got=[];for(const b of allBadges()){if(SET.badges[b.id])continue;if(b.id.includes(':')&&!b.id.startsWith(C.id+':'))continue;let ok=0;try{ok=b.t(S)}catch(e){}if(ok){SET.badges[b.id]=new Date().toLocaleDateString('tr-TR');got.push(b.id)}}return got}
 const medal=(b,on,sz=46)=>`<svg viewBox="-24 -24 48 48" width="${sz}" height="${sz}" aria-hidden="true"><circle r="21" fill="${on?'#3a2a10':'#111827'}" stroke="${on?'#ffb547':'#3a4a5a'}" stroke-width="2"/><circle r="16" fill="none" stroke="${on?'#ffcf6b55':'#ffffff10'}"/><path d="${BG[b.g]||BG.star}" fill="none" stroke="${on?'#ffe08a':'#55657a'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 function badges(){const B=SET.badges||{},L=allBadges(),n=L.filter(b=>B[b.id]).length;SFX.page();
- overlay(`<h2>Rozetler · ${n}/${L.length}</h2><p class="muted">Rozetler vaka bitince kazanılır. Her vakanın kendine özel bir rozeti de var.</p><div class="bdgs">${L.map(b=>`<div class="bdgc${B[b.id]?'':' off'}">${medal(b,B[b.id])}<div><b>${b.n}</b>${b.cs?`<i>${b.cs}</i>`:''}<small>${b.d}</small>${B[b.id]?`<em>${B[b.id]}</em>`:''}</div></div>`).join('')}</div><div class="row" style="margin-top:12px"><button class="btn pri" data-k="menu">Menüye dön</button></div>`)}
+ overlay(`<h2>Rozetler · ${n}/${L.length}</h2><p class="muted">Rozetler vaka bitince kazanılır. Her vakanın kendine özel bir rozeti de var.</p><div class="bdgs">${L.map(b=>`<div class="bdgc${B[b.id]?'':' off'}">${medal(b,B[b.id])}<div><b>${b.n}</b>${b.cs?`<i>${b.cs}</i>`:''}<small>${b.d}</small>${B[b.id]?`<em>${B[b.id]}</em>`:''}</div></div>`).join('')}</div><div class="row" style="margin-top:12px"><button class="btn pri" data-k="menu">Menüye dön</button></div>`,1)}
 const LVL=[[0,'Çırak'],[1500,'Kalfa'],[3500,'Usta'],[6000,'Usta-başı'],[9000,'Efsane']];
 function lvl(){const st=SET.stars||{},tot=ORDER.reduce((a,id)=>a+Math.max(0,...DIFF.map(d=>st[id+':'+d[0]]||0)),0);let i=0;while(LVL[i+1]&&tot>=LVL[i+1][0])i++;const nx=LVL[i+1];return{tot,name:LVL[i][1],nx,p:nx?(tot-LVL[i][0])/(nx[0]-LVL[i][0]):1}}
 const A_STARS=y0=>{as=7;let o='';for(let i=0;i<40;i++)o+=`<circle cx="${(arnd()*340).toFixed(0)}" cy="${(y0+arnd()*(500-y0)).toFixed(0)}" r="${(arnd()+.4).toFixed(1)}" fill="#e8f4ff" opacity="${(arnd()*.5+.2).toFixed(2)}"/>`;return o};
@@ -283,27 +283,38 @@ function caseMap(){SFX.page();const st=SET.stars||{},L=lvl(),last=CASES[ORDER[OR
 ${DIFF.map((d,j)=>{const on=st[n.id+':'+d[0]];return `<g transform="translate(${x-22+j*22},${y+72})"><circle r="${on?7:5}" fill="${on?'#ffcf6b':'#1a2236'}" stroke="${on?'#fff3cf':'#3a4a5a'}"${on?' filter="url(#gl)"':''}/></g>`}).join('')}${u?'':`<text x="${x+30}" y="${y-22}" font-size="16">🔒</text>`}</g>`}).join('');
  overlay(`<h2>Vaka haritası</h2><div class="lvl"><div><b>Fenerci rütbesi: ${L.name}</b><small>${L.tot} puan${L.nx?` · ${L.nx[1]} için ${L.nx[0]-L.tot} puan daha`:''}</small></div><span class="lb2"><i style="width:${Math.round(L.p*100)}%"></i></span></div>
 <svg class="cmap" viewBox="0 ${y0} 340 ${500-y0}"><defs><radialGradient id="cmg"><stop offset="0" stop-color="#1a2a4a"/><stop offset="1" stop-color="#060a18"/></radialGradient></defs><rect x="0" y="${y0}" width="340" height="${500-y0}" rx="14" fill="url(#cmg)"/>${A_STARS(y0)}${path}${nodes}</svg>
-<p class="muted">Her vakanın altındaki üç fener Kolay, Normal ve Usta seviyesi: o seviyede çözünce yanar. Rütben her vakadaki en iyi puanınla yükselir. Bir vakaya dokun, seç.</p><div class="row"><button class="btn pri" data-k="menu">Menüye dön</button><button class="btn" data-k="badges">Rozetler</button></div>`)}
+<p class="muted">Her vakanın altındaki üç fener Kolay, Normal ve Usta seviyesi: o seviyede çözünce yanar. Rütben her vakadaki en iyi puanınla yükselir. Bir vakaya dokun, seç.</p><div class="row"><button class="btn pri" data-k="menu">Menüye dön</button><button class="btn" data-k="badges">Rozetler</button></div>`,1)}
 
 // ---------- menü ----------
-// Giriş ekranı: sade. Vaka ve zorluk seçimi "Oyna"da, ayarlar ayrı ekranda.
-const LOGO=`<svg viewBox="0 0 200 150" width="170" aria-hidden="true"><defs><radialGradient id="lgG"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".55"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></radialGradient></defs>
-<circle cx="100" cy="86" r="62" fill="url(#lgG)"/><circle cx="160" cy="28" r="11" fill="#f6eed4" opacity=".85"/><path d="M100 16 v14 M86 30 h28" stroke="#c9a46a" stroke-width="3" fill="none"/><path d="M84 30 Q100 22 116 30 L120 40 H80Z" fill="#2a1d0e" stroke="#ffb547" stroke-width="1.5"/>
-<path d="M82 40 H118 L114 104 H86Z" fill="#ffcf6b" opacity=".9" class="flick"/><path d="M82 40 H118 L114 104 H86Z M100 40 V104 M84 72 H116" fill="none" stroke="#2a1d0e" stroke-width="3"/><path d="M80 104 H120 L116 114 H84Z" fill="#2a1d0e" stroke="#ffb547" stroke-width="1.5"/>
-<path d="M0 140 Q50 124 100 136 T200 132 V150 H0Z" fill="#0b1328"/></svg>`;
+// ---------- giriş ekranı ve bölümler ----------
+// Menü ekranları tam ekran açılır: arkada gece köyü manzarası.
+const LOGO=`<svg viewBox="0 0 200 130" width="150" aria-hidden="true"><defs><radialGradient id="lgG"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".6"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></radialGradient></defs>
+<circle cx="100" cy="76" r="58" fill="url(#lgG)"/><path d="M100 8 v14 M86 22 h28" stroke="#c9a46a" stroke-width="3" fill="none"/><path d="M84 22 Q100 14 116 22 L120 32 H80Z" fill="#2a1d0e" stroke="#ffb547" stroke-width="1.5"/>
+<path d="M82 32 H118 L114 96 H86Z" fill="#ffcf6b" opacity=".92" class="flick"/><path d="M82 32 H118 L114 96 H86Z M100 32 V96 M84 64 H116" fill="none" stroke="#2a1d0e" stroke-width="3"/><path d="M80 96 H120 L116 106 H84Z" fill="#2a1d0e" stroke="#ffb547" stroke-width="1.5"/></svg>`;
+function titleBg(){const A=Art;return `<svg viewBox="0 0 600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="tbS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03061a"/><stop offset=".55" stop-color="#10284e"/><stop offset=".8" stop-color="#2f6a78"/></linearGradient></defs>
+<rect width="600" height="1000" fill="url(#tbS)"/>${A.stars(120,91,620)}${A.moon(462,96,28)}${A.hills(640,80,'#132a4c',33)}${A.fog(560,120,.9)}${A.pines(700,14,'#0c1c38',35,50,120)}
+<g transform="translate(150,760)"><path d="M-24 0 L-18 -110 L18 -110 L24 0Z" fill="${G}" stroke="${RIM}" stroke-width="1"/><g>${[45,135,225,315].map(r=>`<rect x="-6" y="-200" width="12" height="90" fill="${G}" stroke="${RIM}" stroke-width=".8" transform="rotate(${r} 0 -110)"/>`).join('')}</g><circle cy="-110" r="8" fill="${G}" stroke="${RIM}"/></g>
+${A.house(230,800,90,70)}${A.house(340,790,70,50)}${A.house(440,810,110,90)}
+<g transform="translate(330,850)"><ellipse rx="40" ry="8" fill="#000" opacity=".5"/><path d="M-34 0 L-32 -30 Q0 -36 32 -30 L34 0Z" fill="#142a26" stroke="${RIM}"/><path d="M-26 -30 V-74 M26 -30 V-74 M-38 -70 L0 -96 L38 -70" stroke="${G}" stroke-width="6" fill="none"/></g>
+${A.ground(830,'#04060f')}${A.fog(840,120,.6)}${A.grass(835,60,37)}${A.flies(22,39,0,560,600,380)}
+<rect width="600" height="1000" fill="#02040c" opacity=".35"/></svg>`}
+const statusOf=id=>S.started&&!S.final&&S.case===id?['Devam ediyor','go']:SET.solved&&SET.solved[id]?['Çözüldü','ok']:!unlocked(id)?['Kilitli','lock']:['Yeni','new'];
+const DEFTH=`<rect width="80" height="80" fill="#0b1328"/><text x="40" y="52" text-anchor="middle" font-family="Cinzel,serif" font-size="34" fill="#55657a">?</text>`;
 function menu(){MC=MC||C.id;const cur=S.started&&!S.final,L=lvl(),nb=Object.keys(SET.badges||{}).length;
- overlay(`<div class="home">${LOGO}<h1>Ek Ustası</h1><p>Fenerin ışığında gizemler, kelimelerde sırlar.</p></div><div class="menu">
-${cur?`<button class="btn pri" data-k="close">Devam et<small>${C.title} · ${DF(S.diff)[1]}</small></button>`:''}
-<button class="btn ${cur?'':'pri'}" data-k="play">${cur?'Yeni vaka':'Oyna'}<small>Vaka ve zorluk seç</small></button>
-<div class="hrow"><button class="btn" data-k="cmap">Harita<small>${L.name}</small></button><button class="btn" data-k="badges">Rozetler<small>${nb}/${allBadges().length}</small></button><button class="btn" data-k="sets">Ayarlar<small>Ses, görüntü</small></button></div></div>`)}
-function pick(){MC=MC||C.id;const M=CASES[MC],cd=SET.diff||'normal';
- const tabs=ORDER.length>1?`<div class="tabs">${ORDER.map(id=>{const d=CASES[id],u=unlocked(id);return `<button class="tab${id===MC?' on':''}${u?'':' lock'}" data-k="case:${id}">${d.title.split(' · ')[0]}<small>${u?d.title.split(' · ')[1]:'Kilitli'}</small></button>`}).join('')}</div>`:'';
- const diffs=`<h3>Zorluk</h3><div class="tabs d3">${DIFF.map(([k,n,m,,t])=>{const best=SET.stars&&SET.stars[MC+':'+k];return `<button class="tab${k===cd?' on':''}" data-k="diff:${k}">${n}<small>${t} · ×${String(m).replace('.',',')}${best?`<br>en iyi ${best}`:''}</small></button>`}).join('')}</div>`;
- overlay(`${tabs}${M.intro}${diffs}<div class="menu"><button class="btn pri" data-k="new">Başla<small>${M.title.split(' · ')[1]} · ${DF(cd)[1]}</small></button>
-${S.started&&!S.final?'<p class="muted">Yeni vaka başlatırsan devam eden vaka silinir.</p>':''}
-<details class="code"><summary>Arkadaşından vaka kodu mu aldın?</summary><div class="row" style="flex-wrap:nowrap;margin-top:8px"><input id="codeIn" maxlength="10" placeholder="Vaka kodu" autocomplete="off" autocapitalize="characters" aria-label="Vaka kodu"><button class="btn" data-k="code">Kodla oyna</button></div><p class="muted">Aynı kod ve aynı zorlukta herkes aynı bulmacaları çözer.</p></details>
-<button class="btn" data-k="menu">Geri</button></div>`)}
-function sets(){overlay(`<h2>Ayarlar</h2><div class="menu"><button class="btn" data-k="snd">Ses: ${SET.snd?'açık':'kapalı'}</button><button class="btn" data-k="amb">Ortam sesi: ${SET.amb?'açık':'kapalı'}</button><button class="btn" data-k="stest">Sesi dene<small>Duymuyorsan telefonun ses düzeyini aç</small></button><button class="btn" data-k="q">Görüntü: ${SET.q?'yüksek':'düşük'}<small>Eski telefonlarda düşük seç</small></button><button class="btn pri" data-k="menu">Geri</button></div>`)}
+ overlay(`<div class="title"><div class="logo">${LOGO}<h1>Ek Ustası</h1><p>Fenerin ışığında gizemler, kelimelerde sırlar.</p></div><div class="menu">
+${cur?`<button class="btn pri" data-k="close">Devam et<small>${C.title.replace(' · ',': ')} · ${DF(S.diff)[1]}</small></button>`:''}
+<button class="btn ${cur?'':'pri'}" data-k="play">Bölümler<small>${ORDER.filter(id=>SET.solved&&SET.solved[id]).length}/${ORDER.length} vaka çözüldü</small></button>
+<div class="hrow"><button class="btn" data-k="cmap">Harita<small>${L.name}</small></button><button class="btn" data-k="badges">Rozetler<small>${nb}/${allBadges().length}</small></button><button class="btn" data-k="sets">Ayarlar<small>Ses, görüntü</small></button></div></div></div>`,1)}
+function pick(){MC=MC||C.id;const cd=SET.diff||'normal',st=SET.stars||{},last=CASES[ORDER[ORDER.length-1]];
+ const cards=ORDER.map((id,i)=>{const d=CASES[id],[stt,sk]=statusOf(id),sel=id===MC&&unlocked(id);
+  const lamps=DIFF.map(z=>`<i class="${st[id+':'+z[0]]?'on':''}" title="${z[1]}"></i>`).join('');
+  let o=`<button class="chap${sel?' on':''}${sk==='lock'?' lock':''}" data-k="case:${id}"><svg class="th" viewBox="0 0 80 80">${d.thumb||DEFTH}</svg><span class="ci"><small>Bölüm ${i+1} · ${d.region||''}</small><b>${d.title.split(' · ')[1]}</b><span class="lamps">${lamps}</span></span><em class="st ${sk}">${stt}</em></button>`;
+  if(sel){const best=DIFF.map(z=>st[id+':'+z[0]]).filter(Boolean);o+=`<div class="chd"><p>${d.blurb||''}</p><div class="tabs d3">${DIFF.map(([k,n,m,,t])=>`<button class="tab${k===cd?' on':''}" data-k="diff:${k}">${n}<small>${t} · ×${String(m).replace('.',',')}${st[id+':'+k]?`<br>en iyi ${st[id+':'+k]}`:''}</small></button>`).join('')}</div>
+<div class="menu">${sk==='go'?`<button class="btn pri" data-k="close">Devam et<small>${DF(S.diff)[1]} · kod ${S.code}</small></button>`:''}<button class="btn ${sk==='go'?'':'pri'}" data-k="new">${sk==='go'?'Baştan başla':'Başla'}<small>${DF(cd)[1]}${best.length?' · en iyi puan '+Math.max(...best):''}</small></button>
+<details class="code"><summary>Arkadaşından vaka kodu mu aldın?</summary><div class="row" style="flex-wrap:nowrap;margin-top:8px"><input id="codeIn" maxlength="10" placeholder="Vaka kodu" autocomplete="off" autocapitalize="characters" aria-label="Vaka kodu"><button class="btn" data-k="code">Kodla oyna</button></div><p class="muted">Aynı kod ve aynı zorlukta herkes aynı bulmacaları çözer.</p></details></div></div>`}
+  return o}).join('')+(last.next?`<div class="chap soon"><svg class="th" viewBox="0 0 80 80">${DEFTH}</svg><span class="ci"><small>Bölüm ${ORDER.length+1}</small><b>${last.next}</b><span class="lamps"><i></i><i></i><i></i></span></span><em class="st lock">Yakında</em></div>`:'');
+ overlay(`<h2>Bölümler</h2><p class="muted">Bir bölüm seç. Her bölümün altındaki üç fener Kolay, Normal ve Usta seviyesi: çözünce yanar.</p><div class="chaps">${cards}</div><div class="row" style="margin-top:12px"><button class="btn" data-k="menu">Geri</button></div>`,1)}
+function sets(){overlay(`<div style="height:12vh"></div><h2>Ayarlar</h2><div class="menu"><button class="btn" data-k="snd">Ses: ${SET.snd?'açık':'kapalı'}</button><button class="btn" data-k="amb">Ortam sesi: ${SET.amb?'açık':'kapalı'}</button><button class="btn" data-k="stest">Sesi dene<small>Duymuyorsan telefonun ses düzeyini aç</small></button><button class="btn" data-k="q">Görüntü: ${SET.q?'yüksek':'düşük'}<small>Eski telefonlarda düşük seç</small></button><button class="btn pri" data-k="menu">Geri</button></div>`,1)}
 function startCase(code){if(MC&&MC!==C.id){if(!unlocked(MC))return;C=CASES[MC]}stopVoice();S=fresh(code);S.started=1;S.t0=Date.now();setSub();$('ov').hidden=true;go(C.start)}
 
 // ---------- tıklamalar ----------
@@ -344,7 +355,7 @@ function boot(d){const nj=$('nojs');if(nj)nj.remove();d=d&&d.S?d:load();if(d.SET
  C=CASES[(d.S&&d.S.case)||ORDER[0]]||CASES[ORDER[0]];MC=C.id;
  if(d.S&&d.S.code&&d.S.st){try{P=gen(d.S.code,d.S.diff||'normal');S=d.S;if(!S.cards)S.cards={};if(!S.bd)S.bd={q:null,ans:{},ev:{},seen:0};if(S.oil==null){S.oil=100;S.lens='normal';S.lenses={};S.got={}}if(!S.tools)S.tools={};if(!S.case)S.case=C.id;C.fixState&&C.fixState(S,P)}catch(e){S=null}}
  if(!S)S=fresh(dailyCode());
- setSub();render();if(!S.started)menu();hot&&hot.snapshot&&hot.snapshot(()=>({S,LB,SET}))}
+ setSub();render();menu();hot&&hot.snapshot&&hot.snapshot(()=>({S,LB,SET}))}
 return{Art,SFX,sleep,toast,pts,gain,hud,card,board,gainLens,setLens,ambFor,gainTool,lamp,render,renderUI,panel,go,overlay,hintBtn,
  get S(){return S},get P(){return P},get busy(){return busy},set busy(v){busy=v},
  add(def){CASES[def.id]=def;ORDER.push(def.id)},
