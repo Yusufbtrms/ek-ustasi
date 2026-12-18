@@ -99,6 +99,17 @@ Kervansarayın yüz yıllık Gümüş Kum Saati yerinde duruyor, ama kumu akmıy
 - Panoda üç soru: kum saatini kim aldı, nasıl, nerede?
 - Özel rozet: **Kervanbaşı** (develeri ilk denemede doğru diz).
 
+## Vaka 8: Cam Sera
+Botanik bahçesinin camlı serası: bahar yeşili, gül pembesi ve cam mavisi; kuş ve su damlası sesleri.
+Yılda tek gece açan Gece Sümbülü, açtığı gece saksısından kesilip götürüldü.
+
+- **Farklı giriş:** Seranın camları buğulu. Fenerini camın üstünde gezdirdikçe sıcaklığı buğuyu siler ve içerisi görünür (cama dokunarak da silinir). Sahnelere girerken yapraklar iki yana açılır.
+- **Bulmacalar:** sayılarla verilen ekim planından tohum tablasını çözme (resimli bulmaca), boru parçalarını çevirip suyu bütün saksılara ulaştırma,
+  arıların dansından çiçek öbeğinin yönünü bulma (Usta'da uzaklık da), etiketlerde **fiilden isim yapan ekler** (sula + ma, ek + im, süz + geç),
+  çiçek saatinden hırsızın geçtiği saati bulma ve finalde boyaları doğru oranda karıştırıp renkli mührü açma.
+- Panoda üç soru: sümbülü kim kesti, neden, nerede?
+- Özel rozet: **Arı Dostu** (arıların dansını ilk denemede çöz).
+
 ## Telefona kurmak
 - **iPhone (Safari):** Paylaş → Ana Ekrana Ekle
 - **Android (Chrome):** Menü → Uygulamayı yükle / Ana ekrana ekle
@@ -116,6 +127,7 @@ Kervansarayın yüz yıllık Gümüş Kum Saati yerinde duruyor, ama kumu akmıy
 | `kaynak/vaka5.js` | Vaka 5'in hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka6.js` | Vaka 6'nın hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka7.js` | Vaka 7'nin hikâyesi, sahneleri ve bulmacaları. |
+| `kaynak/vaka8.js` | Vaka 8'in hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/sayfa.html` | Sayfa iskeleti ve görünüm (CSS). |
 | `build.py` | Kaynak dosyaları tek dosyalık `index.html` içinde birleştirir. |
 | `index.html` | Oynanan dosya (üretilir, elle düzenlenmez). |

@@ -87,6 +87,7 @@ const rnd=(a,b)=>a+Math.random()*(b-a);
 function noise(){if(NB)return NB;NB=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return NB}
 function blip(out,f,d,type,g,to,at=0){const n=AC.currentTime+at,o=AC.createOscillator(),v=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+d);v.gain.setValueAtTime(.0001,n);v.gain.exponentialRampToValueAtTime(g,n+.015);v.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(v).connect(out);o.start(n);o.stop(n+d+.05)}
 const EV={
+ bird:o=>{for(let i=0;i<3;i++)blip(o,2600+i*300,.08,'sine',.035,3400,i*.12)},
  cricket:o=>{for(let i=0;i<3;i++)blip(o,4300,.035,'sine',.03,0,i*.07)},
  owl:o=>{blip(o,420,.45,'sine',.09,360);blip(o,400,.6,'sine',.08,340,.6)},
  drip:o=>{blip(o,1500,.12,'sine',.09,500);blip(o,1500,.12,'sine',.035,500,.28)},
