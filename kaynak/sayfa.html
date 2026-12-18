@@ -161,7 +161,9 @@ body.low .drift,body.low .tw,body.low .flick{animation:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 .curtain{position:absolute;inset:0;pointer-events:none;display:flex;z-index:4}.curtain i{flex:1;background:repeating-linear-gradient(90deg,#9a2a2a 0 16px,#b8403a 16px 30px,#8a2020 30px 34px);box-shadow:inset 0 -40px 40px #0006;animation:crL .9s .2s cubic-bezier(.6,0,.4,1) forwards}.curtain i:last-child{animation-name:crR}
 @keyframes crL{to{transform:translateX(-102%)}}@keyframes crR{to{transform:translateX(102%)}}
-@media(prefers-reduced-motion:reduce){.curtain{display:none}}
+.iris{position:absolute;left:50%;top:50%;width:24px;height:24px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 200vmax #0b1830;pointer-events:none;z-index:4;animation:iris .9s .1s ease-in forwards}
+@keyframes iris{to{width:260%;height:260%}}
+@media(prefers-reduced-motion:reduce){.curtain,.iris{display:none}}
 </style>
 </head>
 <body>
@@ -191,6 +193,7 @@ body.low .drift,body.low .tw,body.low .flick{animation:none}
 <script src="vaka2.js"></script>
 <script src="vaka3.js"></script>
 <script src="vaka4.js"></script>
+<script src="vaka5.js"></script>
 <script>EK.start()</script>
 <script>if('serviceWorker' in navigator&&/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>

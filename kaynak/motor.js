@@ -253,7 +253,7 @@ ${sec===ns?`<p><b>Gizli sayfa açıldı:</b> ${C.teaser}</p>`:'<p class="muted">
 
 // ---------- rozetler, rütbe, vaka haritası ----------
 // Rozetler vaka bitince kontrol edilir. Vakalar kendi rozetlerini C.badges ile ekleyebilir.
-const BG={mask:'M-12 -11 Q0 -15 12 -11 Q13 5 0 13 Q-13 5 -12 -11Z M-7 -3 Q-4.5 -6 -2 -3 M2 -3 Q4.5 -6 7 -3 M-5 5 Q0 9 5 5',star:'M0 -14 L4 -4 L14 -4 L6 2 L9 13 L0 7 L-9 13 L-6 2 L-14 -4 L-4 -4Z',eye:'M-14 0 Q0 -12 14 0 Q0 12 -14 0Z M0 -4 a4 4 0 1 0 0.1 0',
+const BG={snow:'M0 -14 V14 M-12 -7 L12 7 M-12 7 L12 -7 M-4 -11 L0 -7 L4 -11 M-4 11 L0 7 L4 11',mask:'M-12 -11 Q0 -15 12 -11 Q13 5 0 13 Q-13 5 -12 -11Z M-7 -3 Q-4.5 -6 -2 -3 M2 -3 Q4.5 -6 7 -3 M-5 5 Q0 9 5 5',star:'M0 -14 L4 -4 L14 -4 L6 2 L9 13 L0 7 L-9 13 L-6 2 L-14 -4 L-4 -4Z',eye:'M-14 0 Q0 -12 14 0 Q0 12 -14 0Z M0 -4 a4 4 0 1 0 0.1 0',
  check:'M-10 0 L-3 8 L11 -8',clock:'M0 -13 a13 13 0 1 0 0.1 0 M0 -8 V0 L6 4',crown:'M-13 8 L-13 -6 L-6 1 L0 -10 L6 1 L13 -6 L13 8Z',sun:'M0 -6 a6 6 0 1 0 0.1 0 M0 -14 V-10 M0 10 V14 M-14 0 H-10 M10 0 H14 M-10 -10 L-7 -7 M7 7 L10 10 M10 -10 L7 -7 M-7 7 L-10 10',
  drop:'M0 -14 Q10 0 7 7 Q0 14 -7 7 Q-10 0 0 -14Z',map:'M-12 -10 L-4 -13 L4 -10 L12 -13 V10 L4 13 L-4 10 L-12 13Z M-4 -13 V10 M4 -10 V13',three:'M-10 6 a4 4 0 1 0 0.1 0 M0 -6 a4 4 0 1 0 0.1 0 M10 6 a4 4 0 1 0 0.1 0',
  ...RUNE};
