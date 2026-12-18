@@ -39,13 +39,15 @@ const Art={G,RIM,W,H,
 };
 
 // ---------- durum ----------
-let C=null,P=null,S=null,LB=[],SET={snd:1,q:1,amb:1},busy=0;
+let C=null,P=null,S=null,LB=[],SET={snd:1,q:1,amb:1,solved:{}},busy=0,MC=null;
+const CASES={},ORDER=[];
+const unlocked=id=>{const d=CASES[id];return !d.requires||!!(SET.solved&&SET.solved[d.requires])};
 const hot=window.claude&&window.claude.hot;
 const KEY='ek-ustasi-v2';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,LB,SET}))}catch(e){}};
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}};
 const gen=code=>C.generate(RNG(C.id+':'+code));
-function fresh(code){P=gen(code);return{code,started:0,scene:C.start,score:0,pen:0,ff:3,fr:{},done:{},sec:{},miss:0,hints:0,t0:Date.now(),hinted:{},sel:null,final:null,cards:{},bd:{q:null,ans:{},ev:{},seen:0},lens:'normal',lenses:{},oil:100,got:{},
+function fresh(code){P=gen(code);const L={};(C.startLenses||[]).forEach(k=>L[k]=1);return{case:C.id,tools:{},code,started:0,scene:C.start,score:0,pen:0,ff:3,fr:{},done:{},sec:{},miss:0,hints:0,t0:Date.now(),hinted:{},sel:null,final:null,cards:{},bd:{q:null,ans:{},ev:{},seen:0},lens:'normal',lenses:L,oil:100,got:{},
  ltr:{ord:[...P.ltrOrd],flip:[...P.ltrFlip],ok:0,ink:0},st:C.freshState(P)}}
 
 // ---------- ses ----------
@@ -70,7 +72,9 @@ function tone(f,d,type='sine',g=.18,to){if(!AC||!SET.snd)return;const n=AC.curre
 const NOTES=[262,330,392,494];
 const SFX={tone,note:i=>{tone(NOTES[i],1.1,'sine',.2);tone(NOTES[i]*2,.8,'sine',.05)},good:()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.6,'triangle',.12),i*110)),
  bad:()=>{tone(180,.5,'sawtooth',.06,90);tone(120,.6,'sine',.15,70)},click:()=>tone(900,.06,'square',.03),stamp:()=>tone(140,.25,'sine',.35,50),
- secret:()=>[880,1175,1568,2093].forEach((f,i)=>setTimeout(()=>tone(f,.7,'sine',.07),i*80)),howl:()=>{tone(300,1.6,'sine',.08,520);setTimeout(()=>tone(520,1.2,'sine',.06,260),900)},page:()=>tone(2400,.15,'triangle',.02)};
+ secret:()=>[880,1175,1568,2093].forEach((f,i)=>setTimeout(()=>tone(f,.7,'sine',.07),i*80)),howl:()=>{tone(300,1.6,'sine',.08,520);setTimeout(()=>tone(520,1.2,'sine',.06,260),900)},page:()=>tone(2400,.15,'triangle',.02),
+ plop:()=>tone(620,.3,'sine',.07,180),
+ splash:()=>{if(!AC||!SET.snd)return;const n=AC.currentTime,b=AC.createBufferSource();b.buffer=noise();const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(2400,n);f.frequency.exponentialRampToValueAtTime(300,n+.5);const v=AC.createGain();v.gain.setValueAtTime(.35,n);v.gain.exponentialRampToValueAtTime(.001,n+.6);b.connect(f).connect(v).connect(AC.destination);b.start(n);b.stop(n+.7);tone(140,.35,'sine',.18,60)}};
 
 // ---------- ortam sesi ----------
 // Her sahne kendi sesini tanımlar: rüzgâr, su, alçak bir akor ve ara ara gelen olaylar (cırcır, baykuş, damla...).
@@ -86,6 +90,8 @@ const EV={
  creak:o=>{blip(o,190,.7,'sawtooth',.035,270);blip(o,380,.5,'sawtooth',.015,520)},
  wheel:o=>{blip(o,140,.35,'triangle',.12,80);blip(o,900,.08,'square',.02,500,.05)},
  howl:o=>{blip(o,300,1.6,'sine',.05,520);blip(o,520,1.3,'sine',.04,260,1)},
+ frog:o=>{blip(o,210,.16,'square',.025,160);blip(o,190,.2,'square',.022,150,.22)},
+ tick:o=>blip(o,2200,.03,'square',.02),
  heart:o=>{blip(o,58,.14,'sine',.2,40);blip(o,170,.1,'triangle',.12,90);blip(o,52,.14,'sine',.15,38,.24);blip(o,150,.1,'triangle',.09,80,.24)}};
 function ambStop(){if(!AMB)return;const A=AMB;AMB=null;A.timers.forEach(clearTimeout);try{A.g.gain.cancelScheduledValues(AC.currentTime);A.g.gain.setTargetAtTime(0,AC.currentTime,.3)}catch(e){}setTimeout(()=>A.nodes.forEach(n=>{try{n.stop()}catch(e){}}),1500)}
 function ambStart(sp){ambStop();if(!AC||!SET.snd||!SET.amb||!sp)return;const g=AC.createGain();g.gain.value=0;g.connect(AC.destination);g.gain.setTargetAtTime(1,AC.currentTime,.6);const A={g,nodes:[],timers:[]};AMB=A;
@@ -117,7 +123,7 @@ svg.innerHTML=`<defs>
 <mask id="lm"><rect width="${W}" height="${H}" fill="#fff"/><circle id="lc" cx="300" cy="450" r="140" fill="url(#lh)"/></mask>
 <filter id="gl" x="-80%" y="-80%" width="260%" height="260%"></filter>
 <filter id="bl" x="-100%" y="-100%" width="300%" height="300%"></filter>
-</defs><g id="bg"></g><circle id="lglow" cx="300" cy="450" r="160" fill="url(#lglowG)" pointer-events="none"/><g id="hid"></g><rect id="dark" width="${W}" height="${H}" fill="#01020a" opacity=".5" mask="url(#lm)" pointer-events="none"/><g id="ui"></g>`;
+</defs><g id="bg"></g><circle id="lglow" cx="300" cy="450" r="160" fill="url(#lglowG)" pointer-events="none"/><g id="hid"></g><rect id="dark" width="${W}" height="${H}" fill="#01020a" opacity=".5" mask="url(#lm)" pointer-events="none"/><circle id="vring" r="20" fill="none" stroke="#9ff3d0" stroke-width="2" opacity="0" pointer-events="none"/><g id="ui"></g>`;
 function applyQ(){$('gl').innerHTML=SET.q?'<feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>':'<feMerge><feMergeNode in="SourceGraphic"/></feMerge>';
  $('bl').innerHTML=`<feGaussianBlur stdDeviation="${SET.q?14:6}"/>`;document.body.classList.toggle('low',!SET.q)}
 let lx=300,ly=450,curH=[];
@@ -135,7 +141,25 @@ let lr=145;
 const LCOL={normal:['#ffcf6b','#ffb547'],mavi:['#8fe3ff','#3aa0ff'],kirmizi:['#ff8a6b','#ff3a2a']};
 function lamp(){lr=60+85*Math.max(0,S.oil)/100;$('lc').setAttribute('r',lr.toFixed(0));$('lglow').setAttribute('r',(lr+20).toFixed(0));const lc=LCOL[S.lens]||LCOL.normal,st=document.querySelectorAll('#lglowG stop');st[0].setAttribute('stop-color',lc[0]);st[1].setAttribute('stop-color',lc[1]);
  $('lc').setAttribute('cx',lx);$('lc').setAttribute('cy',ly);$('lglow').setAttribute('cx',lx);$('lglow').setAttribute('cy',ly);
- for(const h of curH){const el=$('hid').querySelector(`[data-h="${h.id}"]`);if(!el)continue;const found=isFound(h),R=lr*.78,d=Math.hypot(h.x-lx,h.y-ly),b=h.base||0,lensOk=!h.lens||S.lens===h.lens,o=!lensOk?0:found?.9:Math.min(1,b+(1-b)*Math.max(0,1-(d-R*.3)/R));el.setAttribute('opacity',o.toFixed(2));el.dataset.vis=o>.5?1:0}}
+ for(const h of curH){const el=$('hid').querySelector(`[data-h="${h.id}"]`);if(!el)continue;const found=isFound(h),R=lr*.78,d=Math.hypot(h.x-lx,h.y-ly),b=h.base||0,lensOk=(!h.lens||S.lens===h.lens)&&(!h.tool||(S.tools&&S.tools[h.tool])),o=!lensOk?0:found?.9:Math.min(1,b+(1-b)*Math.max(0,1-(d-R*.3)/R));el.setAttribute('opacity',o.toFixed(2));el.dataset.vis=o>.5?1:0}voiceUpdate()}
+// ---------- Dinleme Borusu ----------
+// Sahne bir ses kaynağı tanımlar (voice). Boru sendeyse fener kaynağa yaklaştıkça ses yükselir ve
+// sağdan ya da soldan duyulur. Duymayanlar için: sağ üstte ses göstergesi, fenerin etrafında halka.
+let VO=null;
+function voiceNodes(){if(VO)return VO;const m=AC.createGain();m.gain.value=0;const p=AC.createStereoPanner?AC.createStereoPanner():null;if(p)m.connect(p).connect(AC.destination);else m.connect(AC.destination);
+ const V={m,p,t:0};VO=V;
+ const say=at=>{const n=AC.currentTime+at,ns=AC.createBufferSource();ns.buffer=noise();const hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=3800;const g1=AC.createGain();g1.gain.setValueAtTime(0,n);g1.gain.linearRampToValueAtTime(.3,n+.06);g1.gain.linearRampToValueAtTime(0,n+.24);ns.connect(hp).connect(g1).connect(m);ns.start(n);ns.stop(n+.3);
+  const o=AC.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(200,n+.2);o.frequency.linearRampToValueAtTime(150,n+1);const g2=AC.createGain();g2.gain.setValueAtTime(0,n+.2);g2.gain.linearRampToValueAtTime(.8,n+.32);g2.gain.linearRampToValueAtTime(0,n+1.05);
+  for(const [f,q] of [[340,5],[870,7]]){const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f;bp.Q.value=q;o.connect(bp).connect(g2)}g2.connect(m);o.start(n+.2);o.stop(n+1.1)};
+ const loop=()=>{if(VO!==V)return;say(0);say(1.3);V.t=setTimeout(loop,rnd(3.8,5.6)*1000)};loop();return V}
+function stopVoice(){if(!VO)return;const V=VO;VO=null;clearTimeout(V.t);try{V.m.gain.setTargetAtTime(0,AC.currentTime,.15)}catch(e){}setTimeout(()=>{try{V.m.disconnect()}catch(e){}},900)}
+function voiceUpdate(){if(!S)return;const s=sc(),v=s.voice&&s.voice(),on=!!(v&&S.tools&&S.tools.boru);let g=0;if(on){const d=Math.hypot(v.x-lx,v.y-ly);g=Math.max(0,1-d/(v.r||420))}
+ const mt=$('vmeter');if(mt){mt.hidden=!on;if(on)$('vbar').style.width=Math.round(g*100)+'%'}
+ const vr=$('vring');if(vr){vr.setAttribute('cx',lx);vr.setAttribute('cy',ly);vr.setAttribute('r',(18+g*46).toFixed(0));vr.setAttribute('opacity',on?(g*.9).toFixed(2):0)}
+ if(!on||!AC||!SET.snd||!$('ov').hidden||document.hidden)return stopVoice();
+ const V=voiceNodes();V.m.gain.setTargetAtTime(.04+g*g*.55,AC.currentTime,.12);if(V.p)V.p.pan.setTargetAtTime(Math.max(-1,Math.min(1,(v.x-lx)/220)),AC.currentTime,.12)}
+function gainTool(k,quiet){S.tools[k]=1;if(!quiet){SFX.secret();setTimeout(()=>toast(C.tools[k].name+' sende! '+C.tools[k].desc),400)}save();lamp()}
+
 function toSvg(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
 // Fare: fener imleçte. Dokunmatik: sürüklerken fener parmağın biraz üstünde durur, dokunmak feneri oynatmaz.
 let downAt=null;
@@ -144,8 +168,8 @@ svg.addEventListener('pointerdown',e=>{unlock();if(e.pointerType==='mouse')setLa
 svg.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')return setLamp(e,0);if(!(e.buttons||e.pressure))return;if(downAt&&Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])<10)return;downAt=null;setLamp(e,95)});
 svg.addEventListener('pointerup',()=>downAt=null);
 function go(n){S.scene=n;S.sel=null;C.onEnter&&C.onEnter(n);lx=300;ly=450;render();window.scrollTo({top:0,behavior:'smooth'})}
-function overlay(h){const bx=$('box'),same=!$('ov').hidden,st=bx.scrollTop;bx.innerHTML=h;$('ov').hidden=false;if(same)bx.scrollTop=st;else{bx.scrollTop=0;bx.focus({preventScroll:true})}}
-function closeOv(){if(!S.started)return;$('ov').hidden=true}
+function overlay(h){setTimeout(voiceUpdate,0);const bx=$('box'),same=!$('ov').hidden,st=bx.scrollTop;bx.innerHTML=h;$('ov').hidden=false;if(same)bx.scrollTop=st;else{bx.scrollTop=0;bx.focus({preventScroll:true})}}
+function closeOv(){if(!S.started)return;$('ov').hidden=true;voiceUpdate()}
 function secret(id){const el=$('hid').querySelector(`[data-h="${id}"]`);if(!el||el.dataset.vis!=='1')return toast('Burada bir şey var gibi… Fenerini tam üstüne getir.');
  const hh=curH.find(x=>x.id===id);if(hh&&hh.kind==='card'){card(hh.card);return render()}
  if(hh&&hh.kind==='oil'){S.got[id]=1;S.oil=Math.min(100,S.oil+35);SFX.good();toast('Yağ kandili buldun: fenerin yeniden parlıyor.');return render()}
@@ -160,6 +184,7 @@ function gainLens(k,quiet){S.lenses[k]=1;if(!quiet){SFX.secret();setTimeout(()=>
 let oilWarn=0;
 setInterval(()=>{if(!S||!S.started||S.final||!$('ov').hidden||document.hidden||sc().noDark)return;const was=S.oil;S.oil=Math.max(0,S.oil-(C.oilRate||.25));
  if(was>=25&&S.oil<25){toast('Fenerin yağı azalıyor. Işık daralıyor…');oilWarn=1}if(C.oilPanelAt&&was>=C.oilPanelAt&&S.oil<C.oilPanelAt)panel();if(was>0&&S.oil<=0)toast('Fenerin yağı bitti! Yağ kandili ara ya da ateş böceğiyle doldur.');lamp();hud();if(Math.round(S.oil)%5===0)save()},1000);
+document.addEventListener('visibilitychange',()=>voiceUpdate());
 function refill(){if(S.ff<1||S.oil>=95)return;S.ff--;S.oil=Math.min(100,S.oil+50);SFX.good();toast('Ateş böcekleri fenerine konup ışığı tazeledi.');render()}
 
 // ---------- ipucu ----------
@@ -175,7 +200,7 @@ function book(){SFX.page();const f=S.fr,L=S.ltr,LT=C.letter(P),have=C.letterFr.m
  else if(!L.ok)letter=`<p class="muted">Parçaları doğru sıraya koy, ters olanları çevir: parçaya dokunursan döner, ▲ yukarı taşır.</p>`+L.ord.map((i,p)=>`<div class="row" style="gap:6px;flex-wrap:nowrap"><button class="strip ${L.flip[i]?'flip':''}" data-k="lflip:${i}"><span>${LT[i]}</span></button><button class="mv" data-k="lup:${p}"${p?'':' disabled'} aria-label="Yukarı taşı">▲</button></div>`).join('');
  else{const IL=C.inkLens,needL=IL&&S.lens!==IL;letter=`<div class="letter" id="letter">${LT.map(t=>`<div>${t}</div>`).join('')}<div class="ink ${L.ink?'on':''}" id="ink"><i>${C.ink(P)}</i></div></div><p class="muted" style="margin-top:6px">${L.ink?'Görünmez mürekkep belirdi.':needL?(S.lenses[IL]?`Kağıdın alt kenarında bir şey var ama normal ışıkta görünmüyor. <button class="btn amb" data-k="lens:${IL}:book" style="margin-top:6px">Feneri ${C.lenses[IL].name.toLocaleLowerCase('tr')}a çevir</button>`:'Kağıdın alt kenarında bir şey var ama fenerin ışığı göstermiyor. Belki renkli bir cam gerekir…'):'Fenerin ışığı kağıdın alt kenarında bir şey gösteriyor… Parmağını ya da fareni üstünde gezdir.'}</p>`}
  const sec=Object.keys(S.sec);
- overlay(`<h2>Defter</h2><p class="muted">Vaka kodu: <b>${S.code}</b></p><h3>Rünler</h3><div class="runes">${runes}</div><h3>Mektup</h3>${letter}${C.evidence(P,S)}
+ overlay(`<h2>Defter</h2><p class="muted">Vaka kodu: <b>${S.code}</b></p>${C.runes.length?`<h3>Rünler</h3><div class="runes">${runes}</div>`:''}<h3>${C.letterTitle||'Mektup'}</h3>${letter}${C.evidence(P,S)}
 <h3>Gizli noktalar · ${sec.length}/${Object.keys(C.secrets).length}</h3><p class="muted">${sec.length?sec.map(k=>C.secrets[k].name).join(' · '):'Fenerin ışığı bazı şeyleri ancak tam üstlerine gelince gösterir.'}</p>
 <button class="btn pri" data-k="close">Kapat</button>`);
  const ink=$('ink');if(ink&&!L.ink&&!(C.inkLens&&S.lens!==C.inkLens)){let acc=0;const mv=e=>{const r=ink.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;ink.style.setProperty('--x',x+'px');ink.style.setProperty('--y',y+'px');if(x>0&&x<r.width&&y>-24&&y<r.height+24){acc++;if(acc>25&&!L.ink){L.ink=1;SFX.secret();save();setTimeout(book,600)}}};$('letter').addEventListener('pointermove',mv);$('letter').addEventListener('pointerdown',mv)}}
@@ -202,25 +227,27 @@ function bsub(qid){const q=C.questions.find(x=>x.id===qid),B=S.bd,ans=B.ans[qid]
 
 // ---------- son ----------
 function ending(){const mins=Math.max(1,Math.round((Date.now()-S.t0)/60000)),sec=Object.keys(S.sec).length,ns=Object.keys(C.secrets).length,np=C.puzzles.filter(k=>S.done[k]).length;
- if(!S.final){const tb=Math.max(0,300-mins*15);S.score+=tb;S.final={tb,mins,total:S.score};LB.forEach(e=>delete e.me);LB.push({s:S.score,c:S.code,d:new Date().toLocaleDateString('tr-TR'),me:1});LB.sort((a,b)=>b.s-a.s);LB=LB.slice(0,8)}
+ if(!S.final){const tb=Math.max(0,300-mins*15);S.score+=tb;S.final={tb,mins,total:S.score};SET.solved[C.id]=1;LB.forEach(e=>delete e.me);LB.push({s:S.score,c:S.code,k:C.id,d:new Date().toLocaleDateString('tr-TR'),me:1});LB.sort((a,b)=>b.s-a.s);LB=LB.filter((e,i,a)=>a.filter(x=>(x.k||'vaka1')===(e.k||'vaka1')).indexOf(e)<8)}
+ const LBC=LB.filter(e=>(e.k||'vaka1')===C.id),nx=ORDER[ORDER.indexOf(C.id)+1];
  const F=S.final,T=F.total,R=C.ranks.find(r=>T>=r[0])[1];hud();save();
  overlay(`<h2>Vaka çözüldü</h2><p>${C.endText}</p><div class="rank">${R}</div>
 <div class="score"><span>Çözülen bulmacalar (${np})</span><span>+${np*100}</span><span>Birleşen mektup</span><span>+${S.ltr.ok?50:0}</span><span>Gizli noktalar (${sec}/${ns})</span><span>+${sec*150}</span><span>Hatalar (${S.miss})</span><span>−${S.pen}</span><span>İpuçları (${S.hints})</span><span>−${S.hints*25}</span><span>Süre bonusu (${F.mins} dk)</span><span>+${F.tb}</span><span class="t">Toplam</span><span class="t">${T}</span></div>
 ${sec===ns?`<p><b>Gizli sayfa açıldı:</b> ${C.teaser}</p>`:'<p class="muted">Bütün gizli noktaları bulursan gizli bir sayfa açılır.</p>'}
-<h3>Sıralama (bu cihaz)</h3><table class="lb"><tr><th>#</th><th>Kod</th><th>Tarih</th><th>Puan</th></tr>${LB.map((e,i)=>`<tr class="${e.me?'me':''}"><td>${i+1}</td><td>${e.c||'—'}</td><td>${e.d}</td><td>${e.s}</td></tr>`).join('')}</table>
-<p class="muted">Aynı kodu arkadaşına ver, aynı vakayı o da çözsün: puanlarınızı karşılaştırın. Sonraki vaka: <b>${C.next}</b> (yakında).</p>
-<div class="row"><button class="btn pri" data-k="new">Yeni vaka</button><button class="btn amb" data-k="daily">Günün vakası</button><button class="btn" data-k="close">Kapat</button></div>`)}
+<h3>Sıralama (bu cihaz)</h3><table class="lb"><tr><th>#</th><th>Kod</th><th>Tarih</th><th>Puan</th></tr>${LBC.map((e,i)=>`<tr class="${e.me?'me':''}"><td>${i+1}</td><td>${e.c||'—'}</td><td>${e.d}</td><td>${e.s}</td></tr>`).join('')}</table>
+<p class="muted">Aynı kodu arkadaşına ver, aynı vakayı o da çözsün: puanlarınızı karşılaştırın. ${nx?`<b>${CASES[nx].title}</b> açıldı!`:`Sonraki vaka: <b>${C.next}</b> (yakında).`}</p>
+<div class="row">${nx?`<button class="btn pri" data-k="case:${nx}">${CASES[nx].title.split(' · ')[0]}'ye geç</button>`:''}<button class="btn ${nx?'':'pri'}" data-k="new">Yeni vaka</button><button class="btn amb" data-k="daily">Günün vakası</button><button class="btn" data-k="close">Kapat</button></div>`)}
 
 // ---------- menü ----------
-function menu(first){const cur=S.started&&!S.final,dc=dailyCode(),dd=`${dc.slice(7)}.${dc.slice(5,7)}`;
- overlay(`${first?C.intro:'<h2>Menü</h2>'}<div class="menu">
+function menu(first){MC=MC||C.id;const M=CASES[MC],cur=S.started&&!S.final&&S.case===MC,dc=dailyCode(),dd=`${dc.slice(7)}.${dc.slice(5,7)}`;
+ const tabs=ORDER.length>1?`<div class="tabs">${ORDER.map(id=>{const d=CASES[id],u=unlocked(id);return `<button class="tab${id===MC?' on':''}${u?'':' lock'}" data-k="case:${id}">${d.title.split(' · ')[0]}<small>${u?d.title.split(' · ')[1]:'Kilitli'}</small></button>`}).join('')}</div>`:'';
+ overlay(`${tabs}${first||MC!==C.id||!S.started?M.intro:'<h2>Menü</h2>'}<div class="menu">
 ${cur?`<button class="btn pri" data-k="close">Devam et<small>Vaka kodu ${S.code}</small></button>`:''}
 <button class="btn ${cur?'':'pri'}" data-k="new">Yeni vaka<small>Her vaka kodunda cevaplar farklı</small></button>
 <button class="btn amb" data-k="daily">Günün vakası (${dd})<small>Bugün herkes aynı bulmacayı çözer</small></button>
 <div class="row" style="flex-wrap:nowrap"><input id="codeIn" maxlength="10" placeholder="Vaka kodu" autocomplete="off" autocapitalize="characters" aria-label="Vaka kodu"><button class="btn" data-k="code">Kodla oyna</button></div>
-${cur?'<p class="muted">Yeni vaka başlatırsan devam eden vaka silinir.</p>':''}
+${S.started&&!S.final?'<p class="muted">Yeni vaka başlatırsan devam eden vaka silinir.</p>':''}
 <h3>Ayarlar</h3><div class="row"><button class="btn" data-k="snd">Ses: ${SET.snd?'açık':'kapalı'}</button><button class="btn" data-k="stest">Sesi dene</button><button class="btn" data-k="amb">Ortam sesi: ${SET.amb?'açık':'kapalı'}</button><button class="btn" data-k="q">Görüntü: ${SET.q?'yüksek':'düşük'}</button></div></div>`)}
-function startCase(code){S=fresh(code);S.started=1;S.t0=Date.now();$('ov').hidden=true;go(C.start)}
+function startCase(code){if(MC&&MC!==C.id){if(!unlocked(MC))return;C=CASES[MC];$('hSub').textContent=C.title}stopVoice();S=fresh(code);S.started=1;S.t0=Date.now();$('ov').hidden=true;go(C.start)}
 
 // ---------- tıklamalar ----------
 function act(k){unlock();const i=k.indexOf(':'),a=i<0?k:k.slice(0,i),b=i<0?'':k.slice(i+1);
@@ -237,6 +264,7 @@ function act(k){unlock();const i=k.indexOf(':'),a=i<0?k:k.slice(0,i),b=i<0?'':k.
   case 'bans':{const [q,v]=b.split(':');S.bd.ans[q]=v;SFX.click();return board()}
   case 'bev':{const q=S.bd.q;if(!q)return;const e=S.bd.ev[q]=S.bd.ev[q]||[],j=e.indexOf(b),need=C.questions.find(x=>x.id===q).need;if(j>=0)e.splice(j,1);else{if(e.length>=need)e.shift();e.push(b)}SFX.page();return board()}
   case 'bsub':return bsub(b);
+  case 'case':{if(!unlocked(b)){SFX.bad();return toast(`Bu vaka kilitli: önce ${CASES[CASES[b].requires].title.split(' · ')[0]}'i çöz.`)}MC=b;SFX.page();return menu(!S.started)}
   case 'new':return startCase(newCode());
   case 'daily':return startCase(dailyCode());
   case 'code':{const v=($('codeIn').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,10);if(v.length<3)return toast('Vaka kodu en az 3 karakter olmalı.');return startCase(v)}
@@ -252,11 +280,13 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t&
 $('bBook').onclick=()=>{unlock();book()};$('bBoard').onclick=()=>{unlock();board()};$('bMenu').onclick=()=>{unlock();menu()};
 addEventListener('keydown',e=>{if(!$('ov').hidden){if(e.key==='Escape')closeOv();if(e.key==='Enter'&&e.target.id==='codeIn')act('code');return}C.onKey&&C.onKey(e)});
 
-function boot(d){const nj=$('nojs');if(nj)nj.remove();d=d&&d.S?d:load();if(d.SET)SET=Object.assign(SET,d.SET);if(d.LB)LB=d.LB;applyQ();
- if(d.S&&d.S.code&&d.S.st){try{P=gen(d.S.code);S=d.S;if(!S.cards)S.cards={};if(!S.bd)S.bd={q:null,ans:{},ev:{},seen:0};if(S.oil==null){S.oil=100;S.lens='normal';S.lenses={};S.got={}}C.fixState&&C.fixState(S,P)}catch(e){S=null}}
+function boot(d){const nj=$('nojs');if(nj)nj.remove();d=d&&d.S?d:load();if(d.SET)SET=Object.assign(SET,d.SET);if(d.LB)LB=d.LB;if(!SET.solved)SET.solved={};if(LB.length&&!Object.keys(SET.solved).length)SET.solved.vaka1=1;applyQ();
+ C=CASES[(d.S&&d.S.case)||ORDER[0]]||CASES[ORDER[0]];MC=C.id;$('hSub').textContent=C.title;
+ if(d.S&&d.S.code&&d.S.st){try{P=gen(d.S.code);S=d.S;if(!S.cards)S.cards={};if(!S.bd)S.bd={q:null,ans:{},ev:{},seen:0};if(S.oil==null){S.oil=100;S.lens='normal';S.lenses={};S.got={}}if(!S.tools)S.tools={};if(!S.case)S.case=C.id;C.fixState&&C.fixState(S,P)}catch(e){S=null}}
  if(!S)S=fresh(dailyCode());
  render();if(!S.started)menu(1);hot&&hot.snapshot&&hot.snapshot(()=>({S,LB,SET}))}
-return{Art,SFX,sleep,toast,pts,gain,hud,card,board,gainLens,setLens,ambFor,render,renderUI,panel,go,overlay,hintBtn,
+return{Art,SFX,sleep,toast,pts,gain,hud,card,board,gainLens,setLens,ambFor,gainTool,lamp,render,renderUI,panel,go,overlay,hintBtn,
  get S(){return S},get P(){return P},get busy(){return busy},set busy(v){busy=v},
- run(def){C=def;if(hot&&hot.ready)hot.ready(boot);else boot(null)}};
+ add(def){CASES[def.id]=def;ORDER.push(def.id)},
+ start(){if(hot&&hot.ready)hot.ready(boot);else boot(null)}};
 })();

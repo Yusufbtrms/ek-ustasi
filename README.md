@@ -18,6 +18,15 @@ parçaları Defter'de birleştirip değirmenin kilidini açar, değirmencinin s�
 - **Günün vakası**: o gün herkes aynı bulmacayı çözer.
 - Puan, rütbe (Çırak / Usta / Efsane), gizli noktalar ve bu cihazdaki sıralama.
 
+## Vaka 2: Kuyudaki Ses
+Vaka 1'i çözünce açılır. Kuyucu Hatice'nin kuyusundan geceleri "Su… su…" diye bir ses geliyor; çırağı Cemil iki gündür kayıp.
+Sazlık ve eski kuyular bölgesi, yeşil-turkuaz renkler, kurbağa ve su sesleri.
+
+- **Dinleme borusu:** Fenerini gezdirdikçe sesin kaynağına yaklaşırsın; ses yükselir, sağdan ya da soldan gelir. Sesi kapalı oynayanlar için ekranda ses göstergesi var.
+- **Bulmacalar:** taş atıp kuyu derinliği ölçme, dönen harf halkasıyla şifre çözme, şeffaf kanal haritasını döndürüp çevirme,
+  "o gece kim neredeydi?" mantık çizelgesi, sazlıkta silgiyle **ek silme** ve suyu yükselen kanallarda sesi takip etme.
+- Panoda üç soru: ses kimin, Cemil hangi kuyunun altında, gerçeği kim saklıyor?
+
 ## Telefona kurmak
 - **iPhone (Safari):** Paylaş → Ana Ekrana Ekle
 - **Android (Chrome):** Menü → Uygulamayı yükle / Ana ekrana ekle
@@ -29,6 +38,7 @@ parçaları Defter'de birleştirip değirmenin kilidini açar, değirmencinin s�
 |---|---|
 | `kaynak/motor.js` | Oyun motoru: fener, sahne, Defter, puan, menü, kayıt. Bütün vakalarda ortak. |
 | `kaynak/vaka1.js` | Vaka 1'in hikâyesi, sahneleri ve bulmacaları. |
+| `kaynak/vaka2.js` | Vaka 2'nin hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/sayfa.html` | Sayfa iskeleti ve görünüm (CSS). |
 | `build.py` | Kaynak dosyaları tek dosyalık `index.html` içinde birleştirir. |
 | `index.html` | Oynanan dosya (üretilir, elle düzenlenmez). |

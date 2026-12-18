@@ -248,8 +248,8 @@ function talk(i){const s=S();const tp=TALK[i].filter(t=>!t.need||s.cards[t.need]
 <div class="row" style="margin-top:12px">${PEOPLE.map((n,j)=>j===i?'':`<button class="btn" data-k="talk:${j}">${n}</button>`).join('')}<button class="btn pri" data-k="close">Kapat</button></div>`)}
 function ask(b){const [i,id]=b.split(':');const t=TALK[+i].find(x=>x.id===id);S().st.asked[b]=1;lastSaid=[+i,t.a];SFX.page();talk(+i);if(t.card)E.card(t.card)}
 
-EK.run({
- id:'vaka1',start:'map',scenes,
+EK.add({
+ id:'vaka1',title:'Vaka 1 · Değirmencinin Kaybı',start:'map',scenes,
  fragments:['su','ates','ay','m1','m2','m3','map','wit'],
  puzzles:['kuyu','ahir','tarla','meydan','orman','q1','q2','kapi','lanet'],
  runes:['su','ates','ay'],letterFr:['m1','m2','m3'],
