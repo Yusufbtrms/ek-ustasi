@@ -54,6 +54,17 @@ Tabelalardan harfler çalınıyor, önce de dükkân sahiplerinin isimleri.
 - Panoda üç soru: harfleri kim çalıyor, neden, kalıplar nerede? Üçü çözülünce sokakta saklanma yerine götüren tabela belirir.
 - Özel rozet: **Ünlü Uyumu** (matbaada ve defterde hiç yanlış ek basmadan bitir).
 
+## Vaka 4: Gölge Tiyatrosu
+Göl kıyısı panayırı: açık kehribar, şeftali ve krem tonları, laterna ve alkış sesleri.
+Gölge oyuncusu Hayalî Bekir kayıp, ama perdede her gece gölgeler oynuyor; sabah olunca panayırdan bir şey çalınmış oluyor.
+
+- **Farklı giriş:** Harita koca bir aydınlık perde; yerler perdedeki gölge siluetleri. Çözülen yer renkli tasvire dönüşür. Her yere girerken tiyatro perdesi açılır.
+- **Bulmacalar:** feneri gezdirip perdeye düşen kesik harf gölgelerini tek noktada birleştirme, falcının kartlarındaki kelimeleri **eklerinden soyup köke inme**,
+  birden çok halkayı birlikte döndüren kollarla atlıkarınca kilidi, aynalı çadırda ışığı gizli aynaya yansıtma, gölgesine bakarak doğru kuklayı bulma
+  (Usta'da perdenin arkasındasın: gölge ters) ve finalde perdede son oyun: cümlelerdeki **hâl eklerini** seçme (atlıkarıncaya, sepetten, perdenin).
+- Panoda üç soru: perdenin arkasında kim oynuyor, hırsız kim, Bekir nerede?
+- Özel rozet: **Keskin Göz** (kukla sandığında hiç yanlış kukla seçmeden bitir).
+
 ## Telefona kurmak
 - **iPhone (Safari):** Paylaş → Ana Ekrana Ekle
 - **Android (Chrome):** Menü → Uygulamayı yükle / Ana ekrana ekle
@@ -67,6 +78,7 @@ Tabelalardan harfler çalınıyor, önce de dükkân sahiplerinin isimleri.
 | `kaynak/vaka1.js` | Vaka 1'in hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka2.js` | Vaka 2'nin hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka3.js` | Vaka 3'ün hikâyesi, sahneleri ve bulmacaları. |
+| `kaynak/vaka4.js` | Vaka 4'ün hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/sayfa.html` | Sayfa iskeleti ve görünüm (CSS). |
 | `build.py` | Kaynak dosyaları tek dosyalık `index.html` içinde birleştirir. |
 | `index.html` | Oynanan dosya (üretilir, elle düzenlenmez). |

@@ -96,6 +96,8 @@ const EV={
  howl:o=>{blip(o,300,1.6,'sine',.05,520);blip(o,520,1.3,'sine',.04,260,1)},
  frog:o=>{blip(o,210,.16,'square',.025,160);blip(o,190,.2,'square',.022,150,.22)},
  tick:o=>blip(o,2200,.03,'square',.02),
+ laterna:o=>{[523,659,784,659,587,698].forEach((f,i)=>blip(o,f,.2,'triangle',.028,0,i*.22))},
+ clap:o=>{for(let i=0;i<6;i++)blip(o,1700+i*120,.05,'square',.01,500,i*.1+Math.random()*.05)},
  bell:o=>{blip(o,660,2.2,'sine',.07);blip(o,990,1.6,'sine',.03);blip(o,1320,1.2,'sine',.015)},
  coo:o=>{blip(o,340,.28,'sine',.06,280);blip(o,320,.4,'sine',.05,260,.34)},
  clack:o=>{blip(o,140,.08,'square',.05,90);blip(o,180,.06,'square',.04,100,.14)},
@@ -148,7 +150,7 @@ let lr=145;
 const LCOL={normal:['#ffcf6b','#ffb547'],mavi:['#8fe3ff','#3aa0ff'],kirmizi:['#ff8a6b','#ff3a2a']};
 function lamp(){lr=60+85*Math.max(0,S.oil)/100;$('lc').setAttribute('r',lr.toFixed(0));$('lglow').setAttribute('r',(lr+20).toFixed(0));const lc=LCOL[S.lens]||LCOL.normal,st=document.querySelectorAll('#lglowG stop');st[0].setAttribute('stop-color',lc[0]);st[1].setAttribute('stop-color',lc[1]);
  $('lc').setAttribute('cx',lx);$('lc').setAttribute('cy',ly);$('lglow').setAttribute('cx',lx);$('lglow').setAttribute('cy',ly);
- for(const h of curH){const el=$('hid').querySelector(`[data-h="${h.id}"]`);if(!el)continue;const found=isFound(h),R=lr*.78,d=Math.hypot(h.x-lx,h.y-ly),b=h.base||0,lensOk=(!h.lens||S.lens===h.lens)&&(!h.tool||(S.tools&&S.tools[h.tool])),o=!lensOk?0:found?.9:Math.min(1,b+(1-b)*Math.max(0,1-(d-R*.3)/R));el.setAttribute('opacity',o.toFixed(2));el.dataset.vis=o>.5?1:0}voiceUpdate()}
+ for(const h of curH){const el=$('hid').querySelector(`[data-h="${h.id}"]`);if(!el)continue;const found=isFound(h),R=lr*.78,d=Math.hypot(h.x-lx,h.y-ly),b=h.base||0,lensOk=(!h.lens||S.lens===h.lens)&&(!h.tool||(S.tools&&S.tools[h.tool])),o=!lensOk?0:found?.9:Math.min(1,b+(1-b)*Math.max(0,1-(d-R*.3)/R));el.setAttribute('opacity',o.toFixed(2));el.dataset.vis=o>.5?1:0}voiceUpdate();const _s=C&&S&&C.scenes[S.scene];_s&&_s.onLamp&&_s.onLamp(lx,ly)}
 // ---------- Dinleme Borusu ----------
 // Sahne bir ses kaynağı tanımlar (voice). Boru sendeyse fener kaynağa yaklaştıkça ses yükselir ve
 // sağdan ya da soldan duyulur. Duymayanlar için: sağ üstte ses göstergesi, fenerin etrafında halka.
@@ -251,7 +253,7 @@ ${sec===ns?`<p><b>Gizli sayfa açıldı:</b> ${C.teaser}</p>`:'<p class="muted">
 
 // ---------- rozetler, rütbe, vaka haritası ----------
 // Rozetler vaka bitince kontrol edilir. Vakalar kendi rozetlerini C.badges ile ekleyebilir.
-const BG={star:'M0 -14 L4 -4 L14 -4 L6 2 L9 13 L0 7 L-9 13 L-6 2 L-14 -4 L-4 -4Z',eye:'M-14 0 Q0 -12 14 0 Q0 12 -14 0Z M0 -4 a4 4 0 1 0 0.1 0',
+const BG={mask:'M-12 -11 Q0 -15 12 -11 Q13 5 0 13 Q-13 5 -12 -11Z M-7 -3 Q-4.5 -6 -2 -3 M2 -3 Q4.5 -6 7 -3 M-5 5 Q0 9 5 5',star:'M0 -14 L4 -4 L14 -4 L6 2 L9 13 L0 7 L-9 13 L-6 2 L-14 -4 L-4 -4Z',eye:'M-14 0 Q0 -12 14 0 Q0 12 -14 0Z M0 -4 a4 4 0 1 0 0.1 0',
  check:'M-10 0 L-3 8 L11 -8',clock:'M0 -13 a13 13 0 1 0 0.1 0 M0 -8 V0 L6 4',crown:'M-13 8 L-13 -6 L-6 1 L0 -10 L6 1 L13 -6 L13 8Z',sun:'M0 -6 a6 6 0 1 0 0.1 0 M0 -14 V-10 M0 10 V14 M-14 0 H-10 M10 0 H14 M-10 -10 L-7 -7 M7 7 L10 10 M10 -10 L7 -7 M-7 7 L-10 10',
  drop:'M0 -14 Q10 0 7 7 Q0 14 -7 7 Q-10 0 0 -14Z',map:'M-12 -10 L-4 -13 L4 -10 L12 -13 V10 L4 13 L-4 10 L-12 13Z M-4 -13 V10 M4 -10 V13',three:'M-10 6 a4 4 0 1 0 0.1 0 M0 -6 a4 4 0 1 0 0.1 0 M10 6 a4 4 0 1 0 0.1 0',
  ...RUNE};
@@ -364,7 +366,7 @@ function boot(d){const nj=$('nojs');if(nj)nj.remove();d=d&&d.S?d:load();if(d.SET
  if(!S)S=fresh(dailyCode());
  setSub();render();menu();hot&&hot.snapshot&&hot.snapshot(()=>({S,LB,SET}))}
 return{Art,SFX,sleep,toast,pts,gain,hud,card,board,gainLens,setLens,ambFor,gainTool,lamp,render,renderUI,panel,go,overlay,hintBtn,
- get S(){return S},get P(){return P},get busy(){return busy},set busy(v){busy=v},
+ get S(){return S},get L(){return [lx,ly]},get P(){return P},get busy(){return busy},set busy(v){busy=v},
  add(def){CASES[def.id]=def;ORDER.push(def.id)},
  start(){if(hot&&hot.ready)hot.ready(boot);else boot(null)}};
 })();
