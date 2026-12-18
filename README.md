@@ -76,6 +76,18 @@ Büyük teleskobun merceği Ay tutulması gecesi çalınmış, yerine sahtesi ko
 - Panoda üç soru: merceği kim çaldı, ne zaman, nerede saklı?
 - Özel rozet: **Buz Patencisi** (buzlu gölü en kısa yoldan geç).
 
+## Vaka 6: Sisli Fener
+Sisli kıyı: inci grisi, deniz köpüğü ve mercan tonları; martı çanı ve dalga sesleri.
+Sisli gecede fener söndü, Martı gemisi kayalıklara oturdu, ama yükünden tek sandık kıyıya vurmadı.
+
+- **Farklı giriş:** Harita sisle kaplı. Deniz fenerinin ışığını oklarla çevirirsin: yalnız ışığın düştüğü yer sisten çıkar. Sahnelere girerken sis dağılır.
+- **Bulmacalar:** kaplarla lambaya tam ölçü yağ koyma (Usta'da depo yok), iskelede dolaşık ipleri gözle izleme,
+  ıslanmış defterde **fiil eklerini sırayla dizme** (gör + me + di + ler), gelgit çizelgesinden geçidin açık olduğu saatleri bulma
+  (Usta'da fırtına denizi yarım metre yükseltiyor), pusula yönergeleriyle rotayı izleme (Usta'da "sağa dön, sola dön")
+  ve finalde sis kapanmadan önce kayaları ezberleyip kayıkla geçme.
+- Panoda üç soru: feneri kim söndürdü, neden, yük nerede?
+- Özel rozet: **Pusula Ustası** (kaptanın rotasını ilk denemede bul).
+
 ## Telefona kurmak
 - **iPhone (Safari):** Paylaş → Ana Ekrana Ekle
 - **Android (Chrome):** Menü → Uygulamayı yükle / Ana ekrana ekle
@@ -91,6 +103,7 @@ Büyük teleskobun merceği Ay tutulması gecesi çalınmış, yerine sahtesi ko
 | `kaynak/vaka3.js` | Vaka 3'ün hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka4.js` | Vaka 4'ün hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka5.js` | Vaka 5'in hikâyesi, sahneleri ve bulmacaları. |
+| `kaynak/vaka6.js` | Vaka 6'nın hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/sayfa.html` | Sayfa iskeleti ve görünüm (CSS). |
 | `build.py` | Kaynak dosyaları tek dosyalık `index.html` içinde birleştirir. |
 | `index.html` | Oynanan dosya (üretilir, elle düzenlenmez). |

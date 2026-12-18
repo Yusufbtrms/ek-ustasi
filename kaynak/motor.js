@@ -253,7 +253,7 @@ ${sec===ns?`<p><b>Gizli sayfa açıldı:</b> ${C.teaser}</p>`:'<p class="muted">
 
 // ---------- rozetler, rütbe, vaka haritası ----------
 // Rozetler vaka bitince kontrol edilir. Vakalar kendi rozetlerini C.badges ile ekleyebilir.
-const BG={snow:'M0 -14 V14 M-12 -7 L12 7 M-12 7 L12 -7 M-4 -11 L0 -7 L4 -11 M-4 11 L0 7 L4 11',mask:'M-12 -11 Q0 -15 12 -11 Q13 5 0 13 Q-13 5 -12 -11Z M-7 -3 Q-4.5 -6 -2 -3 M2 -3 Q4.5 -6 7 -3 M-5 5 Q0 9 5 5',star:'M0 -14 L4 -4 L14 -4 L6 2 L9 13 L0 7 L-9 13 L-6 2 L-14 -4 L-4 -4Z',eye:'M-14 0 Q0 -12 14 0 Q0 12 -14 0Z M0 -4 a4 4 0 1 0 0.1 0',
+const BG={compass:'M0 -14 L5 0 L0 14 L-5 0Z M-14 0 H-7 M7 0 H14',glass:'M-6 -14 H6 L4 -2 Q12 4 0 14 Q-12 4 -4 -2Z',leaf:'M-12 12 Q-12 -12 12 -12 Q12 12 -12 12Z M-12 12 L6 -6',drop2:'M0 -14 Q10 0 0 12 Q-10 0 0 -14Z M-14 6 Q-4 14 6 8',sun2:'M0 -6 A6 6 0 1 0 0.1 -6 M0 -14 V-10 M0 10 V14 M-14 0 H-10 M10 0 H14 M-10 -10 L-7 -7 M7 7 L10 10 M10 -10 L7 -7 M-7 7 L-10 10',snow:'M0 -14 V14 M-12 -7 L12 7 M-12 7 L12 -7 M-4 -11 L0 -7 L4 -11 M-4 11 L0 7 L4 11',mask:'M-12 -11 Q0 -15 12 -11 Q13 5 0 13 Q-13 5 -12 -11Z M-7 -3 Q-4.5 -6 -2 -3 M2 -3 Q4.5 -6 7 -3 M-5 5 Q0 9 5 5',star:'M0 -14 L4 -4 L14 -4 L6 2 L9 13 L0 7 L-9 13 L-6 2 L-14 -4 L-4 -4Z',eye:'M-14 0 Q0 -12 14 0 Q0 12 -14 0Z M0 -4 a4 4 0 1 0 0.1 0',
  check:'M-10 0 L-3 8 L11 -8',clock:'M0 -13 a13 13 0 1 0 0.1 0 M0 -8 V0 L6 4',crown:'M-13 8 L-13 -6 L-6 1 L0 -10 L6 1 L13 -6 L13 8Z',sun:'M0 -6 a6 6 0 1 0 0.1 0 M0 -14 V-10 M0 10 V14 M-14 0 H-10 M10 0 H14 M-10 -10 L-7 -7 M7 7 L10 10 M10 -10 L7 -7 M-7 7 L-10 10',
  drop:'M0 -14 Q10 0 7 7 Q0 14 -7 7 Q-10 0 0 -14Z',map:'M-12 -10 L-4 -13 L4 -10 L12 -13 V10 L4 13 L-4 10 L-12 13Z M-4 -13 V10 M4 -10 V13',three:'M-10 6 a4 4 0 1 0 0.1 0 M0 -6 a4 4 0 1 0 0.1 0 M10 6 a4 4 0 1 0 0.1 0',
  ...RUNE};
@@ -365,7 +365,19 @@ function boot(d){const nj=$('nojs');if(nj)nj.remove();d=d&&d.S?d:load();if(d.SET
  if(d.S&&d.S.code&&d.S.st){try{P=gen(d.S.code,d.S.diff||'normal');S=d.S;if(!S.cards)S.cards={};if(!S.bd)S.bd={q:null,ans:{},ev:{},seen:0};if(S.oil==null){S.oil=100;S.lens='normal';S.lenses={};S.got={}}if(!S.tools)S.tools={};if(!S.case)S.case=C.id;C.fixState&&C.fixState(S,P)}catch(e){S=null}}
  if(!S)S=fresh(dailyCode());
  setSub();render();menu();hot&&hot.snapshot&&hot.snapshot(()=>({S,LB,SET}))}
-return{Art,SFX,sleep,toast,pts,gain,hud,card,board,gainLens,setLens,ambFor,gainTool,lamp,render,renderUI,panel,go,overlay,hintBtn,
+// ---------- vakalar için ortak araçlar ----------
+const kit={up:s=>s.toLocaleUpperCase('tr'),rng:(a,b)=>Array.from({length:b-a},(_,i)=>a+i),
+ tile:(x,y,w,h,ch,o={})=>`<g${o.k?` data-k="${o.k}" style="cursor:pointer"`:''}${o.op!=null?` opacity="${o.op}"`:''}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.rx??8}" fill="${o.bg||'#f8f4ec'}" stroke="${o.st||'#5a6a7a'}" stroke-width="${o.sw||1.4}"/><text x="${x+w/2}" y="${y+h/2+(o.fs||22)*.36}" text-anchor="middle" font-family="${o.ff||'Cinzel,serif'}" font-weight="700" font-size="${o.fs||22}" fill="${o.c||'#1e2a3a'}">${ch}</text></g>`,
+ oil:(x,y)=>`<g transform="translate(${x},${y})"><path d="M-12 8 Q-14 -6 0 -8 Q14 -6 12 8Z" fill="#5a4020" stroke="#ffcf6b" stroke-width="1"/><path d="M10 -2 L22 -8" stroke="#ffcf6b" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="-9" r="3" fill="#ffcf6b" filter="url(#gl)"/></g>`,
+ entry:(cls,ms=1300)=>setTimeout(()=>{const st=$('stage');if(!st)return;const c=document.createElement('div');c.className=cls;c.innerHTML='<i></i><i></i>';st.appendChild(c);setTimeout(()=>c.remove(),ms)},0),
+ said:null,
+ talk(i,T){const tp=T.TALK[i].filter(t=>!t.need||S.cards[t.need]),ls=kit.said;
+  overlay(`<h2>${T.TPF[i]}</h2>${ls&&ls[0]===i?`<p class="talkq">"${ls[1]}"</p>`:'<p class="muted">Ne sormak istersin?</p>'}
+<div class="menu">${tp.map(t=>{const k=i+':'+t.id,done=S.st.asked[k];return `<button class="btn ${done?'':'amb'}" data-k="ask:${k}">${t.q}${done?'<small>Soruldu</small>':t.need?'<small>Yeni: elindeki kanıtla açıldı</small>':''}</button>`}).join('')}</div>
+<div class="row" style="margin-top:12px">${T.TPF.map((n,j)=>j===i?'':`<button class="btn" data-k="talk:${j}">${T.TP[j]}</button>`).join('')}<button class="btn pri" data-k="close">Kapat</button></div>`)},
+ ask(b,T){const [i,id]=b.split(':');const t=T.TALK[+i].find(x=>x.id===id);S.st.asked[b]=1;kit.said=[+i,typeof t.a==='function'?t.a(P):t.a];SFX.page();kit.talk(+i,T);if(t.card)card(t.card)},
+ talkRow:T=>T.TP.map((p,i)=>`<button class="btn amb" data-k="talk:${i}">${p}</button>`).join('')};
+return{kit,Art,SFX,sleep,toast,pts,gain,hud,card,board,gainLens,setLens,ambFor,gainTool,lamp,render,renderUI,panel,go,overlay,hintBtn,
  get S(){return S},get L(){return [lx,ly]},get P(){return P},get busy(){return busy},set busy(v){busy=v},
  add(def){CASES[def.id]=def;ORDER.push(def.id)},
  start(){if(hot&&hot.ready)hot.ready(boot);else boot(null)}};

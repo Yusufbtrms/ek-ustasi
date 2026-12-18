@@ -163,7 +163,16 @@ body.low .drift,body.low .tw,body.low .flick{animation:none}
 @keyframes crL{to{transform:translateX(-102%)}}@keyframes crR{to{transform:translateX(102%)}}
 .iris{position:absolute;left:50%;top:50%;width:24px;height:24px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 200vmax #0b1830;pointer-events:none;z-index:4;animation:iris .9s .1s ease-in forwards}
 @keyframes iris{to{width:260%;height:260%}}
-@media(prefers-reduced-motion:reduce){.curtain,.iris{display:none}}
+.fogin{position:absolute;inset:0;pointer-events:none;z-index:4;background:radial-gradient(circle at 50% 45%,#f4f8f8 0,#e8f0f0 60%,#dfe8e8 100%);animation:fogOut 1.2s .15s ease-out forwards}
+@keyframes fogOut{to{opacity:0;transform:scale(1.15)}}
+.sandin{position:absolute;inset:0;pointer-events:none;z-index:4;background:linear-gradient(90deg,#f4d8a0 0,#e8c080 60%,#f4d8a000 100%);animation:sandOut 1s .1s ease-in forwards}
+@keyframes sandOut{to{transform:translateX(110%)}}
+.leafin{position:absolute;inset:0;pointer-events:none;z-index:4;display:grid;grid-template-columns:1fr 1fr}.leafin i{background:radial-gradient(circle at 30% 30%,#b8e0a0,#7ab870);animation:leafA 1s .15s ease-in forwards;transform-origin:left center}.leafin i:last-child{transform-origin:right center;animation-name:leafB}
+@keyframes leafA{to{transform:rotateY(95deg);opacity:0}}@keyframes leafB{to{transform:rotateY(-95deg);opacity:0}}
+.foldin{position:absolute;inset:0;pointer-events:none;z-index:4;display:grid;grid-template-rows:1fr 1fr}.foldin i{background:repeating-linear-gradient(0deg,#f6efe2 0 22px,#eee4d0 22px 23px);animation:foldA .9s .15s ease-in forwards;transform-origin:center top}.foldin i:last-child{transform-origin:center bottom;animation-name:foldB}
+@keyframes foldA{to{transform:rotateX(90deg)}}@keyframes foldB{to{transform:rotateX(-90deg)}}
+.dawnin{position:absolute;inset:0;pointer-events:none;z-index:4;background:radial-gradient(circle at 50% 100%,#fff4d0 0,#ffd890 40%,#ffb060 100%);animation:fogOut 1.3s .1s ease-out forwards}
+@media(prefers-reduced-motion:reduce){.curtain,.iris,.fogin,.sandin,.leafin,.foldin,.dawnin{display:none}}
 </style>
 </head>
 <body>
@@ -194,6 +203,11 @@ body.low .drift,body.low .tw,body.low .flick{animation:none}
 <script src="vaka3.js"></script>
 <script src="vaka4.js"></script>
 <script src="vaka5.js"></script>
+<script src="vaka6.js"></script>
+<script src="vaka7.js"></script>
+<script src="vaka8.js"></script>
+<script src="vaka9.js"></script>
+<script src="vaka10.js"></script>
 <script>EK.start()</script>
 <script>if('serviceWorker' in navigator&&/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
