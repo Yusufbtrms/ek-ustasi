@@ -110,6 +110,17 @@ Yılda tek gece açan Gece Sümbülü, açtığı gece saksısından kesilip gö
 - Panoda üç soru: sümbülü kim kesti, neden, nerede?
 - Özel rozet: **Arı Dostu** (arıların dansını ilk denemede çöz).
 
+## Vaka 9: Ebru Atölyesi
+Eski kâğıt ve ebru atölyesi: su yeşili, leylak ve şeftali; mermer desenli pastel tonlar.
+İki yüz yıllık Ebru Defteri kayboldu; arka sayfalarında birinin gömmek istediği hesaplar var.
+
+- **Farklı giriş:** Atölyenin planı katlanmış bir kâğıt: açık bir köşenin yanındaki kıvrıma dokununca kâğıt açılır, yeni köşe görünür. Sahnelere girerken kâğıt ortadan açılır.
+- **Bulmacalar:** katlanıp delinmiş kâğıdı açınca deliklerin yerini bulma, ebru halkalarından boyaların damlatılma sırasını çıkarma,
+  **pekiştirmeli sıfatları** eşleştirme (bembeyaz, masmavi, yapayalnız), yırtık sayfaya oturan parçayı seçme (Usta'da ayna görüntüsü tuzağı),
+  iç içe katlanmış defterde aynı yapraktaki sayfaları bulma ve finalde kaydırmalı parçalarla yırtık ebrulu sayfayı birleştirme.
+- Panoda üç soru: defteri kim aldı, neden, nerede?
+- Özel rozet: **Ebrucu** (renk sırasını ilk denemede bul).
+
 ## Telefona kurmak
 - **iPhone (Safari):** Paylaş → Ana Ekrana Ekle
 - **Android (Chrome):** Menü → Uygulamayı yükle / Ana ekrana ekle
@@ -128,6 +139,7 @@ Yılda tek gece açan Gece Sümbülü, açtığı gece saksısından kesilip gö
 | `kaynak/vaka6.js` | Vaka 6'nın hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka7.js` | Vaka 7'nin hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka8.js` | Vaka 8'in hikâyesi, sahneleri ve bulmacaları. |
+| `kaynak/vaka9.js` | Vaka 9'un hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/sayfa.html` | Sayfa iskeleti ve görünüm (CSS). |
 | `build.py` | Kaynak dosyaları tek dosyalık `index.html` içinde birleştirir. |
 | `index.html` | Oynanan dosya (üretilir, elle düzenlenmez). |
