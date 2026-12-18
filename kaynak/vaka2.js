@@ -291,7 +291,8 @@ function talk(i){const s=S();const tp=TALK[i].filter(t=>!t.need||s.cards[t.need]
 function ask(b){const [i,id]=b.split(':');const t=TALK[+i].find(x=>x.id===id);S().st.asked[b]=1;lastSaid=[+i,t.a];SFX.page();talk(+i);if(t.card)E.card(t.card)}
 
 EK.add({
- id:'vaka2',title:'Vaka 2 · Kuyudaki Ses',requires:'vaka1',start:'map',scenes,
+ id:'vaka2',title:'Vaka 2 · Kuyudaki Ses',start:'map',scenes,
+ // Geliştirme sürecinde bütün vakalar açık. Kilit için: requires:'vaka1'
  fragments:['m1','m2','m3','boru','anahtar','yanki','mesaj','kanal','cizelge'],
  puzzles:['hkuyu','eski','konak','cesme','sazlik','q1','q2','q3','kanal'],
  runes:[],letterFr:['m1','m2','m3'],letterTitle:"Cemil'in notları",
