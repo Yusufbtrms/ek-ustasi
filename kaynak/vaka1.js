@@ -13,9 +13,9 @@ const CHECK='M-7 0 L-2 6 L8 -6';
 const LINK=[[0,1],[1,2],[2,0]];
 function ahirDist(r){const q=[[r,0]],v=new Set([r.join()]);while(q.length){const [x,d]=q.shift();if(x.every(a=>!a))return d;for(let i=0;i<3;i++){const n=[...x];LINK[i].forEach(j=>n[j]=(n[j]+1)%4);if(!v.has(n.join())){v.add(n.join());q.push([n,d+1])}}}return -1}
 function truth(s,p,L){switch(s.t){case 'not':return p!==s.a;case 'or':return p===s.a||p===s.b;case 'nor':return p!==s.a&&p!==s.b;case 'went':return p===s.a;case 'liar':return s.i===L;case 'true':return s.i!==L}}
-function genLogic(R,o){const target=R.pick(PATHS);for(let n=0;n<6000;n++){let meta=0;
-  const st=[0,1,2,3].map(i=>{const t=R.pick(['not','or','nor','went','not','or','nor','meta','meta']);if(t==='meta'&&!meta){meta=1;let j;do j=R.int(4);while(j===i);return{t:R.f()<.7?'liar':'true',i:j}}const [a,b]=R.shuffle(PATHS);return{t:t==='meta'?'not':t,a,b}});
-  if(st.filter(s=>s.t==='went').length>1)continue;
+function genLogic(R,o,lv){const target=R.pick(PATHS),TY=lv==='kolay'?['not','or','nor','went','not','or','nor']:['not','or','nor','went','not','or','nor','meta','meta'];for(let n=0;n<6000;n++){let meta=0;
+  const st=[0,1,2,3].map(i=>{const t=R.pick(TY);if(t==='meta'&&!meta){meta=1;let j;do j=R.int(4);while(j===i);return{t:R.f()<.7?'liar':'true',i:j}}const [a,b]=R.shuffle(PATHS);return{t:t==='meta'?'not':t,a,b}});
+  if(st.filter(s=>s.t==='went').length>1||(lv==='usta'&&!meta))continue;
   const sols=[];for(const p of PATHS)for(let L=0;L<4;L++)if(st.every((s,k)=>truth(s,p,L)===(k!==L)))sols.push([p,L]);
   if(sols.length===1&&sols[0][0]===target){o.st=st;[o.path,o.liar]=sols[0];return}}
  o.st=[{t:'not',a:'orman'},{t:'or',a:'dere',b:'mezarlik'},{t:'liar',i:1},{t:'nor',a:'tepe',b:'mezarlik'}];o.path='dere';o.liar=2}
@@ -29,11 +29,11 @@ const START=[4,7],CW=104,CH=84,OX=40,OY=72;
 const cell=(x,y)=>GRID[y]&&GRID[y][x];
 const patrol=()=>P().wdir>0?BASEP:[...BASEP].reverse();
 function wdir(pt,i){const a=pt[i],b=pt[(i+1)%pt.length];return[b[0]-a[0],b[1]-a[1]]}
-function seen(pt,wi){const [x,y]=pt[wi],[dx,dy]=wdir(pt,wi),out=[];for(let k=1;k<=3;k++){const cx=x+dx*k,cy=y+dy*k,c=cell(cx,cy);if(!c||c==='T'||c==='B')break;out.push([cx,cy])}return out}
-function caught(pt,p,w){const [wx,wy]=pt[w];if(p[0]===wx&&p[1]===wy)return true;if(cell(...p)==='B')return false;return seen(pt,w).some(([x,y])=>x===p[0]&&y===p[1])}
-function solve(pt,w0){if(caught(pt,START,w0))return -1;const N=pt.length,q=[[...START,w0,0]],v=new Set([START+','+w0]);
+function seen(pt,wi,K=(P()&&P().sight)||3){const [x,y]=pt[wi],[dx,dy]=wdir(pt,wi),out=[];for(let k=1;k<=K;k++){const cx=x+dx*k,cy=y+dy*k,c=cell(cx,cy);if(!c||c==='T'||c==='B')break;out.push([cx,cy])}return out}
+function caught(pt,p,w,K){const [wx,wy]=pt[w];if(p[0]===wx&&p[1]===wy)return true;if(cell(...p)==='B')return false;return seen(pt,w,K).some(([x,y])=>x===p[0]&&y===p[1])}
+function solve(pt,w0,K){if(caught(pt,START,w0,K))return -1;const N=pt.length,q=[[...START,w0,0]],v=new Set([START+','+w0]);
  while(q.length){const [x,y,w,d]=q.shift();for(const [dx,dy] of [[0,0],[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy,c=cell(nx,ny);if(!c||c==='T')continue;
-  if(c==='C'&&(dx||dy))return d+1;if((dx||dy)&&caught(pt,[nx,ny],w))continue;const nw=(w+1)%N;if(caught(pt,[nx,ny],nw))continue;const k=nx+','+ny+','+nw;if(v.has(k))continue;v.add(k);q.push([nx,ny,nw,d+1])}}return -1}
+  if(c==='C'&&(dx||dy))return d+1;if((dx||dy)&&caught(pt,[nx,ny],w,K))continue;const nw=(w+1)%N;if(caught(pt,[nx,ny],nw,K))continue;const k=nx+','+ny+','+nw;if(v.has(k))continue;v.add(k);q.push([nx,ny,nw,d+1])}}return -1}
 
 // ---------- vaka verisi ----------
 const LOC=[['kuyu','Kuyu',150,715],['ahir','Ahır',455,655],['tarla','Tarla',150,575],['meydan','Meydan',450,500],['orman','Orman kenarı',120,425]];
@@ -90,7 +90,7 @@ const scenes={
    `<ellipse cx="300" cy="612" rx="128" ry="18" fill="#000" opacity=".4"/><path d="M190 612 L194 530 Q300 515 406 530 L410 612Z" fill="#141c2e"/><path d="M190 612 L194 530 Q300 515 406 530 L410 612Z" fill="url(#stone)" opacity=".7"/><ellipse cx="300" cy="530" rx="106" ry="14" fill="#0a1020" stroke="${RIM}" stroke-width="1.5" opacity=".9"/><ellipse cx="300" cy="532" rx="88" ry="9" fill="#000"/><path d="M210 530 V380 M390 530 V380" stroke="${G}" stroke-width="12"/><path d="M170 392 L300 330 L430 392 L420 402 L300 344 L180 402Z" fill="${G}" stroke="${RIM}" stroke-width="1.2"/><path d="M210 425 H390" stroke="${G}" stroke-width="6"/><path d="M300 425 V485" stroke="#6a5a40" stroke-width="1.5"/><path d="M288 485 h24 l-3 18 h-18Z" fill="${G}" stroke="${RIM}" stroke-width="1"/>`+A.flies(10,4,40,380,520,200),
   ui:()=>STX.map((x,i)=>{const on=litStone===i;return `<g data-k="st:${i}" style="cursor:pointer"><ellipse cx="${x}" cy="740" rx="54" ry="16" fill="#000" opacity=".5"/><path d="M${x-48} 740 Q${x-50} 688 ${x} 680 Q${x+50} 688 ${x+48} 740Z" fill="#141c2e" stroke="${on?'#9ff3ff':RIM}" stroke-width="${on?3:1.4}"/>${on?`<circle cx="${x}" cy="712" r="44" fill="#7fd8e6" opacity=".35" filter="url(#bl)"/>`:''}<path d="${glyph[i]}" transform="translate(${x},712) scale(1.2)" stroke="${on?'#e8ffff':'#7fd8e6'}" stroke-width="2.4" fill="none"${on?' filter="url(#gl)"':''}/></g>`}).join('')+(S().done.kuyu?`<g filter="url(#gl)" transform="translate(300,470) scale(1.4)">${A.rune('su','#9ff3ff',3)}</g>`:''),
   panel:()=>S().done.kuyu?`<h2>Kuyu</h2><p>Kuyunun dibinden <b>Su rünü</b>, ıslak bir mektup parçası ve <b>mavi bir cam</b> çıktı. Sahnenin köşesindeki mavi daireye dokunarak fenerine takabilirsin: mavi ışık sudaki ve mürekkepteki gizli şeyleri gösterir.</p><div class="row">${back}</div>`:
-   `<h2>Kuyu</h2><p>Kuyunun önünde dört taş var. "Dinle"ye basınca kuyu bir ses dizisi yankılar. Kuyu, doğru diziyi taşlara çaldığında sırrını verir.</p><p class="muted">Çaldığın: ${S().st.well.length?S().st.well.map(()=>'●').join(' '):'—'} (${S().st.well.length}/5)</p><div class="row"><button class="btn pri" data-k="listen">Dinle</button><button class="btn" data-k="wreset">Baştan çal</button>${E.hintBtn('kuyu')}${back}</div>`},
+   `<h2>Kuyu</h2><p>Kuyunun önünde dört taş var. "Dinle"ye basınca kuyu bir ses dizisi yankılar. Kuyu, doğru diziyi taşlara çaldığında sırrını verir.</p><p class="muted">Çaldığın: ${S().st.well.length?S().st.well.map(()=>'●').join(' '):'—'} (${S().st.well.length}/${SEQ().length})</p><div class="row"><button class="btn pri" data-k="listen">Dinle</button><button class="btn" data-k="wreset">Baştan çal</button>${E.hintBtn('kuyu')}${back}</div>`},
 
  ahir:{
   sound:()=>({wind:[220,.03],drone:[87.3,130.8],ev:[['creak',3,8],['cricket',2,5]]}),
@@ -157,7 +157,7 @@ const scenes={
    o+=`<g transform="translate(${OX+wx*CW+CW/2},${OY+wy*CH+CH/2}) rotate(${ang}) scale(.9)"><ellipse cx="-6" cy="0" rx="34" ry="18" fill="${G}" stroke="${RIM}" stroke-width="1"/><path d="M14 -12 L40 0 L14 12Z" fill="${G}" stroke="${RIM}" stroke-width="1"/><path d="M14 -12 L8 -24 L22 -12 M14 12 L8 24 L22 12" fill="${G}"/><circle cx="26" cy="-6" r="3" fill="#ff5a3a" filter="url(#gl)"/><circle cx="26" cy="6" r="3" fill="#ff5a3a" filter="url(#gl)"/><path d="M-40 0 Q-56 -8 -64 4" stroke="${G}" stroke-width="7" fill="none"/></g>`;
    const inB=cell(px,py)==='B';o+=`<g transform="translate(${OX+px*CW+CW/2},${OY+py*CH+CH/2})" opacity="${inB?.6:1}"><circle r="52" fill="#ffb547" opacity="${inB?.08:.2}" filter="url(#bl)"/><circle r="16" fill="${G}" stroke="#ffb547" stroke-width="1.5"/><circle cx="10" cy="10" r="6" fill="#ffcf6b" filter="url(#gl)"/></g>`;return o},
   panel:()=>S().done.orman?`<h2>Orman kenarı</h2><p>Sandıkta <b>Ay rünü</b> ve son mektup parçası vardı. Kurt ağaçların arasına çekildi. Sana bakarken gözlerinde garip bir hüzün vardı.</p><div class="row">${back}</div>`:
-   `<h2>Orman kenarı</h2><p>Sandık, kurdun devriye attığı açıklığın ötesinde. Kurt baktığı yöne doğru <b>3 kare</b> görür (kırmızı alan). Ağaçlar ve çalılar görüşünü keser; çalının içindeyken seni göremez.</p><p class="muted">Yanındaki parlak karelere dokun (klavyede ok tuşları). Senin her hamlende kurt da bir adım atar.</p><div class="row"><button class="btn" data-k="gwait">Bekle</button>${E.hintBtn('orman')}${back}</div>`},
+   `<h2>Orman kenarı</h2><p>Sandık, kurdun devriye attığı açıklığın ötesinde. Kurt baktığı yöne doğru <b>${P().sight||3} kare</b> görür (kırmızı alan). Ağaçlar ve çalılar görüşünü keser; çalının içindeyken seni göremez.</p><p class="muted">Yanındaki parlak karelere dokun (klavyede ok tuşları). Senin her hamlende kurt da bir adım atar.</p><div class="row"><button class="btn" data-k="gwait">Bekle</button>${E.hintBtn('orman')}${back}</div>`},
 
  kapi:{hid:()=>[{id:'yag4',x:110,y:705,kind:'oil',art:OILART(110,705)}],
   sky:['#02121a','#0d3a48','#2f6f78'],
@@ -187,7 +187,7 @@ const scenes={
 // ---------- eylemler ----------
 async function listen(){if(wellPlaying)return;wellPlaying=1;S().st.well=[];E.render();for(const i of SEQ()){litStone=i;E.renderUI();SFX.note(i);await E.sleep(620);litStone=-1;E.renderUI();await E.sleep(160)}wellPlaying=0}
 async function stoneTap(i){const s=S();if(wellPlaying||s.done.kuyu)return;SFX.note(i);litStone=i;s.st.well.push(i);E.render();await E.sleep(300);litStone=-1;E.renderUI();
- if(s.st.well.length===5){const w=s.st.well;if(w.every((v,j)=>v===ANS()[j])){s.done.kuyu=1;E.pts(100,300,450);E.gain(['su','m1'],"Su rünü ve 1. mektup parçası Defter'e eklendi.");setTimeout(()=>E.gainLens('mavi'),2400);E.render()}
+ if(s.st.well.length===SEQ().length){const w=s.st.well;if(w.every((v,j)=>v===ANS()[j])){s.done.kuyu=1;E.pts(100,300,450);E.gain(['su','m1'],"Su rünü ve 1. mektup parçası Defter'e eklendi.");setTimeout(()=>E.gainLens('mavi'),2400);E.render()}
   else{SFX.bad();E.pts(-20,300,640);E.toast(w.every((v,j)=>v===SEQ()[j])?'Kuyu sessiz kaldı. Duyduğunu aynen çaldın; kuyunun ağzına fenerle bak.':'Kuyu sessiz kaldı. Dizi yanlış.');s.st.well=[];E.render()}}}
 function piece(i){const s=S();if(s.done.ahir)return;SFX.click();LINK[i].forEach(j=>s.st.rot[j]=(s.st.rot[j]+1)%4);E.render();
  if(s.st.rot.every(r=>r===0)){s.done.ahir=1;setTimeout(()=>{E.pts(100,230,300);E.gain(['ates','m2'],"Ateş rünü ve 2. mektup parçası Defter'e eklendi.");E.render()},500)}}
@@ -265,12 +265,12 @@ EK.add({
  teaser:'Değirmencinin günlüğünün arkasında bir isim daha var: "Kuyucu Hatice de duydu o sesi…"',
  next:'Kuyudaki Ses',
  intro:`<h2>Değirmencinin Kaybı</h2><p>Üç gecedir köyde tuhaf şeyler oluyor. Tabelalardaki harfler siliniyor, geceleri ormandan bir uluma geliyor. Ve değirmenci Rıza ortadan kayboldu.</p><p>Sen <b>Fenerci</b>sin. Fenerinin ışığı başkalarının göremediği izleri gösterir, mühürlerin kelimeleri değiştirir.</p><p class="muted">Her vaka kodunda bulmacaların cevapları farklı. Hızlı ol, ipucunu az kullan, gizli noktaları bul: puanın yükselsin.</p>`,
- generate(R){const o={};
-  do{o.seq=Array.from({length:5},()=>R.int(4))}while(o.seq.some((v,i)=>i&&v===o.seq[i-1])||o.seq.join()===[...o.seq].reverse().join()||new Set(o.seq).size<3);
-  do{o.rot=[0,0,0];const n=4+R.int(5);for(let i=0;i<n;i++)LINK[R.int(3)].forEach(j=>o.rot[j]=(o.rot[j]+1)%4)}while(ahirDist(o.rot)<3);
-  genLogic(R,o);
-  const opts=[];for(const d of [1,-1]){const pt=d>0?BASEP:[...BASEP].reverse();for(let w=0;w<pt.length;w++){const n=solve(pt,w);if(n>=9)opts.push([d,w])}}
-  [o.wdir,o.w0]=opts.length?R.pick(opts):[1,6];
+ generate(R,lv='normal'){const o={};const L={kolay:[4,2,2,7],normal:[5,3,3,9],usta:[6,4,3,11]}[lv];o.sight=L[2];
+  do{o.seq=Array.from({length:L[0]},()=>R.int(4))}while(o.seq.some((v,i)=>i&&v===o.seq[i-1])||o.seq.join()===[...o.seq].reverse().join()||new Set(o.seq).size<3);
+  do{o.rot=[0,0,0];const n=4+R.int(5);for(let i=0;i<n;i++)LINK[R.int(3)].forEach(j=>o.rot[j]=(o.rot[j]+1)%4)}while(ahirDist(o.rot)<L[1]);
+  genLogic(R,o,lv);
+  const opts=[],all=[];for(const d of [1,-1]){const pt=d>0?BASEP:[...BASEP].reverse();for(let w=0;w<pt.length;w++){const n=solve(pt,w,o.sight);if(n>=L[3])opts.push([d,w]);all.push([d,w,n])}}
+  [o.wdir,o.w0]=opts.length?R.pick(opts):all.sort((a,b)=>b[2]-a[2])[0];
   o.order=R.shuffle(['su','ates','ay']);o.lockr=R.shuffle(['su','yildiz','ates','tas','ay']);
   do{o.ltrOrd=R.shuffle([0,1,2])}while(o.ltrOrd.join()==='0,1,2');do{o.ltrFlip=[0,1,2].map(()=>R.int(2))}while(!o.ltrFlip.some(Boolean));
   o.cards=R.shuffle(['luk','siz','ci']);o.lcards=R.shuffle(['cik','suz','cu']);return o},

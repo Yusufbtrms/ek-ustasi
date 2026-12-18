@@ -108,11 +108,11 @@ input{flex:1;min-height:46px;border-radius:12px;border:1px solid #7fd8e655;backg
 #lensbar{position:absolute;right:8px;top:46px;display:flex;gap:6px;z-index:3}
 .lens{width:36px;height:36px;border-radius:50%;border:2px solid #ffffff40;background:radial-gradient(circle at 35% 35%,#fff8,var(--c) 45%,#000a);box-shadow:0 2px 8px #000a}
 .lens.on{border-color:#fff;box-shadow:0 0 0 3px var(--c),0 0 16px var(--c)}
-#vmeter{position:absolute;left:8px;bottom:8px;z-index:3;display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:14px;background:#05081acc;border:1px solid #9ff3d055;font:700 12px Inter;color:#9ff3d0}
+#vmeter{position:absolute;left:8px;top:46px;z-index:3;display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:14px;background:#05081acc;border:1px solid #9ff3d055;font:700 12px Inter;color:#9ff3d0}
 #vmeter[hidden]{display:none}.vb{display:block;width:56px;height:8px;border-radius:4px;background:#ffffff1a;overflow:hidden}.vb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3fd0a0,#c8ffe8);transition:width .15s}
 .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:14px}
 .tab{min-height:54px;border-radius:12px;border:1px solid #ffffff22;background:#ffffff08;color:var(--ink);font:700 15px Cinzel,serif;text-align:left;padding:6px 12px}
-.tab small{display:block;font:600 11.5px Inter;color:var(--dim)}.tab.on{border-color:var(--amb);background:#ffb5471a}.tab.lock{opacity:.5}
+.tab small{display:block;font:600 11.5px Inter;color:var(--dim)}.tabs.d3{grid-template-columns:repeat(3,1fr)}.tabs.d3 .tab{padding:6px 8px;font-size:14px}.tab.on{border-color:var(--amb);background:#ffb5471a}.tab.lock{opacity:.5}
 #rot{display:none}
 @media(orientation:landscape) and (max-height:500px) and (pointer:coarse){#rot{display:grid;position:fixed;inset:0;z-index:99;place-items:center;background:#05070f;text-align:center;padding:20px;font:700 20px Cinzel,serif;color:#c8f7ff}}
 @media(min-width:880px){.app{grid-template-columns:auto minmax(320px,1fr);align-items:start}header{grid-column:1/-1}#stage{width:min(560px,calc((100dvh - 90px)*.75))}}
@@ -211,8 +211,12 @@ const hot=window.claude&&window.claude.hot;
 const KEY='ek-ustasi-v2';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,LB,SET}))}catch(e){}};
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}};
-const gen=code=>C.generate(RNG(C.id+':'+code));
-function fresh(code){P=gen(code);const L={};(C.startLenses||[]).forEach(k=>L[k]=1);return{case:C.id,tools:{},code,started:0,scene:C.start,score:0,pen:0,ff:3,fr:{},done:{},sec:{},miss:0,hints:0,t0:Date.now(),hinted:{},sel:null,final:null,cards:{},bd:{q:null,ans:{},ev:{},seen:0},lens:'normal',lenses:L,oil:100,got:{},
+// Zorluk: [anahtar, ad, puan çarpanı, yağ tüketimi, açıklama]
+const DIFF=[['kolay','Hikâye',.7,.6,'Bulmacalar yumuşak, yağ yavaş biter'],['normal','Normal',1,1,'Dengeli'],['usta','Usta',1.5,1.4,'Daha zor bulmacalar, yağ hızlı biter']];
+const DF=k=>DIFF.find(d=>d[0]===k)||DIFF[1];
+const gen=(code,d='normal')=>{const o=C.generate(RNG(C.id+':'+code+(d==='normal'?'':':'+d)),d);o.diff=d;return o};
+const setSub=()=>{$('hSub').textContent=C.title+(S&&S.diff&&S.diff!=='normal'?' · '+DF(S.diff)[1]:'')};
+function fresh(code){const dk=SET.diff||'normal';P=gen(code,dk);const L={};(C.startLenses||[]).forEach(k=>L[k]=1);return{case:C.id,diff:dk,tools:{},code,started:0,scene:C.start,score:0,pen:0,ff:3,fr:{},done:{},sec:{},miss:0,hints:0,t0:Date.now(),hinted:{},sel:null,final:null,cards:{},bd:{q:null,ans:{},ev:{},seen:0},lens:'normal',lenses:L,oil:100,got:{},
  ltr:{ord:[...P.ltrOrd],flip:[...P.ltrFlip],ok:0,ink:0},st:C.freshState(P)}}
 
 // ---------- ses ----------
@@ -347,7 +351,7 @@ function lensBar(){const b=$('lensbar');if(!b)return;const ks=Object.keys(S.lens
 function setLens(k){if(k!=='normal'&&!S.lenses[k])return;S.lens=k;lamp();lensBar();save()}
 function gainLens(k,quiet){S.lenses[k]=1;if(!quiet){SFX.secret();setTimeout(()=>toast(C.lenses[k].name+' sende! '+C.lenses[k].desc),400)}lensBar();save()}
 let oilWarn=0;
-setInterval(()=>{if(!S||!S.started||S.final||!$('ov').hidden||document.hidden||sc().noDark)return;const was=S.oil;S.oil=Math.max(0,S.oil-(C.oilRate||.25));
+setInterval(()=>{if(!S||!S.started||S.final||!$('ov').hidden||document.hidden||sc().noDark)return;const was=S.oil;S.oil=Math.max(0,S.oil-(C.oilRate||.25)*DF(S.diff)[3]);
  if(was>=25&&S.oil<25){toast('Fenerin yağı azalıyor. Işık daralıyor…');oilWarn=1}if(C.oilPanelAt&&was>=C.oilPanelAt&&S.oil<C.oilPanelAt)panel();if(was>0&&S.oil<=0)toast('Fenerin yağı bitti! Yağ kandili ara ya da ateş böceğiyle doldur.');lamp();hud();if(Math.round(S.oil)%5===0)save()},1000);
 document.addEventListener('visibilitychange',()=>voiceUpdate());
 function refill(){if(S.ff<1||S.oil>=95)return;S.ff--;S.oil=Math.min(100,S.oil+50);SFX.good();toast('Ateş böcekleri fenerine konup ışığı tazeledi.');render()}
@@ -392,27 +396,30 @@ function bsub(qid){const q=C.questions.find(x=>x.id===qid),B=S.bd,ans=B.ans[qid]
 
 // ---------- son ----------
 function ending(){const mins=Math.max(1,Math.round((Date.now()-S.t0)/60000)),sec=Object.keys(S.sec).length,ns=Object.keys(C.secrets).length,np=C.puzzles.filter(k=>S.done[k]).length;
- if(!S.final){const tb=Math.max(0,300-mins*15);S.score+=tb;S.final={tb,mins,total:S.score};SET.solved[C.id]=1;LB.forEach(e=>delete e.me);LB.push({s:S.score,c:S.code,k:C.id,d:new Date().toLocaleDateString('tr-TR'),me:1});LB.sort((a,b)=>b.s-a.s);LB=LB.filter((e,i,a)=>a.filter(x=>(x.k||'vaka1')===(e.k||'vaka1')).indexOf(e)<8)}
- const LBC=LB.filter(e=>(e.k||'vaka1')===C.id),nx=ORDER[ORDER.indexOf(C.id)+1];
- const F=S.final,T=F.total,R=C.ranks.find(r=>T>=r[0])[1];hud();save();
+ const dz=DF(S.diff);
+ if(!S.final){const tb=Math.max(0,300-mins*15),raw=S.score+tb,tot=Math.round(raw*dz[2]);S.score=tot;S.final={tb,mins,raw,mult:dz[2],total:tot};SET.solved[C.id]=1;SET.stars=SET.stars||{};const sk=C.id+':'+dz[0];SET.stars[sk]=Math.max(SET.stars[sk]||0,tot);
+  LB.forEach(e=>delete e.me);LB.push({s:tot,c:S.code,k:C.id,z:dz[0],d:new Date().toLocaleDateString('tr-TR'),me:1});LB.sort((a,b)=>b.s-a.s);const lk=e=>(e.k||'vaka1')+(e.z||'normal');LB=LB.filter((e,i,a)=>a.filter(x=>lk(x)===lk(e)).indexOf(e)<8)}
+ const LBC=LB.filter(e=>(e.k||'vaka1')===C.id&&(e.z||'normal')===dz[0]),nx=ORDER[ORDER.indexOf(C.id)+1];
+ const F=S.final,T=F.total,R=C.ranks.find(r=>(F.raw||T)>=r[0])[1];hud();save();
  overlay(`<h2>Vaka çözüldü</h2><p>${C.endText}</p><div class="rank">${R}</div>
-<div class="score"><span>Çözülen bulmacalar (${np})</span><span>+${np*100}</span><span>Birleşen mektup</span><span>+${S.ltr.ok?50:0}</span><span>Gizli noktalar (${sec}/${ns})</span><span>+${sec*150}</span><span>Hatalar (${S.miss})</span><span>−${S.pen}</span><span>İpuçları (${S.hints})</span><span>−${S.hints*25}</span><span>Süre bonusu (${F.mins} dk)</span><span>+${F.tb}</span><span class="t">Toplam</span><span class="t">${T}</span></div>
+<div class="score"><span>Çözülen bulmacalar (${np})</span><span>+${np*100}</span><span>Birleşen mektup</span><span>+${S.ltr.ok?50:0}</span><span>Gizli noktalar (${sec}/${ns})</span><span>+${sec*150}</span><span>Hatalar (${S.miss})</span><span>−${S.pen}</span><span>İpuçları (${S.hints})</span><span>−${S.hints*25}</span><span>Süre bonusu (${F.mins} dk)</span><span>+${F.tb}</span>${F.raw?`<span>Zorluk: ${dz[1]}</span><span>×${String(F.mult).replace('.',',')}</span>`:''}<span class="t">Toplam</span><span class="t">${T}</span></div>
 ${sec===ns?`<p><b>Gizli sayfa açıldı:</b> ${C.teaser}</p>`:'<p class="muted">Bütün gizli noktaları bulursan gizli bir sayfa açılır.</p>'}
-<h3>Sıralama (bu cihaz)</h3><table class="lb"><tr><th>#</th><th>Kod</th><th>Tarih</th><th>Puan</th></tr>${LBC.map((e,i)=>`<tr class="${e.me?'me':''}"><td>${i+1}</td><td>${e.c||'—'}</td><td>${e.d}</td><td>${e.s}</td></tr>`).join('')}</table>
+<h3>Sıralama (bu cihaz · ${dz[1]})</h3><table class="lb"><tr><th>#</th><th>Kod</th><th>Tarih</th><th>Puan</th></tr>${LBC.map((e,i)=>`<tr class="${e.me?'me':''}"><td>${i+1}</td><td>${e.c||'—'}</td><td>${e.d}</td><td>${e.s}</td></tr>`).join('')}</table>
 <p class="muted">Aynı kodu arkadaşına ver, aynı vakayı o da çözsün: puanlarınızı karşılaştırın. ${nx?`<b>${CASES[nx].title}</b> açıldı!`:`Sonraki vaka: <b>${C.next}</b> (yakında).`}</p>
 <div class="row">${nx?`<button class="btn pri" data-k="case:${nx}">${CASES[nx].title.split(' · ')[0]}'ye geç</button>`:''}<button class="btn ${nx?'':'pri'}" data-k="new">Yeni vaka</button><button class="btn amb" data-k="daily">Günün vakası</button><button class="btn" data-k="close">Kapat</button></div>`)}
 
 // ---------- menü ----------
 function menu(first){MC=MC||C.id;const M=CASES[MC],cur=S.started&&!S.final&&S.case===MC,dc=dailyCode(),dd=`${dc.slice(7)}.${dc.slice(5,7)}`;
  const tabs=ORDER.length>1?`<div class="tabs">${ORDER.map(id=>{const d=CASES[id],u=unlocked(id);return `<button class="tab${id===MC?' on':''}${u?'':' lock'}" data-k="case:${id}">${d.title.split(' · ')[0]}<small>${u?d.title.split(' · ')[1]:'Kilitli'}</small></button>`}).join('')}</div>`:'';
- overlay(`${tabs}${first||MC!==C.id||!S.started?M.intro:'<h2>Menü</h2>'}<div class="menu">
-${cur?`<button class="btn pri" data-k="close">Devam et<small>Vaka kodu ${S.code}</small></button>`:''}
-<button class="btn ${cur?'':'pri'}" data-k="new">Yeni vaka<small>Her vaka kodunda cevaplar farklı</small></button>
+ const cd=SET.diff||'normal',diffs=`<h3>Zorluk</h3><div class="tabs d3">${DIFF.map(([k,n,m,,t])=>{const best=SET.stars&&SET.stars[MC+':'+k];return `<button class="tab${k===cd?' on':''}" data-k="diff:${k}">${n}<small>${t} · puan ×${String(m).replace('.',',')}${best?' · en iyi '+best:''}</small></button>`}).join('')}</div>`;
+ overlay(`${tabs}${first||MC!==C.id||!S.started?M.intro:'<h2>Menü</h2>'}${diffs}<div class="menu">
+${cur?`<button class="btn pri" data-k="close">Devam et<small>Vaka kodu ${S.code} · ${DF(S.diff)[1]}</small></button>`:''}
+<button class="btn ${cur?'':'pri'}" data-k="new">Yeni vaka · ${DF(cd)[1]}<small>Her vaka kodunda ve zorlukta cevaplar farklı</small></button>
 <button class="btn amb" data-k="daily">Günün vakası (${dd})<small>Bugün herkes aynı bulmacayı çözer</small></button>
 <div class="row" style="flex-wrap:nowrap"><input id="codeIn" maxlength="10" placeholder="Vaka kodu" autocomplete="off" autocapitalize="characters" aria-label="Vaka kodu"><button class="btn" data-k="code">Kodla oyna</button></div>
 ${S.started&&!S.final?'<p class="muted">Yeni vaka başlatırsan devam eden vaka silinir.</p>':''}
 <h3>Ayarlar</h3><div class="row"><button class="btn" data-k="snd">Ses: ${SET.snd?'açık':'kapalı'}</button><button class="btn" data-k="stest">Sesi dene</button><button class="btn" data-k="amb">Ortam sesi: ${SET.amb?'açık':'kapalı'}</button><button class="btn" data-k="q">Görüntü: ${SET.q?'yüksek':'düşük'}</button></div></div>`)}
-function startCase(code){if(MC&&MC!==C.id){if(!unlocked(MC))return;C=CASES[MC];$('hSub').textContent=C.title}stopVoice();S=fresh(code);S.started=1;S.t0=Date.now();$('ov').hidden=true;go(C.start)}
+function startCase(code){if(MC&&MC!==C.id){if(!unlocked(MC))return;C=CASES[MC]}stopVoice();S=fresh(code);S.started=1;S.t0=Date.now();setSub();$('ov').hidden=true;go(C.start)}
 
 // ---------- tıklamalar ----------
 function act(k){unlock();const i=k.indexOf(':'),a=i<0?k:k.slice(0,i),b=i<0?'':k.slice(i+1);
@@ -430,6 +437,7 @@ function act(k){unlock();const i=k.indexOf(':'),a=i<0?k:k.slice(0,i),b=i<0?'':k.
   case 'bev':{const q=S.bd.q;if(!q)return;const e=S.bd.ev[q]=S.bd.ev[q]||[],j=e.indexOf(b),need=C.questions.find(x=>x.id===q).need;if(j>=0)e.splice(j,1);else{if(e.length>=need)e.shift();e.push(b)}SFX.page();return board()}
   case 'bsub':return bsub(b);
   case 'case':{if(!unlocked(b)){SFX.bad();return toast(`Bu vaka kilitli: önce ${CASES[CASES[b].requires].title.split(' · ')[0]}'i çöz.`)}MC=b;SFX.page();return menu(!S.started)}
+  case 'diff':SET.diff=b;save();SFX.click();return menu(!S.started);
   case 'new':return startCase(newCode());
   case 'daily':return startCase(dailyCode());
   case 'code':{const v=($('codeIn').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,10);if(v.length<3)return toast('Vaka kodu en az 3 karakter olmalı.');return startCase(v)}
@@ -446,10 +454,10 @@ $('bBook').onclick=()=>{unlock();book()};$('bBoard').onclick=()=>{unlock();board
 addEventListener('keydown',e=>{if(!$('ov').hidden){if(e.key==='Escape')closeOv();if(e.key==='Enter'&&e.target.id==='codeIn')act('code');return}C.onKey&&C.onKey(e)});
 
 function boot(d){const nj=$('nojs');if(nj)nj.remove();d=d&&d.S?d:load();if(d.SET)SET=Object.assign(SET,d.SET);if(d.LB)LB=d.LB;if(!SET.solved)SET.solved={};if(LB.length&&!Object.keys(SET.solved).length)SET.solved.vaka1=1;applyQ();
- C=CASES[(d.S&&d.S.case)||ORDER[0]]||CASES[ORDER[0]];MC=C.id;$('hSub').textContent=C.title;
- if(d.S&&d.S.code&&d.S.st){try{P=gen(d.S.code);S=d.S;if(!S.cards)S.cards={};if(!S.bd)S.bd={q:null,ans:{},ev:{},seen:0};if(S.oil==null){S.oil=100;S.lens='normal';S.lenses={};S.got={}}if(!S.tools)S.tools={};if(!S.case)S.case=C.id;C.fixState&&C.fixState(S,P)}catch(e){S=null}}
+ C=CASES[(d.S&&d.S.case)||ORDER[0]]||CASES[ORDER[0]];MC=C.id;
+ if(d.S&&d.S.code&&d.S.st){try{P=gen(d.S.code,d.S.diff||'normal');S=d.S;if(!S.cards)S.cards={};if(!S.bd)S.bd={q:null,ans:{},ev:{},seen:0};if(S.oil==null){S.oil=100;S.lens='normal';S.lenses={};S.got={}}if(!S.tools)S.tools={};if(!S.case)S.case=C.id;C.fixState&&C.fixState(S,P)}catch(e){S=null}}
  if(!S)S=fresh(dailyCode());
- render();if(!S.started)menu(1);hot&&hot.snapshot&&hot.snapshot(()=>({S,LB,SET}))}
+ setSub();render();if(!S.started)menu(1);hot&&hot.snapshot&&hot.snapshot(()=>({S,LB,SET}))}
 return{Art,SFX,sleep,toast,pts,gain,hud,card,board,gainLens,setLens,ambFor,gainTool,lamp,render,renderUI,panel,go,overlay,hintBtn,
  get S(){return S},get P(){return P},get busy(){return busy},set busy(v){busy=v},
  add(def){CASES[def.id]=def;ORDER.push(def.id)},
@@ -473,9 +481,9 @@ const CHECK='M-7 0 L-2 6 L8 -6';
 const LINK=[[0,1],[1,2],[2,0]];
 function ahirDist(r){const q=[[r,0]],v=new Set([r.join()]);while(q.length){const [x,d]=q.shift();if(x.every(a=>!a))return d;for(let i=0;i<3;i++){const n=[...x];LINK[i].forEach(j=>n[j]=(n[j]+1)%4);if(!v.has(n.join())){v.add(n.join());q.push([n,d+1])}}}return -1}
 function truth(s,p,L){switch(s.t){case 'not':return p!==s.a;case 'or':return p===s.a||p===s.b;case 'nor':return p!==s.a&&p!==s.b;case 'went':return p===s.a;case 'liar':return s.i===L;case 'true':return s.i!==L}}
-function genLogic(R,o){const target=R.pick(PATHS);for(let n=0;n<6000;n++){let meta=0;
-  const st=[0,1,2,3].map(i=>{const t=R.pick(['not','or','nor','went','not','or','nor','meta','meta']);if(t==='meta'&&!meta){meta=1;let j;do j=R.int(4);while(j===i);return{t:R.f()<.7?'liar':'true',i:j}}const [a,b]=R.shuffle(PATHS);return{t:t==='meta'?'not':t,a,b}});
-  if(st.filter(s=>s.t==='went').length>1)continue;
+function genLogic(R,o,lv){const target=R.pick(PATHS),TY=lv==='kolay'?['not','or','nor','went','not','or','nor']:['not','or','nor','went','not','or','nor','meta','meta'];for(let n=0;n<6000;n++){let meta=0;
+  const st=[0,1,2,3].map(i=>{const t=R.pick(TY);if(t==='meta'&&!meta){meta=1;let j;do j=R.int(4);while(j===i);return{t:R.f()<.7?'liar':'true',i:j}}const [a,b]=R.shuffle(PATHS);return{t:t==='meta'?'not':t,a,b}});
+  if(st.filter(s=>s.t==='went').length>1||(lv==='usta'&&!meta))continue;
   const sols=[];for(const p of PATHS)for(let L=0;L<4;L++)if(st.every((s,k)=>truth(s,p,L)===(k!==L)))sols.push([p,L]);
   if(sols.length===1&&sols[0][0]===target){o.st=st;[o.path,o.liar]=sols[0];return}}
  o.st=[{t:'not',a:'orman'},{t:'or',a:'dere',b:'mezarlik'},{t:'liar',i:1},{t:'nor',a:'tepe',b:'mezarlik'}];o.path='dere';o.liar=2}
@@ -489,11 +497,11 @@ const START=[4,7],CW=104,CH=84,OX=40,OY=72;
 const cell=(x,y)=>GRID[y]&&GRID[y][x];
 const patrol=()=>P().wdir>0?BASEP:[...BASEP].reverse();
 function wdir(pt,i){const a=pt[i],b=pt[(i+1)%pt.length];return[b[0]-a[0],b[1]-a[1]]}
-function seen(pt,wi){const [x,y]=pt[wi],[dx,dy]=wdir(pt,wi),out=[];for(let k=1;k<=3;k++){const cx=x+dx*k,cy=y+dy*k,c=cell(cx,cy);if(!c||c==='T'||c==='B')break;out.push([cx,cy])}return out}
-function caught(pt,p,w){const [wx,wy]=pt[w];if(p[0]===wx&&p[1]===wy)return true;if(cell(...p)==='B')return false;return seen(pt,w).some(([x,y])=>x===p[0]&&y===p[1])}
-function solve(pt,w0){if(caught(pt,START,w0))return -1;const N=pt.length,q=[[...START,w0,0]],v=new Set([START+','+w0]);
+function seen(pt,wi,K=(P()&&P().sight)||3){const [x,y]=pt[wi],[dx,dy]=wdir(pt,wi),out=[];for(let k=1;k<=K;k++){const cx=x+dx*k,cy=y+dy*k,c=cell(cx,cy);if(!c||c==='T'||c==='B')break;out.push([cx,cy])}return out}
+function caught(pt,p,w,K){const [wx,wy]=pt[w];if(p[0]===wx&&p[1]===wy)return true;if(cell(...p)==='B')return false;return seen(pt,w,K).some(([x,y])=>x===p[0]&&y===p[1])}
+function solve(pt,w0,K){if(caught(pt,START,w0,K))return -1;const N=pt.length,q=[[...START,w0,0]],v=new Set([START+','+w0]);
  while(q.length){const [x,y,w,d]=q.shift();for(const [dx,dy] of [[0,0],[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy,c=cell(nx,ny);if(!c||c==='T')continue;
-  if(c==='C'&&(dx||dy))return d+1;if((dx||dy)&&caught(pt,[nx,ny],w))continue;const nw=(w+1)%N;if(caught(pt,[nx,ny],nw))continue;const k=nx+','+ny+','+nw;if(v.has(k))continue;v.add(k);q.push([nx,ny,nw,d+1])}}return -1}
+  if(c==='C'&&(dx||dy))return d+1;if((dx||dy)&&caught(pt,[nx,ny],w,K))continue;const nw=(w+1)%N;if(caught(pt,[nx,ny],nw,K))continue;const k=nx+','+ny+','+nw;if(v.has(k))continue;v.add(k);q.push([nx,ny,nw,d+1])}}return -1}
 
 // ---------- vaka verisi ----------
 const LOC=[['kuyu','Kuyu',150,715],['ahir','Ahır',455,655],['tarla','Tarla',150,575],['meydan','Meydan',450,500],['orman','Orman kenarı',120,425]];
@@ -550,7 +558,7 @@ const scenes={
    `<ellipse cx="300" cy="612" rx="128" ry="18" fill="#000" opacity=".4"/><path d="M190 612 L194 530 Q300 515 406 530 L410 612Z" fill="#141c2e"/><path d="M190 612 L194 530 Q300 515 406 530 L410 612Z" fill="url(#stone)" opacity=".7"/><ellipse cx="300" cy="530" rx="106" ry="14" fill="#0a1020" stroke="${RIM}" stroke-width="1.5" opacity=".9"/><ellipse cx="300" cy="532" rx="88" ry="9" fill="#000"/><path d="M210 530 V380 M390 530 V380" stroke="${G}" stroke-width="12"/><path d="M170 392 L300 330 L430 392 L420 402 L300 344 L180 402Z" fill="${G}" stroke="${RIM}" stroke-width="1.2"/><path d="M210 425 H390" stroke="${G}" stroke-width="6"/><path d="M300 425 V485" stroke="#6a5a40" stroke-width="1.5"/><path d="M288 485 h24 l-3 18 h-18Z" fill="${G}" stroke="${RIM}" stroke-width="1"/>`+A.flies(10,4,40,380,520,200),
   ui:()=>STX.map((x,i)=>{const on=litStone===i;return `<g data-k="st:${i}" style="cursor:pointer"><ellipse cx="${x}" cy="740" rx="54" ry="16" fill="#000" opacity=".5"/><path d="M${x-48} 740 Q${x-50} 688 ${x} 680 Q${x+50} 688 ${x+48} 740Z" fill="#141c2e" stroke="${on?'#9ff3ff':RIM}" stroke-width="${on?3:1.4}"/>${on?`<circle cx="${x}" cy="712" r="44" fill="#7fd8e6" opacity=".35" filter="url(#bl)"/>`:''}<path d="${glyph[i]}" transform="translate(${x},712) scale(1.2)" stroke="${on?'#e8ffff':'#7fd8e6'}" stroke-width="2.4" fill="none"${on?' filter="url(#gl)"':''}/></g>`}).join('')+(S().done.kuyu?`<g filter="url(#gl)" transform="translate(300,470) scale(1.4)">${A.rune('su','#9ff3ff',3)}</g>`:''),
   panel:()=>S().done.kuyu?`<h2>Kuyu</h2><p>Kuyunun dibinden <b>Su rünü</b>, ıslak bir mektup parçası ve <b>mavi bir cam</b> çıktı. Sahnenin köşesindeki mavi daireye dokunarak fenerine takabilirsin: mavi ışık sudaki ve mürekkepteki gizli şeyleri gösterir.</p><div class="row">${back}</div>`:
-   `<h2>Kuyu</h2><p>Kuyunun önünde dört taş var. "Dinle"ye basınca kuyu bir ses dizisi yankılar. Kuyu, doğru diziyi taşlara çaldığında sırrını verir.</p><p class="muted">Çaldığın: ${S().st.well.length?S().st.well.map(()=>'●').join(' '):'—'} (${S().st.well.length}/5)</p><div class="row"><button class="btn pri" data-k="listen">Dinle</button><button class="btn" data-k="wreset">Baştan çal</button>${E.hintBtn('kuyu')}${back}</div>`},
+   `<h2>Kuyu</h2><p>Kuyunun önünde dört taş var. "Dinle"ye basınca kuyu bir ses dizisi yankılar. Kuyu, doğru diziyi taşlara çaldığında sırrını verir.</p><p class="muted">Çaldığın: ${S().st.well.length?S().st.well.map(()=>'●').join(' '):'—'} (${S().st.well.length}/${SEQ().length})</p><div class="row"><button class="btn pri" data-k="listen">Dinle</button><button class="btn" data-k="wreset">Baştan çal</button>${E.hintBtn('kuyu')}${back}</div>`},
 
  ahir:{
   sound:()=>({wind:[220,.03],drone:[87.3,130.8],ev:[['creak',3,8],['cricket',2,5]]}),
@@ -617,7 +625,7 @@ const scenes={
    o+=`<g transform="translate(${OX+wx*CW+CW/2},${OY+wy*CH+CH/2}) rotate(${ang}) scale(.9)"><ellipse cx="-6" cy="0" rx="34" ry="18" fill="${G}" stroke="${RIM}" stroke-width="1"/><path d="M14 -12 L40 0 L14 12Z" fill="${G}" stroke="${RIM}" stroke-width="1"/><path d="M14 -12 L8 -24 L22 -12 M14 12 L8 24 L22 12" fill="${G}"/><circle cx="26" cy="-6" r="3" fill="#ff5a3a" filter="url(#gl)"/><circle cx="26" cy="6" r="3" fill="#ff5a3a" filter="url(#gl)"/><path d="M-40 0 Q-56 -8 -64 4" stroke="${G}" stroke-width="7" fill="none"/></g>`;
    const inB=cell(px,py)==='B';o+=`<g transform="translate(${OX+px*CW+CW/2},${OY+py*CH+CH/2})" opacity="${inB?.6:1}"><circle r="52" fill="#ffb547" opacity="${inB?.08:.2}" filter="url(#bl)"/><circle r="16" fill="${G}" stroke="#ffb547" stroke-width="1.5"/><circle cx="10" cy="10" r="6" fill="#ffcf6b" filter="url(#gl)"/></g>`;return o},
   panel:()=>S().done.orman?`<h2>Orman kenarı</h2><p>Sandıkta <b>Ay rünü</b> ve son mektup parçası vardı. Kurt ağaçların arasına çekildi. Sana bakarken gözlerinde garip bir hüzün vardı.</p><div class="row">${back}</div>`:
-   `<h2>Orman kenarı</h2><p>Sandık, kurdun devriye attığı açıklığın ötesinde. Kurt baktığı yöne doğru <b>3 kare</b> görür (kırmızı alan). Ağaçlar ve çalılar görüşünü keser; çalının içindeyken seni göremez.</p><p class="muted">Yanındaki parlak karelere dokun (klavyede ok tuşları). Senin her hamlende kurt da bir adım atar.</p><div class="row"><button class="btn" data-k="gwait">Bekle</button>${E.hintBtn('orman')}${back}</div>`},
+   `<h2>Orman kenarı</h2><p>Sandık, kurdun devriye attığı açıklığın ötesinde. Kurt baktığı yöne doğru <b>${P().sight||3} kare</b> görür (kırmızı alan). Ağaçlar ve çalılar görüşünü keser; çalının içindeyken seni göremez.</p><p class="muted">Yanındaki parlak karelere dokun (klavyede ok tuşları). Senin her hamlende kurt da bir adım atar.</p><div class="row"><button class="btn" data-k="gwait">Bekle</button>${E.hintBtn('orman')}${back}</div>`},
 
  kapi:{hid:()=>[{id:'yag4',x:110,y:705,kind:'oil',art:OILART(110,705)}],
   sky:['#02121a','#0d3a48','#2f6f78'],
@@ -647,7 +655,7 @@ const scenes={
 // ---------- eylemler ----------
 async function listen(){if(wellPlaying)return;wellPlaying=1;S().st.well=[];E.render();for(const i of SEQ()){litStone=i;E.renderUI();SFX.note(i);await E.sleep(620);litStone=-1;E.renderUI();await E.sleep(160)}wellPlaying=0}
 async function stoneTap(i){const s=S();if(wellPlaying||s.done.kuyu)return;SFX.note(i);litStone=i;s.st.well.push(i);E.render();await E.sleep(300);litStone=-1;E.renderUI();
- if(s.st.well.length===5){const w=s.st.well;if(w.every((v,j)=>v===ANS()[j])){s.done.kuyu=1;E.pts(100,300,450);E.gain(['su','m1'],"Su rünü ve 1. mektup parçası Defter'e eklendi.");setTimeout(()=>E.gainLens('mavi'),2400);E.render()}
+ if(s.st.well.length===SEQ().length){const w=s.st.well;if(w.every((v,j)=>v===ANS()[j])){s.done.kuyu=1;E.pts(100,300,450);E.gain(['su','m1'],"Su rünü ve 1. mektup parçası Defter'e eklendi.");setTimeout(()=>E.gainLens('mavi'),2400);E.render()}
   else{SFX.bad();E.pts(-20,300,640);E.toast(w.every((v,j)=>v===SEQ()[j])?'Kuyu sessiz kaldı. Duyduğunu aynen çaldın; kuyunun ağzına fenerle bak.':'Kuyu sessiz kaldı. Dizi yanlış.');s.st.well=[];E.render()}}}
 function piece(i){const s=S();if(s.done.ahir)return;SFX.click();LINK[i].forEach(j=>s.st.rot[j]=(s.st.rot[j]+1)%4);E.render();
  if(s.st.rot.every(r=>r===0)){s.done.ahir=1;setTimeout(()=>{E.pts(100,230,300);E.gain(['ates','m2'],"Ateş rünü ve 2. mektup parçası Defter'e eklendi.");E.render()},500)}}
@@ -725,12 +733,12 @@ EK.add({
  teaser:'Değirmencinin günlüğünün arkasında bir isim daha var: "Kuyucu Hatice de duydu o sesi…"',
  next:'Kuyudaki Ses',
  intro:`<h2>Değirmencinin Kaybı</h2><p>Üç gecedir köyde tuhaf şeyler oluyor. Tabelalardaki harfler siliniyor, geceleri ormandan bir uluma geliyor. Ve değirmenci Rıza ortadan kayboldu.</p><p>Sen <b>Fenerci</b>sin. Fenerinin ışığı başkalarının göremediği izleri gösterir, mühürlerin kelimeleri değiştirir.</p><p class="muted">Her vaka kodunda bulmacaların cevapları farklı. Hızlı ol, ipucunu az kullan, gizli noktaları bul: puanın yükselsin.</p>`,
- generate(R){const o={};
-  do{o.seq=Array.from({length:5},()=>R.int(4))}while(o.seq.some((v,i)=>i&&v===o.seq[i-1])||o.seq.join()===[...o.seq].reverse().join()||new Set(o.seq).size<3);
-  do{o.rot=[0,0,0];const n=4+R.int(5);for(let i=0;i<n;i++)LINK[R.int(3)].forEach(j=>o.rot[j]=(o.rot[j]+1)%4)}while(ahirDist(o.rot)<3);
-  genLogic(R,o);
-  const opts=[];for(const d of [1,-1]){const pt=d>0?BASEP:[...BASEP].reverse();for(let w=0;w<pt.length;w++){const n=solve(pt,w);if(n>=9)opts.push([d,w])}}
-  [o.wdir,o.w0]=opts.length?R.pick(opts):[1,6];
+ generate(R,lv='normal'){const o={};const L={kolay:[4,2,2,7],normal:[5,3,3,9],usta:[6,4,3,11]}[lv];o.sight=L[2];
+  do{o.seq=Array.from({length:L[0]},()=>R.int(4))}while(o.seq.some((v,i)=>i&&v===o.seq[i-1])||o.seq.join()===[...o.seq].reverse().join()||new Set(o.seq).size<3);
+  do{o.rot=[0,0,0];const n=4+R.int(5);for(let i=0;i<n;i++)LINK[R.int(3)].forEach(j=>o.rot[j]=(o.rot[j]+1)%4)}while(ahirDist(o.rot)<L[1]);
+  genLogic(R,o,lv);
+  const opts=[],all=[];for(const d of [1,-1]){const pt=d>0?BASEP:[...BASEP].reverse();for(let w=0;w<pt.length;w++){const n=solve(pt,w,o.sight);if(n>=L[3])opts.push([d,w]);all.push([d,w,n])}}
+  [o.wdir,o.w0]=opts.length?R.pick(opts):all.sort((a,b)=>b[2]-a[2])[0];
   o.order=R.shuffle(['su','ates','ay']);o.lockr=R.shuffle(['su','yildiz','ates','tas','ay']);
   do{o.ltrOrd=R.shuffle([0,1,2])}while(o.ltrOrd.join()==='0,1,2');do{o.ltrFlip=[0,1,2].map(()=>R.int(2))}while(!o.ltrFlip.some(Boolean));
   o.cards=R.shuffle(['luk','siz','ci']);o.lcards=R.shuffle(['cik','suz','cu']);return o},
@@ -784,23 +792,26 @@ const shiftTxt=(t,k)=>[...t].map(c=>{const i=AB.indexOf(c);return i<0?c:AB[(i+k+
 const plainMsg=o=>['BEN CEMİL.',`${WU[o.well]} KUYUSUNUN`,'ALTINDAYIM.','SU YÜKSELİYOR.'];
 
 // ---------- çizelge (mantık ızgarası) ----------
-const PPL=['Muhtar','Hatice','Bekçi','Rıza'];
-const PLC=['Eski kuyu','Han','Değirmen','Çeşme'];
-const LDE=['eski kuyuda','handa','değirmende','çeşmede'];
-const LDI=['eski kuyudaydı','handaydı','değirmendeydi','çeşmedeydi'];
-const PERMS=(()=>{const out=[];const rec=(a,r)=>{if(!r.length)return out.push(a);r.forEach((x,i)=>rec([...a,x],r.filter((_,j)=>j!==i)))};rec([],[0,1,2,3]);return out})();
+const PPL=['Muhtar','Hatice','Bekçi','Rıza','Ebe Nine'];
+const PLC=['Eski kuyu','Han','Değirmen','Çeşme','Sazlık'];
+const LDE=['eski kuyuda','handa','değirmende','çeşmede','sazlıkta'];
+const LDI=['eski kuyudaydı','handaydı','değirmendeydi','çeşmedeydi','sazlıktaydı'];
+const rng=(a,b)=>Array.from({length:b-a},(_,i)=>a+i);
+const PERMS={};for(const n of [3,4,5]){const out=[];const rec=(a,r)=>{if(!r.length)return out.push(a);r.forEach((x,i)=>rec([...a,x],r.filter((_,j)=>j!==i)))};rec([],rng(0,n));PERMS[n]=out}
+const NUMW={3:'Üç',4:'Dört',5:'Beş'};
 function ctrue(c,p){switch(c.t){case 'not':return p[c.p]!==c.l;case 'is':return p[c.p]===c.l;case 'either':return p[c.p]===c.a||p[c.p]===c.b;case 'pair':return p[c.p1]===c.l||p[c.p2]===c.l}}
-const nsol=cl=>PERMS.filter(p=>cl.every(c=>ctrue(c,p))).length;
-function genGrid(R,o){for(let n=0;n<800;n++){const sol=[0,...R.shuffle([1,2,3])],cands=[];
-  for(let p=0;p<4;p++)for(let l=0;l<4;l++){if(p===0)continue;
+const nsol=(cl,n)=>PERMS[n].filter(p=>cl.every(c=>ctrue(c,p))).length;
+function genGrid(R,o,N=4){const BND={3:[2,4,2],4:[4,6,3],5:[5,9,5]}[N];o.n=N;for(let n=0;n<800;n++){const sol=[0,...R.shuffle(rng(1,N))],cands=[];
+  for(let p=0;p<N;p++)for(let l=0;l<N;l++){if(p===0)continue;
    if(sol[p]!==l)cands.push({t:'not',p,l});
-   else{cands.push({t:'is',p,l});for(let b=0;b<4;b++)if(b!==l)cands.push(R.f()<.5?{t:'either',p,a:l,b}:{t:'either',p,a:b,b:l})}}
-  for(let l=1;l<4;l++){const p1=sol.indexOf(l);for(let p2=0;p2<4;p2++)if(p2!==p1)cands.push(R.f()<.5?{t:'pair',l,p1,p2}:{t:'pair',l,p1:p2,p2:p1})}
-  const pool=R.shuffle(cands),cl=[];for(const c of pool){if(c.t==='is'&&cl.some(x=>x.t==='is'))continue;cl.push(c);if(nsol(cl)===1)break}
-  if(nsol(cl)!==1)continue;
-  for(let i=cl.length-1;i>=0;i--){const t=cl.filter((_,j)=>j!==i);if(nsol(t)===1)cl.splice(i,1)}
-  if(cl.length<4||cl.length>6||cl.filter(c=>c.t==='not').length>3)continue;
+   else{cands.push({t:'is',p,l});for(let b=0;b<N;b++)if(b!==l)cands.push(R.f()<.5?{t:'either',p,a:l,b}:{t:'either',p,a:b,b:l})}}
+  for(let l=1;l<N;l++){const p1=sol.indexOf(l);for(let p2=0;p2<N;p2++)if(p2!==p1)cands.push(R.f()<.5?{t:'pair',l,p1,p2}:{t:'pair',l,p1:p2,p2:p1})}
+  const pool=R.shuffle(cands),cl=[];for(const c of pool){if(c.t==='is'&&cl.some(x=>x.t==='is'))continue;cl.push(c);if(nsol(cl,N)===1)break}
+  if(nsol(cl,N)!==1)continue;
+  for(let i=cl.length-1;i>=0;i--){const t=cl.filter((_,j)=>j!==i);if(nsol(t,N)===1)cl.splice(i,1)}
+  if(cl.length<BND[0]||cl.length>BND[1]||cl.filter(c=>c.t==='not').length>BND[2])continue;
   o.sol=sol;o.clues=R.shuffle(cl);return}
+ if(N!==4){o.sol=rng(0,N);o.clues=rng(1,N).map(p=>({t:'is',p,l:p}));return}
  o.sol=[0,2,1,3];o.clues=[{t:'not',p:1,l:2},{t:'either',p:2,a:1,b:3},{t:'pair',l:3,p1:3,p2:1},{t:'not',p:1,l:3},{t:'not',p:2,l:0}]}
 const clueTxt=c=>{switch(c.t){case 'not':return `${PPL[c.p]} ${LDE[c.l]} değildi.`;case 'is':return `${PPL[c.p]} ${LDI[c.l]}.`;
  case 'either':return `${PPL[c.p]} ya ${LDI[c.a]} ya da ${LDI[c.b]}.`;case 'pair':return `${cap(LDE[c.l])} ya ${PPL[c.p1]} ya da ${PPL[c.p2]} vardı.`}};
@@ -814,7 +825,7 @@ const WORDS={kuyuculuk:{seg:['kuyu','cu','luk'],x:150,y:300},ekmekcilik:{seg:['e
  kurbaga:{seg:['kurbağa','cık'],x:440,y:520},anahtar:{seg:['anahtar','lık','sız'],x:215,y:640,lens:'mavi'}};
 const word=k=>{const w=WORDS[k],n=S().st.cut[k]||0;return w.seg.slice(0,w.seg.length-n).join('')};
 const atRoot=k=>(S().st.cut[k]||0)>=WORDS[k].seg.length-1;
-const INK=7;
+const ink=()=>P().ink||7;
 
 // ---------- çizim yardımcıları ----------
 function reeds(y,n,s,c='#06140f',h=90){let o='',a=s;const r=()=>(a=a*16807%2147483647)/2147483647;for(let i=0;i<n;i++){const x=(r()*600).toFixed(0),hh=(h*.5+r()*h).toFixed(0),b=(r()*16-8).toFixed(0);
@@ -860,7 +871,7 @@ const scenes={
   panel:()=>{const s=S(),n=LOC.filter(l=>s.done[l[0]]).length;
    const t=qsDone()?`Pano'daki üç çıkarım tamam. Cemil <b>${WN[P().well]} kuyusunun</b> altındaki kanallarda ve su yükseliyor. Kuyuya dokun ve aşağı in.`:
     allDone()?'Bütün yerleri gezdin. Şimdi <b>Pano</b>\'yu aç: ses kimin, Cemil hangi kuyunun altında, kim saklıyor? Kanıtın eksikse çeşme başında köylülerle konuş.':
-    s.tools.boru?'Dinleme borusu sende. <b>Fenerini kuyuların üstünde gezdir</b>: ses yaklaştıkça yükselir, sağ üstteki gösterge dolar. Sonra kalan yerleri çöz.':
+    s.tools.boru?'Dinleme borusu sende. <b>Fenerini kuyuların üstünde gezdir</b>: ses yaklaştıkça yükselir, sol üstteki gösterge dolar. Sonra kalan yerleri çöz.':
     "Kuyucu Hatice'nin kuyusundan iki gecedir bir ses geliyor: \"Su… su…\" Köy cin diyor. Hatice'nin çırağı Cemil de iki gündür yok. Önce Hatice'ye git.";
    return `<h2>Sazlık köyü, gece</h2><p>${t}</p><p class="muted">${n}/5 yer çözüldü · Parmağını sahnede sürükle: fener gizli şeyleri gösterir.</p><div class="row"><button class="btn amb" data-k="board">Panoyu aç</button><button class="btn" data-k="book">Defteri aç</button>${s.oil<70?`<button class="btn" data-k="refill"${s.ff<1?' disabled':''}>Yağ doldur (1 ateş böceği)</button>`:''}</div>`}},
 
@@ -874,14 +885,14 @@ const scenes={
    `<path d="M0 640 H600" stroke="#5a4a30" stroke-width="10"/>`+[90,230,370,510].map(x=>`<path d="M${x-10} 640 V690 Q${x-10} 700 ${x-20} 702 H${x+20} Q${x+10} 700 ${x+10} 690 V640" fill="#6a5430" stroke="#c9a46a" stroke-width="1.2"/>`).join('')+
    person('hatice',95,550,1.05,'#ffcf6b')+A.grass(560,30,5)+A.flies(8,3,40,360,520,200),
   ui:()=>{const s=S(),o=P(),dep=s.st.dep;let u='';
-   const bar=(k,x,y,w)=>{const live=drop&&drop.k===k,t=live?Math.min(drop.d,(performance.now()-drop.t0)/1000):dep[k];if(t==null)return `<text x="${x}" y="${y+5}" text-anchor="middle" font-family="Inter" font-size="12" fill="#7fb8a8">—</text>`;
+   const bar=(k,x,y,w)=>{const live=drop&&drop.k===k,t=live?Math.min(drop.d,(performance.now()-drop.t0)/1000):dep[k];if(t!=null&&!live&&o.hide)return `<text x="${x}" y="${y+5}" text-anchor="middle" font-family="Inter" font-size="12" fill="#7fb8a8">ölçüldü</text>`;if(t==null)return `<text x="${x}" y="${y+5}" text-anchor="middle" font-family="Inter" font-size="12" fill="#7fb8a8">—</text>`;
     return `<rect x="${x-w/2}" y="${y-5}" width="${w}" height="10" rx="5" fill="#ffffff14"/><rect x="${x-w/2}" y="${y-5}" width="${(t*PX).toFixed(0)}" height="10" rx="5" fill="${live?'#ffe08a':GR}"/>`};
    u+=`<g data-k="drop:hatice" style="cursor:pointer"><rect x="190" y="440" width="220" height="120" fill="transparent"/>${drop&&drop.k==='hatice'?'<circle cx="300" cy="472" r="5" fill="#cfe" class="fall"/>':''}</g>${bar('hatice',300,592,120)}<text x="300" y="620" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="15" fill="#d8fff0">Hatice'nin kuyusu</text>`;
    WELLS.forEach((k,i)=>{const x=[90,230,370,510][i];u+=`<g data-k="drop:${k}" style="cursor:pointer"><rect x="${x-60}" y="630" width="120" height="110" fill="transparent"/><circle cx="${x}" cy="702" r="${drop&&drop.k===k?14:9}" fill="#000" stroke="${drop&&drop.k===k?'#ffe08a':'#c9a46a'}" stroke-width="1.5"/></g><text x="${x}" y="738" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="15" fill="#e8fff6">${WN[k]}</text>${bar(k,x,764,120)}`});
    if(s.done.hkuyu){const x=[90,230,370,510][WELLS.indexOf(o.well)];u+=`<circle cx="${x}" cy="702" r="30" fill="${GR}" opacity=".3" filter="url(#gl)"/>`}
    return u},
   panel:()=>{const s=S();if(s.done.hkuyu)return `<h2>Hatice'nin kuyusu</h2><p>Hatice'nin kuyusuyla aynı derinlikte tek kuyu var: <b>${WN[P().well]}</b>. Kanallar düz akar; ses oradan buraya taşınıyor. Kuyunun dibindeki kovada <b>Cemil'in ilk notu</b> vardı.</p><div class="row">${back}</div>`;
-   return `<h2>Hatice'nin kuyusu</h2><p>Kuyucu Hatice titriyor: "Bütün kuyuları ben kazdım. Altlarından eski kanallar geçer; <b>kanallar düz akar</b>, ses ancak <b>aynı derinlikteki</b> bir kuyudan buraya gelir." Bahçedeki dört pirinç boru köyün dört kuyusuna iniyor.</p><p class="muted">Kuyuya ya da bir borunun ağzına dokun: taş düşer, suya çarpana kadar geçen süre çubukta görünür. Sonra sesin geldiği kuyuyu seç.</p><div class="row">${WELLS.map(k=>`<button class="btn amb" data-k="pickwell:${k}">${WN[k]}</button>`).join('')}</div><div class="row" style="margin-top:8px">${E.hintBtn('hkuyu')}${back}</div>`}},
+   return `<h2>Hatice'nin kuyusu</h2><p>Kuyucu Hatice titriyor: "Bütün kuyuları ben kazdım. Altlarından eski kanallar geçer; <b>kanallar düz akar</b>, ses ancak <b>aynı derinlikteki</b> bir kuyudan buraya gelir." Bahçedeki dört pirinç boru köyün dört kuyusuna iniyor.</p><p class="muted">Kuyuya ya da bir borunun ağzına dokun: taş düşer, suya çarpana kadar geçen süre çubukta görünür${P().hide?' ama ölçüm kalmaz: sıçrama sesini dinle, çubuğu gözünle takip et':''}. Sonra sesin geldiği kuyuyu seç.</p><div class="row">${WELLS.map(k=>`<button class="btn amb" data-k="pickwell:${k}">${WN[k]}</button>`).join('')}</div><div class="row" style="margin-top:8px">${E.hintBtn('hkuyu')}${back}</div>`}},
 
  eski:{sky:['#05100c','#1a3328','#4a6a50'],
   sound:()=>({wind:[170,.06],drone:[73.4,110],ev:[['owl',8,16],['creak',6,12]]}),
@@ -889,7 +900,7 @@ const scenes={
   art:()=>A.sky(27,500,80)+A.hills(300,50,'#152a22',12)+A.fog(230,70)+A.ground(330,'#050d0a')+
    `<rect x="60" y="128" width="480" height="200" rx="10" fill="#2a1e10" stroke="#6a5430" stroke-width="2"/><rect x="72" y="140" width="456" height="176" rx="6" fill="#1e150a"/>`+
    `<circle cx="300" cy="560" r="212" fill="#000" opacity=".4"/><circle cx="300" cy="555" r="205" fill="#1a2420" stroke="#3a4a40" stroke-width="3"/><circle cx="300" cy="555" r="205" fill="url(#stone)" opacity=".5"/><circle cx="300" cy="555" r="88" fill="#000" stroke="#3a4a40" stroke-width="2"/><circle cx="300" cy="555" r="60" fill="#020403"/>`,
-  ui:()=>{const s=S(),o=P(),sh=s.st.sh,ln=plainMsg(o).map(l=>shiftTxt(shiftTxt(l,o.shift),-sh)),ok=s.done.eski;let u='';
+  ui:()=>{const s=S(),o=P(),sh=s.st.sh,ok=s.done.eski,ln=plainMsg(o).map((l,i)=>ok||(o.easy&&i===0)?l:o.fixed?shiftTxt(l,o.shift):shiftTxt(shiftTxt(l,o.shift),-sh));let u='';
    ln.forEach((l,i)=>u+=`<text x="300" y="${178+i*40}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="24" fill="${ok?'#ffe08a':'#e9dcbc'}" letter-spacing="2"${ok?' filter="url(#gl)"':''}>${l}</text>`);
    for(let j=0;j<29;j++){const a=(j/29)*Math.PI*2-Math.PI/2,x1=(300+Math.cos(a)*180).toFixed(1),y1=(555+Math.sin(a)*180).toFixed(1),x2=(300+Math.cos(a)*126).toFixed(1),y2=(555+Math.sin(a)*126).toFixed(1),top=j===0;
     u+=`<text x="${x1}" y="${+y1+6}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="${top?20:16}" fill="${top?'#ffe08a':'#c8f0e0'}">${AB[j]}</text><text x="${x2}" y="${+y2+6}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="${top?20:15}" fill="${top?'#ffb547':'#ff9a7a'}">${AB[(j+sh)%29]}</text>`}
@@ -897,7 +908,7 @@ const scenes={
    if(!ok)u+=`<g data-k="rot:-1" style="cursor:pointer"><circle cx="52" cy="555" r="34" fill="#0a1a16" stroke="${GR}" stroke-width="1.5"/><path d="M60 540 L42 555 L60 570" stroke="${GR}" stroke-width="3" fill="none"/></g><g data-k="rot:1" style="cursor:pointer"><circle cx="548" cy="555" r="34" fill="#0a1a16" stroke="${GR}" stroke-width="1.5"/><path d="M540 540 L558 555 L540 570" stroke="${GR}" stroke-width="3" fill="none"/></g>`;
    return u},
   panel:()=>S().done.eski?`<h2>Eski kuru kuyu</h2><p>Taştaki yazı okundu: Cemil yaşıyor ve <b>${WN[P().well]} kuyusunun</b> altında. Taşın arkasındaki kovukta Cemil'in ikinci notu vardı.</p><div class="row">${back}</div>`:
-   `<h2>Eski kuru kuyu</h2><p>Kuyunun başındaki tahtaya biri bıçakla harfler kazımış, ama okunmuyor. Kuyunun ağzında iki halka var: dıştaki gerçek harfler, içteki taş halka dönüyor. Her kazınmış harf, iç halkada bulunduğu yerin dışındaki harfe karşılık gelir.</p><p class="muted">Halkayı ◀ ▶ ile çevir; tahtadaki yazı da değişir. Okunur hâle gelince "Okudum"a bas. (Kaydırma: ${S().st.sh})</p><div class="row"><button class="btn" data-k="rot:-1">◀</button><button class="btn" data-k="rot:1">▶</button><button class="btn pri" data-k="read">Okudum</button></div><div class="row" style="margin-top:8px">${E.hintBtn('eski')}${back}</div>`},
+   `<h2>Eski kuru kuyu</h2><p>Kuyunun başındaki tahtaya biri bıçakla harfler kazımış, ama okunmuyor. Kuyunun ağzında iki halka var: dıştaki gerçek harfler, içteki taş halka dönüyor. Her kazınmış harf, iç halkada bulunduğu yerin dışındaki harfe karşılık gelir.</p>${P().fixed?`<p class="muted">Usta seviye: tahtadaki yazı değişmez. Halkayı ◀ ▶ ile çevirip harf harf çöz, sonra mesajdaki kuyuyu seç. Yanlış seçim puan kaybettirir.</p><div class="row"><button class="btn" data-k="rot:-1">◀</button><button class="btn" data-k="rot:1">▶</button></div><div class="row" style="margin-top:8px">${WELLS.map(k=>`<button class="btn amb" data-k="readw:${k}">${WN[k]}</button>`).join('')}</div>`:`<p class="muted">Halkayı ◀ ▶ ile çevir; tahtadaki yazı da değişir.${P().easy?' İlk satırı Hatice çözdü.':''} Okunur hâle gelince "Okudum"a bas. (Kaydırma: ${S().st.sh})</p><div class="row"><button class="btn" data-k="rot:-1">◀</button><button class="btn" data-k="rot:1">▶</button><button class="btn pri" data-k="read">Okudum</button></div>`}<div class="row" style="margin-top:8px">${E.hintBtn('eski')}${back}</div>`},
 
  konak:{sky:['#0a0a14','#2a2440','#5a5070'],
   sound:()=>S().fr.anahtar?{drone:[87.3,130.8],ev:[['tick',1,1.02],['creak',5,11]]}:{wind:[260,.03],drone:[87.3,130.8],ev:[['frog',2,5],['owl',9,18]]},
@@ -916,26 +927,26 @@ const scenes={
    let u=`<g transform="translate(${KC[0]},${KC[1]}) rotate(${r*90}) scale(${m?-1:1},1)"${ok?'':' class="sway"'}><rect x="-205" y="-205" width="410" height="410" rx="8" fill="#9fe0ff" opacity=".16" stroke="#bfefff" stroke-width="2"/>`;
    u+=line('hatice',o.well,'#1a4a8a',6)+line(o.well,'cikis','#1a4a8a',6)+`<path d="M${KM.hatice[0]} ${KM.hatice[1]} L${(KM.hatice[0]+KM[others[0]][0])/2} ${(KM.hatice[1]+KM[others[0]][1])/2}" stroke="#1a4a8a" stroke-width="4" stroke-dasharray="6 7"/><path d="M${KM[o.well][0]} ${KM[o.well][1]} L${(KM[o.well][0]+KM[others[1]][0])/2} ${(KM[o.well][1]+KM[others[1]][1])/2}" stroke="#1a4a8a" stroke-width="4" stroke-dasharray="6 7"/>`;
    for(const [k,[x,y]] of Object.entries(KM))u+=`<circle cx="${x}" cy="${y}" r="13" fill="none" stroke="${ok?'#ffb547':'#1a4a8a'}" stroke-width="3"/>`;
-   u+=`<path d="M-150 -185 L-120 -185 L-135 -205Z" fill="#1a4a8a"/></g>`;
-   if(!ok)u+=`<g data-k="kr" style="cursor:pointer"><circle cx="200" cy="770" r="28" fill="#1a1020" stroke="#bfefff"/><path d="M188 770 a12 12 0 1 1 12 12" stroke="#bfefff" stroke-width="3" fill="none"/><path d="M196 778 l4 5 l4 -5" stroke="#bfefff" stroke-width="2" fill="none"/></g><g data-k="km" style="cursor:pointer"><circle cx="400" cy="770" r="28" fill="#1a1020" stroke="#bfefff"/><path d="M385 770 h30 M391 762 l-6 8 l6 8 M409 762 l6 8 l-6 8" stroke="#bfefff" stroke-width="2.5" fill="none"/></g>`;
+   if(o.decoy)for(const [x,y] of [[70,-175],[-175,-45],[175,40]])u+=`<circle cx="${x}" cy="${y}" r="13" fill="none" stroke="#1a4a8a" stroke-width="3"/>`;u+=`<path d="M-150 -185 L-120 -185 L-135 -205Z" fill="#1a4a8a"/></g>`;
+   if(!ok)u+=`<g data-k="kr" style="cursor:pointer"><circle cx="200" cy="770" r="28" fill="#1a1020" stroke="#bfefff"/><path d="M188 770 a12 12 0 1 1 12 12" stroke="#bfefff" stroke-width="3" fill="none"/><path d="M196 778 l4 5 l4 -5" stroke="#bfefff" stroke-width="2" fill="none"/></g>${o.easy?'':`<g data-k="km" style="cursor:pointer"><circle cx="400" cy="770" r="28" fill="#1a1020" stroke="#bfefff"/><path d="M385 770 h30 M391 762 l-6 8 l6 8 M409 762 l6 8 l-6 8" stroke="#bfefff" stroke-width="2.5" fill="none"/></g>`}`;
    return u},
   panel:()=>{const s=S();if(!s.fr.anahtar)return `<h2>Muhtar konağı</h2><p>Muhtar evde yok; arka kapı kilitli. Pencereden masanın üstünde eski bir harita ve bir sandık görünüyor. Bir anahtar lazım. Sazlıkta kaybolmuş bir anahtardan söz ediliyordu…</p><div class="row">${back}</div>`;
    if(s.done.konak)return `<h2>Muhtarın çalışma odası</h2><p>Şeffaf kâğıt yerine oturdu: eski kanal Hatice'nin kuyusundan <b>${WN[P().well]} kuyusunun</b> altına, oradan sazlığa iniyor. Masanın altındaki sandıkta <b>çamuru kurumamış bakır paralar</b> var.</p><div class="row">${back}</div>`;
-   return `<h2>Muhtarın çalışma odası</h2><p>Masada köyün haritası, üstünde şeffaf, yağlı bir kâğıt: eski kanalların çizimi. Ama kâğıt yamuk duruyor. Kâğıttaki delikler kuyuların yerini gösteriyor olmalı.</p><p class="muted">↻ kâğıdı 90° döndürür, ⇋ ters çevirir. Delikler kuyulara oturunca kanallar okunur.</p><div class="row"><button class="btn" data-k="kr">↻ Döndür</button><button class="btn" data-k="km">⇋ Ters çevir</button>${E.hintBtn('konak')}${back}</div>`}},
+   return `<h2>Muhtarın çalışma odası</h2><p>Masada köyün haritası, üstünde şeffaf, yağlı bir kâğıt: eski kanalların çizimi. Ama kâğıt yamuk duruyor. Kâğıttaki delikler kuyuların yerini gösteriyor olmalı.</p><p class="muted">↻ kâğıdı 90° döndürür${P().easy?'':', ⇋ ters çevirir'}.${P().decoy?' Dikkat: kâğıtta kuyu olmayan delikler de var.':''} Delikler kuyulara oturunca kanallar okunur.</p><div class="row"><button class="btn" data-k="kr">↻ Döndür</button>${P().easy?'':'<button class="btn" data-k="km">⇋ Ters çevir</button>'}${E.hintBtn('konak')}${back}</div>`}},
 
  cesme:{sky:['#02100f','#0d3a3a','#3a8a80'],
   sound:()=>({water:[1500,.035],drone:[110,164.8],ev:[['cricket',.6,2],['frog',2,5]]}),
   art:()=>A.sky(41,480,70)+A.hills(200,40,'#0d2f2c',3)+A.ground(220,'#041010')+
    `<g transform="translate(300,200)"><rect x="-70" y="-90" width="140" height="90" fill="#142a26" stroke="${RIM}"/><path d="M-80 -90 Q0 -130 80 -90" fill="${G}" stroke="${RIM}"/><path d="M0 -40 v18" stroke="#9fd8e6" stroke-width="3" class="flick"/><ellipse cx="0" cy="0" rx="90" ry="10" fill="#0a1a1a" stroke="${RIM}"/></g>`+
    `<rect x="18" y="236" width="564" height="420" rx="14" fill="#06120f" opacity=".85" stroke="#1f3a34"/>`,
-  ui:()=>{const s=S(),g=s.st.g,ok=s.done.cesme,o=P();let u='';
-   PLC.forEach((n,c)=>u+=`<text x="${185+c*108}" y="270" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="14.5" fill="#bfe8d8">${n}</text>`);
-   PPL.forEach((n,r)=>{const y=290+r*88;u+=`<text x="34" y="${y+50}" font-family="Cinzel,serif" font-weight="700" font-size="17" fill="#e8fff6">${n}</text>`;
-    PLC.forEach((_,c)=>{const v=ok?(o.sol[r]===c?2:1):g[r*4+c],x=135+c*108;u+=`<g data-k="gc:${r*4+c}" style="cursor:pointer"><rect x="${x}" y="${y}" width="100" height="80" rx="10" fill="${v===2?'#2f7a6a55':'#ffffff07'}" stroke="${v===2?GR:'#ffffff22'}" stroke-width="${v===2?2:1}"/>${v===1?`<path d="M${x+38} ${y+28} l24 24 M${x+62} ${y+28} l-24 24" stroke="#ff8a7a" stroke-width="3"/>`:v===2?`<path d="${CHECK}" transform="translate(${x+50},${y+40}) scale(2)" stroke="${GR}" stroke-width="2" fill="none"/>`:''}</g>`})});
+  ui:()=>{const s=S(),g=s.st.g,ok=s.done.cesme,o=P(),N=o.n||4,cw=432/N,ch=352/N,w=cw-8,h=ch-8,fs=N>4?12.5:14.5;let u='';
+   PLC.slice(0,N).forEach((n,c)=>u+=`<text x="${(135+c*cw+w/2).toFixed(0)}" y="270" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="${fs}" fill="#bfe8d8">${n}</text>`);
+   PPL.slice(0,N).forEach((n,r)=>{const y=290+r*ch;u+=`<text x="30" y="${(y+h/2+6).toFixed(0)}" font-family="Cinzel,serif" font-weight="700" font-size="${N>4?14:17}" fill="#e8fff6">${n}</text>`;
+    PLC.slice(0,N).forEach((_,c)=>{const v=ok?(o.sol[r]===c?2:1):g[r*N+c],x=135+c*cw;u+=`<g data-k="gc:${r*N+c}" style="cursor:pointer"><rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" rx="10" fill="${v===2?'#2f7a6a55':'#ffffff07'}" stroke="${v===2?GR:'#ffffff22'}" stroke-width="${v===2?2:1}"/>${v===1?`<path d="M${x+w/2-12} ${y+h/2-12} l24 24 M${x+w/2+12} ${y+h/2-12} l-24 24" stroke="#ff8a7a" stroke-width="3"/>`:v===2?`<path d="${CHECK}" transform="translate(${x+w/2},${y+h/2}) scale(2)" stroke="${GR}" stroke-width="2" fill="none"/>`:''}</g>`})});
    [['hatice',90],['muhtar',230],['ebe',370],['bekci',510]].forEach(([k,x],i)=>u+=`<g data-k="talk:${i}" style="cursor:pointer"><rect x="${x-50}" y="668" width="100" height="132" fill="transparent"/>${person(k,x,800,.72)}<text x="${x}" y="690" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="13" fill="#ffe08a">${TP[i]}</text></g>`);
    return u},
   panel:()=>{const s=S(),o=P();
-   return `<h2>Çeşme başı</h2><p>Cemil'in kaybolduğu gece kim neredeydi? Dört kişi, dört yer: <b>herkes başka bir yerdeydi</b>. Çeşme başında duyulanlar:</p><ul class="say">${o.clues.map(c=>`<li>${clueTxt(c)}</li>`).join('')}</ul>`+
+   return `<h2>Çeşme başı</h2><p>Cemil'in kaybolduğu gece kim neredeydi? ${NUMW[o.n||4]} kişi, ${NUMW[o.n||4].toLocaleLowerCase('tr')} yer: <b>herkes başka bir yerdeydi</b>. Çeşme başında duyulanlar:</p><ul class="say">${o.clues.map(c=>`<li>${clueTxt(c)}</li>`).join('')}</ul>`+
     (s.done.cesme?`<p><b>Çizelge tamam.</b> O gece eski kuyunun başında olan tek kişi <b>Muhtar</b>. Ama Muhtar "evdeydim" diyor…</p>`:`<p class="muted">Kareye dokun: ✗ → ✓ → boş. Her satırda bir ✓ olunca "Çizelgeyi kontrol et".</p><div class="row"><button class="btn pri" data-k="gcheck">Çizelgeyi kontrol et</button><button class="btn" data-k="gclear">Temizle</button>${E.hintBtn('cesme')}</div>`)+
     `<p class="muted" style="margin-top:10px">Köylülerle konuş: elindeki kanıtlara göre yeni sorular açılır.</p><div class="row">${TP.map((n,i)=>`<button class="btn amb" data-k="talk:${i}">${n}</button>`).join('')}</div><div class="row" style="margin-top:8px">${back}</div>`}},
 
@@ -952,18 +963,18 @@ const scenes={
    if(atRoot('kuyuculuk'))u+=`<g transform="translate(150,420)">${wellIcon(0,0,.7,1)}</g>`;
    if(atRoot('anahtar'))u+=`<g transform="translate(215,690) rotate(-20)" filter="url(#gl)"><circle cx="-16" cy="0" r="10" fill="none" stroke="#ffe08a" stroke-width="4"/><path d="M-6 0 H26 M18 0 v8 M24 0 v6" stroke="#ffe08a" stroke-width="4"/></g>`;
    if(atRoot('ekmekcilik'))u+=`<path d="M425 405 q20 -16 40 0 q-20 8 -40 0Z" fill="#c98a3a" filter="url(#gl)"/>`;
-   const left=INK-s.st.ink;u+=`<g transform="translate(300,770)">${[...Array(INK)].map((_,i)=>`<circle cx="${(i-3)*26}" cy="0" r="9" fill="${i<left?'#9ff3d0':'#ffffff14'}" stroke="#9ff3d0" stroke-width="1"/>`).join('')}</g>`;return u},
-  panel:()=>{const s=S(),left=INK-s.st.ink;if(s.done.sazlik)return `<h2>Sazlık</h2><p>Sazların arasından eski bir kuyu ağzı ve suyun dibinden <b>muhtarın konağının anahtarı</b> çıktı. Kuyunun içinde Cemil'in üçüncü notu vardı.</p><div class="row">${back}</div>`;
-   return `<h2>Sazlık</h2><p>Sazlıkta kelimeler suyun üstünde salınıyor. Hatice'nin <b>silgisi</b> kelimenin <b>sonundaki eki</b> siler; kelime değişince sazlıkta da bir şey değişir. Silginin mürekkebi az: <b>${left}/${INK}</b>.</p><p class="muted">Bir kelimeye dokun: son eki silinir. Bazı kelimeler suyun altında, ancak mavi ışıkta görünür.</p><div class="row">${left<1?`<button class="btn amb" data-k="ink">Mürekkep doldur (${s.ff>0?'1 ateş böceği':'−30 puan'})</button>`:''}${E.hintBtn('sazlik')}${back}</div>`}},
+   const N=ink(),left=N-s.st.ink;u+=`<g transform="translate(300,770)">${[...Array(N)].map((_,i)=>`<circle cx="${((i-(N-1)/2)*26).toFixed(0)}" cy="0" r="9" fill="${i<left?'#9ff3d0':'#ffffff14'}" stroke="#9ff3d0" stroke-width="1"/>`).join('')}</g>`;return u},
+  panel:()=>{const s=S(),left=ink()-s.st.ink;if(s.done.sazlik)return `<h2>Sazlık</h2><p>Sazların arasından eski bir kuyu ağzı ve suyun dibinden <b>muhtarın konağının anahtarı</b> çıktı. Kuyunun içinde Cemil'in üçüncü notu vardı.</p><div class="row">${back}</div>`;
+   return `<h2>Sazlık</h2><p>Sazlıkta kelimeler suyun üstünde salınıyor. Hatice'nin <b>silgisi</b> kelimenin <b>sonundaki eki</b> siler; kelime değişince sazlıkta da bir şey değişir. Silginin mürekkebi az: <b>${left}/${ink()}</b>.</p><p class="muted">Bir kelimeye dokun: son eki silinir. Bazı kelimeler suyun altında, ancak mavi ışıkta görünür.</p><div class="row">${left<1?`<button class="btn amb" data-k="ink">Mürekkep doldur (${s.ff>0?'1 ateş böceği':'−30 puan'})</button>`:''}${E.hintBtn('sazlik')}${back}</div>`}},
 
  kanal:{
-  voice:()=>{const s=S();if(s.done.kanal)return null;return{x:[120,300,480][P().route[s.st.j]],y:330,r:300}},
+  voice:()=>{const s=S();if(s.done.kanal)return null;return{x:[120,300,480][P().route[s.st.j]],y:330,r:P().vr||300}},
   hid:()=>[{id:'yag3',x:60,y:170,kind:'oil',art:OILART(60,170)},{id:'yag4',x:545,y:610,kind:'oil',art:OILART(545,610)}],
   sound:()=>({water:[900,.03+S().st.water*.006],drone:[65.4,98],ev:[['drip',.8,2.4]],heart:()=>{const w=S().st.water;return S().done.kanal?0:w>=8?.5:w>=6?.8:0}}),
   art:()=>{let s=`<rect width="600" height="800" fill="#060a0a"/>`;for(let y=0;y<800;y+=34)for(let x=(y/34%2)*30-30;x<600;x+=60)s+=`<rect x="${x+2}" y="${y+2}" width="56" height="30" rx="3" fill="#0e1614" stroke="#16221f"/>`;
    [120,300,480].forEach(x=>s+=`<path d="M${x-66} 470 V280 Q${x} 190 ${x+66} 280 V470Z" fill="#010202" stroke="#2a3a36" stroke-width="5"/>`);
    const w=S().st.water;s+=`<rect x="0" y="${800-w*34-70}" width="600" height="${w*34+70}" fill="#0f3a34" opacity=".85"/><path d="M0 ${800-w*34-70} q30 -6 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke="#7fd8c0" stroke-width="1.5" fill="none" class="drift"/>`;return s},
-  ui:()=>{const s=S();let u=`<text x="300" y="180" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="20" fill="#d8fff0">Kavşak ${Math.min(4,s.st.j+1)} / 4</text>`;
+  ui:()=>{const s=S();let u=`<text x="300" y="180" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="20" fill="#d8fff0">Kavşak ${Math.min(P().route.length,s.st.j+1)} / ${P().route.length}</text>`;
    [120,300,480].forEach((x,i)=>u+=`<g data-k="kx:${i}" style="cursor:pointer"><rect x="${x-66}" y="220" width="132" height="250" fill="transparent"/>${s.st.dead===i?`<path d="M${x-30} 330 l60 40 M${x+30} 330 l-60 40" stroke="#ff7a5a" stroke-width="4"/>`:''}</g>`);
    u+=`<g transform="translate(560,240)"><rect x="-10" y="0" width="20" height="340" rx="10" fill="#ffffff10" stroke="#7fd8c0"/><rect x="-8" y="${338-s.st.water*33.8}" width="16" height="${s.st.water*33.8}" rx="8" fill="${s.st.water>=7?'#ff7a5a':'#7fd8c0'}"/></g>`;return u},
   panel:()=>{const s=S();return `<h2>Kanallar</h2><p>Dizine kadar sudasın. Önünde üç ağız var; ikisi çıkmaz. Su her adımda yükseliyor, çıkmaza girersen daha da hızlı. Uzaktan bir ses: "Su… su… Hatço abla…"</p><p class="muted">Su: ${s.st.water}/10 · Fenerini ağızların önünde gezdir; ses göstergesi doğru ağızda dolar. Sonra ağza dokun.</p><div class="row">${E.hintBtn('kanal')}</div>`}},
@@ -983,17 +994,17 @@ function pickWell(k){const s=S();if(s.done.hkuyu)return;if(s.st.dep.hatice==null
  if(k===P().well){s.done.hkuyu=1;E.pts(100,300,470);E.gain(['yanki','m1'],"Yankı ölçümü ve Cemil'in 1. notu Defter'e eklendi.");E.card('yanki',1);E.render()}
  else{SFX.bad();E.pts(-20,300,700);E.toast(`${WN[k]} kuyusunun derinliği Hatice'ninkini tutmuyor.`)}}
 function rotWheel(d){const s=S();if(s.done.eski)return;s.st.sh=(s.st.sh+d+29)%29;SFX.click();E.render()}
-function readMsg(){const s=S();if(s.done.eski)return;if(s.st.sh===P().shift){s.done.eski=1;E.pts(100,300,200);E.gain(['mesaj','m2'],"Taştaki mesaj ve Cemil'in 2. notu Defter'e eklendi.");E.card('mesaj',1);E.render()}
- else{SFX.bad();E.pts(-15,300,200);E.toast('Bu hâliyle yazı bir şey söylemiyor. Halkayı çevirmeye devam et.')}}
+function readMsg(w){const s=S();if(s.done.eski)return;if(w?w===P().well:s.st.sh===P().shift){s.done.eski=1;E.pts(100,300,200);E.gain(['mesaj','m2'],"Taştaki mesaj ve Cemil'in 2. notu Defter'e eklendi.");E.card('mesaj',1);E.render()}
+ else{SFX.bad();E.pts(-15,300,200);E.toast(w?'Mesaj o kuyuyu söylemiyor. Harfleri halkadan tek tek çöz.':'Bu hâliyle yazı bir şey söylemiyor. Halkayı çevirmeye devam et.')}}
 function konakMove(t){const s=S();if(s.done.konak||!s.fr.anahtar)return;const k=s.st.ko;if(t==='r')k.r=(k.r+1)%4;else k.m^=1;SFX.page();
  if(k.r===0&&!k.m){s.done.konak=1;E.render();E.pts(100,300,500);E.gain(['kanal'],'Kanal haritası yerine oturdu!');E.card('kanal',1);setTimeout(()=>E.card('define'),2600);return}E.render()}
 function gcell(i){const s=S();if(s.done.cesme)return;s.st.g[+i]=(s.st.g[+i]+1)%3;SFX.click();E.renderUI()}
-function gcheck(){const s=S(),g=s.st.g,o=P();if(s.done.cesme)return;
- const rows=[0,1,2,3].map(r=>g.slice(r*4,r*4+4));if(rows.some(r=>r.filter(v=>v===2).length!==1)){SFX.bad();return E.toast('Her satırda tam bir ✓ olmalı.')}
+function gcheck(){const s=S(),g=s.st.g,o=P(),N=o.n||4;if(s.done.cesme)return;
+ const rows=rng(0,N).map(r=>g.slice(r*N,r*N+N));if(rows.some(r=>r.filter(v=>v===2).length!==1)){SFX.bad();return E.toast('Her satırda tam bir ✓ olmalı.')}
  if(rows.every((r,i)=>r.indexOf(2)===o.sol[i])){s.done.cesme=1;E.pts(100,300,450);E.gain(['cizelge'],'Gece çizelgesi tamam.');E.card('cizelge',1);E.render()}
  else{SFX.bad();E.pts(-25,300,450);E.toast('Çizelge söylenenlerle çelişiyor. Her cümleyi tek tek kontrol et.')}}
 function erase(k){const s=S();if(s.done.sazlik&&atRoot(k))return;if(atRoot(k)){SFX.click();return E.toast(`"${word(k)}": silinecek ek kalmadı.`)}
- if(s.st.ink>=INK){SFX.bad();return E.toast('Silginin mürekkebi bitti.')}
+ if(s.st.ink>=ink()){SFX.bad();return E.toast('Silginin mürekkebi bitti.')}
  const before=word(k);s.st.ink++;s.st.cut[k]=(s.st.cut[k]||0)+1;SFX.stamp();const after=word(k);
  if(atRoot(k)){
   if(k==='kuyuculuk'){SFX.good();E.toast(`${before} → ${after.toLocaleUpperCase('tr')}. Sazların arasında bir kuyu ağzı belirdi; içinde bir not!`);s.fr.m3=1}
@@ -1003,12 +1014,12 @@ function erase(k){const s=S();if(s.done.sazlik&&atRoot(k))return;if(atRoot(k)){S
  else E.toast(`${before} → ${after}`);
  if(s.fr.m3&&s.fr.anahtar&&!s.done.sazlik){s.done.sazlik=1;E.pts(100,300,500);E.gain(['m3','anahtar'],"Anahtar ve Cemil'in 3. notu Defter'e eklendi.")}
  E.render()}
-function inkRefill(){const s=S();if(s.st.ink<INK)return;if(s.ff>0)s.ff--;else E.pts(-30,300,770);s.st.ink=INK-4;SFX.good();E.toast('Silgi doldu: 4 kullanım.');E.render()}
+function inkRefill(){const s=S();if(s.st.ink<ink())return;if(s.ff>0)s.ff--;else E.pts(-30,300,770);s.st.ink=ink()-4;SFX.good();E.toast('Silgi doldu: 4 kullanım.');E.render()}
 function junction(i){const s=S(),o=P();if(s.done.kanal||E.busy)return;
  if(i===o.route[s.st.j]){s.st.water++;s.st.dead=-1;s.st.j++;SFX.splash();
-  if(s.st.j>=4){s.done.kanal=1;E.pts(100,300,330);SFX.good();E.toast('Işık! Cemil karşında, suyun içinde bir taşa tutunmuş.');E.render();setTimeout(()=>E.go('son'),1800);return}
-  E.toast(`Doğru ağız. Ses yaklaşıyor… (${s.st.j}/4)`)}
- else{s.st.water+=2;s.st.dead=i;SFX.bad();E.toast('Çıkmaz! Geri dönerken su hızla yükseldi.')}
+  if(s.st.j>=o.route.length){s.done.kanal=1;E.pts(100,300,330);SFX.good();E.toast('Işık! Cemil karşında, suyun içinde bir taşa tutunmuş.');E.render();setTimeout(()=>E.go('son'),1800);return}
+  E.toast(`Doğru ağız. Ses yaklaşıyor… (${s.st.j}/${o.route.length})`)}
+ else{s.st.water+=o.ww||2;s.st.dead=i;SFX.bad();E.toast('Çıkmaz! Geri dönerken su hızla yükseldi.')}
  if(s.st.water>=10){E.busy=1;E.pts(-40,300,400);E.toast('Su boğazına geldi! Kanalın başına geri çekildin.');setTimeout(()=>{s.st.water=0;s.st.j=0;s.st.dead=-1;E.busy=0;E.render()},1500)}
  E.render()}
 
@@ -1064,7 +1075,7 @@ EK.add({
  runes:[],letterFr:['m1','m2','m3'],letterTitle:"Cemil'in notları",
  cards:CARDS_,questions:QUESTIONS,
  startLenses:['mavi','kirmizi'],
- tools:{boru:{name:'Dinleme borusu',desc:'Fenerini gezdir: sesin kaynağına yaklaştıkça ses yükselir, sağ üstteki gösterge dolar.'}},
+ tools:{boru:{name:'Dinleme borusu',desc:'Fenerini gezdir: sesin kaynağına yaklaştıkça ses yükselir, sol üstteki gösterge dolar.'}},
  onLetter:()=>E.card('notlar'),
  fixState:s=>{s.st.asked=s.st.asked||{}},
  lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık sudaki ve mürekkepteki gizli şeyleri gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık kan, pas ve bakırı gösterir.'}},
@@ -1076,30 +1087,31 @@ EK.add({
  endText:'Cemil anasına kavuştu, Hatice\'nin kuyusu sustu. Muhtar köy meclisine hesap verecek.',
  teaser:'Bakır paraların üstünde tuhaf harfler var. Hiçbiri alfabede yok… "Kayıp Harfler" yakında.',
  next:'Kayıp Harfler',
- intro:`<h2>Kuyudaki Ses</h2><p>Kuyucu Hatice'nin kuyusundan iki gecedir bir ses yükseliyor: <i>"Su… su…"</i> Köylüler cin diyor. Hatice'nin çırağı Cemil iki gündür ortada yok; Muhtar "şehre gitti" diyor.</p><p>Bu vakada <b>Dinleme borusu</b> var: fenerini gezdirerek sesin nereden geldiğini bulursun. Kulaklıkla daha iyi; sesi kapalıysan sağ üstteki göstergeye bak.</p><p class="muted">Mavi ve kırmızı camlar baştan sende. Her vaka kodunda cevaplar farklı.</p>`,
- generate(R){const o={};o.well=R.pick(WELLS);
-  const dv=R.shuffle([1.0,1.4,1.8,2.2,2.6]);o.dep={hatice:dv[0],[o.well]:dv[0]};WELLS.filter(k=>k!==o.well).forEach((k,i)=>o.dep[k]=dv[i+1]);
+ intro:`<h2>Kuyudaki Ses</h2><p>Kuyucu Hatice'nin kuyusundan iki gecedir bir ses yükseliyor: <i>"Su… su…"</i> Köylüler cin diyor. Hatice'nin çırağı Cemil iki gündür ortada yok; Muhtar "şehre gitti" diyor.</p><p>Bu vakada <b>Dinleme borusu</b> var: fenerini gezdirerek sesin nereden geldiğini bulursun. Kulaklıkla daha iyi; sesi kapalıysan sol üstteki göstergeye bak.</p><p class="muted">Mavi ve kırmızı camlar baştan sende. Her vaka kodunda cevaplar farklı.</p>`,
+ generate(R,lv='normal'){const o={};o.well=R.pick(WELLS);
+  const dv=R.shuffle({kolay:[1.0,1.6,2.2,2.8,3.4],normal:[1.0,1.4,1.8,2.2,2.6],usta:[1.2,1.45,1.7,1.95,2.2]}[lv]);o.dep={hatice:dv[0],[o.well]:dv[0]};WELLS.filter(k=>k!==o.well).forEach((k,i)=>o.dep[k]=dv[i+1]);
   o.shift=3+R.int(24);
-  do{o.ko={r:R.int(4),m:R.int(2)}}while(o.ko.r===0&&!o.ko.m);
-  genGrid(R,o);
-  o.route=[0,1,2,3].map(()=>R.int(3));
+  if(lv==='kolay')o.ko={r:1+R.int(3),m:0};else do{o.ko={r:R.int(4),m:R.int(2)}}while(o.ko.r===0&&!o.ko.m);
+  genGrid(R,o,{kolay:3,normal:4,usta:5}[lv]);
+  o.route=rng(0,{kolay:3,normal:4,usta:6}[lv]).map(()=>R.int(3));
   do{o.ltrOrd=R.shuffle([0,1,2])}while(o.ltrOrd.join()==='0,1,2');do{o.ltrFlip=[0,1,2].map(()=>R.int(2))}while(!o.ltrFlip.some(Boolean));
+  Object.assign(o,{kolay:{ink:9,vr:360,ww:2,easy:1},normal:{ink:7,vr:300,ww:2},usta:{ink:5,vr:240,ww:3,hide:1,fixed:1,decoy:1}}[lv]);
   return o},
- freshState:o=>({dep:{},sh:0,ko:{...o.ko},g:Array(16).fill(0),cut:{},ink:0,j:0,water:0,dead:-1,asked:{}}),
+ freshState:o=>({dep:{},sh:0,ko:{...o.ko},g:Array((o.n||4)**2).fill(0),cut:{},ink:0,j:0,water:0,dead:-1,asked:{}}),
  letter:()=>['"Muhtar beni gece yarısı eski kuyuya yolladı, \'kimseye söyleme\' dedi."','"Kazdıkça bakır paralar çıktı. Hepsini muhtara verdim."','"Altımdan su sesi geliyor, toprak oynuyor. Korkuyorum."'],
  ink:()=>'Kaybolursam sesimi takip et, suyun sesini değil.',
- evidence:(o,s)=>`<h3>Ölçümler</h3><p>${s.st.dep.hatice!=null?`Hatice'nin kuyusu: ${s.st.dep.hatice.toFixed(1)} sn. `+WELLS.filter(k=>s.st.dep[k]!=null).map(k=>`${WN[k]}: ${s.st.dep[k].toFixed(1)} sn`).join(' · '):'<span class="muted">Henüz ölçüm yok.</span>'}</p>
+ evidence:(o,s)=>`<h3>Ölçümler</h3><p>${o.hide&&s.st.dep.hatice!=null?'Usta seviyede ölçümler deftere yazılmaz.':s.st.dep.hatice!=null?`Hatice'nin kuyusu: ${s.st.dep.hatice.toFixed(1)} sn. `+WELLS.filter(k=>s.st.dep[k]!=null).map(k=>`${WN[k]}: ${s.st.dep[k].toFixed(1)} sn`).join(' · '):'<span class="muted">Henüz ölçüm yok.</span>'}</p>
 <h3>Taştaki mesaj</h3><p>${s.done.eski?`<i>${plainMsg(o).join(' ')}</i>`:'<span class="muted">Henüz okunmadı.</span>'}</p>`,
  hints:{hkuyu:o=>`Taşın suya düşme süresi derinliği söyler. Önce Hatice'nin kuyusuna, sonra borulara taş at ve çubukları karşılaştır. Bir kuyuyu eleyeyim: ses ${WN[WELLS.find(k=>k!==o.well)]} kuyusundan gelmiyor.`,
   eski:'Tahtadaki son kelime imza olmalı: CEMİL. Halkayı, son kelime CEMİL okunana kadar çevir.',
   konak:'Kâğıttaki halkalar kuyuların yeri; köşedeki küçük üçgen kâğıdın üst kenarını gösterir. Üçgen yukarıda, solda olmalı. Gerekirse ters çevir.',
-  cesme:o=>{const p=[1,2,3].find(i=>!o.clues.some(c=>c.t==='is'&&c.p===i))||1;return `Muhtarın yerini kimse söylemiyor: önce diğer üç kişiyi yerleştir, Muhtar boş kalan yere gider. Bir bilgi: ${PPL[p]} ${LDI[o.sol[p]]}.`},
+  cesme:o=>{const p=rng(1,o.n||4).find(i=>!o.clues.some(c=>c.t==='is'&&c.p===i))||1;return `Muhtarın yerini kimse söylemiyor: önce diğer üç kişiyi yerleştir, Muhtar boş kalan yere gider. Bir bilgi: ${PPL[p]} ${LDI[o.sol[p]]}.`},
   sazlik:'Silgi kelimenin sonundaki eki siler. İşe yarayan kökler: kuyu ve anahtar. Anahtar suyun altında, mavi ışıkta görünür. Sazlık ve kurbağacık mürekkebini boşa harcar.',
   pano:'Ses sorusu için Cemil\'i gösteren iki kart seç: taştaki şifre, "Hatço abla", borudan gelen ses. Kuyu sorusu için derinlik ölçümü, şifre ya da kanal haritası. Saklayan kişi için çizelge, çamurlu paralar, Cemil\'in notları. Cin, rüzgâr ve vantrilok hikâyeleri seni yanıltmak için orada. Haritada dinleme borusuyla kuyuların üstünde fenerini gezdirmeyi unutma.',
   kanal:o=>`Fenerini her ağzın önünde gezdir: Cemil'in sesi doğru ağızdan gelir, ses göstergesi orada dolar. Bu kavşakta doğru ağız: ${['sol','orta','sağ'][o.route[S().st.j]||0]}.`},
  onEnter:n=>{const s=S();if(n==='hkuyu'&&!s.tools.boru){s.fr.boru=1;setTimeout(()=>{E.gainTool('boru');E.hud()},900)}},
- actions:{drop:dropStone,pickwell:pickWell,rot:b=>rotWheel(+b),read:readMsg,kr:()=>konakMove('r'),km:()=>konakMove('m'),
-  gc:gcell,gcheck,gclear:()=>{S().st.g=Array(16).fill(0);E.render()},
+ actions:{drop:dropStone,pickwell:pickWell,rot:b=>rotWheel(+b),read:()=>readMsg(),readw:readMsg,kr:()=>konakMove('r'),km:()=>konakMove('m'),
+  gc:gcell,gcheck,gclear:()=>{const N=P().n||4;S().st.g=Array(N*N).fill(0);E.render()},
   sil:erase,ink:inkRefill,kx:b=>junction(+b),
   descend:()=>{if(!qsDone())return;E.go('kanal');setTimeout(()=>E.toast('İpe tutunup kuyuya indin. Aşağıda dizine kadar su var…'),600)},
   talk:b=>talk(+b),ask}

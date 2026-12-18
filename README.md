@@ -5,6 +5,14 @@ Sen **Fenerci**sin: fenerinin ışığı gizli izleri gösterir, mühürlerin ke
 
 **Oyna:** https://yusufbtrms.github.io/ek-ustasi/
 
+## Zorluk seviyeleri
+Her vaka üç seviyede oynanır; hikâye aynı, bulmacalar değişir:
+- **Hikâye** (puan ×0,7): kısa diziler, kolay çizelgeler, bol mürekkep, yağ yavaş biter.
+- **Normal** (puan ×1)
+- **Usta** (puan ×1,5): uzun diziler, 5×5 mantık çizelgesi, değişmeyen şifre tahtası, sahte delikli harita, 6 kavşaklı kanal, yağ hızlı biter.
+
+Aynı kod farklı seviyede farklı bulmacalar verir. Sıralama her vaka ve seviye için ayrıdır.
+
 ## Vaka 1: Değirmencinin Kaybı
 Köyde beş yerde bulmaca var (kuyu, ahır, tarla, meydan, orman kenarı). Her bulmaca bir parça verir;
 parçaları Defter'de birleştirip değirmenin kilidini açar, değirmencinin sırrını çözersin.
@@ -19,7 +27,7 @@ parçaları Defter'de birleştirip değirmenin kilidini açar, değirmencinin s�
 - Puan, rütbe (Çırak / Usta / Efsane), gizli noktalar ve bu cihazdaki sıralama.
 
 ## Vaka 2: Kuyudaki Ses
-Vaka 1'i çözünce açılır. Kuyucu Hatice'nin kuyusundan geceleri "Su… su…" diye bir ses geliyor; çırağı Cemil iki gündür kayıp.
+Kuyucu Hatice'nin kuyusundan geceleri "Su… su…" diye bir ses geliyor; çırağı Cemil iki gündür kayıp.
 Sazlık ve eski kuyular bölgesi, yeşil-turkuaz renkler, kurbağa ve su sesleri.
 
 - **Dinleme borusu:** Fenerini gezdirdikçe sesin kaynağına yaklaşırsın; ses yükselir, sağdan ya da soldan gelir. Sesi kapalı oynayanlar için ekranda ses göstergesi var.

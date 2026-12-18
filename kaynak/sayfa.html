@@ -108,11 +108,11 @@ input{flex:1;min-height:46px;border-radius:12px;border:1px solid #7fd8e655;backg
 #lensbar{position:absolute;right:8px;top:46px;display:flex;gap:6px;z-index:3}
 .lens{width:36px;height:36px;border-radius:50%;border:2px solid #ffffff40;background:radial-gradient(circle at 35% 35%,#fff8,var(--c) 45%,#000a);box-shadow:0 2px 8px #000a}
 .lens.on{border-color:#fff;box-shadow:0 0 0 3px var(--c),0 0 16px var(--c)}
-#vmeter{position:absolute;left:8px;bottom:8px;z-index:3;display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:14px;background:#05081acc;border:1px solid #9ff3d055;font:700 12px Inter;color:#9ff3d0}
+#vmeter{position:absolute;left:8px;top:46px;z-index:3;display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:14px;background:#05081acc;border:1px solid #9ff3d055;font:700 12px Inter;color:#9ff3d0}
 #vmeter[hidden]{display:none}.vb{display:block;width:56px;height:8px;border-radius:4px;background:#ffffff1a;overflow:hidden}.vb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3fd0a0,#c8ffe8);transition:width .15s}
 .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:14px}
 .tab{min-height:54px;border-radius:12px;border:1px solid #ffffff22;background:#ffffff08;color:var(--ink);font:700 15px Cinzel,serif;text-align:left;padding:6px 12px}
-.tab small{display:block;font:600 11.5px Inter;color:var(--dim)}.tab.on{border-color:var(--amb);background:#ffb5471a}.tab.lock{opacity:.5}
+.tab small{display:block;font:600 11.5px Inter;color:var(--dim)}.tabs.d3{grid-template-columns:repeat(3,1fr)}.tabs.d3 .tab{padding:6px 8px;font-size:14px}.tab.on{border-color:var(--amb);background:#ffb5471a}.tab.lock{opacity:.5}
 #rot{display:none}
 @media(orientation:landscape) and (max-height:500px) and (pointer:coarse){#rot{display:grid;position:fixed;inset:0;z-index:99;place-items:center;background:#05070f;text-align:center;padding:20px;font:700 20px Cinzel,serif;color:#c8f7ff}}
 @media(min-width:880px){.app{grid-template-columns:auto minmax(320px,1fr);align-items:start}header{grid-column:1/-1}#stage{width:min(560px,calc((100dvh - 90px)*.75))}}
