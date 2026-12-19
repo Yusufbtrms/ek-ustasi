@@ -44,7 +44,7 @@ const CASES={},ORDER=[];
 const unlocked=id=>{const d=CASES[id];return !d.requires||!!(SET.solved&&SET.solved[d.requires])};
 const hot=window.claude&&window.claude.hot;
 const KEY='ek-ustasi-v2';
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,LB,SET}))}catch(e){}};
+let NOSAVE=0;const save=()=>{if(NOSAVE)return;try{localStorage.setItem(KEY,JSON.stringify({S,LB,SET}))}catch(e){}};
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}};
 // Zorluk: [anahtar, ad, puan çarpanı, yağ tüketimi, açıklama]
 const DIFF=[['kolay','Kolay',.7,.6,'Rahat bulmacalar'],['normal','Normal',1,1,'Dengeli'],['usta','Usta',1.5,1.4,'Zorlu bulmacalar']];
@@ -135,7 +135,8 @@ svg.innerHTML=`<defs>
 <filter id="bl" x="-100%" y="-100%" width="300%" height="300%"></filter>
 </defs><g id="bg"></g><circle id="lglow" cx="300" cy="450" r="160" fill="url(#lglowG)" pointer-events="none"/><g id="hid"></g><rect id="dark" width="${W}" height="${H}" fill="#01020a" opacity=".5" mask="url(#lm)" pointer-events="none"/><circle id="vring" r="20" fill="none" stroke="#9ff3d0" stroke-width="2" opacity="0" pointer-events="none"/><g id="ui"></g>`;
 function applyQ(){$('gl').innerHTML=SET.q?'<feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>':'<feMerge><feMergeNode in="SourceGraphic"/></feMerge>';
- $('bl').innerHTML=`<feGaussianBlur stdDeviation="${SET.q?14:6}"/>`;document.body.classList.toggle('low',!SET.q)}
+ $('bl').innerHTML=`<feGaussianBlur stdDeviation="${SET.q?14:6}"/>`;document.body.classList.toggle('low',!SET.q);
+ const bc=document.body.classList;bc.toggle('fz1',SET.fz===1);bc.toggle('fz2',SET.fz===2);bc.toggle('cb',!!SET.cb);bc.toggle('rm',!!SET.rm)}
 let lx=300,ly=450,curH=[];
 const sc=()=>C.scenes[S.scene];
 function renderUI(){const s=sc();$('ui').innerHTML=s.ui?s.ui():''}
@@ -188,7 +189,8 @@ function secret(id){const el=$('hid').querySelector(`[data-h="${id}"]`);if(!el||
 
 // ---------- camlar ve yağ ----------
 function lensBar(){const b=$('lensbar');if(!b)return;const ks=Object.keys(S.lenses||{});if(!ks.length||!S.started||sc().noDark){b.innerHTML='';return}
- b.innerHTML=['normal',...ks].map(k=>`<button class="lens${S.lens===k?' on':''}" data-k="lens:${k}" style="--c:${(LCOL[k]||LCOL.normal)[1]}" aria-label="${k==='normal'?'Normal ışık':C.lenses[k].name}" title="${k==='normal'?'Normal ışık':C.lenses[k].name}"></button>`).join('')}
+ b.innerHTML=['normal',...ks].map(k=>`<button class="lens${S.lens===k?' on':''}" data-k="lens:${k}" style="--c:${(LCOL[k]||LCOL.normal)[1]}" aria-label="${k==='normal'?'Normal ışık':C.lenses[k].name}" title="${k==='normal'?'Normal ışık':C.lenses[k].name}"><span class="lg" aria-hidden="true">${LSYM[k]||'◆'}</span></button>`).join('')}
+const LSYM={normal:'○',mavi:'▲',kirmizi:'■'};
 function setLens(k){if(k!=='normal'&&!S.lenses[k])return;S.lens=k;lamp();lensBar();save()}
 function gainLens(k,quiet){S.lenses[k]=1;if(!quiet){SFX.secret();setTimeout(()=>toast(C.lenses[k].name+' sende! '+C.lenses[k].desc),400)}lensBar();save()}
 let oilWarn=0;
@@ -394,7 +396,7 @@ async function profChk(){let d;try{d=cleanSave(await unpackSave($('impT').value)
  const ns=Object.keys(d.SET.solved||{}).length,tp=Object.values(d.SET.stars||{}).reduce((a,b)=>a+(+b||0),0),nm=d.SET.prof&&d.SET.prof.name;
  overlay(`<div style="height:3vh"></div><h2>Kaydı geri yükle</h2><div class="sumb"><div><b>${escH(nm||'—')}</b><small>takma ad</small></div><div><b>${ns}</b><small>çözülen vaka</small></div><div><b>${tp}</b><small>toplam puan</small></div></div>
 <p><b>Dikkat:</b> Bu cihazdaki ilerlemenin yerine bu kayıt geçecek. Bu cihazdakini saklamak istiyorsan önce onu yedekle.</p><div class="menu"><button class="btn pri" data-k="pdo">Evet, bu kaydı yükle</button><button class="btn" data-k="prof">Vazgeç</button></div>`,1)}
-function profDo(){if(!IMP)return;try{localStorage.setItem(KEY,JSON.stringify(IMP))}catch(e){return toast('Kayıt yazılamadı.')}IMP=null;toast('Kayıt yüklendi.');setTimeout(()=>location.reload(),400)}
+function profDo(){if(!IMP)return;try{localStorage.setItem(KEY,JSON.stringify(IMP))}catch(e){return toast('Kayıt yazılamadı.')}IMP=null;NOSAVE=1;clearTimeout(asT);toast('Kayıt yüklendi.');setTimeout(()=>location.reload(),400)}
 // Nasıl oynanır: oyunun döngüsünü anlatan resimli rehber. İlk vakada kendiliğinden açılır.
 const GS='font-family="Inter,sans-serif"',GBG='<rect width="300" height="170" rx="10" fill="#0e1a34"/>';
 const GUIDE=[
@@ -414,7 +416,13 @@ function guide(i,from){const o=GUIDE[i],n=GUIDE.length,last=i+1>=n;SFX.page();GF
  overlay(`<div class="op"><p class="muted" style="margin:0 0 6px">Nasıl oynanır · ${i+1}/${n}</p><svg viewBox="0 0 300 170" aria-hidden="true">${o.a}</svg><h3 style="margin:12px 0 4px">${o.h}</h3><p>${o.t}</p><div class="dots">${GUIDE.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><div class="row">${i?`<button class="btn" data-k="gd:${i-1}">Geri</button>`:''}${last?'':'<button class="btn" data-k="gdone">Atla</button>'}<button class="btn pri" data-k="${last?'gdone':'gd:'+(i+1)}">${last?(GFROM==='start'?'Vakaya başla':'Anladım'):'İleri'}</button></div></div>`,GFROM!=='start')}
 let GFROM='menu';
 function guideDone(){SET.tut=1;save();if(GFROM==='start'){GFROM='menu';if(C.opening)return opening(0);return closeOv()}menu()}
-function sets(){overlay(`<div style="height:12vh"></div><h2>Ayarlar</h2><div class="menu"><button class="btn" data-k="snd">Ses: ${SET.snd?'açık':'kapalı'}</button><button class="btn" data-k="amb">Ortam sesi: ${SET.amb?'açık':'kapalı'}</button><button class="btn" data-k="stest">Sesi dene<small>Duymuyorsan telefonun ses düzeyini aç</small></button><button class="btn" data-k="q">Görüntü: ${SET.q?'yüksek':'düşük'}<small>Eski telefonlarda düşük seç</small></button><button class="btn pri" data-k="menu">Geri</button></div>`,1)}
+function sets(){const fz=SET.fz||0,seg=(k,v,opts)=>`<div class="seg">${opts.map(([x,n])=>`<button class="tab${v===x?' on':''}" data-k="${k}:${x}">${n}</button>`).join('')}</div>`;
+ overlay(`<div style="height:4vh"></div><h2>Ayarlar</h2><div class="menu"><button class="btn" data-k="snd">Ses: ${SET.snd?'açık':'kapalı'}</button><button class="btn" data-k="amb">Ortam sesi: ${SET.amb?'açık':'kapalı'}</button><button class="btn" data-k="stest">Sesi dene<small>Duymuyorsan telefonun ses düzeyini aç</small></button><button class="btn" data-k="q">Görüntü: ${SET.q?'yüksek':'düşük'}<small>Eski telefonlarda düşük seç</small></button></div>
+<h3>Erişilebilirlik</h3><p class="muted" style="margin:0 0 6px">Yazı boyutu</p>${seg('afz',fz,[[0,'Normal'],[1,'Büyük'],[2,'En büyük']])}
+<div class="menu" style="margin-top:10px"><button class="btn" data-k="cb">Renk körü desteği: ${SET.cb?'açık':'kapalı'}<small>Renklerin yanına şekil ve numara koyar; boya karışımında yakınlık göstergesi açar</small></button>
+<button class="btn" data-k="rm">Hareketi azalt: ${SET.rm?'açık':'kapalı'}<small>Titreyen, süzülen süs animasyonlarını durdurur</small></button></div>
+<p class="muted">Ses gerektiren bulmacaların hepsinde görsel bir karşılık var (ışık, gösterge, halka); sesi kapalı da oynayabilirsin. İlerlemen her hamlede bu cihaza kendiliğinden kaydedilir.</p>
+<div class="menu"><button class="btn pri" data-k="menu">Geri</button></div>`,1)}
 function startCase(code){if(MC&&MC!==C.id){if(!unlocked(MC))return;C=CASES[MC]}stopVoice();S=fresh(code);S.started=1;S.t0=Date.now();setSub();$('ov').hidden=true;go(C.start);if(!SET.tut&&!Object.keys(SET.solved||{}).length)return guide(0,'start');if(C.opening)opening(0)}
 // Bölüm girişi: her vakanın kendi resimli kısa hikâyesi.
 function opening(i){const L=C.opening,o=L[i],n=L.length,last=i+1>=n;SFX.page();
@@ -455,13 +463,19 @@ function act(k){unlock();const i=k.indexOf(':'),a=i<0?k:k.slice(0,i),b=i<0?'':k.
   case 'lens':{const [l,ret]=b.split(':');SFX.click();setLens(l);return ret==='book'?book():render()}
   case 'refill':return refill();
   case 'q':SET.q^=1;applyQ();save();return sets();
+  case 'afz':SET.fz=+b;applyQ();save();SFX.click();return sets();
+  case 'cb':SET.cb^=1;applyQ();save();SFX.click();if(S&&S.started){lensBar();renderUI()}return sets();
+  case 'rm':SET.rm^=1;applyQ();save();SFX.click();return sets();
   default:{const f=C.actions[a];if(f)return f(b)}
  }}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t&&!t.disabled)act(t.dataset.k)});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t&&!t.disabled){act(t.dataset.k);autoSave()}});
+// Otomatik kayıt: oyuncu hiçbir şey yapmadan ilerleme saklanır.
+let asT=0;function autoSave(){clearTimeout(asT);asT=setTimeout(save,250)}
+addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});setInterval(()=>{if(S&&S.started&&!S.final)save()},15000);
 $('bBook').onclick=()=>{unlock();book()};$('bBoard').onclick=()=>{unlock();board()};$('bMenu').onclick=()=>{unlock();menu()};
-addEventListener('keydown',e=>{if(!$('ov').hidden){if(e.key==='Escape')closeOv();if(e.key==='Enter'&&e.target.id==='codeIn')act('code');if(e.key==='Enter'&&e.target.id==='pnIn')act('psave');return}C.onKey&&C.onKey(e)});
+addEventListener('keydown',e=>{if(!$('ov').hidden){if(e.key==='Escape')closeOv();if(e.key==='Enter'&&e.target.id==='codeIn')act('code');if(e.key==='Enter'&&e.target.id==='pnIn')act('psave');return}C.onKey&&C.onKey(e);autoSave()});
 
-function boot(d){const nj=$('nojs');if(nj)nj.remove();d=d&&d.S?d:load();if(d.SET)SET=Object.assign(SET,d.SET);if(d.LB)LB=d.LB;if(!SET.solved)SET.solved={};if(LB.length&&!Object.keys(SET.solved).length)SET.solved.vaka1=1;applyQ();
+function boot(d){const nj=$('nojs');if(nj)nj.remove();d=d&&d.S?d:load();if(d.SET)SET=Object.assign(SET,d.SET);if(d.LB)LB=d.LB;if(!SET.solved)SET.solved={};if(SET.rm==null)SET.rm=matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?1:0;if(LB.length&&!Object.keys(SET.solved).length)SET.solved.vaka1=1;applyQ();
  C=CASES[(d.S&&d.S.case)||ORDER[0]]||CASES[ORDER[0]];MC=C.id;
  if(d.S&&d.S.code&&d.S.st){try{P=gen(d.S.code,d.S.diff||'normal');S=d.S;if(!S.cards)S.cards={};if(!S.bd)S.bd={q:null,ans:{},ev:{},seen:0};if(S.oil==null){S.oil=100;S.lens='normal';S.lenses={};S.got={}}if(!S.tools)S.tools={};if(!S.case)S.case=C.id;C.fixState&&C.fixState(S,P)}catch(e){S=null}}
  if(!S)S=fresh(dailyCode());
@@ -479,7 +493,7 @@ const kit={up:s=>s.toLocaleUpperCase('tr'),rng:(a,b)=>Array.from({length:b-a},(_
  ask(b,T){const [i,id]=b.split(':');const t=T.TALK[+i].find(x=>x.id===id);S.st.asked[b]=1;kit.said=[+i,typeof t.a==='function'?t.a(P):t.a];SFX.page();kit.talk(+i,T);if(t.card)card(t.card)},
  talkRow:T=>T.TP.map((p,i)=>`<button class="btn amb" data-k="talk:${i}">${p}</button>`).join('')};
 return{kit,Art,SFX,sleep,toast,pts,gain,hud,card,board,gainLens,setLens,ambFor,gainTool,lamp,render,renderUI,panel,go,overlay,hintBtn,
- get S(){return S},get L(){return [lx,ly]},get P(){return P},get busy(){return busy},set busy(v){busy=v},
+ get S(){return S},get cb(){return !!SET.cb},get L(){return [lx,ly]},get P(){return P},get busy(){return busy},set busy(v){busy=v},
  add(def){CASES[def.id]=def;ORDER.push(def.id)},
  start(){if(hot&&hot.ready)hot.ready(boot);else boot(null)}};
 })();

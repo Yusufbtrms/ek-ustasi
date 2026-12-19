@@ -111,7 +111,7 @@ const scenes={
   art:()=>sky+`<rect x="0" y="560" width="600" height="240" fill="#e8c890"/>${[60,540].map(x=>`<path d="M${x-30} 800 V200 Q${x} 150 ${x+30} 200 V800" fill="#f0d4a0" stroke="${INK}" stroke-width="2"/>`).join('')}`,
   ui:()=>{const s=S(),o=P().hl,st=s.st,N=o.N,cs=Math.min(56,440/N),gx=300-N*cs/2,gy=200,ok=s.done.hali;let u=`<rect x="${gx-16}" y="${gy-16}" width="${N*cs+32}" height="${N*cs+32}" fill="#8a3a2a" rx="4"/>`;
    for(let r=0;r<N;r++)for(let c=0;c<N;c++){const id=r*N+c,x=gx+c*cs,y=gy+r*cs,left=c<N/2,v=left?o.g[id]:st.hv[id];
-    u+=`<g${left?'':` data-k="ht:${id}" style="cursor:pointer"`}><rect x="${x+1}" y="${y+1}" width="${cs-2}" height="${cs-2}" fill="${HC[v]}" stroke="${left?'none':'#d8c4a0'}"/></g>`}
+    u+=`<g${left?'':` data-k="ht:${id}" style="cursor:pointer"`}><rect x="${x+1}" y="${y+1}" width="${cs-2}" height="${cs-2}" fill="${HC[v]}" stroke="${left?'none':'#d8c4a0'}"/>${E.cb&&v?`<text x="${x+cs/2}" y="${y+cs/2+cs*.17}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="${cs*.46}" fill="${v===3?'#f6ecd8':'#1a1208'}" pointer-events="none">${['','●','▲','■'][v]}</text>`:''}</g>`}
    u+=`<path d="M300 ${gy-22} V${gy+N*cs+22}" stroke="${GOLD}" stroke-width="3" stroke-dasharray="6 5"/>`;
    for(let i=0;i<N+1;i++)u+=`<path d="M${gx-16+i*(N*cs+32)/N} ${gy+N*cs+16} v14" stroke="${GOLD}" stroke-width="3"/>`;
    if(ok)u+=`<text x="300" y="${gy+N*cs+64}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="20" fill="${INK}">Desenin kalbinde Ferhat'ın mührü</text>`;

@@ -119,7 +119,7 @@ const scenes={
   art:()=>sky+sea(200,'#8ab8c0')+`<rect x="0" y="120" width="600" height="40" fill="${WOOD}"/>${rng(0,10).map(i=>`<path d="M${i*64} 120 V200" stroke="${WOOD}" stroke-width="8"/>`).join('')}`,
   ui:()=>{const s=S(),o=P().ip,ok=s.done.iskele,q=ok?-1:o.q[s.st.iq];let u='';
    o.rp.forEach((R,i)=>{u+=`<path d="${ropePath(o,i)}" stroke="${o.col[i]}" stroke-width="5" fill="none" stroke-linecap="round" opacity="${ok?.6:.95}"/>`});
-   o.rp.forEach((R,i)=>{const [x,y]=R[0];u+=`<circle cx="${x}" cy="${y}" r="${i===q?16:10}" fill="${i===q?CORAL:'#f8f4ec'}" stroke="${INK}" stroke-width="2"/>`});
+   o.rp.forEach((R,i)=>{const [x,y]=R[0];u+=`<circle cx="${x}" cy="${y}" r="${i===q?16:10}" fill="${i===q?CORAL:'#f8f4ec'}" stroke="${INK}" stroke-width="2"/>${E.cb&&i===q?`<text x="${x}" y="${y+6}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="16" fill="#fff">★</text>`:''}`});
    o.bx.forEach((x,j)=>u+=`<g data-k="ib:${j}" style="cursor:pointer"><rect x="${x-40}" y="640" width="80" height="90" fill="transparent"/>${boat(x,690,1,['#8a5a3a','#5a7a8a','#7a6a3a','#6a4a6a','#4a6a4a','#8a4a3a','#5a5a7a'][j])}<text x="${x}" y="726" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="18" fill="${INK}">${j+1}</text></g>`);
    return u},
   panel:()=>{const s=S();return s.done.iskele?`<h2>İskele</h2><p>İplerden biri Martı'nın <b>filikasına</b> bağlı. Filika batıştan <b>önce</b> denize indirilmiş ve içinde kuru erzak var: biri batışı önceden biliyormuş.</p><div class="row">${back}</div>`:

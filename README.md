@@ -15,6 +15,20 @@ Giriş ekranının sağ üstündeki profil çipi profil sayfasını açar.
 - **İstatistikler:** rütbe ve bir sonraki rütbeye kalan puan, toplam puan, çözülen vaka, rozet, bitirilen oyun, en iyi oyun, başlangıç tarihi. Her cihaz rastgele bir oyuncu numarası alır.
 - **Kayıt yedeği:** "Kaydı yedekle" bütün ilerlemeyi (yarım kalan vaka dahil) sıkıştırılmış kısa bir koda çevirir (`EKU2Z.` ile başlar). "Kaydı geri yükle" bu kodu başka cihazda açar; önce kaydın özetini gösterir ve onay ister. İçinde işaretleme karakteri olan ya da yapısı bozuk kodlar reddedilir.
 
+## Erişilebilirlik ve kayıt
+**Ayarlar › Erişilebilirlik:**
+- **Yazı boyutu:** Normal, Büyük (×1,15), En büyük (×1,3). Menülerdeki, paneldeki ve bildirimlerdeki bütün yazılar büyür.
+- **Renk körü desteği:** fener camlarında şekil (○ normal, ▲ mavi, ■ kırmızı), Vaka 7 halısında renk başına şekil, Vaka 10 yankı kuyusunun taşlarında şekil, Vaka 6 iskelesinde sorulan şamandırada yıldız, Vaka 8 boya karışımında oran yakınlığı göstergesi (yalnız doğru oranda %100).
+- **Hareketi azalt:** süs animasyonları durur, bölüm giriş efektleri kısalır. Telefonda "hareketi azalt" açıksa ilk açılışta kendiliğinden açık gelir. Oyunun parçası olan hareketler (ör. bardak oyunu) korunur.
+- Ses gerektiren bulmacaların hepsinde görsel bir karşılık vardır.
+
+**Otomatik kayıt:** Oyuncunun kaydet düğmesine basması gerekmez. İlerleme her hamleden kısa süre sonra, uygulama arka plana atılınca, sayfa kapanırken ve oyun sırasında her 15 saniyede bir cihaza kaydedilir.
+
+## Çevrimiçi dönem için ilkeler (henüz yapılmadı)
+- **Kayıt hep otomatik:** Bulut kaydı da oyuncudan bir şey istemeden, arka planda olur. İnternet yoksa sıraya alınır, gelince gönderilir.
+- **Hesap bağlama:** Oyuncu önce misafir hesabıyla oynar (bugünkü yerel profil). İsterse Google / Apple ile ya da e-postasına gelen tek kullanımlık bağlantıyla hesabını bağlar. Başka bir cihazda aynı yolla girince ilerlemesi doğrudan gelir; kod yapıştırmak gerekmez. İki cihazda farklı ilerleme varsa her vaka ve zorlukta en iyi sonuç birleştirilir. Kayıt yedeği kodu, hesap gelene kadar geçici çözümdür.
+- **Sohbet:** Çok oyunculu modda oyun içi sohbet olacak. Önce hazır mesajlar ve ifadeler; serbest yazı filtreli olur. Oyuncu engelleme ve şikâyet, sunucu tarafında küfür denetimi bulunur, çocuk oyuncular için serbest yazı kapatılabilir. Takma ad kuralları (profil) buna göre kuruldu.
+
 ## Nasıl oynanır
 Menüdeki **Nasıl oynanır?** bağlantısı oyunun döngüsünü 6 resimli sayfada anlatır: haritada dolaş → fenerle saklı şeyleri bul → bulmacaları çöz → Defter'de mektubu birleştir → Pano'da cevabı kanıt kartlarıyla çıkar → puan ve ödüller. Hiç vaka çözmemiş bir oyuncu ilk vakaya başladığında rehber kendiliğinden açılır (bir kez); atlanabilir.
 
