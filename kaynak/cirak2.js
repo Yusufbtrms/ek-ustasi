@@ -47,7 +47,7 @@ const scenes={
   art:()=>sky+ground(640,'#8ac080')+rng(0,7).map(i=>plant(50+i*84,650,60+(i*37)%50)).join(''),
   ui:()=>{const s=S(),o=P().ek,st=s.st,ok=done('etiket');let u=`<rect x="60" y="130" width="480" height="${70+o.length*58}" rx="12" fill="${CREAM}" stroke="${INK}" stroke-width="2"/><text x="300" y="164" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="18" fill="${INK}">Bahçe etiketleri</text>`;
    o.forEach((W,i)=>{const y=210+i*58,d=ok||i<st.eq,cur=!ok&&i===st.eq;u+=`<text x="84" y="${y}" font-family="Cinzel,serif" font-weight="700" font-size="22" fill="${d?'#3a8a4a':INK}">${up(W.r)}${d?up(W.p):cur?'___':'···'}</text><text x="84" y="${y+20}" font-family="Inter" font-size="13" fill="#5a6a5a">${d||cur?W.m:''}</text>`});
-   if(!ok){const B=o[st.eq].bank;B.forEach((b,i)=>u+=tile(120+i*130,460,110,60,'-'+up(b),{k:'et:'+b,fs:22}))}
+   if(!ok){const B=o[st.eq].bank;B.forEach((b,i)=>u+=tile(115+i*130,460,110,60,'-'+up(b),{k:'et:'+b,fs:22}))}
    return u},
   panel:()=>done('etiket')?`<h2>Çiçek tarhı</h2><p>Bütün etiketler yerinde. Bir etiketin köşesi kemirilmiş: diş izleri!</p><div class="row">${CR.back}</div>`:
    `<h2>Çiçek tarhı</h2><p>Etiketlerin ekleri silinmiş. Her kelimenin altındaki anlamı oku ve <b>doğru eki</b> seç.</p>${CR.tip('Ekler kelimenin anlamını değiştirir: <i>çiçek<b>çi</b></i> çiçek satan kişi, <i>çiçek<b>lik</b></i> çiçek konan yer.')}<div class="row">${E.hintBtn('etiket')}${CR.back}</div>`},

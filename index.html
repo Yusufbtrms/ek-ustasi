@@ -115,6 +115,7 @@ input{flex:1;min-height:46px;border-radius:12px;border:1px solid #7fd8e655;backg
 .score{display:grid;grid-template-columns:1fr auto;gap:4px 16px;margin:8px 0 12px;font-size:calc(15px*var(--fz))}
 .score span:nth-child(even){text-align:right;font-weight:800}
 .score .t{border-top:1px solid #ffffff22;padding-top:6px;font-size:calc(19px*var(--fz));color:var(--amb)}
+.endv{text-align:center}.endv details{text-align:left}.endv .rank{margin:4px 0 2px}.etot b{display:block;font:800 calc(54px*var(--fz)) Inter;color:#fff4dc;line-height:1.1}.etot span{color:var(--dim);font-size:calc(14px*var(--fz))}.esum{margin:10px 0;color:var(--dim);font-size:calc(15px*var(--fz))}.echips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.echip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;border-radius:99px;background:#ffb5471a;border:1px solid #ffb54755;font-weight:700;font-size:calc(13px*var(--fz))}.echip.more{padding:3px 10px;background:#ffffff0a;border-color:#ffffff22}.eunl{background:#9ff3c01a;border:1px solid #9ff3c066;border-radius:12px;padding:8px 10px;font-weight:700;color:#c8ffe0}.esec{background:#ffffff08;border-radius:12px;padding:8px 10px;font-size:calc(14px*var(--fz))}.ebtn{justify-content:center;margin:14px 0 6px}.ebtn .pri{flex-basis:100%}
 .rank{font:700 calc(32px*var(--fz)) Cinzel,serif;color:#ffe08a;text-shadow:0 0 18px #ffb54799}
 .lb{width:100%;border-collapse:collapse;font-size:calc(14px*var(--fz));margin-bottom:12px}
 .lb td,.lb th{padding:6px 8px;border-bottom:1px solid #ffffff14;text-align:left}
@@ -163,7 +164,7 @@ input{flex:1;min-height:46px;border-radius:12px;border:1px solid #7fd8e655;backg
 body.low .drift,body.low .tw,body.low .flick{animation:none}
 @keyframes drift{to{transform:translateX(50px)}}
 .swing{transform-box:fill-box;transform-origin:50% 0;animation:swing 2.6s ease-in-out infinite alternate}@keyframes swing{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
-.op svg{display:block;width:100%;border-radius:14px;margin-bottom:12px;box-shadow:0 0 0 1px #ffffff1a}.op p{font-size:calc(17px*var(--fz));min-height:4.5em}.op .dots{display:flex;gap:6px;justify-content:center;margin:4px 0 12px}.op .dots i{width:8px;height:8px;border-radius:50%;background:#ffffff26}.op .dots i.on{background:var(--amb)}
+.op>svg{display:block;width:100%;border-radius:14px;margin-bottom:12px;box-shadow:0 0 0 1px #ffffff1a}.op>p{font-size:calc(17px*var(--fz));min-height:4.5em}.op .dots{display:flex;gap:6px;justify-content:center;margin:4px 0 12px}.op .dots i{width:8px;height:8px;border-radius:50%;background:#ffffff26}.op .dots i.on{background:var(--amb)}
 @keyframes tw{to{opacity:.25}}
 @keyframes blink{0%,92%,100%{opacity:1}95%{opacity:0}}
 @keyframes flick{to{opacity:.82}}
@@ -484,13 +485,17 @@ function ending(){const mins=Math.max(1,Math.round((Date.now()-S.t0)/60000)),sec
  const NB=allBadges().filter(b=>S.final.badges.includes(b.id));
  const LBC=LB.filter(e=>(e.k||'vaka1')===C.id&&(e.z||'normal')===dz[0]).slice(0,8),nx=ORDER[ORDER.indexOf(C.id)+1];
  const F=S.final,T=F.total,R=C.ranks.find(r=>(F.raw||T)>=r[0])[1];hud();save();
- overlay(`<h2>Vaka çözüldü</h2><p>${C.endText}</p><div class="rank">${R}</div>
-<div class="score"><span>Çözülen bulmacalar (${np})</span><span>+${np*100}</span>${C.letterFr.length?`<span>Birleşen mektup</span><span>+${S.ltr.ok?50:0}</span>`:''}<span>Gizli noktalar (${sec}/${ns})</span><span>+${sec*150}</span><span>Hatalar (${S.miss})</span><span>−${S.pen}</span><span>İpuçları (${S.hints})</span><span>−${S.hints*25}</span><span>Süre bonusu (${F.mins} dk)</span><span>+${F.tb}</span>${F.raw?`<span>Seviye: ${DL(C.id,dz[0])}</span><span>×${String(F.mult).replace('.',',')}</span>`:''}<span class="t">Toplam</span><span class="t">${T}</span></div>
-${NB.length?`<h3>Yeni rozet${NB.length>1?'ler':''}</h3><div class="bdgs">${NB.map(b=>`<div class="bdgc">${medal(b,1)}<div><b>${b.n}</b><small>${b.d}</small></div></div>`).join('')}</div>`:''}
-${sec===ns?`<p><b>Gizli sayfa açıldı:</b> ${C.teaser}</p>`:'<p class="muted">Bütün gizli noktaları bulursan gizli bir sayfa açılır.</p>'}
-<h3>Sıralama (bu cihaz · ${DL(C.id,dz[0])})</h3><table class="lb"><tr><th>#</th><th>Kod</th><th>Tarih</th><th>Puan</th></tr>${LBC.map((e,i)=>`<tr class="${e.me?'me':''}"><td>${i+1}</td><td>${e.c||'—'}</td><td>${e.d}</td><td>${e.s}</td></tr>`).join('')}</table>
-<p class="muted">Aynı kodu arkadaşına ver, aynı vakayı o da çözsün: puanlarınızı karşılaştırın. ${tierOf(C.id)==='cirak'&&tierOf(nx)!=='cirak'||(tierOf(C.id)==='cirak'&&inTier('cirak').indexOf(C.id)===4)?'<b>Kalfa vakaları açıldı!</b> ':''}${tierOf(C.id)==='kalfa'&&dz[0]!=='usta'?'Bu vakanın <b>Usta denemesi</b> de açıldı. ':''}${nx?`<b>${CASES[nx].title}</b> açıldı!`:C.next?`Sonraki vaka: <b>${C.next}</b> (yakında).`:'<b>Bütün vakaları çözdün, Fenerci!</b>'}</p>
-<div class="row">${nx?`<button class="btn pri" data-k="case:${nx}">${CASES[nx].title.split(' · ')[0]}'ye geç</button>`:''}<button class="btn ${nx?'':'pri'}" data-k="new">Yeni vaka</button><button class="btn amb" data-k="cmap">Vaka haritası</button><button class="btn" data-k="menu">Menü</button><button class="btn" data-k="close">Kapat</button></div>`)}
+ const unl=[];if(tierOf(C.id)==='cirak'&&inTier('cirak').indexOf(C.id)===4)unl.push('Kalfa vakaları açıldı!');if(tierOf(C.id)==='kalfa'&&dz[0]!=='usta')unl.push('Bu vakanın Usta denemesi açıldı.');
+ const best=(SET.stars||{})[C.id+':'+dz[0]]||T,bmsg=best>T?`En iyin: ${best}`:'Yeni en iyi puanın!';
+ overlay(`<div class="endv"><p class="muted" style="margin:0">Vaka çözüldü · ${C.title.split(' · ')[1]}</p><div class="rank">${R}</div>
+ <div class="etot"><b>${T}</b><span>puan · ${bmsg}</span></div>
+ <p class="esum">${np} bulmaca · ${sec}/${ns} gizli nokta · ${F.mins} dk${S.miss?` · ${S.miss} hata`:''}${S.hints?` · ${S.hints} ipucu`:''}</p>
+ ${NB.length?`<div class="echips">${NB.slice(0,3).map(b=>`<span class="echip">${medal(b,1,26)}${b.n}</span>`).join('')}${NB.length>3?`<span class="echip more">+${NB.length-3} rozet</span>`:''}</div>`:''}
+ ${unl.length?`<p class="eunl">${unl.join(' ')}</p>`:''}
+ ${sec===ns&&ns?`<p class="esec"><b>Gizli sayfa:</b> ${C.teaser}</p>`:''}
+ <div class="row ebtn">${nx&&unlocked(nx)?`<button class="btn pri" data-k="case:${nx}">Sıradaki: ${CASES[nx].title.split(' · ')[1]}</button>`:''}<button class="btn ${nx?'':'pri'}" data-k="play">Bölümler</button><button class="btn" data-k="menu">Menü</button></div>
+ <details class="code"><summary>Puan dökümü</summary><div class="score"><span>Çözülen bulmacalar (${np})</span><span>+${np*100}</span>${C.letterFr.length?`<span>Birleşen mektup</span><span>+${S.ltr.ok?50:0}</span>`:''}<span>Gizli noktalar (${sec}/${ns})</span><span>+${sec*150}</span><span>Hatalar (${S.miss})</span><span>−${S.pen}</span><span>İpuçları (${S.hints})</span><span>−${S.hints*25}</span><span>Süre bonusu (${F.mins} dk)</span><span>+${F.tb}</span>${F.raw?`<span>Seviye: ${DL(C.id,dz[0])}</span><span>×${String(F.mult).replace('.',',')}</span>`:''}<span class="t">Toplam</span><span class="t">${T}</span></div>${NB.length?`<p class="muted">${NB.map(b=>`<b>${b.n}:</b> ${b.d}`).join('<br>')}</p>`:''}${sec===ns?'':'<p class="muted">Bütün gizli noktaları bulursan gizli bir sayfa açılır.</p>'}</details>
+ <details class="code"><summary>Sıralama (bu cihaz)</summary><table class="lb"><tr><th>#</th><th>Kod</th><th>Tarih</th><th>Puan</th></tr>${LBC.map((e,i)=>`<tr class="${e.me?'me':''}"><td>${i+1}</td><td>${e.c||'—'}</td><td>${e.d}</td><td>${e.s}</td></tr>`).join('')}</table><p class="muted">Vaka kodun <b>${S.code}</b>. Arkadaşına ver, aynı vakayı o da çözsün; puanlarınızı karşılaştırın.</p><div class="row"><button class="btn" data-k="new">Aynı vakayı yeni kodla oyna</button></div></details></div>`)}
 
 // ---------- rozetler, rütbe, vaka haritası ----------
 // Rozetler vaka bitince kontrol edilir. Vakalar kendi rozetlerini C.badges ile ekleyebilir.
@@ -935,7 +940,7 @@ const scenes={
   art:()=>sky+ground(640,'#8ac080')+rng(0,7).map(i=>plant(50+i*84,650,60+(i*37)%50)).join(''),
   ui:()=>{const s=S(),o=P().ek,st=s.st,ok=done('etiket');let u=`<rect x="60" y="130" width="480" height="${70+o.length*58}" rx="12" fill="${CREAM}" stroke="${INK}" stroke-width="2"/><text x="300" y="164" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="18" fill="${INK}">Bahçe etiketleri</text>`;
    o.forEach((W,i)=>{const y=210+i*58,d=ok||i<st.eq,cur=!ok&&i===st.eq;u+=`<text x="84" y="${y}" font-family="Cinzel,serif" font-weight="700" font-size="22" fill="${d?'#3a8a4a':INK}">${up(W.r)}${d?up(W.p):cur?'___':'···'}</text><text x="84" y="${y+20}" font-family="Inter" font-size="13" fill="#5a6a5a">${d||cur?W.m:''}</text>`});
-   if(!ok){const B=o[st.eq].bank;B.forEach((b,i)=>u+=tile(120+i*130,460,110,60,'-'+up(b),{k:'et:'+b,fs:22}))}
+   if(!ok){const B=o[st.eq].bank;B.forEach((b,i)=>u+=tile(115+i*130,460,110,60,'-'+up(b),{k:'et:'+b,fs:22}))}
    return u},
   panel:()=>done('etiket')?`<h2>Çiçek tarhı</h2><p>Bütün etiketler yerinde. Bir etiketin köşesi kemirilmiş: diş izleri!</p><div class="row">${CR.back}</div>`:
    `<h2>Çiçek tarhı</h2><p>Etiketlerin ekleri silinmiş. Her kelimenin altındaki anlamı oku ve <b>doğru eki</b> seç.</p>${CR.tip('Ekler kelimenin anlamını değiştirir: <i>çiçek<b>çi</b></i> çiçek satan kişi, <i>çiçek<b>lik</b></i> çiçek konan yer.')}<div class="row">${E.hintBtn('etiket')}${CR.back}</div>`},
@@ -1054,7 +1059,7 @@ const scenes={
   art:()=>sky+leaves(10)+ground(680,'#c8803a')+`<g transform="translate(470,680)"><path d="M-40 0 L-28 -200 H28 L40 0Z" fill="${INK}"/></g>`,
   ui:()=>{const s=S(),o=P().eh,st=s.st,ok=done('degirmen');let u='';if(ok)return `<text x="300" y="330" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="28" fill="${INK}">${o.map(W=>W.w).join(' · ')}</text>`;
    const W=o[st.hq],n=W.w.length,cw=Math.min(60,460/n);[...W.w].forEach((c,i)=>u+=tile(300-n*cw/2+i*cw+3,220,cw-6,70,i===W.i?'?':c,{fs:28,bg:i===W.i?'#fff2b0':CREAM}));
-   W.opt.forEach((c,i)=>u+=tile(90+i*110,400,90,80,c,{k:'eh:'+c,fs:34}));
+   W.opt.forEach((c,i)=>u+=tile(95+i*110,400,90,80,c,{k:'eh:'+c,fs:34}));
    u+=`<text x="300" y="350" text-anchor="middle" font-family="Inter" font-weight="700" font-size="16" fill="${INK}">${st.hq+1}/${o.length}</text>`;return u},
   panel:()=>done('degirmen')?`<h2>Değirmen</h2><p>Değirmenin kanadına takılan parça artık Defter'inde.</p><div class="row">${CR.back}</div>`:
    `<h2>Değirmen</h2><p>Değirmenin tabelasındaki kelimelerden birer harf düşmüş. <b>Eksik harfi</b> seç.</p><div class="row">${E.hintBtn('degirmen')}${CR.back}</div>`},
@@ -1063,8 +1068,8 @@ const scenes={
   hid:()=>[{id:'mavicam',x:P().cam[0],y:P().cam[1],kind:'lens',give:'mavi',art:`<g transform="translate(${P().cam[0]},${P().cam[1]})"><circle r="14" fill="#3aa0ff" opacity=".85" stroke="#fff" stroke-width="2"/><circle cx="-4" cy="-4" r="4" fill="#fff" opacity=".7"/></g>`}],
   art:()=>sky+leaves(8)+ground(700,'#a8703a')+`<rect x="200" y="420" width="200" height="200" rx="10" fill="#8a7a6a" stroke="${INK}" stroke-width="3"/><path d="M300 470 V520" stroke="${INK}" stroke-width="8"/><path d="M296 520 Q300 560 304 520" stroke="#6ab0e0" stroke-width="3" fill="none"/>`,
   ui:()=>{const s=S(),o=P().sd,st=s.st,ok=done('cesme');if(ok)return '';const Q=o[st.nq];let u=`<rect x="80" y="140" width="440" height="100" rx="12" fill="${CREAM}" stroke="${INK}" stroke-width="2"/>`;
-   Q.s.forEach((v,i)=>u+=`<text x="${140+i*85}" y="205" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="34" fill="${INK}">${v}</text>`);u+=`<text x="${140+Q.s.length*85}" y="205" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="34" fill="${RUST}">?</text>`;
-   Q.opt.forEach((v,i)=>u+=tile(120+i*130,280,100,70,String(v),{k:'nd:'+v,fs:30}));u+=`<text x="300" y="390" text-anchor="middle" font-family="Inter" font-weight="700" font-size="15" fill="${CREAM}">${st.nq+1}/${o.length}</text>`;return u},
+   Q.s.forEach((v,i)=>u+=`<text x="${130+i*85}" y="205" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="34" fill="${INK}">${v}</text>`);u+=`<text x="${130+Q.s.length*85}" y="205" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="34" fill="${RUST}">?</text>`;
+   Q.opt.forEach((v,i)=>u+=tile(55+i*130,280,100,70,String(v),{k:'nd:'+v,fs:30}));u+=`<text x="300" y="390" text-anchor="middle" font-family="Inter" font-weight="700" font-size="15" fill="${CREAM}">${st.nq+1}/${o.length}</text>`;return u},
   panel:()=>{const s=S();return done('cesme')?`<h2>Çeşme</h2><p>Parça Defter'inde.${s.lenses.mavi?'':' Çeşmenin dibinde bir şey parlıyor gibiydi; fenerinle bakmadın mı?'}</p>${s.lenses.mavi?'':CR.tip('Karanlık köşelere fenerini gezdir: burada <b>renkli bir cam</b> var.')}<div class="row">${CR.back}</div>`:
    `<h2>Çeşme</h2><p>Çeşmenin taşına kazınmış sayı dizileri: sıradaki sayı hangisi?</p>${CR.tip('Burası karanlık. Bulmacadan sonra fenerinle etrafa bak; parlayan bir şey var.')}<div class="row">${E.hintBtn('cesme')}${CR.back}</div>`}},
  pazar:{dark:.1,sky:['#e89060','#f8c080','#ffecc8'],
@@ -1075,7 +1080,7 @@ const scenes={
 <g transform="translate(140,486)"><circle r="20" fill="#e85a3a"/><text y="7" text-anchor="middle" font-family="Inter" font-weight="800" font-size="18" fill="#fff">${o.t}</text></g>
 ${WT.map((w,j)=>st.tw[j]?`<rect x="${430+j*16}" y="${492-w*1.5}" width="14" height="${8+w*1.5}" fill="#8a8a9a" stroke="${INK}"/>`:'').join('')}</g>`;
    u+=`<text x="300" y="250" text-anchor="middle" font-family="Inter" font-weight="700" font-size="18" fill="${INK}">Sol kefe: ${o.t} kilo elma · Sağ kefe: ${sum} kilo</text>`;
-   WT.forEach((w,j)=>u+=tile(90+j*110,650,90,70,w+' kg',{k:ok?null:'tw:'+j,fs:22,bg:st.tw[j]?'#fff2b0':CREAM}));return u},
+   WT.forEach((w,j)=>u+=tile(95+j*110,650,90,70,w+' kg',{k:ok?null:'tw:'+j,fs:22,bg:st.tw[j]?'#fff2b0':CREAM}));return u},
   panel:()=>done('pazar')?`<h2>Pazar yeri</h2><p>Terazi dengede; parça Defter'inde.</p><div class="row">${CR.back}</div>`:
    `<h2>Pazar yeri</h2><p>Manavın terazisi dengesiz. Sol kefede elmalar var; sağ kefeye <b>ağırlık</b> koyup terazileri eşitle. Bir ağırlığa dokununca kefeye konur, yine dokununca kalkar.</p><div class="row">${E.hintBtn('pazar')}${CR.back}</div>`},
  son:{noDark:1,sky:['#f0a070','#f8d0a8','#fff4e0'],
@@ -1360,7 +1365,7 @@ EK.add({...CR.base,
  secrets:{baykus5:{name:'Baykuş',msg:'Fener direğinin tepesinden bir baykuş bayramı izliyor.'}},
  ranks:[[900,'Usta Adayı Çırak'],[600,'Parlak Çırak'],[-1e9,'Çalışkan Çırak']],
  endText:'Çıraklığı bitirdin: feneri, bulmacaları, Defter\'i, renkli camı ve Pano\'yu birlikte kullandın.',
- teaser:'Nazım\'ın cebindeki not: "— U." Kalfa vakaları açıldı: Vaka 1 · Değirmencinin Kaybı seni bekliyor.',
+ teaser:'Nazım\'ın cebine koyduğu notun arkasında soluk bir harita var: değirmenin yolu işaretlenmiş.',
  next:'Değirmencinin Kaybı',
  generate(R){const o={};o.c=R.int(3);o.sak=R.pick(SAK)[0];
   o.ek=R.shuffle(WORDS).slice(0,4);

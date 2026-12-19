@@ -128,7 +128,7 @@ EK.add({...CR.base,
  secrets:{baykus5:{name:'Baykuş',msg:'Fener direğinin tepesinden bir baykuş bayramı izliyor.'}},
  ranks:[[900,'Usta Adayı Çırak'],[600,'Parlak Çırak'],[-1e9,'Çalışkan Çırak']],
  endText:'Çıraklığı bitirdin: feneri, bulmacaları, Defter\'i, renkli camı ve Pano\'yu birlikte kullandın.',
- teaser:'Nazım\'ın cebindeki not: "— U." Kalfa vakaları açıldı: Vaka 1 · Değirmencinin Kaybı seni bekliyor.',
+ teaser:'Nazım\'ın cebine koyduğu notun arkasında soluk bir harita var: değirmenin yolu işaretlenmiş.',
  next:'Değirmencinin Kaybı',
  generate(R){const o={};o.c=R.int(3);o.sak=R.pick(SAK)[0];
   o.ek=R.shuffle(WORDS).slice(0,4);

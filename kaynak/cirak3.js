@@ -46,7 +46,7 @@ const scenes={
   art:()=>sky+leaves(10)+ground(680,'#c8803a')+`<g transform="translate(470,680)"><path d="M-40 0 L-28 -200 H28 L40 0Z" fill="${INK}"/></g>`,
   ui:()=>{const s=S(),o=P().eh,st=s.st,ok=done('degirmen');let u='';if(ok)return `<text x="300" y="330" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="28" fill="${INK}">${o.map(W=>W.w).join(' · ')}</text>`;
    const W=o[st.hq],n=W.w.length,cw=Math.min(60,460/n);[...W.w].forEach((c,i)=>u+=tile(300-n*cw/2+i*cw+3,220,cw-6,70,i===W.i?'?':c,{fs:28,bg:i===W.i?'#fff2b0':CREAM}));
-   W.opt.forEach((c,i)=>u+=tile(90+i*110,400,90,80,c,{k:'eh:'+c,fs:34}));
+   W.opt.forEach((c,i)=>u+=tile(95+i*110,400,90,80,c,{k:'eh:'+c,fs:34}));
    u+=`<text x="300" y="350" text-anchor="middle" font-family="Inter" font-weight="700" font-size="16" fill="${INK}">${st.hq+1}/${o.length}</text>`;return u},
   panel:()=>done('degirmen')?`<h2>Değirmen</h2><p>Değirmenin kanadına takılan parça artık Defter'inde.</p><div class="row">${CR.back}</div>`:
    `<h2>Değirmen</h2><p>Değirmenin tabelasındaki kelimelerden birer harf düşmüş. <b>Eksik harfi</b> seç.</p><div class="row">${E.hintBtn('degirmen')}${CR.back}</div>`},
@@ -55,8 +55,8 @@ const scenes={
   hid:()=>[{id:'mavicam',x:P().cam[0],y:P().cam[1],kind:'lens',give:'mavi',art:`<g transform="translate(${P().cam[0]},${P().cam[1]})"><circle r="14" fill="#3aa0ff" opacity=".85" stroke="#fff" stroke-width="2"/><circle cx="-4" cy="-4" r="4" fill="#fff" opacity=".7"/></g>`}],
   art:()=>sky+leaves(8)+ground(700,'#a8703a')+`<rect x="200" y="420" width="200" height="200" rx="10" fill="#8a7a6a" stroke="${INK}" stroke-width="3"/><path d="M300 470 V520" stroke="${INK}" stroke-width="8"/><path d="M296 520 Q300 560 304 520" stroke="#6ab0e0" stroke-width="3" fill="none"/>`,
   ui:()=>{const s=S(),o=P().sd,st=s.st,ok=done('cesme');if(ok)return '';const Q=o[st.nq];let u=`<rect x="80" y="140" width="440" height="100" rx="12" fill="${CREAM}" stroke="${INK}" stroke-width="2"/>`;
-   Q.s.forEach((v,i)=>u+=`<text x="${140+i*85}" y="205" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="34" fill="${INK}">${v}</text>`);u+=`<text x="${140+Q.s.length*85}" y="205" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="34" fill="${RUST}">?</text>`;
-   Q.opt.forEach((v,i)=>u+=tile(120+i*130,280,100,70,String(v),{k:'nd:'+v,fs:30}));u+=`<text x="300" y="390" text-anchor="middle" font-family="Inter" font-weight="700" font-size="15" fill="${CREAM}">${st.nq+1}/${o.length}</text>`;return u},
+   Q.s.forEach((v,i)=>u+=`<text x="${130+i*85}" y="205" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="34" fill="${INK}">${v}</text>`);u+=`<text x="${130+Q.s.length*85}" y="205" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="34" fill="${RUST}">?</text>`;
+   Q.opt.forEach((v,i)=>u+=tile(55+i*130,280,100,70,String(v),{k:'nd:'+v,fs:30}));u+=`<text x="300" y="390" text-anchor="middle" font-family="Inter" font-weight="700" font-size="15" fill="${CREAM}">${st.nq+1}/${o.length}</text>`;return u},
   panel:()=>{const s=S();return done('cesme')?`<h2>Çeşme</h2><p>Parça Defter'inde.${s.lenses.mavi?'':' Çeşmenin dibinde bir şey parlıyor gibiydi; fenerinle bakmadın mı?'}</p>${s.lenses.mavi?'':CR.tip('Karanlık köşelere fenerini gezdir: burada <b>renkli bir cam</b> var.')}<div class="row">${CR.back}</div>`:
    `<h2>Çeşme</h2><p>Çeşmenin taşına kazınmış sayı dizileri: sıradaki sayı hangisi?</p>${CR.tip('Burası karanlık. Bulmacadan sonra fenerinle etrafa bak; parlayan bir şey var.')}<div class="row">${E.hintBtn('cesme')}${CR.back}</div>`}},
  pazar:{dark:.1,sky:['#e89060','#f8c080','#ffecc8'],
@@ -67,7 +67,7 @@ const scenes={
 <g transform="translate(140,486)"><circle r="20" fill="#e85a3a"/><text y="7" text-anchor="middle" font-family="Inter" font-weight="800" font-size="18" fill="#fff">${o.t}</text></g>
 ${WT.map((w,j)=>st.tw[j]?`<rect x="${430+j*16}" y="${492-w*1.5}" width="14" height="${8+w*1.5}" fill="#8a8a9a" stroke="${INK}"/>`:'').join('')}</g>`;
    u+=`<text x="300" y="250" text-anchor="middle" font-family="Inter" font-weight="700" font-size="18" fill="${INK}">Sol kefe: ${o.t} kilo elma · Sağ kefe: ${sum} kilo</text>`;
-   WT.forEach((w,j)=>u+=tile(90+j*110,650,90,70,w+' kg',{k:ok?null:'tw:'+j,fs:22,bg:st.tw[j]?'#fff2b0':CREAM}));return u},
+   WT.forEach((w,j)=>u+=tile(95+j*110,650,90,70,w+' kg',{k:ok?null:'tw:'+j,fs:22,bg:st.tw[j]?'#fff2b0':CREAM}));return u},
   panel:()=>done('pazar')?`<h2>Pazar yeri</h2><p>Terazi dengede; parça Defter'inde.</p><div class="row">${CR.back}</div>`:
    `<h2>Pazar yeri</h2><p>Manavın terazisi dengesiz. Sol kefede elmalar var; sağ kefeye <b>ağırlık</b> koyup terazileri eşitle. Bir ağırlığa dokununca kefeye konur, yine dokununca kalkar.</p><div class="row">${E.hintBtn('pazar')}${CR.back}</div>`},
  son:{noDark:1,sky:['#f0a070','#f8d0a8','#fff4e0'],
