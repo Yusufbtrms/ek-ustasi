@@ -70,7 +70,8 @@ E.tour=T;
 // ---------------- menü, bölüm listesi, bölüm sayfası ----------------
 const fresh=()=>!Object.keys(SET().solved||{}).length;
 E.on('menu',()=>{if(!fresh()||(S()&&S().started&&!S().final))return;T.run('menu',[
- {inOv:1,at:'#ov .two [data-k="play"]',h:'Hoş geldin!',t:'Ben Öğretmen Nazım. Sana kısaca yolu göstereyim. <b>Tekli mod</b>\'da bütün bölümler var: Çırak\'tan başlar, Kalfa ve Usta\'ya ilerlersin.'},
+ {inOv:1,at:'#ov .modec[data-k="play"]',h:'Hoş geldin!',t:'Ben Öğretmen Nazım. Sana kısaca yolu göstereyim. <b>Tekli mod</b>\'da bütün bölümler var: Çırak\'tan başlar, Kalfa ve Usta\'ya ilerlersin.'},
+ {inOv:1,at:'#ov .modec[data-k="multi"]',t:'<b>Çok oyunculu mod</b> yakında açılacak: arkadaşınla aynı vakada düello ya da birlikte ortak vaka.'},
  {inOv:1,at:'#ov .rank',t:'Bu senin <b>rütben</b>. Puan topladıkça Kıvılcım\'dan Mum\'a, Kandil\'e, Fener\'e ve Deniz Feneri\'ne yükselirsin.'},
  {inOv:1,at:'#ov [data-k="muze"]',t:'<b>Lonca Müzesi</b>: çözdüğün her vaka buraya bir vitrin olarak gelir. Bulduğun gizli eşyalar ve verdiğin kararlar da burada saklanır.'},
  {inOv:1,at:'#ov .hrow',t:'Puan tablosu, rütbeni gösteren <b>Harita</b>, kazandığın <b>Rozetler</b> ve <b>Ayarlar</b> (ses, yazı boyutu, renk körü desteği) burada.'},

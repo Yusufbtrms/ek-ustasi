@@ -10,7 +10,8 @@ Oyun tam ekran bir giriş ekranıyla açılır: gece (ya da gündüz) köyü man
 - **Rütbe çubuğu:** şimdiki rütbe, bir sonrakine kalan puan (dokununca Harita açılır).
 - **Öğretmen Nazım'ın günün sözü:** her gün değişen kısa bir öğüt.
 - **Sıradaki vaka kartı:** yarım kalan vaka varsa "Devam"; yoksa çözülmemiş ilk açık bölüm, tek dokunuşla bölüm sayfasına götürür. Hepsi çözüldüyse Usta zorluğunda yeniden denemeyi önerir.
-- **Tekli mod**, **Lonca Müzesi** ve **Çok oyunculu** (Yakında: düello, ortak vaka) kutuları; altta ikonlu dört düğme: Puan, Harita, Rozetler, Ayarlar.
+- Sıradaki vaka kartının altında aynı biçimde, alt alta iki uzun kart: **Tekli mod** (çözülen vaka sayısı) ve **Çok oyunculu mod** (Yakında: düello, ortak vaka).
+- Altta ikonlu beş düğme: Müze (Lonca Müzesi), Puan, Harita, Rozetler, Ayarlar.
 - En altta **Nasıl oynanır?**.
 
 **Oyun ekranı:** durum çubuğu tek satırdır ve ikonludur: yıldız (puan), ateş böceği, parça, göz (gizli noktalar), alev (yağ), saat (süre ve süre puanı). Değer değişince kutu kısaca parlar. Kutulara dokununca ne oldukları anlatılır. **Görevler** düğmesi üst çubukta, Defter ve Pano'nun yanındadır. Kutular her temada koyu cam zemin üzerinde açık yazılıdır; dar ekranlarda süre puanı yalnızca duraklatma menüsünde görünür.
