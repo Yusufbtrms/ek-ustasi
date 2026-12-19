@@ -152,6 +152,10 @@ input{flex:1;min-height:46px;border-radius:12px;border:1px solid #7fd8e655;backg
 .bdgc b{display:block;font:700 calc(14px*var(--fz)) Cinzel,serif;color:var(--ink)}.bdgc i,.bdgc small,.bdgc em{display:block;font:500 calc(11.5px*var(--fz))/1.35 Inter;color:var(--dim)}.bdgc i{color:#9ff3d0;font-style:normal}.bdgc em{color:#ffcf6b;font-style:normal}
 .lvl{display:flex;align-items:center;gap:12px;margin-bottom:10px}.lvl>div{flex:1}.lvl b{display:block;font:700 calc(16px*var(--fz)) Cinzel,serif;color:#ffe08a}.lvl small{display:block;font:500 calc(12px*var(--fz)) Inter;color:var(--dim)}.lb2{display:block;width:90px;height:8px;border-radius:4px;background:#ffffff14;overflow:hidden}.lb2 i{display:block;height:100%;background:linear-gradient(90deg,#ffb547,#ffe08a)}
 .cmap{display:block;width:100%;max-width:420px;margin:0 auto 8px}
+.tabs.d4{grid-template-columns:repeat(4,1fr);gap:6px}.tabs.d4 .tab{padding:6px 4px;font-size:calc(13px*var(--fz));text-align:center}.tabs.d4 .tab small{font-size:calc(10.5px*var(--fz))}
+.srank{display:flex;align-items:center;gap:10px;width:100%;margin:2px 0 10px;padding:10px 14px;border-radius:12px;border:1px solid var(--amb);background:#ffb54714;color:var(--ink);font:600 calc(14px*var(--fz)) Inter;cursor:pointer;text-align:left}.srank b{font:700 calc(22px*var(--fz)) Cinzel,serif;color:var(--amb)}.srank small{flex:1;color:var(--dim)}.srank i{font-style:normal;font-size:22px;color:var(--amb)}
+.lb.gl td:first-child{width:28px;color:var(--dim)}.lb .gn{display:inline-flex;align-items:center;gap:8px}.lb .gn svg{flex:none;border-radius:50%}.lb tr.gap td{text-align:center;color:var(--dim);border-bottom:0}
+body.light .srank{background:#fff1d8}body.light .sumb b{color:#b0601a;text-shadow:none}
 .tabs.d3{grid-template-columns:repeat(3,1fr)}.tabs.d3 .tab{padding:6px 8px;font-size:calc(14px*var(--fz))}.tab.on{border-color:var(--amb);background:#ffb5471a}.tab.lock{opacity:.5}
 #rot{display:none}
 @media(orientation:landscape) and (max-height:500px) and (pointer:coarse){#rot{display:grid;position:fixed;inset:0;z-index:99;place-items:center;background:#05070f;text-align:center;padding:20px;font:700 calc(20px*var(--fz)) Cinzel,serif;color:#c8f7ff}}
@@ -630,16 +634,26 @@ function multi(){overlay(`<div style="height:8vh"></div><h2>Çok oyunculu mod</h
 // Puan tablosu: bölüm puanları + haftalık/aylık sıralama (şimdilik bu cihazda).
 const lbT=e=>{if(e.t)return e.t;const m=String(e.d||'').match(/(\d+)\.(\d+)\.(\d+)/);return m?new Date(+m[3],m[2]-1,+m[1],12).getTime():0};
 function since(p){const d=new Date();d.setHours(0,0,0,0);if(p==='hafta')d.setDate(d.getDate()-((d.getDay()+6)%7));else d.setDate(1);return d.getTime()}
-function scores(tab){tab=tab||'bolum';const st=SET.stars||{},nm=id=>CASES[id]?CASES[id].title.split(' · ')[1]:id;let body='';
- const tabs=`<div class="tabs d3">${[['bolum','Bölümler','En iyi puanlar'],['hafta','Haftalık','Pazartesiden beri'],['ay','Aylık','Ayın başından beri']].map(([k,n,t])=>`<button class="tab${k===tab?' on':''}" data-k="scores:${k}">${n}<small>${t}</small></button>`).join('')}</div>`;
- if(tab==='bolum'){const tot=Object.values(st).reduce((x,y)=>x+y,0);let rows='';
+// Puan tablosu. Bölümler: kendi bölüm puanların + genel sıralamadaki yerin. Genel: toplam puana göre ilk 10.
+// Haftalık / Aylık: yalnızca çok oyunculu modda kazanılan puanlar (LB kaydında m:1).
+// GENEL: çevrimiçi sıralama servisinden gelecek oyuncular [{n,s,av,id}]; şimdilik boş, yalnızca bu cihazdaki oyuncu var.
+let GENEL=[];
+function genel(tot){const p=prof(),me={n:p.name||'Sen',s:tot,av:p.av||0,id:p.id,me:1};const L=[...GENEL.filter(e=>e.id!==p.id),me].sort((a,b)=>b.s-a.s);return {L,rank:L.indexOf(me)+1}}
+function scores(tab){tab=tab||'bolum';const st=SET.stars||{},nm=id=>CASES[id]?CASES[id].title.split(' · ')[1]:id,tot=Object.values(st).reduce((x,y)=>x+y,0),G=genel(tot);let body='';
+ const tabs=`<div class="tabs d4">${[['bolum','Bölümler','Bölüm puanı'],['genel','Genel','İlk 10'],['hafta','Haftalık','Çoklu mod'],['ay','Aylık','Çoklu mod']].map(([k,n,t])=>`<button class="tab${k===tab?' on':''}" data-k="scores:${k}">${n}<small>${t}</small></button>`).join('')}</div>`;
+ const online=GENEL.length>0,solo=`<p class="muted">${online?'':'Genel sıralama çevrimiçi olunca bütün oyuncularla dolacak; şimdilik yalnızca sen varsın.'}</p>`;
+ if(tab==='bolum'){let rows='';
   for(const [tk,tn] of TIERS){const L=inTier(tk);if(!L.length)continue;rows+=`<tr class="th2"><td colspan="4">${tn}</td></tr>`+L.map((id,i)=>{const a=bestN(id),u=st[id+':usta']||0;return `<tr class="${a||u?'':'off'}"><td>${i+1}</td><td>${nm(id)}</td><td>${a||'—'}</td><td>${tk==='kalfa'?(u||'—'):''}</td></tr>`}).join('')}
   body=`<div class="sumb"><div><b>${tot}</b><small>toplam puan</small></div><div><b>${ORDER.filter(isSolved).length}/${ORDER.length}</b><small>çözülen vaka</small></div><div><b>${Object.keys(st).filter(k=>st[k]&&k.endsWith(':usta')).length}</b><small>Usta denemesi</small></div></div>
+<button class="srank" data-k="scores:genel"><span>Sıralama</span><b>${G.rank}.</b><small>genel sıralamada · ${tot} puan</small><i aria-hidden="true">›</i></button>
 <table class="lb sc"><tr><th>#</th><th>Bölüm</th><th>Puan</th><th>Usta</th></tr>${rows}</table><p class="muted">Her bölümdeki en iyi puanın tutulur; Kalfa vakalarında Usta denemesinin puanı ayrı yazılır. Puan çarpanı: Çırak ×0,7, Kalfa ×1, Usta ×1,5.</p>`}
- else{const t0=since(tab),E=LB.filter(e=>lbT(e)>=t0).sort((a,b)=>b.s-a.s),sum=E.reduce((a,e)=>a+e.s,0);
-  body=`<div class="sumb"><div><b>${sum}</b><small>${tab==='hafta'?'bu hafta':'bu ay'} toplam</small></div><div><b>${E.length}</b><small>bitirilen vaka</small></div><div><b>${E.length?E[0].s:0}</b><small>en iyi oyun</small></div></div>
-${E.length?`<table class="lb"><tr><th>#</th><th>Bölüm</th><th>Seviye</th><th>Tarih</th><th>Puan</th></tr>${E.slice(0,15).map((e,i)=>`<tr class="${i<3?'top':''}"><td>${i+1}</td><td>${nm(e.k||'vaka1')}</td><td>${DL(e.k||'vaka1',e.z||'normal')}</td><td>${(e.d||'').slice(0,5)}</td><td>${e.s}</td></tr>`).join('')}</table>`:`<p class="emptyb small">${tab==='hafta'?'Bu hafta':'Bu ay'} henüz vaka bitirmedin. Bir vaka çöz, puanın burada sıralansın.</p>`}`}
- overlay(`<h2>Puan tablosu</h2><p class="muted" style="margin-top:-6px">${escH(prof().name||'İsimsiz Fenerci')} · ${lvl().name}</p>${tabs}${body}${tab==='bolum'?'':'<p class="muted">Sıralama şimdilik bu cihazdaki oyunlarından yapılıyor. Herkesle ortak çevrimiçi sıralama çok oyunculu modla gelecek.</p>'}<div class="row"><button class="btn" data-k="menu">Geri</button></div>`,1)}
+ else if(tab==='genel'){const top=G.L.slice(0,10),row=(e,i)=>`<tr class="${e.me?'me':''}${i<3?' top':''}"><td>${i+1}</td><td><span class="gn">${avSvg(e.av||0,24)}${escH(e.n)}</span></td><td>${e.s}</td></tr>`;
+  body=`<p class="muted" style="margin-top:0">Bütün bölümlerdeki en iyi puanlarının toplamına göre ilk 10 oyuncu.</p><table class="lb gl"><tr><th>#</th><th>Oyuncu</th><th>Puan</th></tr>${top.map(row).join('')}${G.rank>10?`<tr class="gap"><td colspan="3">…</td></tr>`+row(G.L[G.rank-1],G.rank-1):''}</table>${solo}`}
+ else{const t0=since(tab),E=LB.filter(e=>e.m&&lbT(e)>=t0).sort((a,b)=>b.s-a.s),sum=E.reduce((a,e)=>a+e.s,0),per=tab==='hafta'?'Bu hafta':'Bu ay';
+  body=E.length?`<div class="sumb"><div><b>${sum}</b><small>${per.toLocaleLowerCase('tr')} toplam</small></div><div><b>${E.length}</b><small>çoklu oyun</small></div><div><b>${E[0].s}</b><small>en iyi oyun</small></div></div>
+<table class="lb"><tr><th>#</th><th>Bölüm</th><th>Tarih</th><th>Puan</th></tr>${E.slice(0,15).map((e,i)=>`<tr class="${i<3?'top':''}"><td>${i+1}</td><td>${nm(e.k||'vaka1')}</td><td>${(e.d||'').slice(0,5)}</td><td>${e.s}</td></tr>`).join('')}</table>`
+  :`<div class="emptyb">${MODEI.multi}<b>${tab==='hafta'?'Haftalık':'Aylık'} sıralama çok oyunculu modla gelecek</b><p>Bu sıralamaya yalnızca çok oyunculu modda kazandığın puanlar girer (${tab==='hafta'?'her pazartesi':'her ayın başında'} sıfırlanır). Tekli moddaki bölüm puanların «Bölümler» ve «Genel» sekmelerinde.</p></div>`}
+ overlay(`<h2>Puan tablosu</h2><p class="muted" style="margin-top:-6px">${escH(prof().name||'İsimsiz Fenerci')} · ${lvl().name}</p>${tabs}${body}<div class="row"><button class="btn" data-k="menu">Geri</button></div>`,1)}
 let TAB=null;
 function pick(t){MC=MC||C.id;if(t)TAB=t;if(!TAB){TAB=tierOf(MC);if(TAB==='cirak'&&SET.skipC&&!(S&&S.started)){TAB='kalfa';MC=inTier('kalfa')[0]}}const st=SET.stars||{},L=inTier(TAB),last=L.length?CASES[L[L.length-1]]:null;
  const tabs=`<div class="tabs d3 tiers">${TIERS.map(([k,n,m,d])=>{const c=inTier(k),sv=c.filter(isSolved).length,lk=k==='kalfa'?!kalfaOpen():k==='usta'?!ustaOpen():false;return `<button class="tab${k===TAB?' on':''}${lk?' lock':''}" data-k="tier:${k}">${n}<small>${c.length?sv+'/'+c.length+' çözüldü':'Yakında'}${lk?' · kilitli':''}</small></button>`}).join('')}</div>`;
@@ -822,7 +836,7 @@ const kit={up:s=>s.toLocaleUpperCase('tr'),rng:(a,b)=>Array.from({length:b-a},(_
 return{kit,Art,SFX,sleep,toast,pts,gain,hud,card,board,gainLens,setLens,ambFor,gainTool,lamp,render,renderUI,panel,go,overlay,hintBtn,
  get S(){return S},get cb(){return !!SET.cb},get L(){return [lx,ly]},get P(){return P},get busy(){return busy},set busy(v){busy=v},
  add(def){autoRanks(def);CASES[def.id]=def;ORDER.push(def.id)},
- get CASES(){return CASES},RNG,DIFF, // denge testi ve araçlar için
+ get CASES(){return CASES},RNG,DIFF, setGenel(L){GENEL=Array.isArray(L)?L:[]}, // çevrimiçi genel sıralama buraya gelecek // denge testi ve araçlar için
  start(){if(hot&&hot.ready)hot.ready(boot);else boot(null)}};
 })();
 
@@ -946,7 +960,7 @@ EK.add({...CR.base,
  questions:[],
  onEnter:n=>{if(n==='bahce'||n==='kumes'||n==='ambar')CR.coach('fener','Fenerle ara','Parmağını ekranda <b>sürükle</b>: fenerin ışığı parmağının biraz üstünde durur. Saklanan şeyler ışık tam üstlerine gelince belirir; belirince <b>dokun</b>.',`<rect width="300" height="140" fill="#1a1630"/><circle cx="150" cy="70" r="50" fill="${GOLD}" opacity=".18"/><circle cx="150" cy="70" r="30" fill="${GOLD}" opacity=".16"/><path d="M196 104 q14 -18 30 -8" stroke="#fff" stroke-width="3" fill="none"/><circle cx="228" cy="94" r="10" fill="#fff" opacity=".85"/>`)},
  secrets:{kedi1:{name:'Okulun kedisi',msg:'Okulun kara kedisi Tarçın çatıdan seni izliyordu.'}},
- ranks:[[500,'Keskin Gözlü Çırak'],[-1e9,'Çalışkan Çırak']],
+ ranks:[[600,'Keskin Gözlü Çırak'],[-1e9,'Çalışkan Çırak']],
  endText:'Zil yeniden çalıyor. Karanlıkta fenerini gezdirmeyi ve izleri birleştirmeyi öğrendin.',
  teaser:'Tarçın\'ın tasmasında küçük bir harf işlenmiş: "N".',
  next:'Harf Bahçesi',
@@ -1173,7 +1187,7 @@ EK.add({...CR.base,
  onLetter:()=>CR.coach('ink','Görünmez mürekkep','Mektubun altında boş görünen bir şerit var: <b>görünmez mürekkep</b>. Mavi camı seç (sağ üstteki mavi düğme), sonra Defter\'de şeridin üstünü parmağınla ov.'),
  onEnter:n=>{if(n==='cesme'&&!S().lenses.mavi)CR.coach('cesme','Karanlık çeşme','Burası karanlık. Bulmacayı çözmek için fenere gerek yok, ama çevrede <b>parlayan bir şey</b> var: fenerinle ara.')},
  secrets:{sincap:{name:'Sincap',msg:'Ağacın dibinde fındık saklayan bir sincap.'}},
- ranks:[[600,'Dikkatli Çırak'],[-1e9,'Çalışkan Çırak']],
+ ranks:[[650,'Dikkatli Çırak'],[-1e9,'Çalışkan Çırak']],
  endText:'Mektubu birleştirdin, görünmez yazıyı okudun ve buluşma yerini buldun.',
  teaser:'Selim\'in heybesinde bir kâğıt: "Usta" imzalı, bir tapu listesi…',
  next:'Kurabiye Kavanozu',
@@ -1431,7 +1445,7 @@ EK.add({...CR.base,
  onEnter:n=>{if(n==='kukla'&&!S().lenses.kirmizi)CR.coach('kukla5','Karanlık çadır','Çadır çok karanlık. Fenerleri saymak kolay, ama çadırın <b>köşelerinde</b> başka bir şey parlıyor olabilir: fenerini gezdir.')},
  fixState:s=>{s.st.asked=s.st.asked||{}},
  secrets:{baykus5:{name:'Baykuş',msg:'Fener direğinin tepesinden bir baykuş bayramı izliyor.'}},
- ranks:[[900,'Usta Adayı Çırak'],[600,'Parlak Çırak'],[-1e9,'Çalışkan Çırak']],
+ ranks:[[850,'Usta Adayı Çırak'],[600,'Parlak Çırak'],[-1e9,'Çalışkan Çırak']],
  endText:'Çıraklığı bitirdin: feneri, bulmacaları, Defter\'i, renkli camı ve Pano\'yu birlikte kullandın.',
  teaser:'Nazım\'ın cebine koyduğu notun arkasında soluk bir harita var: değirmenin yolu işaretlenmiş.',
  next:'Kayıp Kuzu',
@@ -1576,7 +1590,7 @@ EK.add({...CR.base,
  onEnter:n=>{if(n==='dere')CR.coach('yon','Yönler','Haritalarda <b>kuzey</b> hep yukarıdadır. Güney aşağı, doğu sağ, batı sol. "2 kuzey" demek, iki taş yukarı demek.',compass(150,70,46))},
  fixState:s=>{s.st.asked=s.st.asked||{}},
  secrets:{kelebek6:{name:'Kelebek',msg:'Sisin içinde pembe bir kelebek uçuyor.'}},
- ranks:[[750,'Yön Bilen Çırak'],[-1e9,'Çalışkan Çırak']],
+ ranks:[[700,'Yön Bilen Çırak'],[-1e9,'Çalışkan Çırak']],
  endText:'Yönleri okudun, izleri birleştirdin ve kuzuyu buldun.',
  teaser:'Pamuk\'un yününde bir tebeşir lekesi var. Çayırda tebeşir ne arar?',
  next:'Durmuş Saat',
@@ -2013,7 +2027,7 @@ EK.add({...CR.base,
  onEnter:n=>{if(n==='cizelge')CR.coach('cizelge','Mantık çizelgesi','Satırlar <b>kişiler</b>, sütunlar <b>tezgâhlar</b>. Bir ipucu "almadı" diyorsa o kutuya <b>✗</b> koy. Bir satırda iki ✗ varsa, kalan kutu <b>✓</b> olur; aynı sütundaki öbür kutular ✗ olur.',`<rect width="300" height="140" fill="#f4e8d0"/>${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${80+c*50}" y="${12+r*40}" width="46" height="36" rx="5" fill="${r===0&&c===1?'#d8f0d8':'#fff'}" stroke="#8a6a4a"/><text x="${103+c*50}" y="${38+r*40}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="22" fill="${r===0&&c===1?GREEN:RED}">${r===0?(c===1?'✓':'✗'):c===1?'✗':''}</text>`).join('')).join('')}`)},
  fixState:s=>{s.st.asked=s.st.asked||{};s.st.tl=s.st.tl||[];s.st.af=s.st.af||[];s.st.gr=s.st.gr||Array(9).fill(0)},
  secrets:{kedi9:{name:'Pazar kedisi',msg:'Balıkçının tezgâhının altında sinsice bekleyen bir kedi.'}},
- ranks:[[900,'Mantıklı Çırak'],[-1e9,'Çalışkan Çırak']],
+ ranks:[[800,'Mantıklı Çırak'],[-1e9,'Çalışkan Çırak']],
  endText:'Mantık çizelgesini doldurdun, terazide sahte keseyi buldun ve sahte paraları ayırdın.',
  teaser:'Yaldız boyası şişesinin etiketinde: "Köy Okulu · resim dersi".',
  next:'Nazım\'ın Sınavı',
@@ -2169,7 +2183,7 @@ EK.add({...CR.base,
  cards:CARDS_,questions:QUESTIONS,
  fixState:s=>{s.st.asked=s.st.asked||{};s.st.gr=s.st.gr||Array(9).fill(0)},
  secrets:{baykus10:{name:'Okul baykuşu',msg:'Okulun çatısında her sınavı izleyen yaşlı baykuş.'}},
- ranks:[[1000,'Kalfa Adayı'],[700,'Usta Çırak'],[-1e9,'Çalışkan Çırak']],
+ ranks:[[950,'Kalfa Adayı'],[700,'Usta Çırak'],[-1e9,'Çalışkan Çırak']],
  endText:'Çıraklığını bitirdin: yön, saat, şifre ve çizelgeyi bir arada kullandın.',
  teaser:'Nazım\'ın masasında kırmızı mürekkep, tebeşir tozu ve köşesi yırtık bir yoklama defteri… Kalfa vakaları seni bekliyor.',
  generate(R){const o={};o.c=R.int(3);o.sak=R.pick(SAK)[0];o.code=rng(0,4).map(()=>R.int(10));
@@ -2465,7 +2479,7 @@ EK.add({
  inkLens:'mavi',oilRate:.17,oilPanelAt:70,
  soundKey:s=>(s.st.crowsGone?'c':'')+(s.done.lanet?'l':'')+(s.done.orman?'o':''),
  secrets:{yansima:{name:'Kuyudaki yansıma',msg:'Mavi ışıkta kuyunun suyunda biri sana gülümsüyor…'},baykus:{name:'Kuyudaki baykuş',msg:'Ağaçta seni izleyen bir baykuş.'},oyma:{name:'Ahırdaki yıldız oyması',msg:'Kirişe oyulmuş bir yıldız.'},kavanoz:{name:'Tarladaki ateş böceği kavanozu',msg:'Ateş böceği kavanozu: +2 ateş böceği.',reward:s=>s.ff+=2}},
- ranks:[[1300,'Efsane Fenerci'],[900,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
+ ranks:[[1500,'Efsane Fenerci'],[1000,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
  endText:'Değirmenci Rıza evine döndü. Köyde kelimeler yeniden yerinde… ama hepsi değil.',
  teaser:'Değirmencinin günlüğünün arkasında bir isim daha var: "Kuyucu Hatice de duydu o sesi…"',
  opening:[{art:`<rect width="300" height="170" fill="#0e1e3c"/><circle cx="240" cy="40" r="16" fill="#e8f2ff"/><circle cx="240" cy="40" r="34" fill="#e8f2ff" opacity=".1"/><path d="M0 170 V120 Q80 96 160 120 T300 112 V170Z" fill="#132a4c"/><g transform="translate(90,128)"><path d="M-14 0 L-8 -60 H8 L14 0Z" fill="#06101f"/><g fill="#06101f"><rect x="-3" y="-106" width="6" height="48" transform="rotate(45 0 -60)"/><rect x="-3" y="-106" width="6" height="48" transform="rotate(135 0 -60)"/><rect x="-3" y="-106" width="6" height="48" transform="rotate(225 0 -60)"/><rect x="-3" y="-106" width="6" height="48" transform="rotate(315 0 -60)"/></g><rect x="-4" y="-30" width="8" height="10" fill="#ffd890" opacity=".3"/></g><path d="M200 170 L210 130 L220 170Z M230 170 L242 120 L254 170Z M262 170 L272 136 L282 170Z" fill="#06101f"/><text x="250" y="100" fill="#9ff3ff" font-size="11" font-family="Georgia" font-style="italic" opacity=".8">auuu…</text>`,t:'Değirmen köyünde üç gecedir tuhaf şeyler oluyor. Geceleri ormandan bir uluma geliyor, ve <b>değirmenci Rıza</b> ortadan kayboldu.'},
@@ -2826,7 +2840,7 @@ EK.add({
  soundKey:s=>(s.st.water>=6?'h':'')+(s.done.kanal?'k':'')+(s.fr.anahtar?'a':''),
  secrets:{kedi:{name:'Çatıdaki kedi',msg:'Hatice\'nin kedisi bütün gece kuyuyu izliyormuş.'},para:{name:'Kırmızı ışıkta bakır',msg:'Kırmızı ışıkta toprağın altında parlayan bakır paralar.'},
   leylek:{name:'Leylek yuvası',msg:'Konağın bacasında uyuyan bir leylek.'},kayik:{name:'Batık kayık',msg:'Mavi ışıkta suyun dibinde eski bir kayık: +1 ateş böceği.',reward:s=>s.ff+=1}},
- ranks:[[1650,'Efsane Fenerci'],[1150,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
+ ranks:[[1500,'Efsane Fenerci'],[1000,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
  endText:'Cemil anasına kavuştu, Hatice\'nin kuyusu sustu. Muhtar köy meclisine hesap verecek.',
  teaser:'Bakır paraların üstünde tuhaf harfler var. Hiçbiri alfabede yok… "Kayıp Harfler" yakında.',
  opening:[{art:`<rect width="300" height="170" fill="#0e2a2a"/><circle cx="60" cy="38" r="14" fill="#e8fff4"/><path d="M0 170 V128 H300 V170Z" fill="#06181a"/>${[20,40,60,240,262,284].map((x,i)=>`<path d="M${x} 132 Q${x+(i%2?6:-6)} 100 ${x+2} 80" stroke="#1a4a3a" stroke-width="3" fill="none"/>`).join('')}<g transform="translate(150,128)"><ellipse cy="0" rx="46" ry="12" fill="#1a3a36" stroke="#7fe0b8"/><path d="M-46 0 V-30 H46 V0" fill="#24443e"/><ellipse cy="-30" rx="46" ry="12" fill="#06181a" stroke="#7fe0b8"/><path d="M-40 -30 V-80 H40 V-30" stroke="#4a3020" stroke-width="4" fill="none"/><path d="M-44 -80 H44" stroke="#4a3020" stroke-width="5"/></g><text x="150" y="70" text-anchor="middle" fill="#7fe0b8" font-size="14" font-family="Georgia" font-style="italic">"Su… su…"</text>`,t:'Kuyucu <b>Hatice</b>\'nin kuyusundan iki gecedir bir ses yükseliyor: <i>"Su… su…"</i> Köylüler cin diyor.'},
@@ -3134,7 +3148,7 @@ EK.add({
  inkLens:'mavi',oilRate:.17,oilPanelAt:70,
  soundKey:s=>s.done.defter?'d':'',
  secrets:{kedi:{name:'Tentedeki kedi',msg:'Tentenin üstünde uyuklayan bir kedi.'},leke:{name:'Mürekkep lekesi',msg:'Mavi ışıkta duvarda "F." imzalı bir mürekkep lekesi.'},tuy:{name:'Güvercin tüyü',msg:'Bembeyaz bir güvercin tüyü: +1 ateş böceği.',reward:s=>s.ff+=1},muhur:{name:'Kâtibin mührü',msg:'Kırmızı ışıkta mum mühür: "F".'}},
- ranks:[[1650,'Efsane Fenerci'],[1150,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
+ ranks:[[1500,'Efsane Fenerci'],[1000,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
  endText:'Çarşının tabelaları yeniden tamam; her dükkânın altında sahibinin adı yazıyor. Kâtip Ferit kasaba meclisine hesap verecek.',
  teaser:'Kâtibin defterinin son sayfasında bir çizim: perdenin arkasında oynayan gölgeler. "Gölge Tiyatrosu" yakında.',
  next:'Gölge Tiyatrosu',
@@ -3475,7 +3489,7 @@ EK.add({
  inkLens:'mavi',oilRate:.17,oilPanelAt:70,
  soundKey:s=>s.done.oyun?'d':'',
  secrets:{balon:{name:'Kaçan balon',msg:'Perdenin kenarına takılmış kırmızı bir balon.'},at:{name:'Tahta at',msg:'Mavi ışıkta tepedeki direkte küçük, oyma bir tahta at.'},yansima:{name:'Aynadaki yüz',msg:'Kırmızı ışıkta aynada biri sana göz kırpıyor…'},fare:{name:'Sandık faresi',msg:'Kuklaların arasında bir fare: +1 ateş böceği.',reward:s=>s.ff+=1}},
- ranks:[[1650,'Efsane Fenerci'],[1150,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
+ ranks:[[1500,'Efsane Fenerci'],[1000,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
  endText:'Panayırda çalınan her şey sahibine döndü. Kadri Ağa göl kıyısının yeni muhtarına hesap verecek; Bekir\'in perdesi yeniden kuruldu.',
  teaser:'Bekir sana eski bir tasvir uzatıyor: "Bunu dağdaki rasathaneden aldım. Orada da gölgeler tuhaf…" Yeni vaka yakında.',
  next:'Rasathane',
@@ -3811,7 +3825,7 @@ EK.add({
  inkLens:'mavi',oilRate:.17,oilPanelAt:70,
  soundKey:s=>s.done.sandik?'d':'',
  secrets:{kartal:{name:'Kartal',msg:'Karın üstünde süzülen bir kartalın gölgesi.'},kuyruklu:{name:'Kuyruklu yıldız',msg:'Mavi ışıkta gökte soluk bir kuyruklu yıldız!'},balik:{name:'Buzun altındaki balık',msg:'Mavi ışıkta buzun altında yüzen bir balık.'},keci:{name:'Damdaki keçi',msg:'Kulübenin damında bir keçi: +1 ateş böceği.',reward:s=>s.ff+=1}},
- ranks:[[1650,'Efsane Fenerci'],[1150,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
+ ranks:[[1500,'Efsane Fenerci'],[1000,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
  endText:'Büyük teleskop yeniden gökyüzüne bakıyor. Nüket Hanım ilk gözlemini sana adadı: kataloğa yeni bir yıldız, "Fenerci" adıyla yazıldı.',
  teaser:'Rıfat\'ın sandığında bir harita daha vardı: deniz kıyısında, sisin içinde bir deniz feneri. Yeni vaka yakında.',
  next:'Sisli Fener',
@@ -4106,7 +4120,7 @@ EK.add({
  inkLens:'mavi',oilRate:.17,oilPanelAt:70,
  soundKey:s=>s.done.final?'d':'',
  secrets:{fok:{name:'Kayadaki fok',msg:'Kıyıdaki kayada uyuyan bir fok.'},yengec:{name:'Yengeç',msg:'Mavi ışıkta iskelenin altında bir yengeç.'},kedi:{name:'Kulübe kedisi',msg:'Ağların arasında uyuklayan bir kedi: +1 ateş böceği.',reward:s=>s.ff+=1}},
- ranks:[[1650,'Efsane Fenerci'],[1150,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
+ ranks:[[1350,'Efsane Fenerci'],[900,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
  endText:'Sis kalktı, fener yeniden yanıyor. Kaptan Mahir limana sahte sigorta belgeleriyle girdiği gün tutuklandı.',
  teaser:"Mahir'in defterinde bir not: çöldeki bir kervansaraydan gelecek \"kum saatli\" bir sandık. Yeni vaka yakında.",
  next:'Kum Saati',
@@ -4413,7 +4427,7 @@ EK.add({
  onKey:e=>{if(S().scene!=='saklanma')return;const d={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key];if(d){e.preventDefault();mzMove(d)}},
  soundKey:s=>s.done.final?'d':'',
  secrets:{akrep:{name:'Akrep',msg:'Taşın gölgesinde bir akrep. Dikkat!'},kertenkele:{name:'Kertenkele',msg:'Mavi ışıkta kuyu taşında serinleyen bir kertenkele.'},kedi7:{name:'Çarşı kedisi',msg:'Baharat çuvallarının arasında bir kedi: +1 ateş böceği.',reward:s=>s.ff+=1},tilki:{name:'Çöl tilkisi',msg:'Çadırın dibinde kocaman kulaklı bir çöl tilkisi.'}},
- ranks:[[1650,'Efsane Fenerci'],[1150,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
+ ranks:[[1500,'Efsane Fenerci'],[1000,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
  endText:'Kum yeniden akıyor. Ferhat\'ın heybesinden çıkan notta Mahir\'e bir sonraki iş yazıyordu: "Cam serada büyüyen çiçek."',
  teaser:'Ferhat\'ın notunda bir botanik bahçesinin camlı serası geçiyor. Yeni vaka yakında.',
  next:'Cam Sera',
@@ -4710,7 +4724,7 @@ EK.add({
  inkLens:'mavi',oilRate:.17,oilPanelAt:70,
  soundKey:s=>s.done.final?'d':'',
  secrets:{kelebek:{name:'Kelebek',msg:'Seranın dışında bir kelebek.'},ugur:{name:'Uğur böceği',msg:'Mavi ışıkta yaprağın altında bir uğur böceği.'},salyangoz:{name:'Salyangoz',msg:'Boruların üstünde ağır ağır giden bir salyangoz: +1 ateş böceği.',reward:s=>s.ff+=1},kurbaga:{name:'Kurbağa',msg:'Masanın altında bir kurbağa vıraklıyor.'}},
- ranks:[[1650,'Efsane Fenerci'],[1150,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
+ ranks:[[1500,'Efsane Fenerci'],[1000,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
  endText:'Sümbül yeniden saksısında. Cemil\'in cebinden çıkan kâğıtta ebru desenli bir zarf vardı: "Kâğıt atölyesine, Usta\'ya."',
  teaser:'Ebru desenli zarf seni eski bir kâğıt atölyesine çağırıyor. Yeni vaka yakında.',
  next:'Ebru Atölyesi',
@@ -4989,7 +5003,7 @@ EK.add({
  inkLens:'mavi',oilRate:.17,oilPanelAt:70,
  soundKey:s=>s.done.final?'d':'',
  secrets:{guvercin:{name:'Güvercin',msg:'Pencerenin pervazında bir güvercin.'},balik9:{name:'Tekne balığı',msg:'Mavi ışıkta teknenin suyunda küçük bir balık.'},fare:{name:'Kâğıt faresi',msg:'Rafın altında kâğıt kemiren bir fare: +1 ateş böceği.',reward:s=>s.ff+=1},orumcek:{name:'Örümcek',msg:'Mavi ışıkta tezgâhın köşesinde bir örümcek ağı.'}},
- ranks:[[1650,'Efsane Fenerci'],[1150,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
+ ranks:[[1500,'Efsane Fenerci'],[1000,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
  endText:'Defter atölyesine döndü. Arka sayfadaki imza bütün vakaları tek bir kişiye bağlıyor: Usta.',
  teaser:'Usta kim? Bütün izler ilk vakanın köyüne, eski değirmene çıkıyor. Son vaka yakında.',
  next:'Son Fener',
@@ -5265,7 +5279,7 @@ EK.add({
  inkLens:'mavi',oilRate:.17,oilPanelAt:70,
  soundKey:s=>s.done.final?'d':'',
  secrets:{baykus:{name:'Baykuş',msg:'Değirmenin üstünde ilk gecedeki baykuş.'},kurt:{name:'Kurt',msg:'İlk vakadaki "kurt": aslında köyün yaşlı köpeği. +1 ateş böceği.',reward:s=>s.ff+=1},kurbaga10:{name:'Kuyu kurbağası',msg:'Mavi ışıkta kuyunun kenarında bir kurbağa.'},kuyruklu10:{name:'Kuyruklu yıldız',msg:'Mavi ışıkta şafaktan önce son bir kuyruklu yıldız.'}},
- ranks:[[1650,'Efsane Fenerci'],[1150,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
+ ranks:[[1500,'Efsane Fenerci'],[1000,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
  endText:'Şafak söktü. Usta yakalandı, sahte tapular yakıldı ve Değirmen köyünün tabelalarındaki son harfler de yerine yazıldı. Bütün vakalar çözüldü.',
  teaser:'Rıza\'nın değirmeninin çarkında yeni bir harf kazınmış: başka bir dilde. Fenerci\'nin yolculuğu belki başka ülkelerde sürer…',
  generate(R,lv='normal'){const o={};o.hide=R.pick(HIDES);const li={kolay:0,normal:1,usta:2}[lv];

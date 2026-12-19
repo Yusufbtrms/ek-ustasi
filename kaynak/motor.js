@@ -360,16 +360,26 @@ function multi(){overlay(`<div style="height:8vh"></div><h2>Çok oyunculu mod</h
 // Puan tablosu: bölüm puanları + haftalık/aylık sıralama (şimdilik bu cihazda).
 const lbT=e=>{if(e.t)return e.t;const m=String(e.d||'').match(/(\d+)\.(\d+)\.(\d+)/);return m?new Date(+m[3],m[2]-1,+m[1],12).getTime():0};
 function since(p){const d=new Date();d.setHours(0,0,0,0);if(p==='hafta')d.setDate(d.getDate()-((d.getDay()+6)%7));else d.setDate(1);return d.getTime()}
-function scores(tab){tab=tab||'bolum';const st=SET.stars||{},nm=id=>CASES[id]?CASES[id].title.split(' · ')[1]:id;let body='';
- const tabs=`<div class="tabs d3">${[['bolum','Bölümler','En iyi puanlar'],['hafta','Haftalık','Pazartesiden beri'],['ay','Aylık','Ayın başından beri']].map(([k,n,t])=>`<button class="tab${k===tab?' on':''}" data-k="scores:${k}">${n}<small>${t}</small></button>`).join('')}</div>`;
- if(tab==='bolum'){const tot=Object.values(st).reduce((x,y)=>x+y,0);let rows='';
+// Puan tablosu. Bölümler: kendi bölüm puanların + genel sıralamadaki yerin. Genel: toplam puana göre ilk 10.
+// Haftalık / Aylık: yalnızca çok oyunculu modda kazanılan puanlar (LB kaydında m:1).
+// GENEL: çevrimiçi sıralama servisinden gelecek oyuncular [{n,s,av,id}]; şimdilik boş, yalnızca bu cihazdaki oyuncu var.
+let GENEL=[];
+function genel(tot){const p=prof(),me={n:p.name||'Sen',s:tot,av:p.av||0,id:p.id,me:1};const L=[...GENEL.filter(e=>e.id!==p.id),me].sort((a,b)=>b.s-a.s);return {L,rank:L.indexOf(me)+1}}
+function scores(tab){tab=tab||'bolum';const st=SET.stars||{},nm=id=>CASES[id]?CASES[id].title.split(' · ')[1]:id,tot=Object.values(st).reduce((x,y)=>x+y,0),G=genel(tot);let body='';
+ const tabs=`<div class="tabs d4">${[['bolum','Bölümler','Bölüm puanı'],['genel','Genel','İlk 10'],['hafta','Haftalık','Çoklu mod'],['ay','Aylık','Çoklu mod']].map(([k,n,t])=>`<button class="tab${k===tab?' on':''}" data-k="scores:${k}">${n}<small>${t}</small></button>`).join('')}</div>`;
+ const online=GENEL.length>0,solo=`<p class="muted">${online?'':'Genel sıralama çevrimiçi olunca bütün oyuncularla dolacak; şimdilik yalnızca sen varsın.'}</p>`;
+ if(tab==='bolum'){let rows='';
   for(const [tk,tn] of TIERS){const L=inTier(tk);if(!L.length)continue;rows+=`<tr class="th2"><td colspan="4">${tn}</td></tr>`+L.map((id,i)=>{const a=bestN(id),u=st[id+':usta']||0;return `<tr class="${a||u?'':'off'}"><td>${i+1}</td><td>${nm(id)}</td><td>${a||'—'}</td><td>${tk==='kalfa'?(u||'—'):''}</td></tr>`}).join('')}
   body=`<div class="sumb"><div><b>${tot}</b><small>toplam puan</small></div><div><b>${ORDER.filter(isSolved).length}/${ORDER.length}</b><small>çözülen vaka</small></div><div><b>${Object.keys(st).filter(k=>st[k]&&k.endsWith(':usta')).length}</b><small>Usta denemesi</small></div></div>
+<button class="srank" data-k="scores:genel"><span>Sıralama</span><b>${G.rank}.</b><small>genel sıralamada · ${tot} puan</small><i aria-hidden="true">›</i></button>
 <table class="lb sc"><tr><th>#</th><th>Bölüm</th><th>Puan</th><th>Usta</th></tr>${rows}</table><p class="muted">Her bölümdeki en iyi puanın tutulur; Kalfa vakalarında Usta denemesinin puanı ayrı yazılır. Puan çarpanı: Çırak ×0,7, Kalfa ×1, Usta ×1,5.</p>`}
- else{const t0=since(tab),E=LB.filter(e=>lbT(e)>=t0).sort((a,b)=>b.s-a.s),sum=E.reduce((a,e)=>a+e.s,0);
-  body=`<div class="sumb"><div><b>${sum}</b><small>${tab==='hafta'?'bu hafta':'bu ay'} toplam</small></div><div><b>${E.length}</b><small>bitirilen vaka</small></div><div><b>${E.length?E[0].s:0}</b><small>en iyi oyun</small></div></div>
-${E.length?`<table class="lb"><tr><th>#</th><th>Bölüm</th><th>Seviye</th><th>Tarih</th><th>Puan</th></tr>${E.slice(0,15).map((e,i)=>`<tr class="${i<3?'top':''}"><td>${i+1}</td><td>${nm(e.k||'vaka1')}</td><td>${DL(e.k||'vaka1',e.z||'normal')}</td><td>${(e.d||'').slice(0,5)}</td><td>${e.s}</td></tr>`).join('')}</table>`:`<p class="emptyb small">${tab==='hafta'?'Bu hafta':'Bu ay'} henüz vaka bitirmedin. Bir vaka çöz, puanın burada sıralansın.</p>`}`}
- overlay(`<h2>Puan tablosu</h2><p class="muted" style="margin-top:-6px">${escH(prof().name||'İsimsiz Fenerci')} · ${lvl().name}</p>${tabs}${body}${tab==='bolum'?'':'<p class="muted">Sıralama şimdilik bu cihazdaki oyunlarından yapılıyor. Herkesle ortak çevrimiçi sıralama çok oyunculu modla gelecek.</p>'}<div class="row"><button class="btn" data-k="menu">Geri</button></div>`,1)}
+ else if(tab==='genel'){const top=G.L.slice(0,10),row=(e,i)=>`<tr class="${e.me?'me':''}${i<3?' top':''}"><td>${i+1}</td><td><span class="gn">${avSvg(e.av||0,24)}${escH(e.n)}</span></td><td>${e.s}</td></tr>`;
+  body=`<p class="muted" style="margin-top:0">Bütün bölümlerdeki en iyi puanlarının toplamına göre ilk 10 oyuncu.</p><table class="lb gl"><tr><th>#</th><th>Oyuncu</th><th>Puan</th></tr>${top.map(row).join('')}${G.rank>10?`<tr class="gap"><td colspan="3">…</td></tr>`+row(G.L[G.rank-1],G.rank-1):''}</table>${solo}`}
+ else{const t0=since(tab),E=LB.filter(e=>e.m&&lbT(e)>=t0).sort((a,b)=>b.s-a.s),sum=E.reduce((a,e)=>a+e.s,0),per=tab==='hafta'?'Bu hafta':'Bu ay';
+  body=E.length?`<div class="sumb"><div><b>${sum}</b><small>${per.toLocaleLowerCase('tr')} toplam</small></div><div><b>${E.length}</b><small>çoklu oyun</small></div><div><b>${E[0].s}</b><small>en iyi oyun</small></div></div>
+<table class="lb"><tr><th>#</th><th>Bölüm</th><th>Tarih</th><th>Puan</th></tr>${E.slice(0,15).map((e,i)=>`<tr class="${i<3?'top':''}"><td>${i+1}</td><td>${nm(e.k||'vaka1')}</td><td>${(e.d||'').slice(0,5)}</td><td>${e.s}</td></tr>`).join('')}</table>`
+  :`<div class="emptyb">${MODEI.multi}<b>${tab==='hafta'?'Haftalık':'Aylık'} sıralama çok oyunculu modla gelecek</b><p>Bu sıralamaya yalnızca çok oyunculu modda kazandığın puanlar girer (${tab==='hafta'?'her pazartesi':'her ayın başında'} sıfırlanır). Tekli moddaki bölüm puanların «Bölümler» ve «Genel» sekmelerinde.</p></div>`}
+ overlay(`<h2>Puan tablosu</h2><p class="muted" style="margin-top:-6px">${escH(prof().name||'İsimsiz Fenerci')} · ${lvl().name}</p>${tabs}${body}<div class="row"><button class="btn" data-k="menu">Geri</button></div>`,1)}
 let TAB=null;
 function pick(t){MC=MC||C.id;if(t)TAB=t;if(!TAB){TAB=tierOf(MC);if(TAB==='cirak'&&SET.skipC&&!(S&&S.started)){TAB='kalfa';MC=inTier('kalfa')[0]}}const st=SET.stars||{},L=inTier(TAB),last=L.length?CASES[L[L.length-1]]:null;
  const tabs=`<div class="tabs d3 tiers">${TIERS.map(([k,n,m,d])=>{const c=inTier(k),sv=c.filter(isSolved).length,lk=k==='kalfa'?!kalfaOpen():k==='usta'?!ustaOpen():false;return `<button class="tab${k===TAB?' on':''}${lk?' lock':''}" data-k="tier:${k}">${n}<small>${c.length?sv+'/'+c.length+' çözüldü':'Yakında'}${lk?' · kilitli':''}</small></button>`}).join('')}</div>`;
@@ -552,6 +562,6 @@ const kit={up:s=>s.toLocaleUpperCase('tr'),rng:(a,b)=>Array.from({length:b-a},(_
 return{kit,Art,SFX,sleep,toast,pts,gain,hud,card,board,gainLens,setLens,ambFor,gainTool,lamp,render,renderUI,panel,go,overlay,hintBtn,
  get S(){return S},get cb(){return !!SET.cb},get L(){return [lx,ly]},get P(){return P},get busy(){return busy},set busy(v){busy=v},
  add(def){autoRanks(def);CASES[def.id]=def;ORDER.push(def.id)},
- get CASES(){return CASES},RNG,DIFF, // denge testi ve araçlar için
+ get CASES(){return CASES},RNG,DIFF, setGenel(L){GENEL=Array.isArray(L)?L:[]}, // çevrimiçi genel sıralama buraya gelecek // denge testi ve araçlar için
  start(){if(hot&&hot.ready)hot.ready(boot);else boot(null)}};
 })();

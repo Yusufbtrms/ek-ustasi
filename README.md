@@ -39,10 +39,12 @@ Giriş ekranının sağ üstündeki profil çipi profil sayfasını açar.
 Menüdeki **Nasıl oynanır?** bağlantısı oyunun döngüsünü 6 resimli sayfada anlatır: haritada dolaş → fenerle saklı şeyleri bul → bulmacaları çöz → Defter'de mektubu birleştir → Pano'da cevabı kanıt kartlarıyla çıkar → puan ve ödüller. Hiç vaka çözmemiş bir oyuncu ilk vakaya başladığında rehber kendiliğinden açılır (bir kez); atlanabilir.
 
 ## Puan tablosu
-- **Bölümler:** seviyelere göre gruplu; her bölümün en iyi puanı ve Usta denemesi puanı, toplam puan, çözülen vaka ve yanan fener sayısı.
-- **Haftalık** (pazartesiden beri) ve **Aylık** (ayın başından beri): o dönemde bitirilen vakalar puana göre sıralanır; dönem toplamı ve en iyi oyun gösterilir.
+Dört sekme:
+- **Bölümler:** seviyelere göre gruplu; her bölümün en iyi puanı ve Usta denemesi puanı, toplam puan, çözülen vaka. Tablonun hemen üstündeki **Sıralama** satırı, toplam puanınla genel sıralamada kaçıncı olduğunu gösterir; dokununca Genel sekmesi açılır.
+- **Genel:** bütün bölümlerdeki en iyi puanların toplamına göre ilk 10 oyuncu. İlk 10'da değilsen kendi sıran altta ayrıca görünür.
+- **Haftalık** (her pazartesi sıfırlanır) ve **Aylık** (her ayın başında sıfırlanır): yalnızca çok oyunculu modda kazanılan puanlar girer. Çok oyunculu mod gelene kadar boş.
 
-Sıralama şimdilik bu cihazdaki oyunlardan yapılır (son 40 günün oyunları saklanır). Herkesle ortak çevrimiçi sıralama çok oyunculu modla gelecek.
+Genel sıralama şimdilik yalnızca bu cihazdaki oyuncuyu içerir; çevrimiçi servis gelince `EK.setGenel([{n,s,av,id}])` ile bütün oyuncular eklenecek.
 
 ## Puanlama ve denge
 - **Puan:** her bulmaca +100, birleşen mektup +50, her gizli nokta +150; hata Çırak'ta −10, Kalfa'da −15; ipucu −25.
