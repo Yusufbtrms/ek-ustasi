@@ -17,6 +17,10 @@ Giriş ekranının sağ üstündeki profil çipi profil sayfasını açar.
 - **İstatistikler:** rütbe ve bir sonraki rütbeye kalan puan, toplam puan, çözülen vaka, rozet, bitirilen oyun, en iyi oyun, başlangıç tarihi. Her cihaz rastgele bir oyuncu numarası alır.
 - **Kayıt yedeği:** "Kaydı yedekle" bütün ilerlemeyi (yarım kalan vaka dahil) sıkıştırılmış kısa bir koda çevirir (`EKU2Z.` ile başlar). "Kaydı geri yükle" bu kodu başka cihazda açar; önce kaydın özetini gösterir ve onay ister. İçinde işaretleme karakteri olan ya da yapısı bozuk kodlar reddedilir.
 
+## Görünüm ve süre
+- **Görünüm:** Ayarlar'da **Gece (koyu)** ya da **Gündüz (açık)** seçilir. Açık modda paneller, menüler ve düğmeler krem ve turkuaz tonlarına döner; oyun sahneleri ve giriş ekranı gece masalı havasını korur.
+- **Süre sayacı:** Oyun sırasında üstteki bilgi satırında oynama süresi görünür. Duraklatma menüsü, ana menü ya da uygulama arka plandayken sayaç durur. Süre bonusu ve bitiş ekranındaki süre bu sayaçtan hesaplanır.
+
 ## Erişilebilirlik ve kayıt
 **Ayarlar › Erişilebilirlik:**
 - **Yazı boyutu:** Normal, Büyük (×1,15), En büyük (×1,3). Menülerdeki, paneldeki ve bildirimlerdeki bütün yazılar büyür.

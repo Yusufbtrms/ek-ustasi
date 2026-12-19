@@ -139,6 +139,8 @@ input{flex:1;min-height:46px;border-radius:12px;border:1px solid #7fd8e655;backg
 @media(max-width:400px){.hb .btn{padding:0 10px;font-size:calc(14px*var(--fz))}h1{font-size:calc(19px*var(--fz))}h1 small{font-size:calc(11px*var(--fz))}}
 .chip.oil{padding:0 8px}.obar{display:block;width:36px;height:8px;border-radius:4px;background:#ffffff1a;overflow:hidden}.obar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff9a3a,#ffcf6b);transition:width .8s}
 .chip.oil.low .obar i{background:#ff5a3a;animation:tw .6s infinite alternate}
+
+.chip.tm{color:#cfe0f0}.chip.tm b{font-variant-numeric:tabular-nums;min-width:3ch}body.light .chip.tm{color:#34404e}
 #lensbar{position:absolute;right:8px;top:46px;display:flex;gap:6px;z-index:3}
 .lens{width:36px;height:36px;border-radius:50%;border:2px solid #ffffff40;background:radial-gradient(circle at 35% 35%,#fff8,var(--c) 45%,#000a);box-shadow:0 2px 8px #000a}
 .lens.on{border-color:#fff;box-shadow:0 0 0 3px var(--c),0 0 16px var(--c)}
@@ -193,11 +195,52 @@ body.low .drift,body.low .tw,body.low .flick{animation:none}
 .dawnin{position:absolute;inset:0;pointer-events:none;z-index:4;background:radial-gradient(circle at 50% 100%,#fff4d0 0,#ffd890 40%,#ffb060 100%);animation:fogOut 1.3s .1s ease-out forwards}
 @media(prefers-reduced-motion:reduce){.curtain,.iris,.fogin,.sandin,.leafin,.foldin,.dawnin{display:none}}
 
+/* Açık mod (Gündüz): arayüz krem/parşömen; oyun sahneleri gece resmi olarak kalır. Giriş ekranı her iki modda gece köyüdür. */
+body.light{color-scheme:light;--ink:#26323f;--dim:#5e6b78;--amb:#b8671a;background:radial-gradient(ellipse at top,#fffaf0,#f1e4cb 75%)}
+body.light h1{color:#1f6270;text-shadow:none}body.light h1 small{color:#6a7684}
+body.light .btn{border-color:#2f7f8a55;background:#ffffffb3;color:var(--ink)}body.light .btn:hover{background:#e6f4f4}
+body.light .btn.amb{border-color:#d08a3088;background:#ffe9c8}
+body.light .btn.pri{background:linear-gradient(#3fa3ad,#2a7c88);border-color:#24707b;color:#fff}body.light .btn.pri small{color:#e4fbff}
+body.light .btn small{color:#6a7684}
+body.light #stage{box-shadow:0 0 0 1px #c8a87a66,0 16px 40px #5a3a1a33}
+body.light #panel{background:linear-gradient(#fffcf5,#f7eddb);border-color:#d8bf9466}
+body.light #panel h2{color:#1f6270}body.light #panel p{color:#34404e}
+body.light .tip{background:#fff1d8;border-color:#e0a85a88}
+body.light .say li{background:#f3e7d0}
+body.light :is(#ov:not(.full),#ov.dim){background:#4a3a2a55}
+body.light #ov.full.dim{background:#f6ecd9}body.light #ov.full.dim #ovbg{opacity:.07}
+body.light :is(#ov:not(.full),#ov.dim) .box{background:linear-gradient(#fffcf5,#f6ead3);border-color:#d8bf9488;box-shadow:0 24px 60px #5a3a1a40}
+body.light #ov.full.dim .box{background:transparent;box-shadow:none}
+body.light :is(#ov:not(.full),#ov.dim) .box h2{color:#1f6270}
+body.light :is(#ov:not(.full),#ov.dim) .box h3{color:#b0601a}
+body.light :is(#ov:not(.full),#ov.dim) .box p{color:#34404e}
+body.light #ov.full.dim .menu .btn{background:#fffcf5e6;backdrop-filter:none}body.light #ov.full.dim .menu .btn.pri{background:linear-gradient(#3fa3ad,#2a7c88)}
+body.light #ov .menu .btn.ghost,body.light .btn.ghost{color:#1f6270}
+body.light .chap{background:#fffcf5;border-color:#d8bf9488}body.light .chap.on{border-color:#d08a30;box-shadow:0 0 0 1px #d08a3055,0 6px 18px #d08a3022}
+body.light .lamps i{background:#e8dcc6;border-color:#c8b08a}body.light .lamps .bp{color:#b0601a}
+body.light .st{background:#0000000d;color:#5e6b78}body.light .st.go{background:#ffe2b0;color:#8a4a0a}body.light .st.ok{background:#c8f0de;color:#1a6a4a}
+body.light .tab{background:#fffcf5;border-color:#d8bf9488}body.light .tab.on{background:#ffe9c8;border-color:#d08a30}
+body.light .bdgc{background:#fffcf5;border-color:#e0b87a66}body.light .bdgc b{color:var(--ink)}
+body.light .q{background:#fffcf5;border-color:#d8bf9488}body.light .q.act{background:#fff1d8}body.light .q.done{background:#e4f4f2;border-color:#3fa3ad}
+body.light .qq{color:#1f6270}body.light .opt{background:#fff;border-color:#c8b08a;color:var(--ink)}body.light .opt.sel{background:#ffe2b0;color:#8a4a0a}
+body.light input,body.light textarea.sv{background:#fff;color:var(--ink);border-color:#c8b08a}
+body.light .lb td,body.light .lb th{border-bottom-color:#00000014}body.light .lb tr.th2 td{color:#b0601a;border-bottom-color:#d08a3044}
+body.light .score .t{border-top-color:#00000022}
+body.light .rank{color:#b0601a;text-shadow:none}body.light .etot b,body.light .sline b,body.light .pstat b{color:#1f2a36}
+body.light .echip{background:#ffe9c8;border-color:#e0a85a88}body.light .eunl{background:#d8f4e6;border-color:#5ac08a88;color:#1a6a4a}body.light .esec{background:#f3e7d0}
+body.light .emptyb{background:#fffcf5;border-color:#c8b08a;color:#34404e}
+body.light .sumb>div{background:#fffcf5}
+body.light .rune{background:#fffcf5;border-color:#d8bf9488}body.light .rune.on{border-color:#3fa3ad;color:#1f6270}
+body.light .mv{background:#fff;border-color:#2f7f8a55}
+body.light .talkq{background:#f3e7d0;color:#34404e}
+body.light .lvl b{color:#b0601a}
+body.light #ov.full:not(.dim){--ink:#e8f2ff;--dim:#9fb3c8;color:#e8f2ff}body.light #ov.full:not(.dim) .btn{color:#e8f2ff;border-color:#7fd8e655}body.light #ov.full:not(.dim) .btn small{color:#9fb3c8}body.light #ov.full:not(.dim) .btn.ghost{color:#cfe0f0;border-color:transparent}body.light .title h1{color:#ffe08a;text-shadow:0 0 22px #ffb54788,0 2px 0 #000}body.light #ov.full:not(.dim) .btn.pri{background:linear-gradient(#2f7f8acc,#1a4a5acc);border-color:#7fd8e6}body.light #ov.full:not(.dim) .st{background:#ffffff14;color:#9fb3c8}
+body.light .card{background:linear-gradient(#fffcf5,#f1e4cb);color:#1f6270;border-color:#3fa3ad;text-shadow:none}
 :root{--fz:1}body.fz1{--fz:1.15}body.fz2{--fz:1.3}
 body.rm .drift,body.rm .tw,body.rm .blink,body.rm .flick,body.rm .bob,body.rm .spin,body.rm .swing{animation:none!important}
 body.rm .curtain i,body.rm .iris,body.rm .fogin,body.rm .sandin,body.rm .leafin,body.rm .foldin,body.rm .dawnin{animation-duration:.25s!important}
 .lens .lg{display:none;font:800 15px/32px Inter;color:#0a1226;text-shadow:0 0 3px #fff}body.cb .lens .lg{display:block}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.seg .tab{min-height:44px;text-align:center;font:700 14px Inter}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px}.seg .tab{min-height:44px;text-align:center;font:700 14px Inter}
 .svrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
 </style>
 </head>
@@ -216,6 +259,7 @@ body.rm .curtain i,body.rm .iris,body.rm .fogin,body.rm .sandin,body.rm .leafin,
       <div class="chip">Parça <b id="hFr">0/8</b></div>
       <div class="chip">Gizli <b id="hSe">0/3</b></div>
       <div class="chip oil" title="Fenerin yağı"><span class="obar"><i id="hOil"></i></span></div>
+      <div class="chip tm" title="Oynama süresi (duraklatınca durur)"><svg viewBox="-8 -8 16 16" width="13" height="13" aria-hidden="true"><circle r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M0 -3.5 V0 L2.6 1.8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><b id="hTime">0:00</b></div>
     </div>
     <div id="lensbar"></div><div id="vmeter" hidden title="Dinleme borusu: sesin gücü"><span>Ses</span><span class="vb"><i id="vbar"></i></span></div><div id="float"></div><div id="toast" role="status"></div>
   </div>
@@ -377,7 +421,7 @@ svg.innerHTML=`<defs>
 </defs><g id="bg"></g><circle id="lglow" cx="300" cy="450" r="160" fill="url(#lglowG)" pointer-events="none"/><g id="hid"></g><rect id="dark" width="${W}" height="${H}" fill="#01020a" opacity=".5" mask="url(#lm)" pointer-events="none"/><circle id="vring" r="20" fill="none" stroke="#9ff3d0" stroke-width="2" opacity="0" pointer-events="none"/><g id="ui"></g>`;
 function applyQ(){$('gl').innerHTML=SET.q?'<feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>':'<feMerge><feMergeNode in="SourceGraphic"/></feMerge>';
  $('bl').innerHTML=`<feGaussianBlur stdDeviation="${SET.q?14:6}"/>`;document.body.classList.toggle('low',!SET.q);
- const bc=document.body.classList;bc.toggle('fz1',SET.fz===1);bc.toggle('fz2',SET.fz===2);bc.toggle('cb',!!SET.cb);bc.toggle('rm',!!SET.rm)}
+ const bc=document.body.classList;bc.toggle('fz1',SET.fz===1);bc.toggle('fz2',SET.fz===2);bc.toggle('cb',!!SET.cb);bc.toggle('rm',!!SET.rm);bc.toggle('light',SET.thm==='light');const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=SET.thm==='light'?'#f6ecd9':'#05070f'}
 let lx=300,ly=450,curH=[];
 const sc=()=>C.scenes[S.scene];
 function renderUI(){const s=sc();$('ui').innerHTML=s.ui?s.ui():''}
@@ -421,6 +465,10 @@ svg.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')return setLamp
 svg.addEventListener('pointerup',()=>downAt=null);
 function go(n){S.scene=n;S.sel=null;C.onEnter&&C.onEnter(n);lx=300;ly=450;render();window.scrollTo({top:0,behavior:'smooth'})}
 function overlay(h,full){setTimeout(voiceUpdate,0);const ov=$('ov');ov.classList.toggle('full',!!full);ov.classList.toggle('dim',!!full&&!h.includes('class="title"'));if(full&&!$('ovbg').innerHTML)$('ovbg').innerHTML=titleBg();const bx=$('box'),same=!$('ov').hidden,st=bx.scrollTop;bx.innerHTML=h;$('ov').hidden=false;if(same)bx.scrollTop=st;else{bx.scrollTop=0;bx.focus({preventScroll:true})}}
+const fmtT=ms=>{const t=Math.floor((ms||0)/1000),h=Math.floor(t/3600),m=Math.floor(t/60)%60,x=t%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+function paused(){const ov=$('ov');if(ov.hidden)return false;return ov.classList.contains('full')||!!$('box').querySelector('.pause,.op')}
+function tickT(){const el=$('hTime');if(!S||!el)return;if(S.started&&!S.final&&document.visibilityState==='visible'&&!paused()){S.pt=(S.pt||0)+1000}el.textContent=fmtT(S.final&&S.final.ms!=null?S.final.ms:S.pt)}
+setInterval(tickT,1000);
 function closeOv(){if(!S.started)return;$('ov').hidden=true;voiceUpdate()}
 function secret(id){const el=$('hid').querySelector(`[data-h="${id}"]`);if(!el||el.dataset.vis!=='1')return toast('Burada bir şey var gibi… Fenerini tam üstüne getir.');
  const hh=curH.find(x=>x.id===id);if(hh&&hh.kind==='card'){card(hh.card);return render()}
@@ -479,9 +527,9 @@ function bsub(qid){const q=C.questions.find(x=>x.id===qid),B=S.bd,ans=B.ans[qid]
  S.done[qid]=1;B.q=null;pts(100);SFX.good();toast(q.ok);panel();renderUI();board()}
 
 // ---------- son ----------
-function ending(){const mins=Math.max(1,Math.round((Date.now()-S.t0)/60000)),sec=Object.keys(S.sec).length,ns=Object.keys(C.secrets).length,np=C.puzzles.filter(k=>S.done[k]).length;
+function ending(){const mins=Math.max(1,Math.round((S.pt||0)/60000)),sec=Object.keys(S.sec).length,ns=Object.keys(C.secrets).length,np=C.puzzles.filter(k=>S.done[k]).length;
  const dz=DF(S.diff);
- if(!S.final){const tb=Math.max(0,300-mins*15),raw=S.score+tb,mu=MUL(C.id,dz[0]),tot=Math.round(raw*mu);S.score=tot;S.final={tb,mins,raw,mult:mu,total:tot};SET.solved[C.id]=1;prof().games=(prof().games||0)+1;SET.stars=SET.stars||{};const sk=C.id+':'+dz[0];SET.stars[sk]=Math.max(SET.stars[sk]||0,tot);
+ if(!S.final){const tb=Math.max(0,300-mins*15),raw=S.score+tb,mu=MUL(C.id,dz[0]),tot=Math.round(raw*mu);S.score=tot;S.final={tb,mins,ms:S.pt||0,raw,mult:mu,total:tot};SET.solved[C.id]=1;prof().games=(prof().games||0)+1;SET.stars=SET.stars||{};const sk=C.id+':'+dz[0];SET.stars[sk]=Math.max(SET.stars[sk]||0,tot);
   LB.forEach(e=>delete e.me);LB.push({s:tot,c:S.code,k:C.id,z:dz[0],d:new Date().toLocaleDateString('tr-TR'),t:Date.now(),n:prof().name||'',me:1});LB.sort((a,b)=>b.s-a.s);const lk=e=>(e.k||'vaka1')+(e.z||'normal'),old=Date.now()-40*864e5;LB=LB.filter((e,i,a)=>a.filter(x=>lk(x)===lk(e)).indexOf(e)<8||lbT(e)>old).slice(0,400)}
  if(!S.final.badges){S.final.badges=checkBadges();if(S.final.badges.length)setTimeout(()=>{SFX.secret();toast('Yeni rozet!')},500)}
  const NB=allBadges().filter(b=>S.final.badges.includes(b.id));
@@ -491,12 +539,12 @@ function ending(){const mins=Math.max(1,Math.round((Date.now()-S.t0)/60000)),sec
  const best=(SET.stars||{})[C.id+':'+dz[0]]||T,bmsg=best>T?`En iyin: ${best}`:'Yeni en iyi puanın!';
  overlay(`<div class="endv"><p class="muted" style="margin:0">Vaka çözüldü · ${C.title.split(' · ')[1]}</p><div class="rank">${R}</div>
  <div class="etot"><b>${T}</b><span>puan · ${bmsg}</span></div>
- <p class="esum">${np} bulmaca · ${sec}/${ns} gizli nokta · ${F.mins} dk${S.miss?` · ${S.miss} hata`:''}${S.hints?` · ${S.hints} ipucu`:''}</p>
+ <p class="esum">${np} bulmaca · ${sec}/${ns} gizli nokta · süre ${fmtT(F.ms!=null?F.ms:F.mins*60000)}${S.miss?` · ${S.miss} hata`:''}${S.hints?` · ${S.hints} ipucu`:''}</p>
  ${NB.length?`<div class="echips">${NB.slice(0,3).map(b=>`<span class="echip">${medal(b,1,26)}${b.n}</span>`).join('')}${NB.length>3?`<span class="echip more">+${NB.length-3} rozet</span>`:''}</div>`:''}
  ${unl.length?`<p class="eunl">${unl.join(' ')}</p>`:''}
  ${sec===ns&&ns?`<p class="esec"><b>Gizli sayfa:</b> ${C.teaser}</p>`:''}
  <div class="row ebtn">${nx&&unlocked(nx)?`<button class="btn pri" data-k="case:${nx}">Sıradaki: ${CASES[nx].title.split(' · ')[1]}</button>`:''}<button class="btn ${nx?'':'pri'}" data-k="play">Bölümler</button><button class="btn" data-k="menu">Menü</button></div>
- <details class="code"><summary>Puan dökümü</summary><div class="score"><span>Çözülen bulmacalar (${np})</span><span>+${np*100}</span>${C.letterFr.length?`<span>Birleşen mektup</span><span>+${S.ltr.ok?50:0}</span>`:''}<span>Gizli noktalar (${sec}/${ns})</span><span>+${sec*150}</span><span>Hatalar (${S.miss})</span><span>−${S.pen}</span><span>İpuçları (${S.hints})</span><span>−${S.hints*25}</span><span>Süre bonusu (${F.mins} dk)</span><span>+${F.tb}</span>${F.raw?`<span>Seviye: ${DL(C.id,dz[0])}</span><span>×${String(F.mult).replace('.',',')}</span>`:''}<span class="t">Toplam</span><span class="t">${T}</span></div>${NB.length?`<p class="muted">${NB.map(b=>`<b>${b.n}:</b> ${b.d}`).join('<br>')}</p>`:''}${sec===ns?'':'<p class="muted">Bütün gizli noktaları bulursan gizli bir sayfa açılır.</p>'}</details>
+ <details class="code"><summary>Puan dökümü</summary><div class="score"><span>Çözülen bulmacalar (${np})</span><span>+${np*100}</span>${C.letterFr.length?`<span>Birleşen mektup</span><span>+${S.ltr.ok?50:0}</span>`:''}<span>Gizli noktalar (${sec}/${ns})</span><span>+${sec*150}</span><span>Hatalar (${S.miss})</span><span>−${S.pen}</span><span>İpuçları (${S.hints})</span><span>−${S.hints*25}</span><span>Süre bonusu (${fmtT(F.ms!=null?F.ms:F.mins*60000)})</span><span>+${F.tb}</span>${F.raw?`<span>Seviye: ${DL(C.id,dz[0])}</span><span>×${String(F.mult).replace('.',',')}</span>`:''}<span class="t">Toplam</span><span class="t">${T}</span></div>${NB.length?`<p class="muted">${NB.map(b=>`<b>${b.n}:</b> ${b.d}`).join('<br>')}</p>`:''}${sec===ns?'':'<p class="muted">Bütün gizli noktaları bulursan gizli bir sayfa açılır.</p>'}</details>
  <details class="code"><summary>Sıralama (bu cihaz)</summary><table class="lb"><tr><th>#</th><th>Kod</th><th>Tarih</th><th>Puan</th></tr>${LBC.map((e,i)=>`<tr class="${e.me?'me':''}"><td>${i+1}</td><td>${e.c||'—'}</td><td>${e.d}</td><td>${e.s}</td></tr>`).join('')}</table><p class="muted">Vaka kodun <b>${S.code}</b>. Arkadaşına ver, aynı vakayı o da çözsün; puanlarınızı karşılaştırın.</p><div class="row"><button class="btn" data-k="new">Aynı vakayı yeni kodla oyna</button></div></details></div>`)}
 
 // ---------- rozetler, rütbe, vaka haritası ----------
@@ -555,7 +603,7 @@ const statusOf=id=>S.started&&!S.final&&S.case===id?['Devam ediyor','go']:SET.so
 const DEFTH=`<rect width="80" height="80" fill="#0b1328"/><text x="40" y="52" text-anchor="middle" font-family="Cinzel,serif" font-size="34" fill="#55657a">?</text>`;
 let BACK='menu';
 function pause(){BACK='pause';const nc=Object.keys(S.cards||{}).length;
- overlay(`<div class="pause"><p class="muted" style="margin:0">${C.title.replace(' · ',': ')} · ${DL(C.id,S.diff)}</p><h2>Duraklatıldı</h2><p class="pstat">Puan <b>${S.score}</b> · Parça <b>${C.fragments.filter(k=>S.fr[k]).length}/${C.fragments.length}</b> · Gizli <b>${Object.keys(S.sec).length}/${Object.keys(C.secrets).length}</b></p>
+ overlay(`<div class="pause"><p class="muted" style="margin:0">${C.title.replace(' · ',': ')} · ${DL(C.id,S.diff)}</p><h2>Duraklatıldı</h2><p class="pstat">Süre <b>${fmtT(S.pt)}</b> · Puan <b>${S.score}</b> · Parça <b>${C.fragments.filter(k=>S.fr[k]).length}/${C.fragments.length}</b> · Gizli <b>${Object.keys(S.sec).length}/${Object.keys(C.secrets).length}</b></p>
 <div class="menu"><button class="btn pri" data-k="close">Devam et</button>
 <div class="hrow">${C.noBook?'':'<button class="btn" data-k="pbook">Defter</button>'}${(C.questions||[]).length?`<button class="btn" data-k="pboard">Pano${nc?` · ${nc}`:''}</button>`:''}</div>
 <div class="hrow"><button class="btn" data-k="psnd">Ses: ${SET.snd?'açık':'kapalı'}</button><button class="btn" data-k="sets">Ayarlar</button></div>
@@ -684,7 +732,7 @@ function guide(i,from){const o=GUIDE[i],n=GUIDE.length,last=i+1>=n;SFX.page();GF
 let GFROM='menu';
 function guideDone(){SET.tut=1;save();if(GFROM==='start'){GFROM='menu';if(C.opening)return opening(0);return closeOv()}if(GFROM==='pause'){GFROM='menu';return pause()}menu()}
 function sets(){const fz=SET.fz||0,seg=(k,v,opts)=>`<div class="seg">${opts.map(([x,n])=>`<button class="tab${v===x?' on':''}" data-k="${k}:${x}">${n}</button>`).join('')}</div>`;
- overlay(`<div style="height:4vh"></div><h2>Ayarlar</h2><div class="menu"><button class="btn" data-k="snd">Ses: ${SET.snd?'açık':'kapalı'}</button><button class="btn" data-k="amb">Ortam sesi: ${SET.amb?'açık':'kapalı'}</button><button class="btn" data-k="stest">Sesi dene<small>Duymuyorsan telefonun ses düzeyini aç</small></button><button class="btn" data-k="q">Görüntü: ${SET.q?'yüksek':'düşük'}<small>Eski telefonlarda düşük seç</small></button></div>
+ overlay(`<div style="height:4vh"></div><h2>Ayarlar</h2><p class="muted" style="margin:0 0 6px">Görünüm</p>${seg('thm',SET.thm||'dark',[['dark','Gece (koyu)'],['light','Gündüz (açık)']])}<div class="menu" style="margin-top:10px"><button class="btn" data-k="snd">Ses: ${SET.snd?'açık':'kapalı'}</button><button class="btn" data-k="amb">Ortam sesi: ${SET.amb?'açık':'kapalı'}</button><button class="btn" data-k="stest">Sesi dene<small>Duymuyorsan telefonun ses düzeyini aç</small></button><button class="btn" data-k="q">Görüntü: ${SET.q?'yüksek':'düşük'}<small>Eski telefonlarda düşük seç</small></button></div>
 <h3>Erişilebilirlik</h3><p class="muted" style="margin:0 0 6px">Yazı boyutu</p>${seg('afz',fz,[[0,'Normal'],[1,'Büyük'],[2,'En büyük']])}
 <div class="menu" style="margin-top:10px"><button class="btn" data-k="cb">Renk körü desteği: ${SET.cb?'açık':'kapalı'}<small>Renklerin yanına şekil ve numara koyar; boya karışımında yakınlık göstergesi açar</small></button>
 <button class="btn" data-k="rm">Hareketi azalt: ${SET.rm?'açık':'kapalı'}<small>Titreyen, süzülen süs animasyonlarını durdurur</small></button></div>
@@ -736,7 +784,7 @@ function act(k){unlock();const i=k.indexOf(':'),a=i<0?k:k.slice(0,i),b=i<0?'':k.
   case 'q':SET.q^=1;applyQ();save();return sets();
   case 'afz':SET.fz=+b;applyQ();save();SFX.click();return sets();
   case 'cb':SET.cb^=1;applyQ();save();SFX.click();if(S&&S.started){lensBar();renderUI()}return sets();
-  case 'rm':SET.rm^=1;applyQ();save();SFX.click();return sets();
+  case 'thm':SET.thm=b==='light'?'light':'dark';applyQ();save();SFX.click();return sets();case 'rm':SET.rm^=1;applyQ();save();SFX.click();return sets();
   default:{const f=C.actions[a];if(f)return f(b)}
  }}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t&&!t.disabled){act(t.dataset.k);autoSave()}});

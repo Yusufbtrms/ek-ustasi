@@ -151,7 +151,7 @@ svg.innerHTML=`<defs>
 </defs><g id="bg"></g><circle id="lglow" cx="300" cy="450" r="160" fill="url(#lglowG)" pointer-events="none"/><g id="hid"></g><rect id="dark" width="${W}" height="${H}" fill="#01020a" opacity=".5" mask="url(#lm)" pointer-events="none"/><circle id="vring" r="20" fill="none" stroke="#9ff3d0" stroke-width="2" opacity="0" pointer-events="none"/><g id="ui"></g>`;
 function applyQ(){$('gl').innerHTML=SET.q?'<feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>':'<feMerge><feMergeNode in="SourceGraphic"/></feMerge>';
  $('bl').innerHTML=`<feGaussianBlur stdDeviation="${SET.q?14:6}"/>`;document.body.classList.toggle('low',!SET.q);
- const bc=document.body.classList;bc.toggle('fz1',SET.fz===1);bc.toggle('fz2',SET.fz===2);bc.toggle('cb',!!SET.cb);bc.toggle('rm',!!SET.rm)}
+ const bc=document.body.classList;bc.toggle('fz1',SET.fz===1);bc.toggle('fz2',SET.fz===2);bc.toggle('cb',!!SET.cb);bc.toggle('rm',!!SET.rm);bc.toggle('light',SET.thm==='light');const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=SET.thm==='light'?'#f6ecd9':'#05070f'}
 let lx=300,ly=450,curH=[];
 const sc=()=>C.scenes[S.scene];
 function renderUI(){const s=sc();$('ui').innerHTML=s.ui?s.ui():''}
@@ -195,6 +195,10 @@ svg.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')return setLamp
 svg.addEventListener('pointerup',()=>downAt=null);
 function go(n){S.scene=n;S.sel=null;C.onEnter&&C.onEnter(n);lx=300;ly=450;render();window.scrollTo({top:0,behavior:'smooth'})}
 function overlay(h,full){setTimeout(voiceUpdate,0);const ov=$('ov');ov.classList.toggle('full',!!full);ov.classList.toggle('dim',!!full&&!h.includes('class="title"'));if(full&&!$('ovbg').innerHTML)$('ovbg').innerHTML=titleBg();const bx=$('box'),same=!$('ov').hidden,st=bx.scrollTop;bx.innerHTML=h;$('ov').hidden=false;if(same)bx.scrollTop=st;else{bx.scrollTop=0;bx.focus({preventScroll:true})}}
+const fmtT=ms=>{const t=Math.floor((ms||0)/1000),h=Math.floor(t/3600),m=Math.floor(t/60)%60,x=t%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+function paused(){const ov=$('ov');if(ov.hidden)return false;return ov.classList.contains('full')||!!$('box').querySelector('.pause,.op')}
+function tickT(){const el=$('hTime');if(!S||!el)return;if(S.started&&!S.final&&document.visibilityState==='visible'&&!paused()){S.pt=(S.pt||0)+1000}el.textContent=fmtT(S.final&&S.final.ms!=null?S.final.ms:S.pt)}
+setInterval(tickT,1000);
 function closeOv(){if(!S.started)return;$('ov').hidden=true;voiceUpdate()}
 function secret(id){const el=$('hid').querySelector(`[data-h="${id}"]`);if(!el||el.dataset.vis!=='1')return toast('Burada bir şey var gibi… Fenerini tam üstüne getir.');
  const hh=curH.find(x=>x.id===id);if(hh&&hh.kind==='card'){card(hh.card);return render()}
@@ -253,9 +257,9 @@ function bsub(qid){const q=C.questions.find(x=>x.id===qid),B=S.bd,ans=B.ans[qid]
  S.done[qid]=1;B.q=null;pts(100);SFX.good();toast(q.ok);panel();renderUI();board()}
 
 // ---------- son ----------
-function ending(){const mins=Math.max(1,Math.round((Date.now()-S.t0)/60000)),sec=Object.keys(S.sec).length,ns=Object.keys(C.secrets).length,np=C.puzzles.filter(k=>S.done[k]).length;
+function ending(){const mins=Math.max(1,Math.round((S.pt||0)/60000)),sec=Object.keys(S.sec).length,ns=Object.keys(C.secrets).length,np=C.puzzles.filter(k=>S.done[k]).length;
  const dz=DF(S.diff);
- if(!S.final){const tb=Math.max(0,300-mins*15),raw=S.score+tb,mu=MUL(C.id,dz[0]),tot=Math.round(raw*mu);S.score=tot;S.final={tb,mins,raw,mult:mu,total:tot};SET.solved[C.id]=1;prof().games=(prof().games||0)+1;SET.stars=SET.stars||{};const sk=C.id+':'+dz[0];SET.stars[sk]=Math.max(SET.stars[sk]||0,tot);
+ if(!S.final){const tb=Math.max(0,300-mins*15),raw=S.score+tb,mu=MUL(C.id,dz[0]),tot=Math.round(raw*mu);S.score=tot;S.final={tb,mins,ms:S.pt||0,raw,mult:mu,total:tot};SET.solved[C.id]=1;prof().games=(prof().games||0)+1;SET.stars=SET.stars||{};const sk=C.id+':'+dz[0];SET.stars[sk]=Math.max(SET.stars[sk]||0,tot);
   LB.forEach(e=>delete e.me);LB.push({s:tot,c:S.code,k:C.id,z:dz[0],d:new Date().toLocaleDateString('tr-TR'),t:Date.now(),n:prof().name||'',me:1});LB.sort((a,b)=>b.s-a.s);const lk=e=>(e.k||'vaka1')+(e.z||'normal'),old=Date.now()-40*864e5;LB=LB.filter((e,i,a)=>a.filter(x=>lk(x)===lk(e)).indexOf(e)<8||lbT(e)>old).slice(0,400)}
  if(!S.final.badges){S.final.badges=checkBadges();if(S.final.badges.length)setTimeout(()=>{SFX.secret();toast('Yeni rozet!')},500)}
  const NB=allBadges().filter(b=>S.final.badges.includes(b.id));
@@ -265,12 +269,12 @@ function ending(){const mins=Math.max(1,Math.round((Date.now()-S.t0)/60000)),sec
  const best=(SET.stars||{})[C.id+':'+dz[0]]||T,bmsg=best>T?`En iyin: ${best}`:'Yeni en iyi puanın!';
  overlay(`<div class="endv"><p class="muted" style="margin:0">Vaka çözüldü · ${C.title.split(' · ')[1]}</p><div class="rank">${R}</div>
  <div class="etot"><b>${T}</b><span>puan · ${bmsg}</span></div>
- <p class="esum">${np} bulmaca · ${sec}/${ns} gizli nokta · ${F.mins} dk${S.miss?` · ${S.miss} hata`:''}${S.hints?` · ${S.hints} ipucu`:''}</p>
+ <p class="esum">${np} bulmaca · ${sec}/${ns} gizli nokta · süre ${fmtT(F.ms!=null?F.ms:F.mins*60000)}${S.miss?` · ${S.miss} hata`:''}${S.hints?` · ${S.hints} ipucu`:''}</p>
  ${NB.length?`<div class="echips">${NB.slice(0,3).map(b=>`<span class="echip">${medal(b,1,26)}${b.n}</span>`).join('')}${NB.length>3?`<span class="echip more">+${NB.length-3} rozet</span>`:''}</div>`:''}
  ${unl.length?`<p class="eunl">${unl.join(' ')}</p>`:''}
  ${sec===ns&&ns?`<p class="esec"><b>Gizli sayfa:</b> ${C.teaser}</p>`:''}
  <div class="row ebtn">${nx&&unlocked(nx)?`<button class="btn pri" data-k="case:${nx}">Sıradaki: ${CASES[nx].title.split(' · ')[1]}</button>`:''}<button class="btn ${nx?'':'pri'}" data-k="play">Bölümler</button><button class="btn" data-k="menu">Menü</button></div>
- <details class="code"><summary>Puan dökümü</summary><div class="score"><span>Çözülen bulmacalar (${np})</span><span>+${np*100}</span>${C.letterFr.length?`<span>Birleşen mektup</span><span>+${S.ltr.ok?50:0}</span>`:''}<span>Gizli noktalar (${sec}/${ns})</span><span>+${sec*150}</span><span>Hatalar (${S.miss})</span><span>−${S.pen}</span><span>İpuçları (${S.hints})</span><span>−${S.hints*25}</span><span>Süre bonusu (${F.mins} dk)</span><span>+${F.tb}</span>${F.raw?`<span>Seviye: ${DL(C.id,dz[0])}</span><span>×${String(F.mult).replace('.',',')}</span>`:''}<span class="t">Toplam</span><span class="t">${T}</span></div>${NB.length?`<p class="muted">${NB.map(b=>`<b>${b.n}:</b> ${b.d}`).join('<br>')}</p>`:''}${sec===ns?'':'<p class="muted">Bütün gizli noktaları bulursan gizli bir sayfa açılır.</p>'}</details>
+ <details class="code"><summary>Puan dökümü</summary><div class="score"><span>Çözülen bulmacalar (${np})</span><span>+${np*100}</span>${C.letterFr.length?`<span>Birleşen mektup</span><span>+${S.ltr.ok?50:0}</span>`:''}<span>Gizli noktalar (${sec}/${ns})</span><span>+${sec*150}</span><span>Hatalar (${S.miss})</span><span>−${S.pen}</span><span>İpuçları (${S.hints})</span><span>−${S.hints*25}</span><span>Süre bonusu (${fmtT(F.ms!=null?F.ms:F.mins*60000)})</span><span>+${F.tb}</span>${F.raw?`<span>Seviye: ${DL(C.id,dz[0])}</span><span>×${String(F.mult).replace('.',',')}</span>`:''}<span class="t">Toplam</span><span class="t">${T}</span></div>${NB.length?`<p class="muted">${NB.map(b=>`<b>${b.n}:</b> ${b.d}`).join('<br>')}</p>`:''}${sec===ns?'':'<p class="muted">Bütün gizli noktaları bulursan gizli bir sayfa açılır.</p>'}</details>
  <details class="code"><summary>Sıralama (bu cihaz)</summary><table class="lb"><tr><th>#</th><th>Kod</th><th>Tarih</th><th>Puan</th></tr>${LBC.map((e,i)=>`<tr class="${e.me?'me':''}"><td>${i+1}</td><td>${e.c||'—'}</td><td>${e.d}</td><td>${e.s}</td></tr>`).join('')}</table><p class="muted">Vaka kodun <b>${S.code}</b>. Arkadaşına ver, aynı vakayı o da çözsün; puanlarınızı karşılaştırın.</p><div class="row"><button class="btn" data-k="new">Aynı vakayı yeni kodla oyna</button></div></details></div>`)}
 
 // ---------- rozetler, rütbe, vaka haritası ----------
@@ -329,7 +333,7 @@ const statusOf=id=>S.started&&!S.final&&S.case===id?['Devam ediyor','go']:SET.so
 const DEFTH=`<rect width="80" height="80" fill="#0b1328"/><text x="40" y="52" text-anchor="middle" font-family="Cinzel,serif" font-size="34" fill="#55657a">?</text>`;
 let BACK='menu';
 function pause(){BACK='pause';const nc=Object.keys(S.cards||{}).length;
- overlay(`<div class="pause"><p class="muted" style="margin:0">${C.title.replace(' · ',': ')} · ${DL(C.id,S.diff)}</p><h2>Duraklatıldı</h2><p class="pstat">Puan <b>${S.score}</b> · Parça <b>${C.fragments.filter(k=>S.fr[k]).length}/${C.fragments.length}</b> · Gizli <b>${Object.keys(S.sec).length}/${Object.keys(C.secrets).length}</b></p>
+ overlay(`<div class="pause"><p class="muted" style="margin:0">${C.title.replace(' · ',': ')} · ${DL(C.id,S.diff)}</p><h2>Duraklatıldı</h2><p class="pstat">Süre <b>${fmtT(S.pt)}</b> · Puan <b>${S.score}</b> · Parça <b>${C.fragments.filter(k=>S.fr[k]).length}/${C.fragments.length}</b> · Gizli <b>${Object.keys(S.sec).length}/${Object.keys(C.secrets).length}</b></p>
 <div class="menu"><button class="btn pri" data-k="close">Devam et</button>
 <div class="hrow">${C.noBook?'':'<button class="btn" data-k="pbook">Defter</button>'}${(C.questions||[]).length?`<button class="btn" data-k="pboard">Pano${nc?` · ${nc}`:''}</button>`:''}</div>
 <div class="hrow"><button class="btn" data-k="psnd">Ses: ${SET.snd?'açık':'kapalı'}</button><button class="btn" data-k="sets">Ayarlar</button></div>
@@ -458,7 +462,7 @@ function guide(i,from){const o=GUIDE[i],n=GUIDE.length,last=i+1>=n;SFX.page();GF
 let GFROM='menu';
 function guideDone(){SET.tut=1;save();if(GFROM==='start'){GFROM='menu';if(C.opening)return opening(0);return closeOv()}if(GFROM==='pause'){GFROM='menu';return pause()}menu()}
 function sets(){const fz=SET.fz||0,seg=(k,v,opts)=>`<div class="seg">${opts.map(([x,n])=>`<button class="tab${v===x?' on':''}" data-k="${k}:${x}">${n}</button>`).join('')}</div>`;
- overlay(`<div style="height:4vh"></div><h2>Ayarlar</h2><div class="menu"><button class="btn" data-k="snd">Ses: ${SET.snd?'açık':'kapalı'}</button><button class="btn" data-k="amb">Ortam sesi: ${SET.amb?'açık':'kapalı'}</button><button class="btn" data-k="stest">Sesi dene<small>Duymuyorsan telefonun ses düzeyini aç</small></button><button class="btn" data-k="q">Görüntü: ${SET.q?'yüksek':'düşük'}<small>Eski telefonlarda düşük seç</small></button></div>
+ overlay(`<div style="height:4vh"></div><h2>Ayarlar</h2><p class="muted" style="margin:0 0 6px">Görünüm</p>${seg('thm',SET.thm||'dark',[['dark','Gece (koyu)'],['light','Gündüz (açık)']])}<div class="menu" style="margin-top:10px"><button class="btn" data-k="snd">Ses: ${SET.snd?'açık':'kapalı'}</button><button class="btn" data-k="amb">Ortam sesi: ${SET.amb?'açık':'kapalı'}</button><button class="btn" data-k="stest">Sesi dene<small>Duymuyorsan telefonun ses düzeyini aç</small></button><button class="btn" data-k="q">Görüntü: ${SET.q?'yüksek':'düşük'}<small>Eski telefonlarda düşük seç</small></button></div>
 <h3>Erişilebilirlik</h3><p class="muted" style="margin:0 0 6px">Yazı boyutu</p>${seg('afz',fz,[[0,'Normal'],[1,'Büyük'],[2,'En büyük']])}
 <div class="menu" style="margin-top:10px"><button class="btn" data-k="cb">Renk körü desteği: ${SET.cb?'açık':'kapalı'}<small>Renklerin yanına şekil ve numara koyar; boya karışımında yakınlık göstergesi açar</small></button>
 <button class="btn" data-k="rm">Hareketi azalt: ${SET.rm?'açık':'kapalı'}<small>Titreyen, süzülen süs animasyonlarını durdurur</small></button></div>
@@ -510,7 +514,7 @@ function act(k){unlock();const i=k.indexOf(':'),a=i<0?k:k.slice(0,i),b=i<0?'':k.
   case 'q':SET.q^=1;applyQ();save();return sets();
   case 'afz':SET.fz=+b;applyQ();save();SFX.click();return sets();
   case 'cb':SET.cb^=1;applyQ();save();SFX.click();if(S&&S.started){lensBar();renderUI()}return sets();
-  case 'rm':SET.rm^=1;applyQ();save();SFX.click();return sets();
+  case 'thm':SET.thm=b==='light'?'light':'dark';applyQ();save();SFX.click();return sets();case 'rm':SET.rm^=1;applyQ();save();SFX.click();return sets();
   default:{const f=C.actions[a];if(f)return f(b)}
  }}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t&&!t.disabled){act(t.dataset.k);autoSave()}});

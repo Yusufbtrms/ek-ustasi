@@ -139,6 +139,8 @@ input{flex:1;min-height:46px;border-radius:12px;border:1px solid #7fd8e655;backg
 @media(max-width:400px){.hb .btn{padding:0 10px;font-size:calc(14px*var(--fz))}h1{font-size:calc(19px*var(--fz))}h1 small{font-size:calc(11px*var(--fz))}}
 .chip.oil{padding:0 8px}.obar{display:block;width:36px;height:8px;border-radius:4px;background:#ffffff1a;overflow:hidden}.obar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff9a3a,#ffcf6b);transition:width .8s}
 .chip.oil.low .obar i{background:#ff5a3a;animation:tw .6s infinite alternate}
+
+.chip.tm{color:#cfe0f0}.chip.tm b{font-variant-numeric:tabular-nums;min-width:3ch}body.light .chip.tm{color:#34404e}
 #lensbar{position:absolute;right:8px;top:46px;display:flex;gap:6px;z-index:3}
 .lens{width:36px;height:36px;border-radius:50%;border:2px solid #ffffff40;background:radial-gradient(circle at 35% 35%,#fff8,var(--c) 45%,#000a);box-shadow:0 2px 8px #000a}
 .lens.on{border-color:#fff;box-shadow:0 0 0 3px var(--c),0 0 16px var(--c)}
@@ -193,11 +195,52 @@ body.low .drift,body.low .tw,body.low .flick{animation:none}
 .dawnin{position:absolute;inset:0;pointer-events:none;z-index:4;background:radial-gradient(circle at 50% 100%,#fff4d0 0,#ffd890 40%,#ffb060 100%);animation:fogOut 1.3s .1s ease-out forwards}
 @media(prefers-reduced-motion:reduce){.curtain,.iris,.fogin,.sandin,.leafin,.foldin,.dawnin{display:none}}
 
+/* Açık mod (Gündüz): arayüz krem/parşömen; oyun sahneleri gece resmi olarak kalır. Giriş ekranı her iki modda gece köyüdür. */
+body.light{color-scheme:light;--ink:#26323f;--dim:#5e6b78;--amb:#b8671a;background:radial-gradient(ellipse at top,#fffaf0,#f1e4cb 75%)}
+body.light h1{color:#1f6270;text-shadow:none}body.light h1 small{color:#6a7684}
+body.light .btn{border-color:#2f7f8a55;background:#ffffffb3;color:var(--ink)}body.light .btn:hover{background:#e6f4f4}
+body.light .btn.amb{border-color:#d08a3088;background:#ffe9c8}
+body.light .btn.pri{background:linear-gradient(#3fa3ad,#2a7c88);border-color:#24707b;color:#fff}body.light .btn.pri small{color:#e4fbff}
+body.light .btn small{color:#6a7684}
+body.light #stage{box-shadow:0 0 0 1px #c8a87a66,0 16px 40px #5a3a1a33}
+body.light #panel{background:linear-gradient(#fffcf5,#f7eddb);border-color:#d8bf9466}
+body.light #panel h2{color:#1f6270}body.light #panel p{color:#34404e}
+body.light .tip{background:#fff1d8;border-color:#e0a85a88}
+body.light .say li{background:#f3e7d0}
+body.light :is(#ov:not(.full),#ov.dim){background:#4a3a2a55}
+body.light #ov.full.dim{background:#f6ecd9}body.light #ov.full.dim #ovbg{opacity:.07}
+body.light :is(#ov:not(.full),#ov.dim) .box{background:linear-gradient(#fffcf5,#f6ead3);border-color:#d8bf9488;box-shadow:0 24px 60px #5a3a1a40}
+body.light #ov.full.dim .box{background:transparent;box-shadow:none}
+body.light :is(#ov:not(.full),#ov.dim) .box h2{color:#1f6270}
+body.light :is(#ov:not(.full),#ov.dim) .box h3{color:#b0601a}
+body.light :is(#ov:not(.full),#ov.dim) .box p{color:#34404e}
+body.light #ov.full.dim .menu .btn{background:#fffcf5e6;backdrop-filter:none}body.light #ov.full.dim .menu .btn.pri{background:linear-gradient(#3fa3ad,#2a7c88)}
+body.light #ov .menu .btn.ghost,body.light .btn.ghost{color:#1f6270}
+body.light .chap{background:#fffcf5;border-color:#d8bf9488}body.light .chap.on{border-color:#d08a30;box-shadow:0 0 0 1px #d08a3055,0 6px 18px #d08a3022}
+body.light .lamps i{background:#e8dcc6;border-color:#c8b08a}body.light .lamps .bp{color:#b0601a}
+body.light .st{background:#0000000d;color:#5e6b78}body.light .st.go{background:#ffe2b0;color:#8a4a0a}body.light .st.ok{background:#c8f0de;color:#1a6a4a}
+body.light .tab{background:#fffcf5;border-color:#d8bf9488}body.light .tab.on{background:#ffe9c8;border-color:#d08a30}
+body.light .bdgc{background:#fffcf5;border-color:#e0b87a66}body.light .bdgc b{color:var(--ink)}
+body.light .q{background:#fffcf5;border-color:#d8bf9488}body.light .q.act{background:#fff1d8}body.light .q.done{background:#e4f4f2;border-color:#3fa3ad}
+body.light .qq{color:#1f6270}body.light .opt{background:#fff;border-color:#c8b08a;color:var(--ink)}body.light .opt.sel{background:#ffe2b0;color:#8a4a0a}
+body.light input,body.light textarea.sv{background:#fff;color:var(--ink);border-color:#c8b08a}
+body.light .lb td,body.light .lb th{border-bottom-color:#00000014}body.light .lb tr.th2 td{color:#b0601a;border-bottom-color:#d08a3044}
+body.light .score .t{border-top-color:#00000022}
+body.light .rank{color:#b0601a;text-shadow:none}body.light .etot b,body.light .sline b,body.light .pstat b{color:#1f2a36}
+body.light .echip{background:#ffe9c8;border-color:#e0a85a88}body.light .eunl{background:#d8f4e6;border-color:#5ac08a88;color:#1a6a4a}body.light .esec{background:#f3e7d0}
+body.light .emptyb{background:#fffcf5;border-color:#c8b08a;color:#34404e}
+body.light .sumb>div{background:#fffcf5}
+body.light .rune{background:#fffcf5;border-color:#d8bf9488}body.light .rune.on{border-color:#3fa3ad;color:#1f6270}
+body.light .mv{background:#fff;border-color:#2f7f8a55}
+body.light .talkq{background:#f3e7d0;color:#34404e}
+body.light .lvl b{color:#b0601a}
+body.light #ov.full:not(.dim){--ink:#e8f2ff;--dim:#9fb3c8;color:#e8f2ff}body.light #ov.full:not(.dim) .btn{color:#e8f2ff;border-color:#7fd8e655}body.light #ov.full:not(.dim) .btn small{color:#9fb3c8}body.light #ov.full:not(.dim) .btn.ghost{color:#cfe0f0;border-color:transparent}body.light .title h1{color:#ffe08a;text-shadow:0 0 22px #ffb54788,0 2px 0 #000}body.light #ov.full:not(.dim) .btn.pri{background:linear-gradient(#2f7f8acc,#1a4a5acc);border-color:#7fd8e6}body.light #ov.full:not(.dim) .st{background:#ffffff14;color:#9fb3c8}
+body.light .card{background:linear-gradient(#fffcf5,#f1e4cb);color:#1f6270;border-color:#3fa3ad;text-shadow:none}
 :root{--fz:1}body.fz1{--fz:1.15}body.fz2{--fz:1.3}
 body.rm .drift,body.rm .tw,body.rm .blink,body.rm .flick,body.rm .bob,body.rm .spin,body.rm .swing{animation:none!important}
 body.rm .curtain i,body.rm .iris,body.rm .fogin,body.rm .sandin,body.rm .leafin,body.rm .foldin,body.rm .dawnin{animation-duration:.25s!important}
 .lens .lg{display:none;font:800 15px/32px Inter;color:#0a1226;text-shadow:0 0 3px #fff}body.cb .lens .lg{display:block}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.seg .tab{min-height:44px;text-align:center;font:700 14px Inter}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px}.seg .tab{min-height:44px;text-align:center;font:700 14px Inter}
 .svrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
 </style>
 </head>
@@ -216,6 +259,7 @@ body.rm .curtain i,body.rm .iris,body.rm .fogin,body.rm .sandin,body.rm .leafin,
       <div class="chip">Parça <b id="hFr">0/8</b></div>
       <div class="chip">Gizli <b id="hSe">0/3</b></div>
       <div class="chip oil" title="Fenerin yağı"><span class="obar"><i id="hOil"></i></span></div>
+      <div class="chip tm" title="Oynama süresi (duraklatınca durur)"><svg viewBox="-8 -8 16 16" width="13" height="13" aria-hidden="true"><circle r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M0 -3.5 V0 L2.6 1.8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><b id="hTime">0:00</b></div>
     </div>
     <div id="lensbar"></div><div id="vmeter" hidden title="Dinleme borusu: sesin gücü"><span>Ses</span><span class="vb"><i id="vbar"></i></span></div><div id="float"></div><div id="toast" role="status"></div>
   </div>
