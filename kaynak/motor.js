@@ -238,8 +238,8 @@ function bsub(qid){const q=C.questions.find(x=>x.id===qid),B=S.bd,ans=B.ans[qid]
 // ---------- son ----------
 function ending(){const mins=Math.max(1,Math.round((Date.now()-S.t0)/60000)),sec=Object.keys(S.sec).length,ns=Object.keys(C.secrets).length,np=C.puzzles.filter(k=>S.done[k]).length;
  const dz=DF(S.diff);
- if(!S.final){const tb=Math.max(0,300-mins*15),raw=S.score+tb,tot=Math.round(raw*dz[2]);S.score=tot;S.final={tb,mins,raw,mult:dz[2],total:tot};SET.solved[C.id]=1;SET.stars=SET.stars||{};const sk=C.id+':'+dz[0];SET.stars[sk]=Math.max(SET.stars[sk]||0,tot);
-  LB.forEach(e=>delete e.me);LB.push({s:tot,c:S.code,k:C.id,z:dz[0],d:new Date().toLocaleDateString('tr-TR'),t:Date.now(),me:1});LB.sort((a,b)=>b.s-a.s);const lk=e=>(e.k||'vaka1')+(e.z||'normal'),old=Date.now()-40*864e5;LB=LB.filter((e,i,a)=>a.filter(x=>lk(x)===lk(e)).indexOf(e)<8||lbT(e)>old).slice(0,400)}
+ if(!S.final){const tb=Math.max(0,300-mins*15),raw=S.score+tb,tot=Math.round(raw*dz[2]);S.score=tot;S.final={tb,mins,raw,mult:dz[2],total:tot};SET.solved[C.id]=1;prof().games=(prof().games||0)+1;SET.stars=SET.stars||{};const sk=C.id+':'+dz[0];SET.stars[sk]=Math.max(SET.stars[sk]||0,tot);
+  LB.forEach(e=>delete e.me);LB.push({s:tot,c:S.code,k:C.id,z:dz[0],d:new Date().toLocaleDateString('tr-TR'),t:Date.now(),n:prof().name||'',me:1});LB.sort((a,b)=>b.s-a.s);const lk=e=>(e.k||'vaka1')+(e.z||'normal'),old=Date.now()-40*864e5;LB=LB.filter((e,i,a)=>a.filter(x=>lk(x)===lk(e)).indexOf(e)<8||lbT(e)>old).slice(0,400)}
  if(!S.final.badges){S.final.badges=checkBadges();if(S.final.badges.length)setTimeout(()=>{SFX.secret();toast('Yeni rozet!')},500)}
  const NB=allBadges().filter(b=>S.final.badges.includes(b.id));
  const LBC=LB.filter(e=>(e.k||'vaka1')===C.id&&(e.z||'normal')===dz[0]).slice(0,8),nx=ORDER[ORDER.indexOf(C.id)+1];
@@ -307,7 +307,7 @@ ${A.ground(830,'#04060f')}${A.fog(840,120,.6)}${A.grass(835,60,37)}${A.flies(22,
 const statusOf=id=>S.started&&!S.final&&S.case===id?['Devam ediyor','go']:SET.solved&&SET.solved[id]?['Çözüldü','ok']:!unlocked(id)?['Kilitli','lock']:['Yeni','new'];
 const DEFTH=`<rect width="80" height="80" fill="#0b1328"/><text x="40" y="52" text-anchor="middle" font-family="Cinzel,serif" font-size="34" fill="#55657a">?</text>`;
 function menu(){MC=MC||C.id;const cur=S.started&&!S.final,L=lvl(),nb=Object.keys(SET.badges||{}).length,tp=Object.values(SET.stars||{}).reduce((a,b)=>a+b,0);
- overlay(`<div class="title"><div class="logo">${LOGO}<h1>Ek Ustası</h1><p>Fenerin ışığında gizemler, kelimelerde sırlar.</p></div><div class="menu">
+ const pp=prof();overlay(`<div class="title"><button class="pchip" data-k="prof">${avSvg(pp.av,34)}<span>${pp.name?escH(pp.name):'Profil'}<small>${L.name}</small></span></button><div class="logo">${LOGO}<h1>Ek Ustası</h1><p>Fenerin ışığında gizemler, kelimelerde sırlar.</p></div><div class="menu">
 ${cur?`<button class="btn pri" data-k="close">Devam et<small>${C.title.replace(' · ',': ')} · ${DF(S.diff)[1]}</small></button>`:''}
 <button class="btn mode ${cur?'':'pri'}" data-k="play"><span class="mi">${MODEI.solo}</span><span>Tekli mod<small>${ORDER.filter(id=>SET.solved&&SET.solved[id]).length}/${ORDER.length} vaka çözüldü</small></span></button>
 <button class="btn mode soonb" data-k="multi"><span class="mi">${MODEI.multi}</span><span>Çok oyunculu mod<small>Yakında</small></span><em class="st lock">Yakında</em></button>
@@ -327,7 +327,7 @@ function scores(tab){tab=tab||'bolum';const st=SET.stars||{},nm=id=>CASES[id]?CA
  else{const t0=since(tab),E=LB.filter(e=>lbT(e)>=t0).sort((a,b)=>b.s-a.s),sum=E.reduce((a,e)=>a+e.s,0);
   body=`<div class="sumb"><div><b>${sum}</b><small>${tab==='hafta'?'bu hafta':'bu ay'} toplam</small></div><div><b>${E.length}</b><small>bitirilen vaka</small></div><div><b>${E.length?E[0].s:0}</b><small>en iyi oyun</small></div></div>
 ${E.length?`<table class="lb"><tr><th>#</th><th>Bölüm</th><th>Zorluk</th><th>Tarih</th><th>Puan</th></tr>${E.slice(0,15).map((e,i)=>`<tr class="${i<3?'top':''}"><td>${i+1}</td><td>${nm(e.k||'vaka1')}</td><td>${DF(e.z||'normal')[1]}</td><td>${(e.d||'').slice(0,5)}</td><td>${e.s}</td></tr>`).join('')}</table>`:`<p class="emptyb small">${tab==='hafta'?'Bu hafta':'Bu ay'} henüz vaka bitirmedin. Bir vaka çöz, puanın burada sıralansın.</p>`}`}
- overlay(`<h2>Puan tablosu</h2>${tabs}${body}${tab==='bolum'?'':'<p class="muted">Sıralama şimdilik bu cihazdaki oyunlarından yapılıyor. Herkesle ortak çevrimiçi sıralama çok oyunculu modla gelecek.</p>'}<div class="row"><button class="btn" data-k="menu">Geri</button></div>`,1)}
+ overlay(`<h2>Puan tablosu</h2><p class="muted" style="margin-top:-6px">${escH(prof().name||'İsimsiz Fenerci')} · ${lvl().name}</p>${tabs}${body}${tab==='bolum'?'':'<p class="muted">Sıralama şimdilik bu cihazdaki oyunlarından yapılıyor. Herkesle ortak çevrimiçi sıralama çok oyunculu modla gelecek.</p>'}<div class="row"><button class="btn" data-k="menu">Geri</button></div>`,1)}
 function pick(){MC=MC||C.id;const st=SET.stars||{},last=CASES[ORDER[ORDER.length-1]];
  const cards=ORDER.map((id,i)=>{const d=CASES[id],[stt,sk]=statusOf(id),sel=id===MC&&unlocked(id),best=Math.max(0,...DIFF.map(z=>st[id+':'+z[0]]||0));
   const lamps=DIFF.map(z=>`<i class="${st[id+':'+z[0]]?'on':''}" title="${z[1]}"></i>`).join('');
@@ -341,6 +341,60 @@ function sheet(id){MC=id;const d=CASES[id],i=ORDER.indexOf(id),cd=SET.diff||'nor
 <div class="menu">${sk==='go'?`<button class="btn pri" data-k="close">Devam et<small>${DF(S.diff)[1]} · kod ${S.code}</small></button>`:''}<button class="btn ${sk==='go'?'':'pri'}" data-k="new">${sk==='go'?'Baştan başla':'Başla'}<small>${DF(cd)[1]}${best.length?' · en iyi puan '+Math.max(...best):''}</small></button>
 <details class="code"><summary>Arkadaşından vaka kodu mu aldın?</summary><div class="row" style="flex-wrap:nowrap;margin-top:8px"><input id="codeIn" maxlength="10" placeholder="Vaka kodu" autocomplete="off" autocapitalize="characters" aria-label="Vaka kodu"><button class="btn" data-k="code">Kodla oyna</button></div><p class="muted">Aynı kod ve aynı zorlukta herkes aynı bulmacaları çözer.</p></details>
 <button class="btn" data-k="play">Bölümlere dön</button></div>`,1)}
+// ---------- oyuncu profili ----------
+// Takma ad + simge, istatistikler ve kayıt yedeği (kod ile dışa/içe aktarma). Hepsi SET.prof içinde.
+const escH=t=>String(t??'').replace(/[&<>"'`]/g,c=>'&#'+c.charCodeAt(0)+';');
+const AVS=[['fener','#ffcf6b','<path d="M0 -26 v6 M-8 -20 h16 l3 6 h-22z M-10 -14 h20 l-3 30 h-14z M-12 16 h24 l-2 6 h-20z" stroke="#2a1d0e" stroke-width="2.4" stroke-linejoin="round"/><rect x="-6" y="-9" width="12" height="20" fill="#fff6d6"/>'],
+ ['baykus','#c9a46a','<path d="M-16 -20 l8 8 h16 l8 -8 v26 q0 20 -16 22 q-16 -2 -16 -22z"/><circle cx="-7" cy="-4" r="6" fill="#fff6d6"/><circle cx="7" cy="-4" r="6" fill="#fff6d6"/><circle cx="-7" cy="-4" r="2.6"/><circle cx="7" cy="-4" r="2.6"/><path d="M-3 4 l3 5 l3 -5z" fill="#ffb547"/>'],
+ ['kedi','#9fb0c8','<path d="M-18 24 q-2 -22 4 -32 l-2 -16 l10 10 q6 -2 12 0 l10 -10 l-2 16 q6 10 4 32z"/><circle cx="-6" cy="-2" r="2.6" fill="#ffe08a"/><circle cx="6" cy="-2" r="2.6" fill="#ffe08a"/>'],
+ ['tilki','#ff9a5a','<path d="M-22 -22 l12 8 h20 l12 -8 l-6 22 l-16 20 l-16 -20z"/><path d="M-10 4 l10 16 l10 -16 l-10 4z" fill="#fff6d6"/><circle cx="-8" cy="-4" r="2.4" fill="#1a1208"/><circle cx="8" cy="-4" r="2.4" fill="#1a1208"/>'],
+ ['ay','#cfe0f0','<path d="M6 -24 a24 24 0 1 0 14 38 a20 20 0 1 1 -14 -38z"/>'],
+ ['yildiz','#ffe08a','<path d="M0 -25 l7 16 l17 2 l-13 11 l4 17 l-15 -9 l-15 9 l4 -17 l-13 -11 l17 -2z"/>'],
+ ['anahtar','#d8b06a','<circle cx="-10" cy="-10" r="11" fill="none" stroke="currentColor" stroke-width="6"/><path d="M-2 -2 l20 20 m-6 -6 l5 -5 m1 11 l5 -5" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>'],
+ ['pusula','#7fd8e6','<circle r="22" fill="none" stroke="currentColor" stroke-width="4"/><path d="M0 -16 l6 16 l-6 16 l-6 -16z"/><path d="M0 -16 l6 16 h-12z" fill="#ff6a5a"/>']];
+const avSvg=(i,sz=56)=>{const a=AVS[i]||AVS[0];return `<svg class="av" viewBox="-32 -32 64 64" width="${sz}" height="${sz}" aria-hidden="true"><circle r="31" fill="#0a1226" stroke="${a[1]}" stroke-width="2"/><g fill="${a[1]}" color="${a[1]}">${a[2]}</g></svg>`};
+const prof=()=>{if(!SET.prof)SET.prof={};const p=SET.prof;if(!p.id){const A='ABCDEFGHJKLMNPRSTUVYZ23456789';p.id=Array.from({length:6},()=>A[Math.floor(Math.random()*A.length)]).join('');p.t0=Date.now();p.av=p.av||0}return p};
+const BADL=['orospu','yarak','pezevenk','gerizekal','kahpe','fuck','bitch','shit','amcık','siktir'],BADS=['amk','aq','sik','göt','piç','mal','oç','ibne','salak','aptal','gay','ass'];
+function nameErr(n){if(n.length<3)return 'Takma ad en az 3 harf olmalı.';if(n.length>16)return 'Takma ad en çok 16 karakter olabilir.';if(!/^[\p{L}\p{N} _.-]+$/u.test(n))return 'Yalnız harf, rakam, boşluk, nokta, tire ve alt çizgi kullan.';
+ const l=n.toLocaleLowerCase('tr'),tk=l.split(/[ _.-]+/),j=tk.join('');if(BADL.some(w=>j.includes(w))||tk.some(t=>BADS.includes(t)))return 'Bu takma adı kullanamazsın, başka bir ad seç.';return ''}
+let PE=null;
+function profEdit(first){const p=prof();if(!PE)PE={n:p.name||'',av:p.av||0,first};
+ overlay(`<div style="height:4vh"></div><h2>${PE.first?'Hoş geldin, Fenerci':'Profili düzenle'}</h2><p class="muted">${PE.first?'Bir takma ad ve simge seç. Puan tablosunda ve ileride çevrimiçi sıralamada bu adla görüneceksin.':'Takma adını ve simgeni değiştirebilirsin.'}</p>
+<div class="pf">${avSvg(PE.av,72)}<div style="flex:1"><label class="muted" for="pnIn">Takma ad</label><input id="pnIn" maxlength="16" value="${escH(PE.n)}" placeholder="ör. GeceKuşu" autocomplete="off" aria-label="Takma ad"><p class="perr" id="pErr"></p></div></div>
+<h3>Simge</h3><div class="avg">${AVS.map((a,i)=>`<button class="avb${i===PE.av?' on':''}" data-k="pav:${i}" aria-label="${a[0]}">${avSvg(i,48)}</button>`).join('')}</div>
+<div class="menu"><button class="btn pri" data-k="psave">Kaydet</button>${PE.first?'<button class="btn ghost" data-k="pskip">Şimdi değil</button>':'<button class="btn" data-k="prof">Vazgeç</button>'}</div>`,1)}
+function profSave(){const n=($('pnIn').value||'').trim().replace(/\s+/g,' '),e=nameErr(n);if(e){SFX.bad();$('pErr').textContent=e;return}
+ const p=prof(),first=PE.first;p.name=n;p.av=PE.av;PE=null;save();SFX.good();toast('Profil kaydedildi.');return first?pick():profile()}
+function profile(){const p=prof(),L=lvl(),st=SET.stars||{},tp=Object.values(st).reduce((a,b)=>a+b,0),best=Math.max(0,...Object.values(st)),nb=Object.keys(SET.badges||{}).length,ns=ORDER.filter(id=>SET.solved&&SET.solved[id]).length;
+ overlay(`<div style="height:3vh"></div><div class="pf">${avSvg(p.av,84)}<div><h2 style="margin:0">${p.name?escH(p.name):'İsimsiz Fenerci'}</h2><p class="muted" style="margin:2px 0">${L.name} · oyuncu no ${p.id}</p>${L.nx?`<span class="lb2"><i style="width:${Math.round(L.p*100)}%"></i></span><small class="muted">${L.nx[1]} rütbesine ${L.nx[0]-L.tot} puan</small>`:''}</div></div>
+<div class="sumb"><div><b>${tp}</b><small>toplam puan</small></div><div><b>${ns}/${ORDER.length}</b><small>çözülen vaka</small></div><div><b>${nb}</b><small>rozet</small></div></div>
+<div class="sumb"><div><b>${p.games||0}</b><small>bitirilen oyun</small></div><div><b>${best}</b><small>en iyi oyun</small></div><div><b>${p.t0?new Date(p.t0).toLocaleDateString('tr-TR',{month:'short',year:'numeric'}):'—'}</b><small>başlangıç</small></div></div>
+<div class="menu"><button class="btn" data-k="pedit">Takma ad ve simge<small>${p.name?'Değiştir':'Henüz seçmedin'}</small></button>
+<button class="btn" data-k="pexp">Kaydı yedekle<small>İlerlemeni bir koda çevir, başka cihaza taşı</small></button>
+<button class="btn" data-k="pimp">Kaydı geri yükle<small>Yedek kodunu yapıştır</small></button>
+<button class="btn pri" data-k="menu">Geri</button></div>`,1)}
+// Kayıt yedeği: JSON → (sıkıştır) → base64 kodu. Başına sürüm eki konur.
+const b64e=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+const b64d=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function pipeZ(u,Z){const cs=new Z('deflate-raw'),w=cs.writable.getWriter();w.write(u);w.close();return new Uint8Array(await new Response(cs.readable).arrayBuffer())}
+async function packSave(){const u=new TextEncoder().encode(JSON.stringify({v:2,S,LB,SET}));if(window.CompressionStream){try{return 'EKU2Z.'+b64e(await pipeZ(u,CompressionStream))}catch(e){}}return 'EKU2.'+b64e(u)}
+async function unpackSave(t){t=String(t||'').replace(/\s+/g,'');const m=t.match(/^EKU2(Z?)\.([A-Za-z0-9+/=]+)$/);if(!m)throw 0;let u=b64d(m[2]);if(m[1]){if(!window.DecompressionStream)throw 0;u=await pipeZ(u,DecompressionStream)}return JSON.parse(new TextDecoder().decode(u))}
+// Dışarıdan gelen kayıt: yazı alanlarında işaretleme karakteri olmamalı; yapı da kabaca doğru olmalı.
+function cleanSave(d){const bad=v=>typeof v==='string'?/[<>"'`&\\]/.test(v):v&&typeof v==='object'?Object.keys(v).some(k=>bad(k)||bad(v[k])):false;
+ if(!d||typeof d!=='object'||!d.SET||typeof d.SET!=='object'||bad(d))throw 0;if(d.LB&&!Array.isArray(d.LB))throw 0;if(d.SET.prof&&d.SET.prof.name&&nameErr(d.SET.prof.name))d.SET.prof.name='';return {S:d.S||null,LB:d.LB||[],SET:d.SET}}
+let EXP='';
+async function profExp(){overlay(`<h2>Kaydı yedekle</h2><p class="muted">Kod hazırlanıyor…</p>`,1);EXP=await packSave();
+ overlay(`<div style="height:3vh"></div><h2>Kaydı yedekle</h2><p>Bu kod bütün ilerlemeni taşır: çözülen vakalar, puanlar, rozetler, profilin ve yarım kalan vakan. Kopyalayıp güvenli bir yere (ör. kendine bir not) kaydet. Başka cihazda <b>Profil › Kaydı geri yükle</b> ile aç.</p>
+<textarea id="expT" class="sv" readonly rows="5">${EXP}</textarea><p class="muted">${EXP.length} karakter</p><div class="menu"><button class="btn pri" data-k="pcopy">Kodu kopyala</button><button class="btn" data-k="prof">Geri</button></div>`,1)}
+function profCopy(){const t=$('expT');const ok=()=>{SFX.good();toast('Kod kopyalandı.')};const sel=()=>{t.focus();t.select();try{document.execCommand('copy')?ok():toast('Kodu seçtim: uzun basıp kopyala.')}catch(e){toast('Kodu seçtim: uzun basıp kopyala.')}};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(EXP).then(ok,sel);else sel()}
+let IMP=null;
+function profImp(){IMP=null;overlay(`<div style="height:3vh"></div><h2>Kaydı geri yükle</h2><p>Daha önce aldığın yedek kodunu buraya yapıştır.</p><textarea id="impT" class="sv" rows="5" placeholder="EKU2Z.…" aria-label="Yedek kodu"></textarea><p class="perr" id="pErr"></p><div class="menu"><button class="btn pri" data-k="pchk">Kodu kontrol et</button><button class="btn" data-k="prof">Geri</button></div>`,1)}
+async function profChk(){let d;try{d=cleanSave(await unpackSave($('impT').value))}catch(e){SFX.bad();$('pErr').textContent='Bu kod okunamadı. Kodun tamamını kopyaladığından emin ol.';return}IMP=d;
+ const ns=Object.keys(d.SET.solved||{}).length,tp=Object.values(d.SET.stars||{}).reduce((a,b)=>a+(+b||0),0),nm=d.SET.prof&&d.SET.prof.name;
+ overlay(`<div style="height:3vh"></div><h2>Kaydı geri yükle</h2><div class="sumb"><div><b>${escH(nm||'—')}</b><small>takma ad</small></div><div><b>${ns}</b><small>çözülen vaka</small></div><div><b>${tp}</b><small>toplam puan</small></div></div>
+<p><b>Dikkat:</b> Bu cihazdaki ilerlemenin yerine bu kayıt geçecek. Bu cihazdakini saklamak istiyorsan önce onu yedekle.</p><div class="menu"><button class="btn pri" data-k="pdo">Evet, bu kaydı yükle</button><button class="btn" data-k="prof">Vazgeç</button></div>`,1)}
+function profDo(){if(!IMP)return;try{localStorage.setItem(KEY,JSON.stringify(IMP))}catch(e){return toast('Kayıt yazılamadı.')}IMP=null;toast('Kayıt yüklendi.');setTimeout(()=>location.reload(),400)}
 // Nasıl oynanır: oyunun döngüsünü anlatan resimli rehber. İlk vakada kendiliğinden açılır.
 const GS='font-family="Inter,sans-serif"',GBG='<rect width="300" height="170" rx="10" fill="#0e1a34"/>';
 const GUIDE=[
@@ -385,9 +439,13 @@ function act(k){unlock();const i=k.indexOf(':'),a=i<0?k:k.slice(0,i),b=i<0?'':k.
   case 'cmap':return caseMap();case 'badges':return badges();
   case 'diff':SET.diff=b;save();SFX.click();return sheet(MC);
   case 'scores':SFX.page();return scores(b);case 'multi':SFX.page();return multi();
+  case 'prof':SFX.page();PE=null;return profile();case 'pedit':PE=null;return profEdit(0);
+  case 'pav':if(PE){PE.n=$('pnIn').value;PE.av=+b}SFX.click();return profEdit();
+  case 'psave':return profSave();case 'pskip':prof().skip=1;PE=null;save();return pick();
+  case 'pexp':return profExp();case 'pcopy':return profCopy();case 'pimp':return profImp();case 'pchk':return profChk();case 'pdo':return profDo();
   case 'guide':return guide(0,'menu');case 'gd':return guide(+b);case 'gdone':return guideDone();
   case 'op':return opening(+b);
-  case 'play':SFX.page();return pick();case 'sets':SFX.page();return sets();
+  case 'play':SFX.page();{const p=prof();if(!p.name&&!p.skip){PE=null;return profEdit(1)}}return pick();case 'sets':SFX.page();return sets();
   case 'new':return startCase(newCode());
   case 'daily':return startCase(dailyCode());
   case 'code':{const v=($('codeIn').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,10);if(v.length<3)return toast('Vaka kodu en az 3 karakter olmalı.');return startCase(v)}
@@ -401,7 +459,7 @@ function act(k){unlock();const i=k.indexOf(':'),a=i<0?k:k.slice(0,i),b=i<0?'':k.
  }}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t&&!t.disabled)act(t.dataset.k)});
 $('bBook').onclick=()=>{unlock();book()};$('bBoard').onclick=()=>{unlock();board()};$('bMenu').onclick=()=>{unlock();menu()};
-addEventListener('keydown',e=>{if(!$('ov').hidden){if(e.key==='Escape')closeOv();if(e.key==='Enter'&&e.target.id==='codeIn')act('code');return}C.onKey&&C.onKey(e)});
+addEventListener('keydown',e=>{if(!$('ov').hidden){if(e.key==='Escape')closeOv();if(e.key==='Enter'&&e.target.id==='codeIn')act('code');if(e.key==='Enter'&&e.target.id==='pnIn')act('psave');return}C.onKey&&C.onKey(e)});
 
 function boot(d){const nj=$('nojs');if(nj)nj.remove();d=d&&d.S?d:load();if(d.SET)SET=Object.assign(SET,d.SET);if(d.LB)LB=d.LB;if(!SET.solved)SET.solved={};if(LB.length&&!Object.keys(SET.solved).length)SET.solved.vaka1=1;applyQ();
  C=CASES[(d.S&&d.S.case)||ORDER[0]]||CASES[ORDER[0]];MC=C.id;

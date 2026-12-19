@@ -9,6 +9,12 @@ Sen **Fenerci**sin: fenerinin ışığı gizli izleri gösterir, mühürlerin ke
 Oyun tam ekran bir giriş ekranıyla açılır: gece köyü manzarası, fener logosu; Devam et, **Tekli mod**, **Çok oyunculu mod** (henüz kapalı, "Yakında"), Puan tablosu, Harita, Rozetler, Ayarlar.
 **Tekli mod** bölüm listesini açar: her bölümün resmi, durumu (Yeni / Devam ediyor / Çözüldü / Kilitli), üç seviye feneri ve en iyi puanı. Bölüme dokununca o bölümün sayfası açılır: kısa tanıtım, **zorluk seçimi** (Kolay / Normal / Usta, her birinin çarpanı ve en iyi puanı) ve Başla. Vaka kodu isteğe bağlı. Her bölüm resimli kısa bir giriş hikâyesiyle başlar ve kendi renk tonuna sahiptir.
 
+## Oyuncu profili
+Giriş ekranının sağ üstündeki profil çipi profil sayfasını açar.
+- **Takma ad ve simge:** Tekli moda ilk girişte sorulur ("Şimdi değil" ile geçilebilir). Takma ad 3–16 karakter olur; harf, rakam, boşluk, nokta, tire ve alt çizgi kullanılabilir. Basit bir uygunsuz kelime filtresi vardır. 8 simgeden biri seçilir.
+- **İstatistikler:** rütbe ve bir sonraki rütbeye kalan puan, toplam puan, çözülen vaka, rozet, bitirilen oyun, en iyi oyun, başlangıç tarihi. Her cihaz rastgele bir oyuncu numarası alır.
+- **Kayıt yedeği:** "Kaydı yedekle" bütün ilerlemeyi (yarım kalan vaka dahil) sıkıştırılmış kısa bir koda çevirir (`EKU2Z.` ile başlar). "Kaydı geri yükle" bu kodu başka cihazda açar; önce kaydın özetini gösterir ve onay ister. İçinde işaretleme karakteri olan ya da yapısı bozuk kodlar reddedilir.
+
 ## Nasıl oynanır
 Menüdeki **Nasıl oynanır?** bağlantısı oyunun döngüsünü 6 resimli sayfada anlatır: haritada dolaş → fenerle saklı şeyleri bul → bulmacaları çöz → Defter'de mektubu birleştir → Pano'da cevabı kanıt kartlarıyla çıkar → puan ve ödüller. Hiç vaka çözmemiş bir oyuncu ilk vakaya başladığında rehber kendiliğinden açılır (bir kez); atlanabilir.
 
