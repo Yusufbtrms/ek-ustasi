@@ -72,7 +72,7 @@ function rhSolve(B,start,cap=60000){const key=p=>p.join(','),goal=p=>p[0]===RN-2
    const n=[...p];n[i]+=d;const k=key(n);if(prev.has(k))continue;prev.set(k,[pk,i,d]);
    if(goal(n)){const path=[];let kk=k;while(prev.get(kk)){const [qk,ii,dd]=prev.get(kk);path.unshift([ii,dd]);kk=qk}return path}nq.push(n)}}if(prev.size>cap)return null}q=nq}return null}
 function rMove(b){const s=S(),st=s.st,o=P().rh;if(s.done.final)return;const [i,d]=b.split(':').map(Number);if(!canMove(o.B,st.rp,i,d)){SFX.tone(160,.08,'square',.03);return}
- st.rp[i]+=d;st.rm++;SFX.tone(240+i*30,.05,'triangle',.03);if(st.rp[0]===RN-2){s.done.final=1;E.pts(100,300,400);SFX.good();E.render();setTimeout(()=>E.go('son'),1600);return}E.renderUI()}
+ st.rp[i]+=d;st.rm++;SFX.tone(240+i*30,.05,'triangle',.03);if(st.rp[0]===RN-2){s.done.final=1;E.pts(100,300,400);SFX.good();E.render();setTimeout(()=>E.go('son'),1600);return}E.renderUI();E.panel()}
 
 // ---------- harita: okuma salonunun planı ----------
 const PL=[['katalog','Katalog dolabı',150,300],['ek','Kâtip masası',450,300],['nobet','Bekçi kulübesi',150,520],['sifre','Okuma salonu',450,520]];

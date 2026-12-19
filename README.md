@@ -111,6 +111,32 @@ Kırk yıl önce bir kış gecesi loncanın baş kâtibi Ziya, içeriden kilitli
 - Dört kuşkulu: Ciltçi Hilmi, Yardımcı kâtip Nermin, Bekçi Fikret, Bağışçı Bedia Hanım. Suçlu koda göre değişir; konuşmalarda biri başkasını gösterir, biri tanıklık eder.
 - Özel rozet: **Katalogcu** (katalogu hiç hata yapmadan diz).
 
+### Usta 2: Çalmayan Çan
+Otuz yıl önce maden ocağının tavanı çöktüğünde uyarı çanı çalmadı; dün gece tokmağı olmayan çan kendiliğinden bir kez çaldı. Maden kasabası, kasım gecesi.
+
+- **Bulmacalar:** çan kulesinde **dişli çarklar** (son çark kaç tur, hangi yöne döner; aradaki çarklar yalnız yönü değiştirir), maden defterinde **ses olayları** (yumuşama, ünlü düşmesi, ünsüz türemesi, ünlü daralması, benzeşme, kaynaştırma), dört madenciden **tam biri yalancı** (sözlerden yalancıyı ve tokmağın yerini çıkarma), muhasebe odasında **takvim hesabı** (kazadan n gün önce hangi gündü) ve finalde beş çanı kancalar arasında taşıma (büyük çan küçüğün üstüne asılmaz; en kısa yol bilgisayarla hesaplanır).
+- Panoda: tokmağı kim söktü, neden (yasak gece vardiyası), tokmak nerede?
+- Dört kuşkulu: Madenci başı Kâzım, Çan bekçisi Saadet, Ocak sahibi Tahsin Bey, Muhasebeci Leman.
+- Özel rozet: **Çancı** (çanları en az hamleyle taşı).
+
+### Usta 3: Mühürlü Mektuplar
+Elli yıl önce kar fırtınasında kaybolan posta çantası bulundu; dün gece içinden tek bir mektup çalındı. Kış postanesi.
+
+- **Bulmacalar:** müdürün günlüğünde **deyim tamamlama** (anlamı verili deyimin eksik kelimesi), posta kutularında **sayı örüntüleri** (aritmetik, geometrik, artan fark, Fibonacci benzeri, kareler, iç içe iki örüntü), arabacının ifadesinde **hâl ekleri** (belirtme, yönelme, bulunma, ayrılma, ilgi), bekleme salonunda **domino zinciri** (bütün taşları tek zincire diz; çıkmazda geri al) ve finalde **mühür kilidi**: dört yuvadaki renkleri sandığın ●/○ cevaplarından bulma (8 deneme; sonrası her deneme −25).
+- Panoda: mektubu kim aldı, neden (vasiyetname), mektup nerede?
+- Dört kuşkulu: Postacı Rıza, Santral memuru Melek, Muhtar Cevdet, Öğretmen Nazlı.
+- Özel rozet: **Mühürcü** (sandığı en fazla 6 denemede aç).
+
+### Usta 4: Haritacının Mirası
+Vasiyetin gösterdiği haritanın son parçası, sisli bir gecede haritacının müze evinden kesilip alındı. Liman kasabası.
+
+- **Bulmacalar:** kasanın kilidinde **sihirli kare** (iki kare; ikincisinde yalnız iki ipucu, tek çözüm), kelime levhasında **ekli kelime avı** (kök ve anlam verili: harita → haritacı, kitap → kitaplık), çizim masasında **ölçek hesabı** (1:50.000'de 3 cm kaç km?), seyir defterinde **kip ve zaman ekleri** (görülen/öğrenilen geçmiş, şimdiki, gelecek, geniş zaman, gereklilik, istek, dilek-şart) ve finalde **fenerle köprü**: beş kişiyi fenerin yağı bitmeden karşıya geçirme (en fazla iki kişi, yavaş olanın hızında; süre sınırı tam en iyi çözüm kadar).
+- Panoda: parçayı kim aldı, neden (mirası tek başına bulmak), parça nerede?
+- Dört kuşkulu: Yeğen Selim, Müze bekçisi Hatice, Kaptan Orhan, Ressam Zerrin.
+- Özel rozet: **Köprücü** (fener hiç sönmeden karşıya geç).
+
+Usta dosyaları kendi aralarında bağlıdır (kayıp kâtip → çan → vasiyet → harita) ama Kalfa hikâyesine bağlı değildir. Sonraki dosya loncanın kuruluş defterini açacak: "İlk fener nerede yandı?"
+
 ## Vaka 1: Değirmencinin Kaybı
 Köyde beş yerde bulmaca var (kuyu, ahır, tarla, meydan, orman kenarı). Her bulmaca bir parça verir;
 parçaları Defter'de birleştirip değirmenin kilidini açar, değirmencinin sırrını çözersin.
@@ -234,6 +260,10 @@ Bütün vakaları tek bir kişi yönetiyordu: Usta. İzler ilk vakanın köyüne
 | `kaynak/cirak_ortak.js` | Çırak bölümlerinin ortak parçaları: Öğretmen Nazım'ın öğütleri, silüetler, harita işaretleri. |
 | `kaynak/cirak1.js` … `cirak10.js` | Çırak bölümlerinin hikâyeleri, sahneleri ve bulmacaları. |
 | `kaynak/usta1.js` | Usta 1 (Lonca Arşivi): Kâtibin Son Sayfası. |
+| `kaynak/usta_ortak.js` | Usta 2+ ortak parçaları: harita, konuşma düzeni, kuşkulu kartları, mektup. |
+| `kaynak/usta2.js` | Usta 2: Çalmayan Çan. |
+| `kaynak/usta3.js` | Usta 3: Mühürlü Mektuplar. |
+| `kaynak/usta4.js` | Usta 4: Haritacının Mirası. |
 | `kaynak/vaka1.js` | Vaka 1'in hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka2.js` | Vaka 2'nin hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka3.js` | Vaka 3'ün hikâyesi, sahneleri ve bulmacaları. |
