@@ -54,7 +54,7 @@ const scenes={
   ui:()=>{const s=S();let u='';PL.forEach(([k,n,x,y])=>u+=CR.mark(k,n,x,y,{done:done(k),hot:!done(k),ink:INK}));if(s.done.q2)u+=CR.mark('sandik',sakN(P().sak),...SXY[P().sak],{done:done('sandik'),hot:!done('sandik'),ink:'#6a2a3a'});return u},
   panel:()=>{const s=S(),o=P();
    if(done('sandik'))return `<h2>Bayram gecesi</h2><p>Cam elinde! Büyük Fener'e dön ve yak.</p><div class="row"><button class="btn pri" data-k="go:son">Büyük Fener'i yak</button></div>`;
-   if(s.done.q2)return `<h2>Bayram gecesi</h2><p>Cam <b>${sakN(o.sak)}</b>'nda saklanıyor. Haritada oraya dokun.</p>`;
+   if(s.done.q2)return `<h2>Bayram gecesi</h2><p>Cam <b>${({kule:'çan kulesinde',kayik:'göl kıyısındaki kayıkta',ambar:'eski ambarda'})[o.sak]}</b> saklanıyor. Haritada oraya dokun.</p>`;
    const nf=Object.keys(s.fr).length,nc=Object.keys(s.cards).length;
    const tip=!s.cards.iz?'Büyük Fener\'in camı yerinden sökülmüş. <b>Fenerini</b> direğin çevresinde gezdir: hırsız iz bırakmış olabilir.':nf<3?'Tezgâhları dolaş, bulmacaları çöz: her birinde yırtık bir not parçası var. Tezgâhçılarla da konuş.':!s.ltr.ok?'Üç parça tamam: <b>Defter</b>\'de notu birleştir.':!s.ltr.ink?(s.lenses.kirmizi?'Notun altında görünmez yazı var. <b>Kırmızı camı</b> seç ve Defter\'de üstünü ov.':'Notun altında görünmez yazı var ama mavi değil, <b>kırmızı</b> mürekkep. Kırmızı camı bir yerde bulman lazım: karanlık bir köşeye fenerle bak.'):'Elindeki kanıtlarla <b>Pano</b>\'ya geç: kim aldı, nereye sakladı?';
    return `<h2>Bayram gecesi</h2><p>Köyün Fener Bayramı! Ama <b>Büyük Fener</b> yanmıyor: camı sökülmüş. Öğretmen Nazım: "Çıraklığının son sınavı bu. Bildiğin her şeyi kullan."</p><p class="muted">Not parçası: ${nf}/3 · Kanıt kartı: ${nc}</p>${CR.tip(tip)}<div class="row">${K.talkRow(TT())}</div>`}},
@@ -129,7 +129,7 @@ EK.add({...CR.base,
  ranks:[[900,'Usta Adayı Çırak'],[600,'Parlak Çırak'],[-1e9,'Çalışkan Çırak']],
  endText:'Çıraklığı bitirdin: feneri, bulmacaları, Defter\'i, renkli camı ve Pano\'yu birlikte kullandın.',
  teaser:'Nazım\'ın cebine koyduğu notun arkasında soluk bir harita var: değirmenin yolu işaretlenmiş.',
- next:'Değirmencinin Kaybı',
+ next:'Kayıp Kuzu',
  generate(R){const o={};o.c=R.int(3);o.sak=R.pick(SAK)[0];
   o.ek=R.shuffle(WORDS).slice(0,4);
   o.ks=rng(0,3).map(()=>{const c=R.int(4),l=[];const spots=R.shuffle(rng(0,15)).slice(0,10);spots.forEach((p,j)=>l.push([110+(p%5)*95,180+Math.floor(p/5)*110,j<3+R.int(3)?c:(c+1+R.int(3))%4]));const a=l.filter(x=>x[2]===c).length,opt=new Set([a]);while(opt.size<4)opt.add(Math.max(1,a+R.pick([-2,-1,1,2])));return {c,l,a,opt:[...opt].sort((x,y)=>x-y)}});

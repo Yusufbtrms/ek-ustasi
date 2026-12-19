@@ -161,7 +161,7 @@ function render(){const s=sc();$('bg').innerHTML=s.art();renderUI();curH=s.hid?s
  const dark=!s.noDark;$('dark').style.display=dark?'':'none';$('dark').setAttribute('opacity',s.dark??C.dark??.5);$('lglow').style.display=dark?'':'none';lamp();
  $('panel').innerHTML=s.panel();hud();save()}
 function panel(){$('panel').innerHTML=sc().panel()}
-const isOpen=h=>(h.kind==='secret'&&!S.sec[h.id])||(h.kind==='card'&&!S.cards[h.card])||(h.kind==='oil'&&!S.got[h.id])||(h.kind==='lens'&&!S.lenses[h.give]);
+const isOpen=h=>(h.kind==='find'&&!S.got[h.id])||(h.kind==='secret'&&!S.sec[h.id])||(h.kind==='card'&&!S.cards[h.card])||(h.kind==='oil'&&!S.got[h.id])||(h.kind==='lens'&&!S.lenses[h.give]);
 const isFound=h=>(h.kind==='secret'&&S.sec[h.id])||(h.kind==='card'&&S.cards[h.card]);
 let lr=145;
 const LCOL={normal:['#ffcf6b','#ffb547'],mavi:['#8fe3ff','#3aa0ff'],kirmizi:['#ff8a6b','#ff3a2a']};
@@ -202,6 +202,7 @@ setInterval(tickT,1000);
 function closeOv(){if(!S.started)return;$('ov').hidden=true;voiceUpdate()}
 function secret(id){const el=$('hid').querySelector(`[data-h="${id}"]`);if(!el||el.dataset.vis!=='1')return toast('Burada bir şey var gibi… Fenerini tam üstüne getir.');
  const hh=curH.find(x=>x.id===id);if(hh&&hh.kind==='card'){card(hh.card);return render()}
+ if(hh&&hh.kind==='find'){S.got[id]=1;SFX.secret();hh.on&&hh.on();return render()}
  if(hh&&hh.kind==='oil'){S.got[id]=1;S.oil=Math.min(100,S.oil+35);SFX.good();toast('Yağ kandili buldun: fenerin yeniden parlıyor.');return render()}
  if(hh&&hh.kind==='lens'){S.lenses[hh.give]=1;setLens(hh.give);SFX.secret();toast(C.lenses[hh.give].name+' buldun! '+C.lenses[hh.give].desc);return render()}
  const d=C.secrets[id];S.sec[id]=1;d.reward&&d.reward(S);toast('Gizli nokta! '+d.msg);SFX.secret();const h=curH.find(x=>x.id===id);pts(150,h.x,h.y);render()}

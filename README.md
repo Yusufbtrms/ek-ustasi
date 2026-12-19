@@ -46,7 +46,7 @@ Sıralama şimdilik bu cihazdaki oyunlardan yapılır (son 40 günün oyunları 
 
 ## Seviyeler: Çırak, Kalfa, Usta
 Bölümler zorluğa göre üç seviyeye ayrılır; her bölüm kendi seviyesinde oynanır.
-- **Çırak** (puan ×0,7): Fenerci'nin çıraklığı. Öğretmen Nazım her bölümde bir şey öğretir; bölümler kısa, yağ yavaş biter. Şimdilik 5 bölüm var, 10'a çıkacak.
+- **Çırak** (puan ×0,7): Fenerci'nin çıraklığı. Öğretmen Nazım her bölümde bir şey öğretir; bölümler kısa, yağ yavaş biter. 10 bölüm.
 - **Kalfa** (puan ×1): Oyunun asıl vakaları (Vaka 1–10). Çırak'ın ilk 5 bölümü bitince açılır; ya da "Bu türü biliyorum, Kalfa'dan başla" ile hemen açılır. En çok bölüm bu seviyede olacak.
 - **Usta** (puan ×1,5): Daha uzun, iç içe bulmacalı vakalar (yakında; Kalfa'dan daha az bölüm). Usta sekmesi 5 Kalfa vakası çözülünce açılır.
 
@@ -60,6 +60,11 @@ Bölümler zorluğa göre üç seviyeye ayrılır; her bölüm kendi seviyesinde
 | 3 · Yırtık Mektup | Defter, mektubu birleştirmek, mavi cam ve görünmez mürekkep | Gezgin Selim'in mektubu; "Usta" adı ilk kez geçer. |
 | 4 · Kurabiye Kavanozu | Konuşmak, kanıt kartı, Pano'da çıkarım; yanıltıcı sözler | Yağmurlu teneffüste boşalan kavanoz. |
 | 5 · Fener Bayramı | Hepsi bir arada: fener, 3 bulmaca, mektup, kırmızı cam, konuşma, Pano, fener kilidi | Büyük Fener'in camı çalındı; notta "— U." imzası. |
+| 6 · Kayıp Kuzu | Yön bulmak, tepe bilmeceleri, -de/-da/-te/-ta; kanıtla yer çıkarmak | Sisli sabah Çoban Ali'nin kuzusu kayboldu. |
+| 7 · Durmuş Saat | Saat okumak, olayları sıraya koymak, -den/-dan; iki soruluk Pano | Saat kulesi gece durdu; kim, saat kaçta? |
+| 8 · Güvercin Postası | Kaydırma şifresi, ayna yazısı, heceler; kırmızı camı kendin bulmak | Yolda değiştirilen güvercin mektubu. |
+| 9 · Pazar Karmaşası | Mantık çizelgesi, terazi, -lı/-li/-lu/-lü; sahte parayı ayırmak | Cumartesi pazarında sahte paralar dolaşıyor. |
+| 10 · Nazım'ın Sınavı | Bitirme sınavı: yön, saat, şifre, çizelge istasyonları ve dört rakamlı kilit | Sınav günü muhtarın tapu defteri kayboldu; imzadaki kıvrım. |
 
 Suçlu, saklama yeri ve bulmacalar vaka koduna göre değişir.
 
@@ -189,7 +194,7 @@ Bütün vakaları tek bir kişi yönetiyordu: Usta. İzler ilk vakanın köyüne
 |---|---|
 | `kaynak/motor.js` | Oyun motoru: fener, sahne, Defter, puan, menü, kayıt. Bütün vakalarda ortak. |
 | `kaynak/cirak_ortak.js` | Çırak bölümlerinin ortak parçaları: Öğretmen Nazım'ın öğütleri, silüetler, harita işaretleri. |
-| `kaynak/cirak1.js` … `cirak5.js` | Çırak bölümlerinin hikâyeleri, sahneleri ve bulmacaları. |
+| `kaynak/cirak1.js` … `cirak10.js` | Çırak bölümlerinin hikâyeleri, sahneleri ve bulmacaları. |
 | `kaynak/vaka1.js` | Vaka 1'in hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka2.js` | Vaka 2'nin hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka3.js` | Vaka 3'ün hikâyesi, sahneleri ve bulmacaları. |
