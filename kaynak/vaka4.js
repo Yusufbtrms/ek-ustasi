@@ -269,7 +269,7 @@ EK.add({
   {art:OPB,t:'Panayıra vardığında gösteri başlamıştı. Perdede gölgeler oynuyordu, ama gölge oyuncusu <b>Hayalî Bekir</b> üç gecedir kayıptı.'},
   {art:OPC,t:'Çırak Mert fısıldadı: "Perdeyi ben oynatmıyorum… Ustam kayıp ama gölgeler her gece oynuyor. Sabah olunca da panayırdan bir şey çalınmış oluyor."'}],
  fragments:['m1','m2','m3','fal','tasvir'],
- puzzles:['perde','falci','karinca','ayna','sandik','q1','q2','q3','oyun'],
+ PL:LOC,puzzles:['perde','falci','karinca','ayna','sandik','q1','q2','q3','oyun'],
  runes:[],letterFr:['m1','m2','m3'],letterTitle:"Bekir'in notu",
  cards:CARDS_,questions:QUESTIONS,
  startLenses:['mavi','kirmizi'],

@@ -220,7 +220,7 @@ EK.add({
   {art:`<rect width="300" height="170" fill="#d8eef0"/><rect x="40" y="40" width="220" height="110" rx="10" fill="#7a5a3a"/><rect x="50" y="50" width="200" height="90" rx="6" fill="#cfe8ec"/><circle cx="120" cy="95" r="26" fill="#d85a5a"/><circle cx="120" cy="95" r="16" fill="#3a7ad8"/><circle cx="120" cy="95" r="7" fill="#e8c040"/>`,t:'Atölyenin en değerli hazinesi iki yüz yıllık <b>Ebru Defteri</b>. Dün gece rafından kayboldu.'},
   {art:`<rect width="300" height="170" fill="#e8f0ee"/>${person('nuri',220,168,.85,GOLD)}<rect x="40" y="90" width="90" height="70" fill="#8a4a3a"/><path d="M85 90 V160" stroke="${GOLD}" stroke-width="2"/>`,t:'Ebrucu <b>Nuri Usta</b>: "Defterin son sayfalarında bana ait olmayan hesaplar vardı, Fenerci. Sanırım biri onları gömmek istiyor."'}],
  fragments:['m1','m2','m3','tekne','boya'],
- puzzles:['katlama','ebru','boya','parca','cilt','q1','q2','q3','final'],
+ PL:CELL,puzzles:['katlama','ebru','boya','parca','cilt','q1','q2','q3','final'],
  runes:[],letterFr:['m1','m2','m3'],letterTitle:"Rüstem'in mektubu",
  cards:CARDS_,questions:QUESTIONS,
  startLenses:['mavi','kirmizi'],

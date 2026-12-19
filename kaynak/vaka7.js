@@ -231,7 +231,7 @@ EK.add({
   {art:`<rect width="300" height="170" fill="#fae0b8"/><circle cx="240" cy="40" r="22" fill="#fff2c0"/>${serai(150,120,.7)}<rect y="120" width="300" height="50" fill="${SAND}"/>${camel(60,160,.6,INK,TURQ)}`,t:'Kervansarayın avlusunda yüz yıllık <b>Gümüş Kum Saati</b> durur. Kumu tam bir saatte akar; kervanlar yola onunla çıkar.'},
   {art:`<rect width="300" height="170" fill="#f0c890"/><g transform="translate(110,90) scale(.5)">${hg(FT.map(()=>0))}</g>${person('selim',240,168,.8,GOLD)}`,t:'Kervanbaşı <b>Selim</b>: "Bu sabah kum hiç akmadı, Fenerci. Bu bizim saatimiz değil. Kim aldı, nasıl, nereye?"'}],
  fragments:['m1','m2','m3','yazit','deve'],
- puzzles:['hali','carsi','kuyu','ahir','cadir','q1','q2','q3','final'],
+ PL:STOP,puzzles:['hali','carsi','kuyu','ahir','cadir','q1','q2','q3','final'],
  runes:[],letterFr:['m1','m2','m3'],letterTitle:"Ferhat'ın mektubu",
  cards:CARDS_,questions:QUESTIONS,
  startLenses:['mavi','kirmizi'],

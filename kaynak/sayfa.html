@@ -266,6 +266,36 @@ body.rm .curtain i,body.rm .iris,body.rm .fogin,body.rm .sandin,body.rm .leafin,
 .lens .lg{display:none;font:800 15px/32px Inter;color:#0a1226;text-shadow:0 0 3px #fff}body.cb .lens .lg{display:block}
 .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px}.seg .tab{min-height:44px;text-align:center;font:700 14px Inter}
 .svrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+
+/* Rehber (gösterici öğretici), görev listesi, arayüz cilası */
+#hud .chip[data-k]{pointer-events:auto;cursor:pointer}#hud .chip[data-k]:active{transform:scale(.95)}
+.chip.gv{color:#cfe0f0}.chip.gv b{color:#9ff3d0}.chip.gv.pulse{animation:gvp 1.2s ease-in-out 3}@keyframes gvp{50%{box-shadow:0 0 0 4px #9ff3d055}}
+.btn{transition:transform .12s,filter .12s,background .2s}.btn:active:not(:disabled){transform:scale(.97);filter:brightness(1.15)}
+.box.enter{animation:boxIn .28s ease-out}@keyframes boxIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+#panel.pgo{animation:pIn .35s ease-out}@keyframes pIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+body.rm .box.enter,body.rm #panel.pgo{animation:none}
+#tour{position:fixed;inset:0;z-index:70;pointer-events:none}#tour[hidden]{display:none}
+#tour .hole{position:fixed;border-radius:14px;box-shadow:0 0 0 200vmax #02040cb8;transition:all .28s ease;pointer-events:none}
+#tour .hole.none{box-shadow:0 0 0 200vmax #02040c70;width:0!important;height:0!important}
+#tour .ring{position:fixed;border-radius:16px;border:3px solid #ffcf6b;box-shadow:0 0 18px #ffcf6b99;animation:ringP 1.3s ease-in-out infinite;pointer-events:none;transition:all .28s ease}
+@keyframes ringP{50%{transform:scale(1.04);opacity:.65}}body.rm #tour .ring{animation:none}
+#tour .bub{position:fixed;width:min(92vw,370px);pointer-events:auto;background:linear-gradient(#14203af7,#0c1428f7);border:1px solid #ffcf6b88;border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px #000a;color:var(--ink);transition:top .28s ease,left .28s ease}
+#tour .bub .who{display:flex;gap:10px;align-items:flex-start}#tour .bub .who svg{flex:0 0 40px;width:40px;height:40px}
+#tour .bub p{margin:0;font-size:calc(15px*var(--fz));line-height:1.45}#tour .bub h4{margin:0 0 2px;font:700 calc(14px*var(--fz)) Cinzel,serif;color:#ffcf6b}
+#tour .bub .brow{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:10px}#tour .bub .brow .sk{margin-right:auto;background:none;border:0;color:#9fb3c8;text-decoration:underline;font:600 calc(12.5px*var(--fz)) Inter;padding:6px 0;cursor:pointer}
+#tour .bub .stp{font:700 calc(11px*var(--fz)) Inter;color:#9fb3c8;letter-spacing:.3px}
+#tour .bub .do{font:700 calc(12.5px*var(--fz)) Inter;color:#9ff3d0}
+#tour .arr{position:fixed;width:18px;height:18px;background:#14203a;border-left:1px solid #ffcf6b88;border-top:1px solid #ffcf6b88;transform:rotate(45deg);pointer-events:none;transition:all .28s ease}
+#tour .arr.dn{transform:rotate(225deg);background:#0c1428}
+body.light #tour .bub{background:linear-gradient(#fffaf0f7,#f6ecd9f7);color:#2a2018;border-color:#b8862a}body.light #tour .arr{background:#fffaf0;border-color:#b8862a}body.light #tour .bub .do{color:#1a7a4a}body.light #tour .bub .sk{color:#6a5a4a}body.light #tour .bub h4{color:#8a4a10}body.light #tour .bub .n{color:#6a5a4a}
+.gl{list-style:none;padding:0;margin:6px 0 12px;display:grid;gap:6px}.gl li{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:12px;background:#ffffff0d;border:1px solid #ffffff14}
+.gl li.ok{opacity:.62}.gl li .ck{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 13px Inter;border:2px solid #5a6a7a;color:#0c1428}.gl li.ok .ck{background:#9ff3c0;border-color:#9ff3c0}
+.gl li small{display:block;color:var(--dim);font-size:calc(12px*var(--fz))}.gnext{padding:10px 12px;border-radius:12px;background:#ffcf6b1a;border:1px solid #ffcf6b55;margin:6px 0 10px}
+body.light .gl li{background:#0000000a;border-color:#00000014}
+.learn{margin:8px 0;padding:10px 12px;border-radius:12px;background:#7fd8e614;border:1px solid #7fd8e640}.learn b{color:#9ff3d0}.learn ul{margin:6px 0 0;padding-left:18px}body.light .learn b{color:#1a6a5a}
+.cert{margin:12px 0;padding:16px;border-radius:12px;background:linear-gradient(#f6ecd4,#e8d8b4);color:#2a2018;border:3px double #8a6a3a;text-align:center;position:relative}
+.cert h3{margin:2px 0;font:700 calc(20px*var(--fz)) Cinzel,serif;color:#6a3a1a}#ov .box .cert p{margin:6px 0;font-size:calc(14px*var(--fz));color:#3a2a1a}.cert p b{color:#6a3a1a}.cert li{color:#2a2018}.cert ul{text-align:left;margin:8px auto;max-width:300px;font-size:calc(13.5px*var(--fz));padding-left:18px}
+.cert .seal{position:absolute;right:12px;bottom:10px;width:54px;height:54px}.cert .sig{font:italic 600 calc(15px*var(--fz)) Georgia,serif;color:#4a2a10;margin-top:8px}
 </style>
 </head>
 <body>
@@ -278,12 +308,13 @@ body.rm .curtain i,body.rm .iris,body.rm .fogin,body.rm .sandin,body.rm .leafin,
     <svg id="svg" aria-hidden="true"></svg>
     <div id="nojs" style="position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#cfdced;font:600 16px/1.5 Inter,sans-serif;z-index:5;background:#04060f">Oyun bu dosya önizlemesinde çalışamıyor.<br><br>Oyunu gönderen kişiden <b>oyunun bağlantısını</b> iste ve Safari'de aç.</div>
     <div id="hud">
-      <div class="chip">Puan <b id="hScore">0</b></div>
-      <div class="chip" title="Ateş böcekleri: ipucu için harcanır"><i></i><b id="hFf">3</b></div>
-      <div class="chip">Parça <b id="hFr">0/8</b></div>
-      <div class="chip">Gizli <b id="hSe">0/3</b></div>
-      <div class="chip oil" title="Fenerin yağı"><span class="obar"><i id="hOil"></i></span></div>
-      <div class="chip tm" title="Oynama süresi (duraklatınca durur)"><svg viewBox="-8 -8 16 16" width="13" height="13" aria-hidden="true"><circle r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M0 -3.5 V0 L2.6 1.8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><b id="hTime">0:00</b><small id="hTb" class="tbv"></small></div>
+      <div class="chip" data-k="hc:puan">Puan <b id="hScore">0</b></div>
+      <div class="chip" data-k="hc:ff" title="Ateş böcekleri: ipucu için harcanır"><i></i><b id="hFf">3</b></div>
+      <div class="chip" data-k="hc:parca">Parça <b id="hFr">0/8</b></div>
+      <div class="chip" data-k="hc:gizli">Gizli <b id="hSe">0/3</b></div>
+      <div class="chip oil" data-k="hc:yag" title="Fenerin yağı"><span class="obar"><i id="hOil"></i></span></div>
+      <div class="chip tm" data-k="hc:sure" title="Oynama süresi (duraklatınca durur)"><svg viewBox="-8 -8 16 16" width="13" height="13" aria-hidden="true"><circle r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M0 -3.5 V0 L2.6 1.8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><b id="hTime">0:00</b><small id="hTb" class="tbv"></small></div>
+      <div class="chip gv" data-k="gorev" id="cGorev" hidden><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 3.5 l1.4 1.4 l2.4 -2.6 M2 8.5 l1.4 1.4 l2.4 -2.6 M8 4 H14 M8 9 H14 M2 13.5 H14" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>Görevler <b id="hTask"></b></div>
     </div>
     <div id="lensbar"></div><div id="vmeter" hidden title="Dinleme borusu: sesin gücü"><span>Ses</span><span class="vb"><i id="vbar"></i></span></div><div id="float"></div><div id="toast" role="status"></div>
   </div>
@@ -325,6 +356,7 @@ body.rm .curtain i,body.rm .iris,body.rm .fogin,body.rm .sandin,body.rm .leafin,
 <script src="usta8.js"></script>
 <script src="usta9.js"></script>
 <script src="usta10.js"></script>
+<script src="rehber.js"></script>
 <script>EK.start()</script>
 <script>if('serviceWorker' in navigator&&/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>

@@ -3,6 +3,8 @@ window.EK=(()=>{
 const $=i=>document.getElementById(i);
 const W=600,H=800,G='#04060f',RIM='#5fb3c0';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+// Olay yolu: rehber (öğretici), görev listesi gibi eklentiler motoru değiştirmeden dinler.
+const HOOK={},XA={};const emit=(n,a)=>{(HOOK[n]||[]).forEach(f=>{try{f(a)}catch(e){console.error(e)}})};
 
 // ---------- tohumlu rastgele ----------
 function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
@@ -153,8 +155,8 @@ function ambFor(force){if(!S)return;const k=S.scene+(SET.snd&&SET.amb?'1':'0')+(
 let toastT;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),3600)}
 function pts(n,x=300,y=400){S.score+=n;if(n<0){S.miss++;S.pen-=n}const d=document.createElement('div');d.className='pts '+(n>=0?'p':'n');d.textContent=(n>0?'+':'')+n;d.style.left=x/W*100+'%';d.style.top=y/H*100+'%';$('float').append(d);setTimeout(()=>d.remove(),1300);hud();save()}
 function hud(){const ob=$('hOil');if(ob){ob.style.width=Math.round(S.oil)+'%';ob.parentNode.parentNode.classList.toggle('low',S.oil<25)}lensBar();const nc=Object.keys(S.cards||{}).length,bb=$('bBoard');bb.innerHTML=nc?`Pano<span class="bdg">${nc}</span>`:'Pano';bb.classList.toggle('new',nc>(S.bd?S.bd.seen:0));$('hScore').textContent=S.score;$('hFf').textContent=S.ff;$('hFr').textContent=C.fragments.filter(k=>S.fr[k]).length+'/'+C.fragments.length;$('hSe').textContent=Object.keys(S.sec).length+'/'+Object.keys(C.secrets).length;
- $('bBook').hidden=!!C.noBook;bb.hidden=!(C.questions&&C.questions.length);$('hFr').parentNode.hidden=!C.fragments.length}
-function gain(keys,msg){keys.forEach(k=>S.fr[k]=1);SFX.good();setTimeout(()=>toast(msg),300);hud();save()}
+ $('bBook').hidden=!!C.noBook;bb.hidden=!(C.questions&&C.questions.length);$('hFr').parentNode.hidden=!C.fragments.length;emit('hud')}
+function gain(keys,msg){keys.forEach(k=>S.fr[k]=1);SFX.good();setTimeout(()=>toast(msg),300);hud();save();emit('gain',keys)}
 
 // ---------- sahne ----------
 const svg=$('svg');
@@ -215,19 +217,19 @@ function setLamp(e,off){const p=toSvg(e);lx=p.x;ly=Math.max(0,p.y-off);lamp()}
 svg.addEventListener('pointerdown',e=>{unlock();if(e.pointerType==='mouse')setLamp(e,0);else downAt=[e.clientX,e.clientY]});
 svg.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')return setLamp(e,0);if(!(e.buttons||e.pressure))return;if(downAt&&Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])<10)return;downAt=null;setLamp(e,95)});
 svg.addEventListener('pointerup',()=>downAt=null);
-function go(n){S.scene=n;S.sel=null;C.onEnter&&C.onEnter(n);lx=300;ly=450;render();window.scrollTo({top:0,behavior:'smooth'})}
-function overlay(h,full){setTimeout(voiceUpdate,0);const ov=$('ov');ov.classList.toggle('full',!!full);ov.classList.toggle('dim',!!full&&!h.includes('class="title"'));if(full&&!$('ovbg').innerHTML){$('ovbg').innerHTML=titleBg();$('ovbg').dataset.thm=SET.thm}const bx=$('box'),same=!$('ov').hidden,st=bx.scrollTop;bx.innerHTML=h;$('ov').hidden=false;if(same)bx.scrollTop=st;else{bx.scrollTop=0;bx.focus({preventScroll:true})}}
+function go(n){S.scene=n;S.sel=null;C.onEnter&&C.onEnter(n);lx=300;ly=450;render();window.scrollTo({top:0,behavior:'smooth'});const pn=$('panel');pn.classList.remove('pgo');void pn.offsetWidth;pn.classList.add('pgo');emit('go',n)}
+function overlay(h,full){setTimeout(voiceUpdate,0);const ov=$('ov');ov.classList.toggle('full',!!full);ov.classList.toggle('dim',!!full&&!h.includes('class="title"'));if(full&&!$('ovbg').innerHTML){$('ovbg').innerHTML=titleBg();$('ovbg').dataset.thm=SET.thm}const bx=$('box'),same=!$('ov').hidden,st=bx.scrollTop;bx.innerHTML=h;$('ov').hidden=false;if(same)bx.scrollTop=st;else{bx.scrollTop=0;bx.focus({preventScroll:true});bx.classList.remove('enter');void bx.offsetWidth;bx.classList.add('enter')}emit('ov')}
 const fmtT=ms=>{const t=Math.floor((ms||0)/1000),h=Math.floor(t/3600),m=Math.floor(t/60)%60,x=t%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
-function paused(){const ov=$('ov');if(ov.hidden)return false;return ov.classList.contains('full')||!!$('box').querySelector('.pause,.op')}
+function paused(){if(document.body.classList.contains('touring'))return true;const ov=$('ov');if(ov.hidden)return false;return ov.classList.contains('full')||!!$('box').querySelector('.pause,.op')}
 function tickT(){const el=$('hTime');if(!S||!el)return;if(S.started&&!S.final&&document.visibilityState==='visible'&&!paused()){S.pt=(S.pt||0)+1000}el.textContent=fmtT(S.final&&S.final.ms!=null?S.final.ms:S.pt);const tbe=$('hTb');if(tbe&&C){const v=S.final?S.final.tb:tbAt(S.pt||0,C.id,S.diff);tbe.textContent=v?'+'+v:'';tbe.parentNode.classList.toggle('nob',!v)}}
 setInterval(tickT,1000);
-function closeOv(){if(!S.started)return;$('ov').hidden=true;voiceUpdate()}
+function closeOv(){if(!S.started)return;$('ov').hidden=true;voiceUpdate();emit('close')}
 function secret(id){const el=$('hid').querySelector(`[data-h="${id}"]`);if(!el||el.dataset.vis!=='1')return toast('Burada bir şey var gibi… Fenerini tam üstüne getir.');
  const hh=curH.find(x=>x.id===id);if(hh&&hh.kind==='card'){card(hh.card);return render()}
  if(hh&&hh.kind==='find'){S.got[id]=1;SFX.secret();hh.on&&hh.on();return render()}
  if(hh&&hh.kind==='oil'){S.got[id]=1;S.oil=Math.min(100,S.oil+35);SFX.good();toast('Yağ kandili buldun: fenerin yeniden parlıyor.');return render()}
  if(hh&&hh.kind==='lens'){S.lenses[hh.give]=1;setLens(hh.give);SFX.secret();toast(C.lenses[hh.give].name+' buldun! '+C.lenses[hh.give].desc);return render()}
- const d=C.secrets[id];S.sec[id]=1;d.reward&&d.reward(S);toast('Gizli nokta! '+d.msg);SFX.secret();const h=curH.find(x=>x.id===id);pts(150,h.x,h.y);render()}
+ const d=C.secrets[id];S.sec[id]=1;d.reward&&d.reward(S);toast('Gizli nokta! '+d.msg);SFX.secret();const h=curH.find(x=>x.id===id);pts(150,h.x,h.y);render();emit('secret',id)}
 
 // ---------- camlar ve yağ ----------
 function lensBar(){const b=$('lensbar');if(!b)return;const ks=Object.keys(S.lenses||{});if(!ks.length||!S.started||sc().noDark){b.innerHTML='';return}
@@ -262,7 +264,7 @@ function lcheck(){const L=S.ltr;if(L.ord.join()===L.ord.map((_,i)=>i).join()&&L.
 
 // ---------- kanıt kartları ve Çıkarım Panosu ----------
 const val=v=>typeof v==='function'?v(P):v;
-function card(id,quiet){if(S.cards[id])return;S.cards[id]=1;if(!quiet){SFX.secret();setTimeout(()=>toast((C.cardMsg||'Yeni kanıt kartı: ')+C.cards[id].t),350)}hud();save()}
+function card(id,quiet){if(S.cards[id])return;S.cards[id]=1;if(!quiet){SFX.secret();setTimeout(()=>toast((C.cardMsg||'Yeni kanıt kartı: ')+C.cards[id].t),350)}hud();save();emit('card',id)}
 function board(){const B=S.bd,have=Object.keys(C.cards).filter(k=>S.cards[k]);B.seen=have.length;hud();
  const qs=C.questions.map(q=>{const done=S.done[q.id],act=B.q===q.id,ans=B.ans[q.id],ev=B.ev[q.id]||[];
   if(done)return `<div class="q done"><div class="qq">✓ ${q.q}</div><div class="qa">${val(q.opts).find(o=>o[0]===q.answer(P))[1]}</div></div>`;
@@ -324,7 +326,7 @@ function ending(){const mins=Math.max(1,Math.round((S.pt||0)/60000)),sec=Object.
  <p class="esum">${np} bulmaca · ${sec}/${ns} gizli nokta · süre ${fmtT(F.ms!=null?F.ms:F.mins*60000)}${S.miss?` · ${S.miss} hata`:''}${S.hints?` · ${S.hints} ipucu`:''}</p>
  ${NB.length?`<div class="echips">${NB.slice(0,3).map(b=>`<span class="echip">${medal(b,1,26)}${b.n}</span>`).join('')}${NB.length>3?`<span class="echip more">+${NB.length-3} rozet</span>`:''}</div>`:''}
  ${S.cho&&C.choices?`<p class="echo"><b>Kararın:</b> ${(C.choices.opts.find(x=>x.k===S.cho)||{}).n||''}</p>`:''}
- ${unl.length?`<p class="eunl">${unl.join(' ')}</p>`:''}
+ ${unl.length?`<p class="eunl">${unl.join(' ')}</p>`:''}${XA.endExtra?XA.endExtra(C,S):''}
  ${sec===ns&&ns?`<p class="esec"><b>Gizli sayfa:</b> ${C.teaser}</p>`:''}
  <div class="row ebtn">${nx&&unlocked(nx)?`<button class="btn pri" data-k="case:${nx}">Sıradaki: ${CASES[nx].title.split(' · ')[1]}</button>`:''}<button class="btn ${nx?'':'pri'}" data-k="play">Bölümler</button><button class="btn" data-k="menu">Menü</button></div>
  <details class="code"><summary>Puan dökümü</summary><div class="score"><span>Çözülen bulmacalar (${np})</span><span>+${np*100}</span>${C.letterFr.length?`<span>Birleşen mektup</span><span>+${S.ltr.ok?50:0}</span>`:''}<span>Gizli noktalar (${sec}/${ns})</span><span>+${sec*150}</span><span>Hatalar (${S.miss})</span><span>−${S.pen}</span><span>İpuçları (${S.hints})</span><span>−${S.hints*TR(C.id).hint}</span><span>Süre puanı (${fmtT(F.ms!=null?F.ms:F.mins*60000)} · hedef ${fmtM(parMs(C.id,dz[0]))})</span><span>+${F.tb}</span>${F.raw?`<span>Seviye: ${DL(C.id,dz[0])}</span><span>×${String(F.mult).replace('.',',')}</span>`:''}<span class="t">Toplam</span><span class="t">${T}</span></div>${NB.length?`<p class="muted">${NB.map(b=>`<b>${b.n}:</b> ${b.d}`).join('<br>')}</p>`:''}${sec===ns?'':'<p class="muted">Bütün gizli noktaları bulursan gizli bir sayfa açılır.</p>'}<p class="muted tbst">Süre basamakları: ${tbSteps(C.id,dz[0]).map(([t,v])=>`${fmtM(t)} içinde +${v}`).join(' · ')} · sonrası 0.</p></details>
@@ -400,7 +402,7 @@ ${cur?`<button class="btn pri" data-k="close">Devam et<small>${C.title.replace('
 <button class="btn mode ${cur?'':'pri'}" data-k="play"><span class="mi">${MODEI.solo}</span><span>Tekli mod<small>${ORDER.filter(id=>SET.solved&&SET.solved[id]).length}/${ORDER.length} vaka çözüldü</small></span></button>
 <button class="btn mode soonb" data-k="multi"><span class="mi">${MODEI.multi}</span><span>Çok oyunculu mod<small>Yakında</small></span><em class="st lock">Yakında</em></button>
 <button class="btn mode" data-k="muze"><span class="mi">${MODEI.muze}</span><span>Lonca Müzesi<small>${ORDER.filter(isSolved).length} vitrin · ${Object.keys(SET.choices||{}).length} karar</small></span></button>
-<div class="hrow h4"><button class="btn" data-k="scores">Puan tablosu<small>${tp} puan</small></button><button class="btn" data-k="cmap">Harita<small>${L.name}</small></button><button class="btn" data-k="badges">Rozetler<small>${nb}/${allBadges().length}</small></button><button class="btn" data-k="sets">Ayarlar<small>Ses, görüntü</small></button></div><button class="btn ghost" data-k="guide">Nasıl oynanır?</button></div></div>`,1)}
+<div class="hrow h4"><button class="btn" data-k="scores">Puan tablosu<small>${tp} puan</small></button><button class="btn" data-k="cmap">Harita<small>${L.name}</small></button><button class="btn" data-k="badges">Rozetler<small>${nb}/${allBadges().length}</small></button><button class="btn" data-k="sets">Ayarlar<small>Ses, görüntü</small></button></div><button class="btn ghost" data-k="guide">Nasıl oynanır?</button></div></div>`,1);emit('menu')}
 const MODEI={muze:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 14 L20 5 L36 14Z" fill="#9ff3d0"/><rect x="7" y="16" width="4" height="15" fill="#9ff3d0"/><rect x="18" y="16" width="4" height="15" fill="#9ff3d0"/><rect x="29" y="16" width="4" height="15" fill="#9ff3d0"/><rect x="4" y="32" width="32" height="4" fill="#9ff3d0"/></svg>',solo:'<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="13" r="7" fill="#ffcf6b"/><path d="M7 36 Q8 22 20 22 Q32 22 33 36Z" fill="#ffcf6b"/></svg>',
  multi:'<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="14" r="6" fill="#8fa3b8"/><circle cx="27" cy="14" r="6" fill="#8fa3b8"/><path d="M2 36 Q3 23 13 23 Q20 23 21 30 Q22 23 27 23 Q37 23 38 36Z" fill="#8fa3b8"/></svg>'};
 function multi(){overlay(`<div style="height:8vh"></div><h2>Çok oyunculu mod</h2><div class="emptyb">${MODEI.multi}<b>Yakında</b><p>Bu mod henüz açık değil. Burada arkadaşlarınla aynı vakayı çözüp yarışabileceksin.</p></div><div class="menu"><button class="btn mode" disabled><span>Düello<small>İki oyuncu, aynı kod, kim önce çözecek?</small></span><em class="st lock">Yakında</em></button><button class="btn mode" disabled><span>Ortak vaka<small>Birlikte ipucu topla</small></span><em class="st lock">Yakında</em></button><button class="btn pri" data-k="menu">Geri</button></div>`,1)}
@@ -439,7 +441,7 @@ function pick(t){MC=MC||C.id;if(t)TAB=t;if(!TAB){TAB=tierOf(MC);if(TAB==='cirak'
  if(TAB==='kalfa'&&!kalfaOpen())note=`<div class="emptyb small">Kalfa vakaları, Çırak'ın ilk 5 bölümünü bitirince açılır.<br><button class="btn" style="margin-top:10px" data-k="skipc">Bu türü biliyorum, Kalfa'dan başla</button></div>`;
  if(TAB==='usta'){const ud=inTier('kalfa').filter(isSolved);note=(!ustaOpen()?`<div class="emptyb small"><b>Lonca Arşivi</b>Fenerciler Loncası'nın kapanmamış eski dosyaları. İlk dosya 5 Kalfa vakası çözünce açılır; sonraki her dosya için bir Kalfa vakası daha.</div>`:'')+(L.length?'':`<div class="emptyb small"><b>Usta vakaları yakında</b>Daha uzun, iç içe bulmacalı vakalar burada açılacak.</div>`)+`<h3>Usta denemeleri</h3><p class="muted">Çözdüğün Kalfa vakalarını daha zor bulmacalarla yeniden oyna (puan ×1,5).</p>`+(ud.length?`<div class="chaps">${ud.map(id=>{const d=CASES[id],u=st[id+':usta']||0;return `<button class="chap" data-k="case:${id}"><svg class="th" viewBox="0 0 80 80">${d.thumb||DEFTH}</svg><span class="ci"><small>Kalfa · ${d.region||''}</small><b>${d.title.split(' · ')[1]}</b><span class="lamps"><i class="${u?'on':''}"></i>${u?`<em class="bp">${u} puan</em>`:''}</span></span><em class="st ${u?'ok':'new'}">${u?'Çözüldü':'Dene'}</em></button>`}).join('')}</div>`:`<p class="emptyb small">Bir Kalfa vakasını çözünce Usta denemesi burada açılır.</p>`)}
  overlay(`<h2>Tekli mod</h2>${tabs}<p class="muted">${TM(TAB)[3]} · puan ×${String(TM(TAB)[2]).replace('.',',')}</p>${TAB==='usta'&&L.length?`<h3>Lonca Arşivi</h3><div class="chaps">${cards}</div>${note}`:`${note}<div class="chaps">${cards}</div>`}<div class="row" style="margin-top:12px"><button class="btn" data-k="menu">Geri</button></div>`,1);
- const on=document.querySelector('#ov .chap.on');on&&on.scrollIntoView&&on.scrollIntoView({block:'center'})}
+ const on=document.querySelector('#ov .chap.on');on&&on.scrollIntoView&&on.scrollIntoView({block:'center'});emit('pick',TAB)}
 // İlk kez Tekli mod: yeni mi, deneyimli mi?
 function firstRun(){overlay(`<div style="height:8vh"></div><h2>Oyuna yeni misin?</h2><p>Ek Ustası'nda haritada dolaşıp bulmacalar çözer, ipuçlarını birleştirip gizemi çıkarırsın. Çırak bölümleri bunu adım adım öğretir.</p>
 <div class="menu"><button class="btn pri" data-k="yeni:c">Çırak'tan başla<small>Önerilen: kısa, kolay vakalarla ısın</small></button><button class="btn" data-k="yeni:k">Bu türü biliyorum, Kalfa'dan başla<small>Çırak bölümlerine istediğin zaman dönebilirsin</small></button></div>`,1)}
@@ -447,12 +449,12 @@ function firstRun(){overlay(`<div style="height:8vh"></div><h2>Oyuna yeni misin?
 let CODED='normal';
 function sheet(id){MC=id;CODED='normal';const d=CASES[id],t=tierOf(id),i=inTier(t).indexOf(id),st=SET.stars||{},[,sk]=statusOf(id),a=bestN(id),u=st[id+':usta']||0,canU=t==='kalfa'&&isSolved(id);
  const go=sk==='go';
- overlay(`<div class="sh"><svg class="th" viewBox="0 0 80 80">${d.thumb||DEFTH}</svg><div><small>${TM(t)[1]} · Bölüm ${i+1} · ${d.region||''}</small><h2>${d.title.split(' · ')[1]}</h2></div></div><p>${d.blurb||''}</p>
+ overlay(`<div class="sh"><svg class="th" viewBox="0 0 80 80">${d.thumb||DEFTH}</svg><div><small>${TM(t)[1]} · Bölüm ${i+1} · ${d.region||''}</small><h2>${d.title.split(' · ')[1]}</h2></div></div><p>${d.blurb||''}</p>${XA.sheetExtra?XA.sheetExtra(id):''}
 <p class="sline">${TM(t)[1]} · puan ×${String(TM(t)[2]).replace('.',',')}${t==='usta'?` · ${TR(id).ff} ateş böceği, ipucu −${TR(id).hint}`:''} · Hedef süre ${fmtM(parMs(id,'normal'))}, hızlı bitirene <b>+${tbMax(id)}</b>${a?` · En iyi: <b>${a}</b>`:''}${bestT(id)?` · En iyi süre: <b>${fmtT(bestT(id))}</b>`:''}${u?` · Usta: <b>${u}</b>`:''}</p>
 <div class="menu">${go?`<button class="btn pri" data-k="close">Devam et<small>${DL(id,S.diff)} · kod ${S.code}</small></button>`:''}<button class="btn ${go?'':'pri'}" data-k="new">${go||a?'Baştan başla':'Başla'}${a?'':`<small>${t==='kalfa'?'Kalfa vakası':TM(t)[1]+' bölümü'}</small>`}</button>
 ${canU?`<button class="btn amb" data-k="newu">Usta denemesi<small>Aynı vaka, daha zor bulmacalar · puan ×1,5</small></button>`:''}
 <details class="code"><summary>Arkadaşından vaka kodu mu aldın?</summary><div class="row" style="flex-wrap:nowrap;margin-top:8px"><input id="codeIn" maxlength="10" placeholder="Vaka kodu" autocomplete="off" autocapitalize="characters" aria-label="Vaka kodu"><button class="btn" data-k="code">Kodla oyna</button></div><p class="muted">Aynı kodla herkes aynı bulmacaları çözer.</p></details>
-<button class="btn" data-k="play">Bölümlere dön</button></div>`,1)}
+<button class="btn" data-k="play">Bölümlere dön</button></div>`,1);emit('sheet',id)}
 // ---------- oyuncu profili ----------
 // Takma ad + simge, istatistikler ve kayıt yedeği (kod ile dışa/içe aktarma). Hepsi SET.prof içinde.
 const escH=t=>String(t??'').replace(/[&<>"'`]/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -527,13 +529,13 @@ function guide(i,from){const o=GUIDE[i],n=GUIDE.length,last=i+1>=n;SFX.page();GF
 let GFROM='menu';
 function guideDone(){SET.tut=1;save();if(GFROM==='start'){GFROM='menu';if(C.opening)return opening(0);return closeOv()}if(GFROM==='pause'){GFROM='menu';return pause()}menu()}
 function sets(){const fz=SET.fz||0,seg=(k,v,opts)=>`<div class="seg">${opts.map(([x,n])=>`<button class="tab${v===x?' on':''}" data-k="${k}:${x}">${n}</button>`).join('')}</div>`;
- overlay(`<div style="height:4vh"></div><h2>Ayarlar</h2><p class="muted" style="margin:0 0 6px">Görünüm</p>${seg('thm',SET.thm||'dark',[['dark','Gece (koyu)'],['light','Gündüz (açık)']])}<div class="menu" style="margin-top:10px"><button class="btn" data-k="snd">Ses: ${SET.snd?'açık':'kapalı'}</button><button class="btn" data-k="amb">Ortam sesi: ${SET.amb?'açık':'kapalı'}</button><button class="btn" data-k="stest">Sesi dene<small>Duymuyorsan telefonun ses düzeyini aç</small></button><button class="btn" data-k="q">Görüntü: ${SET.q?'yüksek':'düşük'}<small>Eski telefonlarda düşük seç</small></button></div>
+ overlay(`<div style="height:4vh"></div><h2>Ayarlar</h2><p class="muted" style="margin:0 0 6px">Görünüm</p>${seg('thm',SET.thm||'dark',[['dark','Gece (koyu)'],['light','Gündüz (açık)']])}<div class="menu" style="margin-top:10px"><button class="btn" data-k="snd">Ses: ${SET.snd?'açık':'kapalı'}</button><button class="btn" data-k="amb">Ortam sesi: ${SET.amb?'açık':'kapalı'}</button><button class="btn" data-k="stest">Sesi dene<small>Duymuyorsan telefonun ses düzeyini aç</small></button><button class="btn" data-k="q">Görüntü: ${SET.q?'yüksek':'düşük'}<small>Eski telefonlarda düşük seç</small></button></div>${XA.setsExtra?XA.setsExtra():''}
 <h3>Erişilebilirlik</h3><p class="muted" style="margin:0 0 6px">Yazı boyutu</p>${seg('afz',fz,[[0,'Normal'],[1,'Büyük'],[2,'En büyük']])}
 <div class="menu" style="margin-top:10px"><button class="btn" data-k="cb">Renk körü desteği: ${SET.cb?'açık':'kapalı'}<small>Renklerin yanına şekil ve numara koyar; boya karışımında yakınlık göstergesi açar</small></button>
 <button class="btn" data-k="rm">Hareketi azalt: ${SET.rm?'açık':'kapalı'}<small>Titreyen, süzülen süs animasyonlarını durdurur</small></button><button class="btn" data-k="jump">Ani tuzak görüntüleri: ${SET.jump===0?'kapalı':'açık'}<small>Usta patikalarında tuzağa basınca ekranı kaplayan yaratık. Kapalıyken yalnız kırmızı bir parlama olur.</small></button></div>
 <p class="muted">Ses gerektiren bulmacaların hepsinde görsel bir karşılık var (ışık, gösterge, halka); sesi kapalı da oynayabilirsin. İlerlemen her hamlede bu cihaza kendiliğinden kaydedilir.</p>
 <div class="menu"><button class="btn pri" data-k="${BACK}">Geri</button></div>`,1)}
-function startCase(code,dk){NEWD=dk||'normal';if(MC&&MC!==C.id){if(!unlocked(MC))return;C=CASES[MC]}stopVoice();S=fresh(code);S.started=1;S.t0=Date.now();setSub();$('ov').hidden=true;go(C.start);if(!SET.tut&&tierOf(C.id)!=='cirak'&&!Object.keys(SET.solved||{}).length)return guide(0,'start');if(C.opening)opening(0)}
+function startCase(code,dk){NEWD=dk||'normal';if(MC&&MC!==C.id){if(!unlocked(MC))return;C=CASES[MC]}stopVoice();S=fresh(code);S.started=1;S.t0=Date.now();setSub();$('ov').hidden=true;go(C.start);emit('start',C.id);if(!SET.tut&&tierOf(C.id)!=='cirak'&&!Object.keys(SET.solved||{}).length)return guide(0,'start');if(C.opening)opening(0)}
 // Bölüm girişi: her vakanın kendi resimli kısa hikâyesi.
 function opening(i){const L=C.opening,o=L[i],n=L.length,last=i+1>=n;SFX.page();
  overlay(`<div class="op"><svg viewBox="0 0 300 170" aria-hidden="true">${o.art}</svg><p>${o.t}</p><div class="dots">${L.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><div class="row">${last?'':'<button class="btn" data-k="close">Atla</button>'}<button class="btn pri" data-k="${last?'close':'op:'+(i+1)}">${last?'Başla':'İleri'}</button></div></div>`)}
@@ -581,13 +583,13 @@ function act(k){unlock();const i=k.indexOf(':'),a=i<0?k:k.slice(0,i),b=i<0?'':k.
   case 'afz':SET.fz=+b;applyQ();save();SFX.click();return sets();
   case 'cb':SET.cb^=1;applyQ();save();SFX.click();if(S&&S.started){lensBar();renderUI()}return sets();
   case 'thm':SET.thm=b==='light'?'light':'dark';applyQ();save();SFX.click();return sets();case 'rm':SET.rm^=1;applyQ();save();SFX.click();return sets();case 'jump':SET.jump=SET.jump===0?1:0;save();SFX.click();return sets();
-  default:{const f=C.actions[a];if(f)return f(b)}
+  default:{const f=C.actions[a]||XA[a];if(f)return f(b)}
  }}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t&&!t.disabled){act(t.dataset.k);autoSave()}});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t&&!t.disabled){const k=t.dataset.k;act(k);autoSave();emit('act',k)}});
 // Otomatik kayıt: oyuncu hiçbir şey yapmadan ilerleme saklanır.
 let asT=0;function autoSave(){clearTimeout(asT);asT=setTimeout(save,250)}
 addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});setInterval(()=>{if(S&&S.started&&!S.final)save()},15000);
-$('bBook').onclick=()=>{unlock();book()};$('bBoard').onclick=()=>{unlock();board()};$('bMenu').onclick=()=>{unlock();(S&&S.started&&!S.final)?pause():menu()};
+$('bBook').onclick=()=>{unlock();book();emit('act','book')};$('bBoard').onclick=()=>{unlock();board();emit('act','board')};$('bMenu').onclick=()=>{unlock();(S&&S.started&&!S.final)?pause():menu()};
 addEventListener('keydown',e=>{if(!$('ov').hidden){if(e.key==='Escape')closeOv();if(e.key==='Enter'&&e.target.id==='codeIn')act('code');if(e.key==='Enter'&&e.target.id==='pnIn')act('psave');return}C.onKey&&C.onKey(e);autoSave()});
 
 function boot(d){const nj=$('nojs');if(nj)nj.remove();d=d&&d.S?d:load();if(d.SET)SET=Object.assign(SET,d.SET);if(d.LB)LB=d.LB;if(!SET.solved)SET.solved={};if(SET.rm==null)SET.rm=matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?1:0;if(LB.length&&!Object.keys(SET.solved).length)SET.solved.vaka1=1;applyQ();
@@ -610,6 +612,7 @@ const kit={up:s=>s.toLocaleUpperCase('tr'),rng:(a,b)=>Array.from({length:b-a},(_
 return{kit,Art,SFX,sleep,toast,pts,gain,hud,card,board,gainLens,setLens,ambFor,gainTool,lamp,render,renderUI,panel,go,overlay,hintBtn,
  get S(){return S},get cb(){return !!SET.cb},get L(){return [lx,ly]},get P(){return P},get busy(){return busy},set busy(v){busy=v},
  add(def){autoRanks(def);CASES[def.id]=def;ORDER.push(def.id)},
+ on(n,f){(HOOK[n]=HOOK[n]||[]).push(f)},emit,XA,save:()=>save(),act:k=>act(k),closeOv:()=>closeOv(),book:()=>book(),get C(){return C},paused:()=>paused(),isSolved:id=>isSolved(id),tierOf:id=>tierOf(id),inTier:t=>inTier(t),
  get CASES(){return CASES},get SET(){return SET},RNG,DIFF, setGenel(L){GENEL=Array.isArray(L)?L:[]}, // çevrimiçi genel sıralama buraya gelecek // denge testi ve araçlar için
  start(){if(hot&&hot.ready)hot.ready(boot);else boot(null)}};
 })();

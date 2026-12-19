@@ -272,7 +272,7 @@ EK.add({
   {art:OPB,t:'Karlı yoldan tırmanıp şafakta rasathaneye vardın. Kubbe açıktı ama büyük teleskop gökyüzüne bakmıyordu.'},
   {art:OPC,t:'Gökbilimci <b>Nüket Hanım</b>: "Ay tutulması gecesi teleskobun merceğini çalmışlar, yerine sahtesini koymuşlar. Sen Fenerci\'sin; bu dağda saklanan ışığı bul."'}],
  fragments:['m1','m2','m3','defter','isik'],
- puzzles:['kubbe','oda','gol','kulube','tepe','q1','q2','q3','sandik'],
+ PL:LOC,puzzles:['kubbe','oda','gol','kulube','tepe','q1','q2','q3','sandik'],
  runes:[],letterFr:['m1','m2','m3'],letterTitle:"Rıfat'ın mektubu",
  cards:CARDS_,questions:QUESTIONS,
  startLenses:['mavi','kirmizi'],

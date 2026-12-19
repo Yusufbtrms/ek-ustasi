@@ -266,6 +266,36 @@ body.rm .curtain i,body.rm .iris,body.rm .fogin,body.rm .sandin,body.rm .leafin,
 .lens .lg{display:none;font:800 15px/32px Inter;color:#0a1226;text-shadow:0 0 3px #fff}body.cb .lens .lg{display:block}
 .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px}.seg .tab{min-height:44px;text-align:center;font:700 14px Inter}
 .svrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+
+/* Rehber (gösterici öğretici), görev listesi, arayüz cilası */
+#hud .chip[data-k]{pointer-events:auto;cursor:pointer}#hud .chip[data-k]:active{transform:scale(.95)}
+.chip.gv{color:#cfe0f0}.chip.gv b{color:#9ff3d0}.chip.gv.pulse{animation:gvp 1.2s ease-in-out 3}@keyframes gvp{50%{box-shadow:0 0 0 4px #9ff3d055}}
+.btn{transition:transform .12s,filter .12s,background .2s}.btn:active:not(:disabled){transform:scale(.97);filter:brightness(1.15)}
+.box.enter{animation:boxIn .28s ease-out}@keyframes boxIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+#panel.pgo{animation:pIn .35s ease-out}@keyframes pIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+body.rm .box.enter,body.rm #panel.pgo{animation:none}
+#tour{position:fixed;inset:0;z-index:70;pointer-events:none}#tour[hidden]{display:none}
+#tour .hole{position:fixed;border-radius:14px;box-shadow:0 0 0 200vmax #02040cb8;transition:all .28s ease;pointer-events:none}
+#tour .hole.none{box-shadow:0 0 0 200vmax #02040c70;width:0!important;height:0!important}
+#tour .ring{position:fixed;border-radius:16px;border:3px solid #ffcf6b;box-shadow:0 0 18px #ffcf6b99;animation:ringP 1.3s ease-in-out infinite;pointer-events:none;transition:all .28s ease}
+@keyframes ringP{50%{transform:scale(1.04);opacity:.65}}body.rm #tour .ring{animation:none}
+#tour .bub{position:fixed;width:min(92vw,370px);pointer-events:auto;background:linear-gradient(#14203af7,#0c1428f7);border:1px solid #ffcf6b88;border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px #000a;color:var(--ink);transition:top .28s ease,left .28s ease}
+#tour .bub .who{display:flex;gap:10px;align-items:flex-start}#tour .bub .who svg{flex:0 0 40px;width:40px;height:40px}
+#tour .bub p{margin:0;font-size:calc(15px*var(--fz));line-height:1.45}#tour .bub h4{margin:0 0 2px;font:700 calc(14px*var(--fz)) Cinzel,serif;color:#ffcf6b}
+#tour .bub .brow{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:10px}#tour .bub .brow .sk{margin-right:auto;background:none;border:0;color:#9fb3c8;text-decoration:underline;font:600 calc(12.5px*var(--fz)) Inter;padding:6px 0;cursor:pointer}
+#tour .bub .stp{font:700 calc(11px*var(--fz)) Inter;color:#9fb3c8;letter-spacing:.3px}
+#tour .bub .do{font:700 calc(12.5px*var(--fz)) Inter;color:#9ff3d0}
+#tour .arr{position:fixed;width:18px;height:18px;background:#14203a;border-left:1px solid #ffcf6b88;border-top:1px solid #ffcf6b88;transform:rotate(45deg);pointer-events:none;transition:all .28s ease}
+#tour .arr.dn{transform:rotate(225deg);background:#0c1428}
+body.light #tour .bub{background:linear-gradient(#fffaf0f7,#f6ecd9f7);color:#2a2018;border-color:#b8862a}body.light #tour .arr{background:#fffaf0;border-color:#b8862a}body.light #tour .bub .do{color:#1a7a4a}body.light #tour .bub .sk{color:#6a5a4a}body.light #tour .bub h4{color:#8a4a10}body.light #tour .bub .n{color:#6a5a4a}
+.gl{list-style:none;padding:0;margin:6px 0 12px;display:grid;gap:6px}.gl li{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:12px;background:#ffffff0d;border:1px solid #ffffff14}
+.gl li.ok{opacity:.62}.gl li .ck{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 13px Inter;border:2px solid #5a6a7a;color:#0c1428}.gl li.ok .ck{background:#9ff3c0;border-color:#9ff3c0}
+.gl li small{display:block;color:var(--dim);font-size:calc(12px*var(--fz))}.gnext{padding:10px 12px;border-radius:12px;background:#ffcf6b1a;border:1px solid #ffcf6b55;margin:6px 0 10px}
+body.light .gl li{background:#0000000a;border-color:#00000014}
+.learn{margin:8px 0;padding:10px 12px;border-radius:12px;background:#7fd8e614;border:1px solid #7fd8e640}.learn b{color:#9ff3d0}.learn ul{margin:6px 0 0;padding-left:18px}body.light .learn b{color:#1a6a5a}
+.cert{margin:12px 0;padding:16px;border-radius:12px;background:linear-gradient(#f6ecd4,#e8d8b4);color:#2a2018;border:3px double #8a6a3a;text-align:center;position:relative}
+.cert h3{margin:2px 0;font:700 calc(20px*var(--fz)) Cinzel,serif;color:#6a3a1a}#ov .box .cert p{margin:6px 0;font-size:calc(14px*var(--fz));color:#3a2a1a}.cert p b{color:#6a3a1a}.cert li{color:#2a2018}.cert ul{text-align:left;margin:8px auto;max-width:300px;font-size:calc(13.5px*var(--fz));padding-left:18px}
+.cert .seal{position:absolute;right:12px;bottom:10px;width:54px;height:54px}.cert .sig{font:italic 600 calc(15px*var(--fz)) Georgia,serif;color:#4a2a10;margin-top:8px}
 </style>
 </head>
 <body>
@@ -278,12 +308,13 @@ body.rm .curtain i,body.rm .iris,body.rm .fogin,body.rm .sandin,body.rm .leafin,
     <svg id="svg" aria-hidden="true"></svg>
     <div id="nojs" style="position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#cfdced;font:600 16px/1.5 Inter,sans-serif;z-index:5;background:#04060f">Oyun bu dosya önizlemesinde çalışamıyor.<br><br>Oyunu gönderen kişiden <b>oyunun bağlantısını</b> iste ve Safari'de aç.</div>
     <div id="hud">
-      <div class="chip">Puan <b id="hScore">0</b></div>
-      <div class="chip" title="Ateş böcekleri: ipucu için harcanır"><i></i><b id="hFf">3</b></div>
-      <div class="chip">Parça <b id="hFr">0/8</b></div>
-      <div class="chip">Gizli <b id="hSe">0/3</b></div>
-      <div class="chip oil" title="Fenerin yağı"><span class="obar"><i id="hOil"></i></span></div>
-      <div class="chip tm" title="Oynama süresi (duraklatınca durur)"><svg viewBox="-8 -8 16 16" width="13" height="13" aria-hidden="true"><circle r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M0 -3.5 V0 L2.6 1.8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><b id="hTime">0:00</b><small id="hTb" class="tbv"></small></div>
+      <div class="chip" data-k="hc:puan">Puan <b id="hScore">0</b></div>
+      <div class="chip" data-k="hc:ff" title="Ateş böcekleri: ipucu için harcanır"><i></i><b id="hFf">3</b></div>
+      <div class="chip" data-k="hc:parca">Parça <b id="hFr">0/8</b></div>
+      <div class="chip" data-k="hc:gizli">Gizli <b id="hSe">0/3</b></div>
+      <div class="chip oil" data-k="hc:yag" title="Fenerin yağı"><span class="obar"><i id="hOil"></i></span></div>
+      <div class="chip tm" data-k="hc:sure" title="Oynama süresi (duraklatınca durur)"><svg viewBox="-8 -8 16 16" width="13" height="13" aria-hidden="true"><circle r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M0 -3.5 V0 L2.6 1.8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><b id="hTime">0:00</b><small id="hTb" class="tbv"></small></div>
+      <div class="chip gv" data-k="gorev" id="cGorev" hidden><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 3.5 l1.4 1.4 l2.4 -2.6 M2 8.5 l1.4 1.4 l2.4 -2.6 M8 4 H14 M8 9 H14 M2 13.5 H14" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>Görevler <b id="hTask"></b></div>
     </div>
     <div id="lensbar"></div><div id="vmeter" hidden title="Dinleme borusu: sesin gücü"><span>Ses</span><span class="vb"><i id="vbar"></i></span></div><div id="float"></div><div id="toast" role="status"></div>
   </div>
@@ -297,6 +328,8 @@ window.EK=(()=>{
 const $=i=>document.getElementById(i);
 const W=600,H=800,G='#04060f',RIM='#5fb3c0';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+// Olay yolu: rehber (öğretici), görev listesi gibi eklentiler motoru değiştirmeden dinler.
+const HOOK={},XA={};const emit=(n,a)=>{(HOOK[n]||[]).forEach(f=>{try{f(a)}catch(e){console.error(e)}})};
 
 // ---------- tohumlu rastgele ----------
 function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
@@ -447,8 +480,8 @@ function ambFor(force){if(!S)return;const k=S.scene+(SET.snd&&SET.amb?'1':'0')+(
 let toastT;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),3600)}
 function pts(n,x=300,y=400){S.score+=n;if(n<0){S.miss++;S.pen-=n}const d=document.createElement('div');d.className='pts '+(n>=0?'p':'n');d.textContent=(n>0?'+':'')+n;d.style.left=x/W*100+'%';d.style.top=y/H*100+'%';$('float').append(d);setTimeout(()=>d.remove(),1300);hud();save()}
 function hud(){const ob=$('hOil');if(ob){ob.style.width=Math.round(S.oil)+'%';ob.parentNode.parentNode.classList.toggle('low',S.oil<25)}lensBar();const nc=Object.keys(S.cards||{}).length,bb=$('bBoard');bb.innerHTML=nc?`Pano<span class="bdg">${nc}</span>`:'Pano';bb.classList.toggle('new',nc>(S.bd?S.bd.seen:0));$('hScore').textContent=S.score;$('hFf').textContent=S.ff;$('hFr').textContent=C.fragments.filter(k=>S.fr[k]).length+'/'+C.fragments.length;$('hSe').textContent=Object.keys(S.sec).length+'/'+Object.keys(C.secrets).length;
- $('bBook').hidden=!!C.noBook;bb.hidden=!(C.questions&&C.questions.length);$('hFr').parentNode.hidden=!C.fragments.length}
-function gain(keys,msg){keys.forEach(k=>S.fr[k]=1);SFX.good();setTimeout(()=>toast(msg),300);hud();save()}
+ $('bBook').hidden=!!C.noBook;bb.hidden=!(C.questions&&C.questions.length);$('hFr').parentNode.hidden=!C.fragments.length;emit('hud')}
+function gain(keys,msg){keys.forEach(k=>S.fr[k]=1);SFX.good();setTimeout(()=>toast(msg),300);hud();save();emit('gain',keys)}
 
 // ---------- sahne ----------
 const svg=$('svg');
@@ -509,19 +542,19 @@ function setLamp(e,off){const p=toSvg(e);lx=p.x;ly=Math.max(0,p.y-off);lamp()}
 svg.addEventListener('pointerdown',e=>{unlock();if(e.pointerType==='mouse')setLamp(e,0);else downAt=[e.clientX,e.clientY]});
 svg.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')return setLamp(e,0);if(!(e.buttons||e.pressure))return;if(downAt&&Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])<10)return;downAt=null;setLamp(e,95)});
 svg.addEventListener('pointerup',()=>downAt=null);
-function go(n){S.scene=n;S.sel=null;C.onEnter&&C.onEnter(n);lx=300;ly=450;render();window.scrollTo({top:0,behavior:'smooth'})}
-function overlay(h,full){setTimeout(voiceUpdate,0);const ov=$('ov');ov.classList.toggle('full',!!full);ov.classList.toggle('dim',!!full&&!h.includes('class="title"'));if(full&&!$('ovbg').innerHTML){$('ovbg').innerHTML=titleBg();$('ovbg').dataset.thm=SET.thm}const bx=$('box'),same=!$('ov').hidden,st=bx.scrollTop;bx.innerHTML=h;$('ov').hidden=false;if(same)bx.scrollTop=st;else{bx.scrollTop=0;bx.focus({preventScroll:true})}}
+function go(n){S.scene=n;S.sel=null;C.onEnter&&C.onEnter(n);lx=300;ly=450;render();window.scrollTo({top:0,behavior:'smooth'});const pn=$('panel');pn.classList.remove('pgo');void pn.offsetWidth;pn.classList.add('pgo');emit('go',n)}
+function overlay(h,full){setTimeout(voiceUpdate,0);const ov=$('ov');ov.classList.toggle('full',!!full);ov.classList.toggle('dim',!!full&&!h.includes('class="title"'));if(full&&!$('ovbg').innerHTML){$('ovbg').innerHTML=titleBg();$('ovbg').dataset.thm=SET.thm}const bx=$('box'),same=!$('ov').hidden,st=bx.scrollTop;bx.innerHTML=h;$('ov').hidden=false;if(same)bx.scrollTop=st;else{bx.scrollTop=0;bx.focus({preventScroll:true});bx.classList.remove('enter');void bx.offsetWidth;bx.classList.add('enter')}emit('ov')}
 const fmtT=ms=>{const t=Math.floor((ms||0)/1000),h=Math.floor(t/3600),m=Math.floor(t/60)%60,x=t%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
-function paused(){const ov=$('ov');if(ov.hidden)return false;return ov.classList.contains('full')||!!$('box').querySelector('.pause,.op')}
+function paused(){if(document.body.classList.contains('touring'))return true;const ov=$('ov');if(ov.hidden)return false;return ov.classList.contains('full')||!!$('box').querySelector('.pause,.op')}
 function tickT(){const el=$('hTime');if(!S||!el)return;if(S.started&&!S.final&&document.visibilityState==='visible'&&!paused()){S.pt=(S.pt||0)+1000}el.textContent=fmtT(S.final&&S.final.ms!=null?S.final.ms:S.pt);const tbe=$('hTb');if(tbe&&C){const v=S.final?S.final.tb:tbAt(S.pt||0,C.id,S.diff);tbe.textContent=v?'+'+v:'';tbe.parentNode.classList.toggle('nob',!v)}}
 setInterval(tickT,1000);
-function closeOv(){if(!S.started)return;$('ov').hidden=true;voiceUpdate()}
+function closeOv(){if(!S.started)return;$('ov').hidden=true;voiceUpdate();emit('close')}
 function secret(id){const el=$('hid').querySelector(`[data-h="${id}"]`);if(!el||el.dataset.vis!=='1')return toast('Burada bir şey var gibi… Fenerini tam üstüne getir.');
  const hh=curH.find(x=>x.id===id);if(hh&&hh.kind==='card'){card(hh.card);return render()}
  if(hh&&hh.kind==='find'){S.got[id]=1;SFX.secret();hh.on&&hh.on();return render()}
  if(hh&&hh.kind==='oil'){S.got[id]=1;S.oil=Math.min(100,S.oil+35);SFX.good();toast('Yağ kandili buldun: fenerin yeniden parlıyor.');return render()}
  if(hh&&hh.kind==='lens'){S.lenses[hh.give]=1;setLens(hh.give);SFX.secret();toast(C.lenses[hh.give].name+' buldun! '+C.lenses[hh.give].desc);return render()}
- const d=C.secrets[id];S.sec[id]=1;d.reward&&d.reward(S);toast('Gizli nokta! '+d.msg);SFX.secret();const h=curH.find(x=>x.id===id);pts(150,h.x,h.y);render()}
+ const d=C.secrets[id];S.sec[id]=1;d.reward&&d.reward(S);toast('Gizli nokta! '+d.msg);SFX.secret();const h=curH.find(x=>x.id===id);pts(150,h.x,h.y);render();emit('secret',id)}
 
 // ---------- camlar ve yağ ----------
 function lensBar(){const b=$('lensbar');if(!b)return;const ks=Object.keys(S.lenses||{});if(!ks.length||!S.started||sc().noDark){b.innerHTML='';return}
@@ -556,7 +589,7 @@ function lcheck(){const L=S.ltr;if(L.ord.join()===L.ord.map((_,i)=>i).join()&&L.
 
 // ---------- kanıt kartları ve Çıkarım Panosu ----------
 const val=v=>typeof v==='function'?v(P):v;
-function card(id,quiet){if(S.cards[id])return;S.cards[id]=1;if(!quiet){SFX.secret();setTimeout(()=>toast((C.cardMsg||'Yeni kanıt kartı: ')+C.cards[id].t),350)}hud();save()}
+function card(id,quiet){if(S.cards[id])return;S.cards[id]=1;if(!quiet){SFX.secret();setTimeout(()=>toast((C.cardMsg||'Yeni kanıt kartı: ')+C.cards[id].t),350)}hud();save();emit('card',id)}
 function board(){const B=S.bd,have=Object.keys(C.cards).filter(k=>S.cards[k]);B.seen=have.length;hud();
  const qs=C.questions.map(q=>{const done=S.done[q.id],act=B.q===q.id,ans=B.ans[q.id],ev=B.ev[q.id]||[];
   if(done)return `<div class="q done"><div class="qq">✓ ${q.q}</div><div class="qa">${val(q.opts).find(o=>o[0]===q.answer(P))[1]}</div></div>`;
@@ -618,7 +651,7 @@ function ending(){const mins=Math.max(1,Math.round((S.pt||0)/60000)),sec=Object.
  <p class="esum">${np} bulmaca · ${sec}/${ns} gizli nokta · süre ${fmtT(F.ms!=null?F.ms:F.mins*60000)}${S.miss?` · ${S.miss} hata`:''}${S.hints?` · ${S.hints} ipucu`:''}</p>
  ${NB.length?`<div class="echips">${NB.slice(0,3).map(b=>`<span class="echip">${medal(b,1,26)}${b.n}</span>`).join('')}${NB.length>3?`<span class="echip more">+${NB.length-3} rozet</span>`:''}</div>`:''}
  ${S.cho&&C.choices?`<p class="echo"><b>Kararın:</b> ${(C.choices.opts.find(x=>x.k===S.cho)||{}).n||''}</p>`:''}
- ${unl.length?`<p class="eunl">${unl.join(' ')}</p>`:''}
+ ${unl.length?`<p class="eunl">${unl.join(' ')}</p>`:''}${XA.endExtra?XA.endExtra(C,S):''}
  ${sec===ns&&ns?`<p class="esec"><b>Gizli sayfa:</b> ${C.teaser}</p>`:''}
  <div class="row ebtn">${nx&&unlocked(nx)?`<button class="btn pri" data-k="case:${nx}">Sıradaki: ${CASES[nx].title.split(' · ')[1]}</button>`:''}<button class="btn ${nx?'':'pri'}" data-k="play">Bölümler</button><button class="btn" data-k="menu">Menü</button></div>
  <details class="code"><summary>Puan dökümü</summary><div class="score"><span>Çözülen bulmacalar (${np})</span><span>+${np*100}</span>${C.letterFr.length?`<span>Birleşen mektup</span><span>+${S.ltr.ok?50:0}</span>`:''}<span>Gizli noktalar (${sec}/${ns})</span><span>+${sec*150}</span><span>Hatalar (${S.miss})</span><span>−${S.pen}</span><span>İpuçları (${S.hints})</span><span>−${S.hints*TR(C.id).hint}</span><span>Süre puanı (${fmtT(F.ms!=null?F.ms:F.mins*60000)} · hedef ${fmtM(parMs(C.id,dz[0]))})</span><span>+${F.tb}</span>${F.raw?`<span>Seviye: ${DL(C.id,dz[0])}</span><span>×${String(F.mult).replace('.',',')}</span>`:''}<span class="t">Toplam</span><span class="t">${T}</span></div>${NB.length?`<p class="muted">${NB.map(b=>`<b>${b.n}:</b> ${b.d}`).join('<br>')}</p>`:''}${sec===ns?'':'<p class="muted">Bütün gizli noktaları bulursan gizli bir sayfa açılır.</p>'}<p class="muted tbst">Süre basamakları: ${tbSteps(C.id,dz[0]).map(([t,v])=>`${fmtM(t)} içinde +${v}`).join(' · ')} · sonrası 0.</p></details>
@@ -694,7 +727,7 @@ ${cur?`<button class="btn pri" data-k="close">Devam et<small>${C.title.replace('
 <button class="btn mode ${cur?'':'pri'}" data-k="play"><span class="mi">${MODEI.solo}</span><span>Tekli mod<small>${ORDER.filter(id=>SET.solved&&SET.solved[id]).length}/${ORDER.length} vaka çözüldü</small></span></button>
 <button class="btn mode soonb" data-k="multi"><span class="mi">${MODEI.multi}</span><span>Çok oyunculu mod<small>Yakında</small></span><em class="st lock">Yakında</em></button>
 <button class="btn mode" data-k="muze"><span class="mi">${MODEI.muze}</span><span>Lonca Müzesi<small>${ORDER.filter(isSolved).length} vitrin · ${Object.keys(SET.choices||{}).length} karar</small></span></button>
-<div class="hrow h4"><button class="btn" data-k="scores">Puan tablosu<small>${tp} puan</small></button><button class="btn" data-k="cmap">Harita<small>${L.name}</small></button><button class="btn" data-k="badges">Rozetler<small>${nb}/${allBadges().length}</small></button><button class="btn" data-k="sets">Ayarlar<small>Ses, görüntü</small></button></div><button class="btn ghost" data-k="guide">Nasıl oynanır?</button></div></div>`,1)}
+<div class="hrow h4"><button class="btn" data-k="scores">Puan tablosu<small>${tp} puan</small></button><button class="btn" data-k="cmap">Harita<small>${L.name}</small></button><button class="btn" data-k="badges">Rozetler<small>${nb}/${allBadges().length}</small></button><button class="btn" data-k="sets">Ayarlar<small>Ses, görüntü</small></button></div><button class="btn ghost" data-k="guide">Nasıl oynanır?</button></div></div>`,1);emit('menu')}
 const MODEI={muze:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 14 L20 5 L36 14Z" fill="#9ff3d0"/><rect x="7" y="16" width="4" height="15" fill="#9ff3d0"/><rect x="18" y="16" width="4" height="15" fill="#9ff3d0"/><rect x="29" y="16" width="4" height="15" fill="#9ff3d0"/><rect x="4" y="32" width="32" height="4" fill="#9ff3d0"/></svg>',solo:'<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="13" r="7" fill="#ffcf6b"/><path d="M7 36 Q8 22 20 22 Q32 22 33 36Z" fill="#ffcf6b"/></svg>',
  multi:'<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="14" r="6" fill="#8fa3b8"/><circle cx="27" cy="14" r="6" fill="#8fa3b8"/><path d="M2 36 Q3 23 13 23 Q20 23 21 30 Q22 23 27 23 Q37 23 38 36Z" fill="#8fa3b8"/></svg>'};
 function multi(){overlay(`<div style="height:8vh"></div><h2>Çok oyunculu mod</h2><div class="emptyb">${MODEI.multi}<b>Yakında</b><p>Bu mod henüz açık değil. Burada arkadaşlarınla aynı vakayı çözüp yarışabileceksin.</p></div><div class="menu"><button class="btn mode" disabled><span>Düello<small>İki oyuncu, aynı kod, kim önce çözecek?</small></span><em class="st lock">Yakında</em></button><button class="btn mode" disabled><span>Ortak vaka<small>Birlikte ipucu topla</small></span><em class="st lock">Yakında</em></button><button class="btn pri" data-k="menu">Geri</button></div>`,1)}
@@ -733,7 +766,7 @@ function pick(t){MC=MC||C.id;if(t)TAB=t;if(!TAB){TAB=tierOf(MC);if(TAB==='cirak'
  if(TAB==='kalfa'&&!kalfaOpen())note=`<div class="emptyb small">Kalfa vakaları, Çırak'ın ilk 5 bölümünü bitirince açılır.<br><button class="btn" style="margin-top:10px" data-k="skipc">Bu türü biliyorum, Kalfa'dan başla</button></div>`;
  if(TAB==='usta'){const ud=inTier('kalfa').filter(isSolved);note=(!ustaOpen()?`<div class="emptyb small"><b>Lonca Arşivi</b>Fenerciler Loncası'nın kapanmamış eski dosyaları. İlk dosya 5 Kalfa vakası çözünce açılır; sonraki her dosya için bir Kalfa vakası daha.</div>`:'')+(L.length?'':`<div class="emptyb small"><b>Usta vakaları yakında</b>Daha uzun, iç içe bulmacalı vakalar burada açılacak.</div>`)+`<h3>Usta denemeleri</h3><p class="muted">Çözdüğün Kalfa vakalarını daha zor bulmacalarla yeniden oyna (puan ×1,5).</p>`+(ud.length?`<div class="chaps">${ud.map(id=>{const d=CASES[id],u=st[id+':usta']||0;return `<button class="chap" data-k="case:${id}"><svg class="th" viewBox="0 0 80 80">${d.thumb||DEFTH}</svg><span class="ci"><small>Kalfa · ${d.region||''}</small><b>${d.title.split(' · ')[1]}</b><span class="lamps"><i class="${u?'on':''}"></i>${u?`<em class="bp">${u} puan</em>`:''}</span></span><em class="st ${u?'ok':'new'}">${u?'Çözüldü':'Dene'}</em></button>`}).join('')}</div>`:`<p class="emptyb small">Bir Kalfa vakasını çözünce Usta denemesi burada açılır.</p>`)}
  overlay(`<h2>Tekli mod</h2>${tabs}<p class="muted">${TM(TAB)[3]} · puan ×${String(TM(TAB)[2]).replace('.',',')}</p>${TAB==='usta'&&L.length?`<h3>Lonca Arşivi</h3><div class="chaps">${cards}</div>${note}`:`${note}<div class="chaps">${cards}</div>`}<div class="row" style="margin-top:12px"><button class="btn" data-k="menu">Geri</button></div>`,1);
- const on=document.querySelector('#ov .chap.on');on&&on.scrollIntoView&&on.scrollIntoView({block:'center'})}
+ const on=document.querySelector('#ov .chap.on');on&&on.scrollIntoView&&on.scrollIntoView({block:'center'});emit('pick',TAB)}
 // İlk kez Tekli mod: yeni mi, deneyimli mi?
 function firstRun(){overlay(`<div style="height:8vh"></div><h2>Oyuna yeni misin?</h2><p>Ek Ustası'nda haritada dolaşıp bulmacalar çözer, ipuçlarını birleştirip gizemi çıkarırsın. Çırak bölümleri bunu adım adım öğretir.</p>
 <div class="menu"><button class="btn pri" data-k="yeni:c">Çırak'tan başla<small>Önerilen: kısa, kolay vakalarla ısın</small></button><button class="btn" data-k="yeni:k">Bu türü biliyorum, Kalfa'dan başla<small>Çırak bölümlerine istediğin zaman dönebilirsin</small></button></div>`,1)}
@@ -741,12 +774,12 @@ function firstRun(){overlay(`<div style="height:8vh"></div><h2>Oyuna yeni misin?
 let CODED='normal';
 function sheet(id){MC=id;CODED='normal';const d=CASES[id],t=tierOf(id),i=inTier(t).indexOf(id),st=SET.stars||{},[,sk]=statusOf(id),a=bestN(id),u=st[id+':usta']||0,canU=t==='kalfa'&&isSolved(id);
  const go=sk==='go';
- overlay(`<div class="sh"><svg class="th" viewBox="0 0 80 80">${d.thumb||DEFTH}</svg><div><small>${TM(t)[1]} · Bölüm ${i+1} · ${d.region||''}</small><h2>${d.title.split(' · ')[1]}</h2></div></div><p>${d.blurb||''}</p>
+ overlay(`<div class="sh"><svg class="th" viewBox="0 0 80 80">${d.thumb||DEFTH}</svg><div><small>${TM(t)[1]} · Bölüm ${i+1} · ${d.region||''}</small><h2>${d.title.split(' · ')[1]}</h2></div></div><p>${d.blurb||''}</p>${XA.sheetExtra?XA.sheetExtra(id):''}
 <p class="sline">${TM(t)[1]} · puan ×${String(TM(t)[2]).replace('.',',')}${t==='usta'?` · ${TR(id).ff} ateş böceği, ipucu −${TR(id).hint}`:''} · Hedef süre ${fmtM(parMs(id,'normal'))}, hızlı bitirene <b>+${tbMax(id)}</b>${a?` · En iyi: <b>${a}</b>`:''}${bestT(id)?` · En iyi süre: <b>${fmtT(bestT(id))}</b>`:''}${u?` · Usta: <b>${u}</b>`:''}</p>
 <div class="menu">${go?`<button class="btn pri" data-k="close">Devam et<small>${DL(id,S.diff)} · kod ${S.code}</small></button>`:''}<button class="btn ${go?'':'pri'}" data-k="new">${go||a?'Baştan başla':'Başla'}${a?'':`<small>${t==='kalfa'?'Kalfa vakası':TM(t)[1]+' bölümü'}</small>`}</button>
 ${canU?`<button class="btn amb" data-k="newu">Usta denemesi<small>Aynı vaka, daha zor bulmacalar · puan ×1,5</small></button>`:''}
 <details class="code"><summary>Arkadaşından vaka kodu mu aldın?</summary><div class="row" style="flex-wrap:nowrap;margin-top:8px"><input id="codeIn" maxlength="10" placeholder="Vaka kodu" autocomplete="off" autocapitalize="characters" aria-label="Vaka kodu"><button class="btn" data-k="code">Kodla oyna</button></div><p class="muted">Aynı kodla herkes aynı bulmacaları çözer.</p></details>
-<button class="btn" data-k="play">Bölümlere dön</button></div>`,1)}
+<button class="btn" data-k="play">Bölümlere dön</button></div>`,1);emit('sheet',id)}
 // ---------- oyuncu profili ----------
 // Takma ad + simge, istatistikler ve kayıt yedeği (kod ile dışa/içe aktarma). Hepsi SET.prof içinde.
 const escH=t=>String(t??'').replace(/[&<>"'`]/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -821,13 +854,13 @@ function guide(i,from){const o=GUIDE[i],n=GUIDE.length,last=i+1>=n;SFX.page();GF
 let GFROM='menu';
 function guideDone(){SET.tut=1;save();if(GFROM==='start'){GFROM='menu';if(C.opening)return opening(0);return closeOv()}if(GFROM==='pause'){GFROM='menu';return pause()}menu()}
 function sets(){const fz=SET.fz||0,seg=(k,v,opts)=>`<div class="seg">${opts.map(([x,n])=>`<button class="tab${v===x?' on':''}" data-k="${k}:${x}">${n}</button>`).join('')}</div>`;
- overlay(`<div style="height:4vh"></div><h2>Ayarlar</h2><p class="muted" style="margin:0 0 6px">Görünüm</p>${seg('thm',SET.thm||'dark',[['dark','Gece (koyu)'],['light','Gündüz (açık)']])}<div class="menu" style="margin-top:10px"><button class="btn" data-k="snd">Ses: ${SET.snd?'açık':'kapalı'}</button><button class="btn" data-k="amb">Ortam sesi: ${SET.amb?'açık':'kapalı'}</button><button class="btn" data-k="stest">Sesi dene<small>Duymuyorsan telefonun ses düzeyini aç</small></button><button class="btn" data-k="q">Görüntü: ${SET.q?'yüksek':'düşük'}<small>Eski telefonlarda düşük seç</small></button></div>
+ overlay(`<div style="height:4vh"></div><h2>Ayarlar</h2><p class="muted" style="margin:0 0 6px">Görünüm</p>${seg('thm',SET.thm||'dark',[['dark','Gece (koyu)'],['light','Gündüz (açık)']])}<div class="menu" style="margin-top:10px"><button class="btn" data-k="snd">Ses: ${SET.snd?'açık':'kapalı'}</button><button class="btn" data-k="amb">Ortam sesi: ${SET.amb?'açık':'kapalı'}</button><button class="btn" data-k="stest">Sesi dene<small>Duymuyorsan telefonun ses düzeyini aç</small></button><button class="btn" data-k="q">Görüntü: ${SET.q?'yüksek':'düşük'}<small>Eski telefonlarda düşük seç</small></button></div>${XA.setsExtra?XA.setsExtra():''}
 <h3>Erişilebilirlik</h3><p class="muted" style="margin:0 0 6px">Yazı boyutu</p>${seg('afz',fz,[[0,'Normal'],[1,'Büyük'],[2,'En büyük']])}
 <div class="menu" style="margin-top:10px"><button class="btn" data-k="cb">Renk körü desteği: ${SET.cb?'açık':'kapalı'}<small>Renklerin yanına şekil ve numara koyar; boya karışımında yakınlık göstergesi açar</small></button>
 <button class="btn" data-k="rm">Hareketi azalt: ${SET.rm?'açık':'kapalı'}<small>Titreyen, süzülen süs animasyonlarını durdurur</small></button><button class="btn" data-k="jump">Ani tuzak görüntüleri: ${SET.jump===0?'kapalı':'açık'}<small>Usta patikalarında tuzağa basınca ekranı kaplayan yaratık. Kapalıyken yalnız kırmızı bir parlama olur.</small></button></div>
 <p class="muted">Ses gerektiren bulmacaların hepsinde görsel bir karşılık var (ışık, gösterge, halka); sesi kapalı da oynayabilirsin. İlerlemen her hamlede bu cihaza kendiliğinden kaydedilir.</p>
 <div class="menu"><button class="btn pri" data-k="${BACK}">Geri</button></div>`,1)}
-function startCase(code,dk){NEWD=dk||'normal';if(MC&&MC!==C.id){if(!unlocked(MC))return;C=CASES[MC]}stopVoice();S=fresh(code);S.started=1;S.t0=Date.now();setSub();$('ov').hidden=true;go(C.start);if(!SET.tut&&tierOf(C.id)!=='cirak'&&!Object.keys(SET.solved||{}).length)return guide(0,'start');if(C.opening)opening(0)}
+function startCase(code,dk){NEWD=dk||'normal';if(MC&&MC!==C.id){if(!unlocked(MC))return;C=CASES[MC]}stopVoice();S=fresh(code);S.started=1;S.t0=Date.now();setSub();$('ov').hidden=true;go(C.start);emit('start',C.id);if(!SET.tut&&tierOf(C.id)!=='cirak'&&!Object.keys(SET.solved||{}).length)return guide(0,'start');if(C.opening)opening(0)}
 // Bölüm girişi: her vakanın kendi resimli kısa hikâyesi.
 function opening(i){const L=C.opening,o=L[i],n=L.length,last=i+1>=n;SFX.page();
  overlay(`<div class="op"><svg viewBox="0 0 300 170" aria-hidden="true">${o.art}</svg><p>${o.t}</p><div class="dots">${L.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><div class="row">${last?'':'<button class="btn" data-k="close">Atla</button>'}<button class="btn pri" data-k="${last?'close':'op:'+(i+1)}">${last?'Başla':'İleri'}</button></div></div>`)}
@@ -875,13 +908,13 @@ function act(k){unlock();const i=k.indexOf(':'),a=i<0?k:k.slice(0,i),b=i<0?'':k.
   case 'afz':SET.fz=+b;applyQ();save();SFX.click();return sets();
   case 'cb':SET.cb^=1;applyQ();save();SFX.click();if(S&&S.started){lensBar();renderUI()}return sets();
   case 'thm':SET.thm=b==='light'?'light':'dark';applyQ();save();SFX.click();return sets();case 'rm':SET.rm^=1;applyQ();save();SFX.click();return sets();case 'jump':SET.jump=SET.jump===0?1:0;save();SFX.click();return sets();
-  default:{const f=C.actions[a];if(f)return f(b)}
+  default:{const f=C.actions[a]||XA[a];if(f)return f(b)}
  }}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t&&!t.disabled){act(t.dataset.k);autoSave()}});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t&&!t.disabled){const k=t.dataset.k;act(k);autoSave();emit('act',k)}});
 // Otomatik kayıt: oyuncu hiçbir şey yapmadan ilerleme saklanır.
 let asT=0;function autoSave(){clearTimeout(asT);asT=setTimeout(save,250)}
 addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});setInterval(()=>{if(S&&S.started&&!S.final)save()},15000);
-$('bBook').onclick=()=>{unlock();book()};$('bBoard').onclick=()=>{unlock();board()};$('bMenu').onclick=()=>{unlock();(S&&S.started&&!S.final)?pause():menu()};
+$('bBook').onclick=()=>{unlock();book();emit('act','book')};$('bBoard').onclick=()=>{unlock();board();emit('act','board')};$('bMenu').onclick=()=>{unlock();(S&&S.started&&!S.final)?pause():menu()};
 addEventListener('keydown',e=>{if(!$('ov').hidden){if(e.key==='Escape')closeOv();if(e.key==='Enter'&&e.target.id==='codeIn')act('code');if(e.key==='Enter'&&e.target.id==='pnIn')act('psave');return}C.onKey&&C.onKey(e);autoSave()});
 
 function boot(d){const nj=$('nojs');if(nj)nj.remove();d=d&&d.S?d:load();if(d.SET)SET=Object.assign(SET,d.SET);if(d.LB)LB=d.LB;if(!SET.solved)SET.solved={};if(SET.rm==null)SET.rm=matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?1:0;if(LB.length&&!Object.keys(SET.solved).length)SET.solved.vaka1=1;applyQ();
@@ -904,6 +937,7 @@ const kit={up:s=>s.toLocaleUpperCase('tr'),rng:(a,b)=>Array.from({length:b-a},(_
 return{kit,Art,SFX,sleep,toast,pts,gain,hud,card,board,gainLens,setLens,ambFor,gainTool,lamp,render,renderUI,panel,go,overlay,hintBtn,
  get S(){return S},get cb(){return !!SET.cb},get L(){return [lx,ly]},get P(){return P},get busy(){return busy},set busy(v){busy=v},
  add(def){autoRanks(def);CASES[def.id]=def;ORDER.push(def.id)},
+ on(n,f){(HOOK[n]=HOOK[n]||[]).push(f)},emit,XA,save:()=>save(),act:k=>act(k),closeOv:()=>closeOv(),book:()=>book(),get C(){return C},paused:()=>paused(),isSolved:id=>isSolved(id),tierOf:id=>tierOf(id),inTier:t=>inTier(t),
  get CASES(){return CASES},get SET(){return SET},RNG,DIFF, setGenel(L){GENEL=Array.isArray(L)?L:[]}, // çevrimiçi genel sıralama buraya gelecek // denge testi ve araçlar için
  start(){if(hot&&hot.ready)hot.ready(boot);else boot(null)}};
 })();
@@ -2538,7 +2572,7 @@ EK.add({
  region:'Değirmen köyü',color:'#7fd8e6',
  badges:[{id:'kurt',n:'Kurtla Dans',d:'Ormanda kurda hiç yakalanmadan sandığa ulaş.',g:'ay',t:s=>!s.st.caught}],start:'map',scenes,
  fragments:['su','ates','ay','m1','m2','m3','map','wit'],
- puzzles:['kuyu','ahir','tarla','meydan','orman','q1','q2','kapi','lanet'],
+ PL:LOC,puzzles:['kuyu','ahir','tarla','meydan','orman','q1','q2','kapi','lanet'],
  runes:['su','ates','ay'],letterFr:['m1','m2','m3'],
  cards:CARDS_,questions:QUESTIONS,
  onLetter:()=>E.card('mektup'),
@@ -2896,7 +2930,7 @@ EK.add({
  badges:[{id:'kanal',n:'Sesin İzinde',d:'Kanallarda hiç çıkmaza girmeden Cemil\'e ulaş.',g:'su',t:s=>!s.st.deads}],
  // Geliştirme sürecinde bütün vakalar açık. Kilit için: requires:'vaka1'
  fragments:['m1','m2','m3','boru','anahtar','yanki','mesaj','kanal','cizelge'],
- puzzles:['hkuyu','eski','konak','cesme','sazlik','q1','q2','q3','kanal'],
+ PL:LOC,puzzles:['hkuyu','eski','konak','cesme','sazlik','q1','q2','q3','kanal'],
  runes:[],letterFr:['m1','m2','m3'],letterTitle:"Cemil'in notları",
  cards:CARDS_,questions:QUESTIONS,
  startLenses:['mavi','kirmizi'],
@@ -3206,7 +3240,7 @@ EK.add({
   {art:OP2,t:'Çarşıya vardığında güneş batıyordu. Bütün tabelalarda harfler eksikti: FIR_N, K_SAP, TER_İ…'},
   {art:`<rect width="300" height="170" fill="#d08aa0"/><rect width="300" height="100" fill="#f8d0a8"/><rect y="130" width="300" height="40" fill="#6a4a6a"/>${person('nergis',150,168,.9,'#ffd890')}<g transform="translate(240,60)"><rect x="-44" y="-16" width="88" height="32" rx="4" fill="${WOOD}" stroke="${GOLD}"/><text y="6" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="13" fill="#fff0c8">N_RG_S</text></g>`,t:'Tabelacı Nergis koşarak geldi: "Her gece birileri harflerimizi çalıyor. Önce isimler gitti… Sen Fenerci\'sin, değil mi? Bize yardım et."'}],
  fragments:['m1','m2','m3','harf','dizgi','saat','mesaj','sifre'],
- puzzles:['tabela','matbaa','kule','kushane','katip','q1','q2','q3','defter'],
+ PL:LOC,puzzles:['tabela','matbaa','kule','kushane','katip','q1','q2','q3','defter'],
  runes:[],letterFr:['m1','m2','m3'],letterTitle:'Kâtibin taslakları',
  cards:CARDS_,questions:QUESTIONS,
  startLenses:['mavi','kirmizi'],
@@ -3546,7 +3580,7 @@ EK.add({
   {art:OPB,t:'Panayıra vardığında gösteri başlamıştı. Perdede gölgeler oynuyordu, ama gölge oyuncusu <b>Hayalî Bekir</b> üç gecedir kayıptı.'},
   {art:OPC,t:'Çırak Mert fısıldadı: "Perdeyi ben oynatmıyorum… Ustam kayıp ama gölgeler her gece oynuyor. Sabah olunca da panayırdan bir şey çalınmış oluyor."'}],
  fragments:['m1','m2','m3','fal','tasvir'],
- puzzles:['perde','falci','karinca','ayna','sandik','q1','q2','q3','oyun'],
+ PL:LOC,puzzles:['perde','falci','karinca','ayna','sandik','q1','q2','q3','oyun'],
  runes:[],letterFr:['m1','m2','m3'],letterTitle:"Bekir'in notu",
  cards:CARDS_,questions:QUESTIONS,
  startLenses:['mavi','kirmizi'],
@@ -3882,7 +3916,7 @@ EK.add({
   {art:OPB,t:'Karlı yoldan tırmanıp şafakta rasathaneye vardın. Kubbe açıktı ama büyük teleskop gökyüzüne bakmıyordu.'},
   {art:OPC,t:'Gökbilimci <b>Nüket Hanım</b>: "Ay tutulması gecesi teleskobun merceğini çalmışlar, yerine sahtesini koymuşlar. Sen Fenerci\'sin; bu dağda saklanan ışığı bul."'}],
  fragments:['m1','m2','m3','defter','isik'],
- puzzles:['kubbe','oda','gol','kulube','tepe','q1','q2','q3','sandik'],
+ PL:LOC,puzzles:['kubbe','oda','gol','kulube','tepe','q1','q2','q3','sandik'],
  runes:[],letterFr:['m1','m2','m3'],letterTitle:"Rıfat'ın mektubu",
  cards:CARDS_,questions:QUESTIONS,
  startLenses:['mavi','kirmizi'],
@@ -4177,7 +4211,7 @@ EK.add({
   {art:OPB,t:'Vardığın gece sis kıyıyı yutmuştu. Fener söndü ve <b>Martı</b> gemisi kayalıklara oturdu.'},
   {art:OPC,t:'Fener bekçisi <b>Yaşar Reis</b>: "Kırk yıldır bu feneri bir gece bile söndürmedim. Biri onu söndürdü, Fenerci. Kim, neden?"'}],
  fragments:['m1','m2','m3','sozler','rota'],
- puzzles:['yag','iskele','kulube','gelgit','harita','q1','q2','q3','final'],
+ PL:LOC,puzzles:['yag','iskele','kulube','gelgit','harita','q1','q2','q3','final'],
  runes:[],letterFr:['m1','m2','m3'],letterTitle:"Mahir'in mektubu",
  cards:CARDS_,questions:QUESTIONS,
  startLenses:['mavi','kirmizi'],
@@ -4483,7 +4517,7 @@ EK.add({
   {art:`<rect width="300" height="170" fill="#fae0b8"/><circle cx="240" cy="40" r="22" fill="#fff2c0"/>${serai(150,120,.7)}<rect y="120" width="300" height="50" fill="${SAND}"/>${camel(60,160,.6,INK,TURQ)}`,t:'Kervansarayın avlusunda yüz yıllık <b>Gümüş Kum Saati</b> durur. Kumu tam bir saatte akar; kervanlar yola onunla çıkar.'},
   {art:`<rect width="300" height="170" fill="#f0c890"/><g transform="translate(110,90) scale(.5)">${hg(FT.map(()=>0))}</g>${person('selim',240,168,.8,GOLD)}`,t:'Kervanbaşı <b>Selim</b>: "Bu sabah kum hiç akmadı, Fenerci. Bu bizim saatimiz değil. Kim aldı, nasıl, nereye?"'}],
  fragments:['m1','m2','m3','yazit','deve'],
- puzzles:['hali','carsi','kuyu','ahir','cadir','q1','q2','q3','final'],
+ PL:STOP,puzzles:['hali','carsi','kuyu','ahir','cadir','q1','q2','q3','final'],
  runes:[],letterFr:['m1','m2','m3'],letterTitle:"Ferhat'ın mektubu",
  cards:CARDS_,questions:QUESTIONS,
  startLenses:['mavi','kirmizi'],
@@ -4781,7 +4815,7 @@ EK.add({
   {art:`<rect width="300" height="170" fill="#e4f4dc"/><path d="M40 170 V60 Q150 0 260 60 V170Z" fill="${GLASS}" stroke="${INK}" stroke-width="3"/>${hyacinth(150,110,.7)}`,t:'Serada yılda tek gece açan <b>Gece Sümbülü</b> büyür. Dün gece açtı; sabah saksıda yalnız kesik bir sap kaldı.'},
   {art:`<rect width="300" height="170" fill="#dcecd0"/><path d="M60 170 V120 H120 V170" fill="#c87850"/><path d="M90 120 V90" stroke="${GREEN}" stroke-width="4"/>${person('husnu',220,168,.85,GOLD)}`,t:'Bahçıvan <b>Hüsnü</b>: "Kırk yıl o çiçeğe baktım, Fenerci. Kim kesti, neden, nereye götürdü?"'}],
  fragments:['m1','m2','m3','polen','katalog'],
- puzzles:['tohum','sulama','arilik','etiket','saat','q1','q2','q3','final'],
+ PL:PANE,puzzles:['tohum','sulama','arilik','etiket','saat','q1','q2','q3','final'],
  runes:[],letterFr:['m1','m2','m3'],letterTitle:"Lale'nin mektubu",
  cards:CARDS_,questions:QUESTIONS,
  startLenses:['mavi','kirmizi'],
@@ -5060,7 +5094,7 @@ EK.add({
   {art:`<rect width="300" height="170" fill="#d8eef0"/><rect x="40" y="40" width="220" height="110" rx="10" fill="#7a5a3a"/><rect x="50" y="50" width="200" height="90" rx="6" fill="#cfe8ec"/><circle cx="120" cy="95" r="26" fill="#d85a5a"/><circle cx="120" cy="95" r="16" fill="#3a7ad8"/><circle cx="120" cy="95" r="7" fill="#e8c040"/>`,t:'Atölyenin en değerli hazinesi iki yüz yıllık <b>Ebru Defteri</b>. Dün gece rafından kayboldu.'},
   {art:`<rect width="300" height="170" fill="#e8f0ee"/>${person('nuri',220,168,.85,GOLD)}<rect x="40" y="90" width="90" height="70" fill="#8a4a3a"/><path d="M85 90 V160" stroke="${GOLD}" stroke-width="2"/>`,t:'Ebrucu <b>Nuri Usta</b>: "Defterin son sayfalarında bana ait olmayan hesaplar vardı, Fenerci. Sanırım biri onları gömmek istiyor."'}],
  fragments:['m1','m2','m3','tekne','boya'],
- puzzles:['katlama','ebru','boya','parca','cilt','q1','q2','q3','final'],
+ PL:CELL,puzzles:['katlama','ebru','boya','parca','cilt','q1','q2','q3','final'],
  runes:[],letterFr:['m1','m2','m3'],letterTitle:"Rüstem'in mektubu",
  cards:CARDS_,questions:QUESTIONS,
  startLenses:['mavi','kirmizi'],
@@ -6563,7 +6597,7 @@ EK.add({...U.base,
  opening:[{art:`<rect width="300" height="170" fill="#0c1220"/><rect x="0" y="130" width="300" height="40" fill="${SEA}"/><path d="M130 132 L136 50 H164 L170 132Z" fill="#2a2a30"/><rect x="138" y="40" width="24" height="14" fill="#ffe8a0"/><path d="M150 47 L0 20 V40Z M150 47 L300 25 V45Z" fill="#ffe8a0" opacity=".4"/>`,t:'Haritanın gösterdiği yer loncanın <b>ilk feneri</b>: kayalık bir adacıkta, yüz yıldır sönük bir kule. Dün gece kıyıdan herkes gördü: fener <b>bir kez yandı</b>.'},
   {art:`<rect width="300" height="170" fill="#1a1410"/><rect x="90" y="70" width="120" height="70" fill="#5a3a2a" stroke="#000"/><path d="M90 70 L150 40 L210 70" fill="#4a2a1a"/><rect x="138" y="92" width="24" height="22" fill="#000"/>`,t:'Lonca heyeti sabah adaya çıktı. Kulenin sandığı açıktı; içindeki <b>kuruluş beratı</b> yoktu. Berat, loncayı kimin kurduğunu yazan tek belge.'},
   {art:`<rect width="300" height="170" fill="#1a2638"/>${rng(0,4).map(i=>U.person(60+i*60,168,.55,'#e8dcc0',head[i])).join('')}`,t:'Dün gece adaya dört kişi geçebilirdi. Bu dosya ötekilere benzemiyor: kulenin katlarına <b>rüzgârlı bir merdivenden</b> çıkılıyor ve karanlıkta yarasalar var.'}],
- puzzles:['anagram','esanlam','tarife','isik','q1','q2','q3','final'],letterTitle:'Kesik not',
+ PL:FL,puzzles:['anagram','esanlam','tarife','isik','q1','q2','q3','final'],letterTitle:'Kesik not',
  cards:CARDS_,questions:QUESTIONS,
  secrets:{fok:{name:'Kayalıktaki fok',msg:'Kayaların üstünde uyuyan bir fok.'},durbun:{name:'Bekçinin dürbünü',msg:'Mavi ışıkta pencerenin önünde eski bir dürbün.'},kabuk:{name:'Deniz kabuğu',msg:'Kitapların arasında kurumuş bir deniz kabuğu.'},capa:{name:'Küçük çapa',msg:'Telsiz odasında bir çapa: +1 ateş böceği.',reward:s=>s.ff+=1}},
  ranks:[[1400,'Lonca Ustası'],[950,'Usta Fenerci'],[-1e9,'Arşiv Kalfası']],
@@ -7599,6 +7633,215 @@ scenes.raf={dark:.3,sky:['#000000','#05040a','#0a0810'],sound:()=>({drone:[49,73
 Object.assign(def.actions,F.acts);def.hints.final=F.hint;
 {const g=def.generate;def.generate=R=>{const o=g(R);F.gen(R,o);return o};const f=def.freshState;def.freshState=o=>({...f(o),...F.fresh(o)})}
 EK.add(U.make(Z.wire(def,ST_)));
+})();
+
+</script>
+<script>
+// Rehber: Öğretmen Nazım'ın gösterici öğreticisi. Ekran kararır, yalnız ilgili düğme ışıkta kalır; yanında ok ve konuşma balonu.
+// Oyuncu çoğu adımda düğmeye kendisi dokunarak ilerler. Her tur bir kez gösterilir (SET.tours); Ayarlar'dan yeniden açılır.
+// Ayrıca: görev listesi (HUD'daki Görevler), "Takıldın mı?" yardımı, HUD kutularının açıklamaları, bölüm sayfasında
+// "öğreneceklerin" kutusu ve Çırak 4 sonunda Fenerci Adayı belgesi.
+(()=>{
+const E=EK,X=E.XA;
+const $=i=>document.getElementById(i);
+const SET=()=>E.SET,S=()=>E.S,C=()=>E.C;
+const FACE=`<svg viewBox="-20 -20 40 40" aria-hidden="true"><circle r="19" fill="#2a2440" stroke="#ffcf6b" stroke-width="1.5"/><circle cy="-2" r="9" fill="#e8d8c0"/><path d="M-9 -6 Q0 -16 9 -6 Q6 -12 0 -12 Q-6 -12 -9 -6Z" fill="#7a6a5a"/><circle cx="-4" cy="-2" r="3" fill="none" stroke="#2a2440" stroke-width="1.2"/><circle cx="4" cy="-2" r="3" fill="none" stroke="#2a2440" stroke-width="1.2"/><path d="M-1 -2 H1" stroke="#2a2440" stroke-width="1"/><path d="M-3 4 Q0 6 3 4" stroke="#2a2440" stroke-width="1" fill="none"/><path d="M-14 19 Q-12 8 0 8 Q12 8 14 19" fill="#4a5a7a"/></svg>`;
+
+// ---------------- tur motoru ----------------
+const lay=document.createElement('div');lay.id='tour';lay.hidden=true;
+lay.innerHTML='<div class="hole"></div><div class="ring"></div><div class="arr"></div><div class="bub" role="dialog" aria-live="polite"></div>';
+document.body.appendChild(lay);
+const hole=lay.querySelector('.hole'),ring=lay.querySelector('.ring'),arr=lay.querySelector('.arr'),bub=lay.querySelector('.bub');
+const Q=[];let cur=null,moves=0,lastAct=Date.now(),lastIdle=0;
+const T={};Object.defineProperty(T,'now',{get:()=>cur?cur.id+':'+cur.i:''});
+const done=id=>!!(SET().tours||{})[id];
+const markDone=id=>{const t=SET().tours=SET().tours||{};t[id]=1;E.save()};
+const ovOpen=()=>!$('ov').hidden;
+T.run=(id,steps,o={})=>{if(o.persist!==false&&done(id))return;if((cur&&cur.id===id)||Q.some(q=>q.id===id))return;Q.push({id,steps,i:0,cid:C()&&C().id,...o});if(!cur)setTimeout(nextTour,o.delay??350)};
+function nextTour(){if(cur)return;cur=Q.shift()||null;if(!cur)return hide();cur.i=-1;adv()}
+function end(){if(!cur)return;if(cur.persist!==false)markDone(cur.id);cur=null;hide();if(Q.length)setTimeout(nextTour,500)}
+function adv(){if(!cur)return;cur.i++;while(cur.i<cur.steps.length&&cur.steps[cur.i].if&&!cur.steps[cur.i].if())cur.i++;if(cur.i>=cur.steps.length)return end();
+ const st=cur.steps[cur.i];cur.m0=moves;cur.f0=found();cur.scrolled=0;cur.miss=0;st.start&&st.start();draw()}
+const step=()=>cur&&cur.steps[cur.i];
+function hide(){lay.hidden=true;document.body.classList.remove('touring')}
+function draw(){const st=step();if(!st)return;const n=cur.steps.filter(s=>!s.if||s.if()).length,k=cur.steps.slice(0,cur.i+1).filter(s=>!s.if||s.if()).length;
+ const waits=!!(st.wait||st.until);
+ bub.innerHTML=`<div class="who">${FACE}<div>${st.h?`<h4>${st.h}</h4>`:''}<p>${typeof st.t==='function'?st.t():st.t}</p>${st.do?`<p class="do">▸ ${st.do}</p>`:''}</div></div><div class="brow">${cur.persist===false?'':`<button class="sk" data-t="skip">Öğreticiyi atla</button>`}${n>1?`<span class="stp">${k}/${n}</span>`:''}<button class="btn pri" data-t="ok" ${waits?'hidden':''}>${st.btn||(k>=n?'Anladım':'İleri')}</button></div>`;
+ place()}
+bub.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;e.stopPropagation();E.SFX.click();if(b.dataset.t==='skip'){Q.length=0;return end()}adv()});
+// Hedef: CSS seçici, işlev ya da dikdörtgen. Görünen ilk eşleşme.
+function target(st){let a=typeof st.at==='function'?st.at():st.at;if(!a)return null;
+ if(typeof a==='string'){for(const e of document.querySelectorAll(a)){const inO=!!e.closest('#ov');if(inO!==!!st.inOv)continue;const r=e.getBoundingClientRect();if(r.width>0&&r.height>0)return {e,r}}return null}
+ if(a.getBoundingClientRect){const r=a.getBoundingClientRect();return r.width>0&&r.height>0?{e:a,r}:null}return {r:a}}
+function place(){if(!cur)return;const st=step();if(!st)return;
+ if(cur.cid&&C().id!==cur.cid&&!cur.global)return end();
+ if(cur.ctx&&!cur.ctx())return end();
+ if(st.inOv?!ovOpen():ovOpen()){hide();return}
+ let t=target(st);
+ if(t&&t.e&&!cur.scrolled){const vh=innerHeight;if(t.r.top<56||t.r.bottom>vh-40){cur.scrolled=1;t.e.scrollIntoView({block:'center',behavior:'instant'});t=target(st)}}
+ const okb=bub.querySelector('[data-t="ok"]');
+ if(!t&&st.at){cur.miss++;if(cur.miss>6&&okb&&okb.hidden){okb.hidden=false;okb.textContent='Tamam'}}
+ lay.hidden=false;document.body.classList.add('touring');
+ const vw=innerWidth,vh=innerHeight,bw=bub.offsetWidth,bh=bub.offsetHeight,pad=6;
+ if(!t){hole.classList.add('none');hole.style.cssText=`left:${vw/2}px;top:${vh/2}px`;ring.style.display='none';arr.style.display='none';
+  bub.style.left=((vw-bw)/2)+'px';bub.style.top=(st.pos==='top'?70:vh-bh-16)+'px';return}
+ const r=t.r,x=r.left-pad,y=r.top-pad,w=r.width+pad*2,h=r.height+pad*2;
+ hole.classList.remove('none');hole.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;ring.style.display='';ring.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+ const big=h>vh*.42;let by,dn=false;
+ if(big){by=Math.min(vh-bh-12,Math.max(y+h-bh-12,12));arr.style.display='none'}
+ else if(y+h+bh+22<vh){by=y+h+14;arr.style.display=''}else if(y-bh-14>8){by=y-bh-14;dn=true;arr.style.display=''}else{by=vh-bh-12;arr.style.display='none'}
+ const bx=Math.min(vw-bw-8,Math.max(8,x+w/2-bw/2));bub.style.left=bx+'px';bub.style.top=by+'px';
+ const ax=Math.min(bx+bw-28,Math.max(bx+10,x+w/2-9));arr.className='arr'+(dn?' dn':'');arr.style.left=ax+'px';arr.style.top=(dn?by+bh-9:by-9)+'px'}
+const loop=()=>{if(cur)place();requestAnimationFrame(loop)};requestAnimationFrame(loop);
+// Olaylar: bekleyen adım şartı tutunca ilerler.
+['act','go','card','gain','secret','close','ov','menu','pick','sheet','start','hud'].forEach(n=>E.on(n,a=>{if(n==='act')lastAct=Date.now();const st=step();if(st&&st.wait&&st.wait(n,a)){const i=cur.i,me=cur;setTimeout(()=>{if(cur===me&&cur.i===i)adv()},st.delay??300)}}));
+setInterval(()=>{const st=step();if(st&&st.until&&st.until()){const i=cur.i,me=cur;setTimeout(()=>{if(cur===me&&cur.i===i)adv()},250)}},250);
+$('svg').addEventListener('pointermove',()=>moves++);
+addEventListener('pointerdown',()=>lastAct=Date.now(),true);addEventListener('keydown',()=>lastAct=Date.now(),true);
+const found=()=>{const s=S();return s?Object.keys(s.cards||{}).length+Object.keys(s.sec||{}).length+Object.keys(s.got||{}).length:0};
+const W=(k,re)=>(n,a)=>n==='act'&&(re?re.test(a):a===k);
+const chip=id=>()=>{const e=$(id);return e&&e.closest('.chip')};
+const cid=()=>C()&&C().id;
+const playing=()=>{const s=S();return s&&s.started&&!s.final};
+T.svgRect=(x,y,w,h)=>{const m=$('svg').getScreenCTM();return {left:m.e+x*m.a,top:m.f+y*m.d,width:w*m.a,height:h*m.d,right:m.e+(x+w)*m.a,bottom:m.f+(y+h)*m.d}};
+E.tour=T;
+
+// ---------------- menü, bölüm listesi, bölüm sayfası ----------------
+const fresh=()=>!Object.keys(SET().solved||{}).length;
+E.on('menu',()=>{if(!fresh()||(S()&&S().started&&!S().final))return;T.run('menu',[
+ {inOv:1,at:'#ov [data-k="play"]',h:'Hoş geldin!',t:'Ben Öğretmen Nazım. Sana kısaca yolu göstereyim. <b>Tekli mod</b>\'da bütün bölümler var: Çırak\'tan başlar, Kalfa ve Usta\'ya ilerlersin.'},
+ {inOv:1,at:'#ov [data-k="muze"]',t:'<b>Lonca Müzesi</b>: çözdüğün her vaka buraya bir vitrin olarak gelir. Bulduğun gizli eşyalar ve verdiğin kararlar da burada saklanır.'},
+ {inOv:1,at:'#ov .hrow',t:'Puan tablosu, rütbeni gösteren <b>Harita</b>, kazandığın <b>Rozetler</b> ve <b>Ayarlar</b> (ses, yazı boyutu, renk körü desteği) burada.'},
+ {inOv:1,at:'#ov [data-k="guide"]',t:'Bir şeyi unutursan <b>Nasıl oynanır?</b> sayfası resimlerle anlatır.'},
+ {inOv:1,at:'#ov [data-k="play"]',t:'Hazırsan başlayalım.',do:'Tekli mod\'a dokun',wait:W('play')}],{ctx:()=>!!document.querySelector('#ov:not([hidden]) .title'),delay:700})});
+E.on('pick',tab=>{if(!fresh()||tab!=='cirak')return;T.run('liste',[
+ {inOv:1,at:'#ov .tiers',h:'Üç seviye',t:'<b>Çırak</b> oyunu öğretir, <b>Kalfa</b> gerçek vakalardır, <b>Usta</b> en zor dosyalardır. Kalfa, Çırak\'ın 5. bölümünden sonra açılır.'},
+ {inOv:1,at:'#ov .chap',t:'Her bölümün resmi, yeri ve durumu burada. İlk bölümle başla.',do:'İlk Fener\'e dokun',wait:W(0,/^case:/)}],{ctx:()=>!!document.querySelector('#ov:not([hidden]) .tiers')})});
+E.on('sheet',id=>{if(!fresh()||E.tierOf(id)!=='cirak')return;T.run('sheet',[
+ {inOv:1,at:'#ov .learn',if:()=>!!document.querySelector('#ov .learn'),h:'Bölüm sayfası',t:'Bu bölümde neler öğreneceğin burada yazar.'},
+ {inOv:1,at:'#ov .sline',t:'Puan çarpanı ve <b>hedef süre</b>: hızlı bitirirsen ek puan alırsın.'},
+ {inOv:1,at:'#ov details.code',t:'Arkadaşının <b>vaka kodu</b> varsa buraya yazarsın. Aynı kodla herkes aynı bulmacaları çözer.'},
+ {inOv:1,at:'#ov [data-k="new"]',t:'Haydi başlayalım!',do:'Başla\'ya dokun',wait:W('new')}],{ctx:()=>!!document.querySelector('#ov:not([hidden]) .sh')})});
+
+// ---------------- Çırak 1–4: adım adım ----------------
+// Eski tek seferlik yazılı pencerelerin yerini gösterici adımlar alır.
+const SKIPC=new Set(['kart','fener','parca','bulmaca','defter','ink','pano']);
+if(EK.cirak){const old=EK.cirak.coach;EK.cirak.coach=(id,...a)=>{if(SKIPC.has(id)&&SET().rehber!==0)return;return old(id,...a)}}
+const goMark='#svg [data-k^="go:"]:not([data-k="go:map"])';
+E.on('close',()=>{if(cid()!=='cirak1'||!playing()||S().scene!=='map')return;T.run('c1harita',[
+ {at:'#hud',h:'Durum çubuğu',t:'Burası senin durum çubuğun. Kutulardan birine dokunursan ne olduğunu söylerim.'},
+ {at:chip('hScore'),t:'<b>Puanın.</b> Bulduğun her ipucu, çözdüğün her bulmaca puan getirir.'},
+ {at:chip('hOil'),t:'Bu <b>fenerinin yağı</b>. Zamanla azalır ve ışık küçülür. Etrafta yağ kandilleri var; bulursan dolar.'},
+ {at:chip('hTime'),t:'Bu <b>süre</b>. Bir pencere açıkken durur. Hızlı bitirirsen yanında yazan süre puanını kazanırsın.'},
+ {at:'#cGorev',t:'<b>Görevler</b>: ne yapacağını unutursan buraya dokun. Yapılacakları ve sıradaki adımı gösterir.'},
+ {at:'#panel',t:'Aşağıdaki panel nerede olduğunu ve ne yapacağını anlatır. Her yeni yerde önce buraya bak.'},
+ {at:goMark,t:'Haritadaki <b>fenerli direkler</b> gidebileceğin yerler. Birine dokun.',do:'Bir yere dokun',wait:(n,a)=>n==='go'&&a!=='map'}])});
+E.on('go',n=>{const c=cid();if(!playing())return;
+ if(c==='cirak1'&&n!=='map')T.run('c1fener',[
+  {at:'#stage',h:'Fenerle ara',t:'Burası karanlık. Parmağını ekranda <b>sürükle</b> (bilgisayarda fareyi gezdir): fenerin ışığı onu izler.',do:'Feneri biraz gezdir',until:()=>moves-cur.m0>=25},
+  {at:'#stage',t:'Saklı şeyler ışık <b>tam üstlerine</b> gelince belirir. Belirince üstüne dokun.',do:'Saklı bir şey bul ve dokun',until:()=>found()>cur.f0},
+  {at:'#panel',t:'Bulduğun her ipucu cebine girer; hepsini toplayınca olanların resmi ortaya çıkar. Panel neyi bulduğunu anlatır.'},
+  {at:'#panel [data-k="go:map"]',t:'Burada işin bitince <b>Haritaya dön</b> ve öbür yerlere bak.'}]);
+ if(c==='cirak2'&&['etiket','saksi','yuva'].includes(n))T.run('c2bulmaca',[
+  {at:'#panel',h:'Bulmaca',t:'Her yerde bir bulmaca var. <b>Kuralı</b> bu panelde okursun.'},
+  {at:'#ui',t:'Bulmacanın kendisi burada: parçalara dokunarak çözersin. Yanlış hamle biraz puan götürür ama denemek serbest.'},
+  {at:'#panel [data-k^="hint:"]',t:'Takılırsan <b>İpucu</b>\'na bas. Bir ateş böceği harcar.'},
+  {at:chip('hFf'),t:'Ateş böceklerin burada. İpucuna ya da fenerin yağını tazelemeye harcarsın; idareli kullan.'}]);
+ if(c==='cirak4')setTimeout(c4talk,400)});
+E.on('close',()=>{if(cid()==='cirak4')setTimeout(c4talk,400)});
+function c4talk(){if(!playing()||ovOpen()||!document.querySelector('#panel [data-k^="talk:"]'))return;T.run('c4konus',[
+ {at:'#panel [data-k^="talk:"]',h:'Konuşmak',t:'İnsanlarla konuşarak ipucu toplarsın. Birinin adına dokun.',do:'Birine dokun',wait:W(0,/^talk:/)},
+ {inOv:1,at:'#box [data-k^="ask:"]',t:'Ne sormak istediğini seç.',do:'Bir soruya dokun',wait:W(0,/^ask:/)},
+ {inOv:1,at:'#box .talkq',t:'Cevap burada. Önemli sözler <b>kanıt kartı</b> olur. Ama dikkat: herkes doğruyu söylemez!'}])}
+E.on('secret',()=>{if(E.tierOf(cid())!=='cirak')return;T.run('gizli',[{at:chip('hSe'),h:'Gizli nokta!',t:'Gizli noktalar <b>+150</b> puan getirir. Her bölümde birkaç tane saklı; kaçını bulduğun burada yazar.'}])});
+E.on('gain',()=>{const c=cid(),s=S();if(!playing())return;
+ if(c==='cirak2')T.run('c2parca',[{at:chip('hFr'),h:'Parça',t:'Bulmacaları çözünce <b>parça</b> kazanırsın; sayacı burada. Bu bölümde her parçanın üstünde bir rakam var: bahçe kulübesinin kilidi onlarla açılacak.'}]);
+ if(c==='cirak3'){const lf=C().letterFr||[],n=lf.filter(k=>s.fr[k]).length;
+  if(n>=1&&n<lf.length)T.run('c3defter',[
+   {at:'#bBook',h:'Defter',t:'Bir <b>mektup parçası</b> buldun! Parçalar Defter\'ine girer.',do:'Defter\'e dokun',wait:W('book')},
+   {inOv:1,at:'#box .strip',t:'Parçalar burada birikir. Hepsini bulunca burada birleştireceksin.'},
+   {inOv:1,at:'#box [data-k="close"]',t:'Şimdi kapat ve aramaya devam et.',do:'Kapat\'a dokun',wait:W('close')}]);
+  if(n===lf.length&&!s.ltr.ok)T.run('c3birles',[
+   {at:'#bBook',h:'Mektubu birleştir',t:'Bütün parçalar tamam! Mektubu birleştirme zamanı.',do:'Defter\'e dokun',wait:W('book')},
+   {inOv:1,at:'#box .strip',t:'Parçaya dokunursan döner: ters duran yazıyı düzelt.'},
+   {inOv:1,at:'#box .mv:not([disabled])',t:'▲ parçayı bir üste taşır. Cümleler okunur sırada olsun.',do:'Mektubu birleştir',until:()=>S().ltr.ok}])}});
+E.on('ov',()=>{if(cid()!=='cirak3'||!playing())return;const s=S();if(!s.ltr||!s.ltr.ok||s.ltr.ink||!document.querySelector('#box #ink'))return;T.run('c3ink',[
+ {inOv:1,at:'#box #ink',h:'Görünmez mürekkep',t:'Mektubun altındaki boş görünen şerit <b>görünmez mürekkep</b>. Doğru ışıkta belirir.'},
+ {inOv:1,at:'#box [data-k="lens:mavi:book"]',if:()=>!!document.querySelector('#box [data-k="lens:mavi:book"]'),t:'Mavi camın var: feneri maviye çevir.',do:'Düğmeye dokun',wait:W('lens:mavi:book')},
+ {inOv:1,at:'#box #letter',if:()=>!!S().lenses.mavi,t:'Şimdi parmağını şeridin üstünde gezdir.',do:'Şeridi ov',until:()=>S().ltr.ink},
+ {inOv:1,at:'#box #ink',if:()=>!S().lenses.mavi,t:'Mavi camı henüz bulmadın. Karanlık yerlerde fenerinle parlayan bir şey ara.'}])});
+E.on('card',()=>{if(cid()!=='cirak4'||!playing())return;const n=Object.keys(S().cards).length;
+ T.run('c4kart',[{at:'#bBoard',h:'Kanıt kartı',t:'Yeni bir <b>kanıt kartı</b>! Kartlar Pano\'da toplanır; kaç tane olduğu düğmenin üstünde yazar.'}]);
+ if(n>=3)T.run('c4pano',[
+  {at:'#bBoard',h:'Çıkarım Panosu',t:'Kanıt kartların birikti. Şimdi düşünme zamanı: <b>Pano</b>\'yu aç.',do:'Pano\'ya dokun',wait:W('board')},
+  {inOv:1,at:'#box [data-k^="bq:"]',t:'Panoda cevaplaman gereken sorular var. Birine dokun.',do:'Bir soruya dokun',wait:W(0,/^bq:/)},
+  {inOv:1,at:()=>{const e=document.querySelector('#box [data-k^="bans:"]');return e&&e.parentNode},t:'Doğru olduğunu düşündüğün cevabı seç.',do:'Bir cevap seç',wait:W(0,/^bans:/)},
+  {inOv:1,at:'#box .cork',t:'Şimdi o cevabı <b>kanıtlayan</b> kartlara dokun. Bazı kartlar yanıltıcı olabilir!',do:'Kartları seç',until:()=>{const B=S().bd,q=(C().questions||[]).find(x=>x.id===B.q);return !!q&&(B.ev[B.q]||[]).length>=q.need}},
+  {inOv:1,at:'#box [data-k^="bsub:"]',t:'Hazırsan <b>Çıkarımı sabitle</b>. Yanlışsa biraz puan gider; yeniden denersin.',do:'Sabitle',wait:W(0,/^bsub:/)}])});
+
+// ---------------- görev listesi ----------------
+const isQ=k=>/^q\d/.test(k);
+function pnames(){const c=C(),m={};if(c.PL)c.PL.forEach(([k,n])=>m[k]=n);
+ else{try{const sc=c.scenes[c.start];const h=(sc.art?sc.art():'')+(sc.ui?sc.ui():'');const re=/data-k="go:(\w+)"[\s\S]*?<text[^>]*>([^<]+)<\/text>/g;let x;while((x=re.exec(h)))if(!m[x[1]])m[x[1]]=x[2].replace(/\s*✓$/,'').trim()}catch(e){}}
+ return m}
+function nextHint(){const c=C(),s=S(),pn=pnames(),lf=c.letterFr||[],hl=lf.filter(k=>s.fr[k]).length;
+ if(lf.length&&hl===lf.length&&!s.ltr.ok)return {t:'Mektubun bütün parçaları elinde. <b>Defter</b>\'i aç ve parçaları sıraya diz.',at:'#bBook'};
+ const pz=c.puzzles.filter(k=>!isQ(k)&&k!=='final'),open=pz.filter(k=>!s.done[k]);
+ if(open.length){const k=open.includes(s.scene)?s.scene:open[0];
+  if(s.scene===k)return {t:'Paneldeki kuralı yeniden oku. Takılırsan <b>İpucu</b> bir ateş böceği karşılığında yol gösterir.',at:'#panel [data-k^="hint:"]'};
+  return {t:`Henüz çözmediğin bir yer var${pn[k]?`: <b>${pn[k]}</b>`:''}. Haritaya dönüp oraya git.`,at:s.scene===c.start?`#svg [data-k="go:${k}"]`:'#panel [data-k="go:map"]'}}
+ const qs=(c.questions||[]).filter(q=>!s.done[q.id]);
+ if(qs.length)return {t:Object.keys(s.cards||{}).length?`Pano\'da çözülmemiş ${qs.length} soru var. <b>Pano</b>\'yu aç: cevabı seç, onu kanıtlayan kartları işaretle.`:'Kanıt kartı topla: fenerle ara, kişilerle konuş.',at:'#bBoard'};
+ if(c.puzzles.includes('final')&&!s.done.final)return {t:'Bütün sorular çözüldü: son yer açıldı. Haritada parlayan yere git.',at:null};
+ if(lf.length&&s.ltr.ok&&c.ink&&!s.ltr.ink)return {t:'Mektuptaki <b>görünmez mürekkebi</b> henüz okumadın. Defter\'i aç; doğru cam gerekebilir.',at:'#bBook'};
+ const ns=Object.keys(c.secrets||{}).length-Object.keys(s.sec||{}).length;
+ if(ns>0)return {t:`Daha ${ns} gizli nokta var. Fenerinle köşeleri, çatıları, kapı diplerini tara.`,at:null};
+ return {t:'Her şey tamam! Son yere git ya da vakayı kapat.',at:null}}
+const li=(ok,t,sm)=>`<li class="${ok?'ok':''}"><span class="ck">${ok?'✓':''}</span><span>${t}${sm?`<small>${sm}</small>`:''}</span></li>`;
+X.gorev=()=>{const c=C(),s=S();if(!s||!s.started)return;E.SFX.page();const pn=pnames(),pz=c.puzzles.filter(k=>!isQ(k)&&k!=='final'),lf=c.letterFr||[],hl=lf.filter(k=>s.fr[k]).length,sec=Object.keys(c.secrets||{}),nh=nextHint();
+ E.overlay(`<h2>Görevler</h2><div class="gnext"><b>Şimdi:</b> ${nh.t}</div>
+<h3>Yerler ve bulmacalar</h3><ul class="gl">${pz.map((k,i)=>li(s.done[k],pn[k]||(s.done[k]||document.querySelector(`#svg [data-k="go:${k}"]`)?`${i+1}. bulmaca`:"<i style=\"opacity:.7\">Henüz açılmamış bir yer</i>"))).join('')}</ul>
+${(c.questions||[]).length?`<h3>Pano soruları</h3><ul class="gl">${c.questions.map(q=>li(s.done[q.id],q.q,s.done[q.id]?'':`${q.need} kanıt kartı gerek`)).join('')}</ul>`:''}
+${lf.length?`<h3>${c.letterTitle||'Mektup'}</h3><ul class="gl">${li(hl===lf.length,`Parçaları bul (${hl}/${lf.length})`)}${li(s.ltr.ok,'Defter\'de birleştir')}${c.ink?li(s.ltr.ink,'Görünmez mürekkebi oku'):''}</ul>`:''}
+${c.puzzles.includes('final')?`<h3>Son</h3><ul class="gl">${li(s.done.final,'Son yeri bul ve kilidi aç')}</ul>`:''}
+${sec.length?`<h3>Gizli noktalar · ${Object.keys(s.sec).length}/${sec.length}</h3><p class="muted">${Object.keys(s.sec).map(k=>c.secrets[k].name).join(' · ')||'Fenerinin ışığı bazı şeyleri ancak tam üstlerine gelince gösterir.'}</p>`:''}
+<button class="btn pri" data-k="close">Kapat</button>`)};
+E.on('hud',()=>{const g=$('cGorev'),s=S(),c=C();if(!g||!s||!c)return;g.hidden=!s.started||!!s.final;const n=c.puzzles.length,d=c.puzzles.filter(k=>s.done[k]).length;$('hTask').textContent=d+'/'+n});
+
+// ---------------- HUD kutuları: dokununca açıklama ----------------
+const HC={puan:'<b>Puan:</b> bulmaca +100, gizli nokta +150, birleşen mektup +50. Hatalar ve ipuçları puan düşürür.',
+ ff:'<b>Ateş böceği:</b> ipucu almak için harcanır. Fenerin yağı azalınca da ışığı tazeler.',
+ parca:'<b>Parça:</b> bulmacaları çözünce kazanılır; mektubu ya da son kilidi tamamlar.',
+ gizli:'<b>Gizli noktalar:</b> fenerin ışığı tam üstlerine gelince belirir. Her biri +150 puan.',
+ yag:'<b>Fenerin yağı:</b> zamanla azalır, ışık küçülür. Yağ kandili bul ya da ateş böceği kullan.',
+ sure:'<b>Süre:</b> bir pencere açıkken durur. Hızlı bitirirsen yanındaki süre puanını alırsın.'};
+X.hc=b=>{const s=S();if(!s||!s.started||!HC[b])return;E.SFX.click();
+ if(b==='yag'&&s.oil<60&&s.ff>0)return E.overlay(`<p>${HC[b]}</p><div class="row"><button class="btn amb" data-k="refill">Ateş böceğiyle tazele</button><button class="btn" data-k="close">Kapat</button></div>`);E.toast(HC[b].replace(/<[^>]+>/g,''))};
+
+// ---------------- Takıldın mı? ----------------
+setInterval(()=>{const s=S(),c=C();if(!s||!c||!playing()||SET().idle===0||cur||ovOpen()||E.paused())return;const t=E.tierOf(c.id);if(t==='usta'||s.diff==='usta')return;
+ const lim=t==='cirak'?45e3:80e3,now=Date.now();if(now-lastAct<lim||now-lastIdle<150e3)return;lastIdle=now;const nh=nextHint();
+ T.run('idle',[{h:'Takıldın mı?',at:nh.at,t:nh.t,btn:'Sağ ol'}],{persist:false,delay:0})},5000);
+
+// ---------------- Ayarlar ----------------
+X.setsExtra=()=>`<h3>Öğretici</h3><div class="menu"><button class="btn" data-k="idle">"Takıldın mı?" yardımı: ${SET().idle===0?'kapalı':'açık'}<small>Bir süre hiçbir şey yapmazsan Öğretmen Nazım sıradaki adımı hatırlatır (Usta'da yok)</small></button><button class="btn" data-k="tres">Öğreticileri yeniden göster<small>Gösterici adımlar ve "Nasıl oynanır?" baştan çıkar</small></button></div>`;
+X.idle=()=>{SET().idle=SET().idle===0?1:0;E.save();E.SFX.click();E.act('sets')};
+X.tres=()=>{SET().tours={};SET().tut=0;E.save();E.SFX.good();E.toast('Öğreticiler yeniden gösterilecek.');E.act('sets')};
+
+// ---------------- bölüm sayfası: öğreneceklerin ----------------
+const LEARN={cirak1:['Haritada dolaşmak','Fenerle saklı şeyleri bulmak','Durum çubuğu ve görev listesi'],cirak2:['Bulmaca çözmek','İpucu düğmesi ve ateş böcekleri','Parçalardan şifre çıkarmak'],
+ cirak3:['Defter','Mektup parçalarını birleştirmek','Mavi cam ve görünmez mürekkep'],cirak4:['Konuşmak ve soru sormak','Kanıt kartları','Çıkarım Panosu; yanıltıcı sözler'],
+ cirak5:['Öğrendiklerinin hepsi bir arada','Kırmızı cam','Fener kilidi'],cirak6:['Yön bulmak','-de/-da/-te/-ta','Kanıtla yer çıkarmak'],cirak7:['Saat okumak','Olayları sıraya koymak','-den/-dan; iki soruluk Pano'],
+ cirak8:['Kaydırma şifresi','Ayna yazısı ve heceler','Kırmızı camı kendin bulmak'],cirak9:['Mantık çizelgesi','Terazi','-lı/-li/-lu/-lü'],cirak10:['Bitirme sınavı: hepsi bir arada']};
+X.sheetExtra=id=>LEARN[id]?`<div class="learn"><b>Bu bölümde öğreneceklerin</b><ul>${LEARN[id].map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'';
+
+// ---------------- Çırak 4 sonu: Fenerci Adayı belgesi ----------------
+const ADAY=['cirak1','cirak2','cirak3','cirak4'];
+if(E.CASES.cirak4){const c=E.CASES.cirak4;c.badges=c.badges||[];c.badges.push({id:'aday',n:'Fenerci Adayı',d:'Çırak 1–4 ile temel eğitimi bitir.',g:'crown',t:()=>ADAY.every(E.isSolved)})}
+const SEAL=`<svg class="seal" viewBox="-30 -30 60 60" aria-hidden="true"><circle r="26" fill="#a8322a"/><circle r="20" fill="none" stroke="#e8b0a0" stroke-width="1.5" stroke-dasharray="3 2"/><path d="M0 -12 V-8 M-6 -8 H6 L8 10 H-8Z" fill="#f6e0c0"/></svg>`;
+X.endExtra=(c,s)=>{if(c.id!=='cirak4'||!ADAY.every(E.isSolved))return '';const p=(SET().prof||{}).name;
+ return `<div class="cert"><p style="margin:0;font:700 11px Inter;letter-spacing:2px;color:#8a5a2a">FENERCİLER LONCASI</p><h3>Fenerci Adayı Belgesi</h3><p>${p?`<b>${p.replace(/[<>&"]/g,'')}</b>`:'Bu belgenin sahibi'}, çıraklığın ilk dört dersini başarıyla bitirdi:</p>
+<ul><li>Haritada dolaşmak, fenerle aramak</li><li>Bulmaca çözmek, ipucu kullanmak</li><li>Defter, mektup ve renkli camlar</li><li>Konuşmak, kanıt toplamak, Pano'da çıkarım</li></ul><p class="sig">Öğretmen Nazım</p>${SEAL}</div>`};
 })();
 
 </script>

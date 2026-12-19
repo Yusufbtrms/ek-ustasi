@@ -228,7 +228,7 @@ EK.add({
   {art:OPB,t:'Vardığın gece sis kıyıyı yutmuştu. Fener söndü ve <b>Martı</b> gemisi kayalıklara oturdu.'},
   {art:OPC,t:'Fener bekçisi <b>Yaşar Reis</b>: "Kırk yıldır bu feneri bir gece bile söndürmedim. Biri onu söndürdü, Fenerci. Kim, neden?"'}],
  fragments:['m1','m2','m3','sozler','rota'],
- puzzles:['yag','iskele','kulube','gelgit','harita','q1','q2','q3','final'],
+ PL:LOC,puzzles:['yag','iskele','kulube','gelgit','harita','q1','q2','q3','final'],
  runes:[],letterFr:['m1','m2','m3'],letterTitle:"Mahir'in mektubu",
  cards:CARDS_,questions:QUESTIONS,
  startLenses:['mavi','kirmizi'],

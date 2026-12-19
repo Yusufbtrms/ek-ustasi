@@ -257,7 +257,7 @@ EK.add({
   {art:OP2,t:'Çarşıya vardığında güneş batıyordu. Bütün tabelalarda harfler eksikti: FIR_N, K_SAP, TER_İ…'},
   {art:`<rect width="300" height="170" fill="#d08aa0"/><rect width="300" height="100" fill="#f8d0a8"/><rect y="130" width="300" height="40" fill="#6a4a6a"/>${person('nergis',150,168,.9,'#ffd890')}<g transform="translate(240,60)"><rect x="-44" y="-16" width="88" height="32" rx="4" fill="${WOOD}" stroke="${GOLD}"/><text y="6" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="13" fill="#fff0c8">N_RG_S</text></g>`,t:'Tabelacı Nergis koşarak geldi: "Her gece birileri harflerimizi çalıyor. Önce isimler gitti… Sen Fenerci\'sin, değil mi? Bize yardım et."'}],
  fragments:['m1','m2','m3','harf','dizgi','saat','mesaj','sifre'],
- puzzles:['tabela','matbaa','kule','kushane','katip','q1','q2','q3','defter'],
+ PL:LOC,puzzles:['tabela','matbaa','kule','kushane','katip','q1','q2','q3','defter'],
  runes:[],letterFr:['m1','m2','m3'],letterTitle:'Kâtibin taslakları',
  cards:CARDS_,questions:QUESTIONS,
  startLenses:['mavi','kirmizi'],

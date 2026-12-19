@@ -255,7 +255,7 @@ EK.add({
  region:'Değirmen köyü',color:'#7fd8e6',
  badges:[{id:'kurt',n:'Kurtla Dans',d:'Ormanda kurda hiç yakalanmadan sandığa ulaş.',g:'ay',t:s=>!s.st.caught}],start:'map',scenes,
  fragments:['su','ates','ay','m1','m2','m3','map','wit'],
- puzzles:['kuyu','ahir','tarla','meydan','orman','q1','q2','kapi','lanet'],
+ PL:LOC,puzzles:['kuyu','ahir','tarla','meydan','orman','q1','q2','kapi','lanet'],
  runes:['su','ates','ay'],letterFr:['m1','m2','m3'],
  cards:CARDS_,questions:QUESTIONS,
  onLetter:()=>E.card('mektup'),

@@ -301,7 +301,7 @@ EK.add({
  badges:[{id:'kanal',n:'Sesin İzinde',d:'Kanallarda hiç çıkmaza girmeden Cemil\'e ulaş.',g:'su',t:s=>!s.st.deads}],
  // Geliştirme sürecinde bütün vakalar açık. Kilit için: requires:'vaka1'
  fragments:['m1','m2','m3','boru','anahtar','yanki','mesaj','kanal','cizelge'],
- puzzles:['hkuyu','eski','konak','cesme','sazlik','q1','q2','q3','kanal'],
+ PL:LOC,puzzles:['hkuyu','eski','konak','cesme','sazlik','q1','q2','q3','kanal'],
  runes:[],letterFr:['m1','m2','m3'],letterTitle:"Cemil'in notları",
  cards:CARDS_,questions:QUESTIONS,
  startLenses:['mavi','kirmizi'],

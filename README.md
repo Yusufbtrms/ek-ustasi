@@ -38,6 +38,22 @@ Giriş ekranının sağ üstündeki profil çipi profil sayfasını açar.
 ## Nasıl oynanır
 Menüdeki **Nasıl oynanır?** bağlantısı oyunun döngüsünü 6 resimli sayfada anlatır: haritada dolaş → fenerle saklı şeyleri bul → bulmacaları çöz → Defter'de mektubu birleştir → Pano'da cevabı kanıt kartlarıyla çıkar → puan ve ödüller. Hiç vaka çözmemiş bir oyuncu ilk vakaya başladığında rehber kendiliğinden açılır (bir kez); atlanabilir.
 
+## Öğretici ve yardım
+Yeni oyuncuyu **Öğretmen Nazım** adım adım götürür. Ekranın geri kalanı kararır, gösterilen yer parlayan bir halkayla vurgulanır, yanında Nazım'ın balonu çıkar (`kaynak/rehber.js`).
+- **İlk giriş turu:** menü (Tekli mod, Lonca Müzesi, Puan tablosu ve Ayarlar, Nasıl oynanır), bölüm listesi (Çırak/Kalfa/Usta) ve bölüm sayfası (öğrenilecekler, puan çarpanı, vaka kodu).
+- **Çırak 1–4 adım adım öğretici:** her yeni özellik ilk kullanıldığı anda gösterilir.
+  - Çırak 1: durum çubuğu, puan, yağ, süre, Görevler, panel, harita; fenerle aramak.
+  - Çırak 2: bulmaca alanı, ipucu, ateş böcekleri, şifre parçaları.
+  - Çırak 3: Defter, mektup parçalarını birleştirmek, mavi camla görünmez mürekkep.
+  - Çırak 4: konuşmak, soru sormak, kanıt kartları, Pano'da kart iğnelemek ve cevabı göndermek.
+  - Bazı adımlar oyuncunun gerçekten yapmasını bekler ("Bir yere dokun", "Birine dokun"); "Öğreticiyi atla" ile her zaman geçilebilir. Gizli bir şey ilk bulunduğunda kısa bir açıklama çıkar.
+- **Fenerci Adayı Belgesi:** Çırak 1–4 bitince bitiş ekranında oyuncunun adıyla bir belge ve **Fenerci Adayı** rozeti verilir.
+- **Görevler:** durum çubuğundaki "Görevler" kutusu yerleri, bulmacaları, Pano sorularını, mektubu, finali ve gizli noktaları listeler; en üstte "Şimdi" ne yapılacağını söyler.
+- **Takıldın mı?:** Çırak'ta 45, Kalfa'da 80 saniye hiçbir şey yapılmazsa Nazım sıradaki adımı gösterir (en çok 2,5 dakikada bir). Usta'da çıkmaz.
+- **Durum çubuğu:** kutulara dokununca ne oldukları anlatılır; yağ azsa ateş böcekleriyle doldurma önerilir.
+- **Ayarlar → Öğretici:** "Takıldın mı?" yardımını kapat/aç; öğreticiyi baştan göster.
+- Görünüm cilası: düğmelere basma efekti, pencere ve panel açılış geçişleri ("Hareketi azalt" açıksa kapalı).
+
 ## Puan tablosu
 Dört sekme:
 - **Bölümler:** seviyelere göre gruplu; her bölümün en iyi süresi, en iyi puanı ve Usta denemesi puanı, toplam puan, çözülen vaka. Tablonun hemen üstündeki **Sıralama** satırı, toplam puanınla genel sıralamada kaçıncı olduğunu gösterir; dokununca Genel sekmesi açılır.
@@ -316,6 +332,7 @@ Bütün vakaları tek bir kişi yönetiyordu: Usta. İzler ilk vakanın köyüne
 | `kaynak/motor.js` | Oyun motoru: fener, sahne, Defter, puan, menü, kayıt. Bütün vakalarda ortak. |
 | `kaynak/cirak_ortak.js` | Çırak bölümlerinin ortak parçaları: Öğretmen Nazım'ın öğütleri, silüetler, harita işaretleri. |
 | `kaynak/cirak1.js` … `cirak10.js` | Çırak bölümlerinin hikâyeleri, sahneleri ve bulmacaları. |
+| `kaynak/rehber.js` | Öğretici: gösterici tur motoru, ilk giriş ve Çırak 1–4 turları, Görevler, Takıldın mı?, Fenerci Adayı Belgesi. |
 | `kaynak/usta1.js` | Usta 1 (Lonca Arşivi): Kâtibin Son Sayfası. |
 | `kaynak/usta_ortak.js` | Usta ortak parçaları: atlas (sayfalı harita), patikalar, tuzak yaratıkları, konuşma düzeni, kuşkulu kartları, mektup. |
 | `kaynak/usta2.js` | Usta 2: Çalmayan Çan. |

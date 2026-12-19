@@ -225,7 +225,7 @@ EK.add({
   {art:`<rect width="300" height="170" fill="#e4f4dc"/><path d="M40 170 V60 Q150 0 260 60 V170Z" fill="${GLASS}" stroke="${INK}" stroke-width="3"/>${hyacinth(150,110,.7)}`,t:'Serada yılda tek gece açan <b>Gece Sümbülü</b> büyür. Dün gece açtı; sabah saksıda yalnız kesik bir sap kaldı.'},
   {art:`<rect width="300" height="170" fill="#dcecd0"/><path d="M60 170 V120 H120 V170" fill="#c87850"/><path d="M90 120 V90" stroke="${GREEN}" stroke-width="4"/>${person('husnu',220,168,.85,GOLD)}`,t:'Bahçıvan <b>Hüsnü</b>: "Kırk yıl o çiçeğe baktım, Fenerci. Kim kesti, neden, nereye götürdü?"'}],
  fragments:['m1','m2','m3','polen','katalog'],
- puzzles:['tohum','sulama','arilik','etiket','saat','q1','q2','q3','final'],
+ PL:PANE,puzzles:['tohum','sulama','arilik','etiket','saat','q1','q2','q3','final'],
  runes:[],letterFr:['m1','m2','m3'],letterTitle:"Lale'nin mektubu",
  cards:CARDS_,questions:QUESTIONS,
  startLenses:['mavi','kirmizi'],
