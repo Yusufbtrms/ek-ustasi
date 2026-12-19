@@ -140,7 +140,7 @@ input{flex:1;min-height:46px;border-radius:12px;border:1px solid #7fd8e655;backg
 .chip.oil{padding:0 8px}.obar{display:block;width:36px;height:8px;border-radius:4px;background:#ffffff1a;overflow:hidden}.obar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff9a3a,#ffcf6b);transition:width .8s}
 .chip.oil.low .obar i{background:#ff5a3a;animation:tw .6s infinite alternate}
 
-.chip.tm{color:#cfe0f0}.chip.tm b{font-variant-numeric:tabular-nums;min-width:3ch}body.light .chip.tm{color:#34404e}
+.chip.tm{color:#cfe0f0}.chip.tm .tbv{margin-left:4px;font:800 calc(11px*var(--fz)) Inter;color:#9fe0a0}.chip.tm.nob .tbv{display:none}body.light .chip.tm .tbv{color:#1a7a4a}.chip.tm b{font-variant-numeric:tabular-nums;min-width:3ch}body.light .chip.tm{color:#34404e}
 #lensbar{position:absolute;right:8px;top:46px;display:flex;gap:6px;z-index:3}
 .lens{width:36px;height:36px;border-radius:50%;border:2px solid #ffffff40;background:radial-gradient(circle at 35% 35%,#fff8,var(--c) 45%,#000a);box-shadow:0 2px 8px #000a}
 .lens.on{border-color:#fff;box-shadow:0 0 0 3px var(--c),0 0 16px var(--c)}
@@ -263,7 +263,7 @@ body.rm .curtain i,body.rm .iris,body.rm .fogin,body.rm .sandin,body.rm .leafin,
       <div class="chip">Parça <b id="hFr">0/8</b></div>
       <div class="chip">Gizli <b id="hSe">0/3</b></div>
       <div class="chip oil" title="Fenerin yağı"><span class="obar"><i id="hOil"></i></span></div>
-      <div class="chip tm" title="Oynama süresi (duraklatınca durur)"><svg viewBox="-8 -8 16 16" width="13" height="13" aria-hidden="true"><circle r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M0 -3.5 V0 L2.6 1.8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><b id="hTime">0:00</b></div>
+      <div class="chip tm" title="Oynama süresi (duraklatınca durur)"><svg viewBox="-8 -8 16 16" width="13" height="13" aria-hidden="true"><circle r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M0 -3.5 V0 L2.6 1.8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><b id="hTime">0:00</b><small id="hTb" class="tbv"></small></div>
     </div>
     <div id="lensbar"></div><div id="vmeter" hidden title="Dinleme borusu: sesin gücü"><span>Ses</span><span class="vb"><i id="vbar"></i></span></div><div id="float"></div><div id="toast" role="status"></div>
   </div>

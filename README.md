@@ -48,8 +48,18 @@ Genel sıralama şimdilik yalnızca bu cihazdaki oyuncuyu içerir; çevrimiçi s
 
 ## Puanlama ve denge
 - **Puan:** her bulmaca +100, birleşen mektup +50, her gizli nokta +150; hata Çırak'ta −10, Kalfa'da −15; ipucu −25.
-- **Süre bonusu:** 300'den başlar ve düz bir çizgiyle azalır: Çırak'ta 15, Kalfa ve Usta'da 35 dakikada sıfır olur.
-- **Rütbe eşikleri** her bölümün azami puanından otomatik hesaplanır (azami = bulmaca×100 + mektup 50 + gizli×150). Çırak: en üst rütbe azami+50. Kalfa/Usta: en üst azami−50, orta azami×0,65. Yeni bölümler de bu kurala uyar.
+- **Süre puanı:** Her bölümün bir *hedef süresi* var: bulmaca sayısı × 1,5 dk (Çırak), × 2,2 dk (Kalfa), × 2,6 dk (Usta); Usta denemesinde hedef 1,2 kat uzun. Tam süre puanı bölümün azami puanının %20'si (Çırak ≈110–180, Kalfa ≈310). Basamaklar:
+
+  | Bitirme süresi | Süre puanı |
+  |---|---|
+  | Hedefin yarısı içinde | tam |
+  | Hedefin ¾'ü içinde | ¾ |
+  | Hedef süre içinde | yarım |
+  | Hedefin 1¼ katı içinde | ¼ |
+  | Daha uzun | yok |
+
+  Örnek: İlk Fener (4 bulmaca, hedef 6 dk): 3 dk içinde +110, 4,5 dk +85, 6 dk +55, 7,5 dk +30, sonrası 0. Oyun sırasında sayacın yanında o an kazanılacak süre puanı görünür; duraklatma menüsü bir sonraki basamağa ne kadar kaldığını söyler; bölüm sayfasında hedef süre, puan dökümünde basamaklar yazar.
+- **Rütbe eşikleri** her bölümün azami puanından otomatik hesaplanır (azami = bulmaca×100 + mektup 50 + gizli×150). Çırak: en üst rütbe azami + tam süre puanının ¼'ü. Kalfa/Usta: en üst azami−50, orta azami×0,65. Yeni bölümler de bu kurala uyar.
 - **Fener yağı:** Çırak'ta sahnede yaklaşık 15 dakika, Kalfa'da yaklaşık 10 dakika yeter (yağ kandili +35, ateş böceği +50). Usta zorluğunda 1,4 kat hızlı biter.
 - **Denge testi (Aralık 2026):** 20 bölümün her biri 300 vaka koduyla (Kalfa'da üç zorlukta) üretildi; hata, takılma ya da tutarsızlık yok. Üç oyuncu tipiyle yapılan simülasyonda usta oyuncu üst, ortalama oyuncu orta, yeni başlayan alt rütbeyi alıyor.
 

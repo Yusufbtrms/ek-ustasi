@@ -55,11 +55,19 @@ const unlocked=id=>{if(OPENALL)return true;const d=CASES[id],t=tierOf(id);if(t==
 const lockMsg=id=>{const t=tierOf(id),d=CASES[id];if(t==='kalfa'&&!kalfaOpen())return "Kalfa vakaları Çırak'ın 5. bölümü bitince açılır.";if(t==='usta'&&!ustaOpen())return 'Usta vakaları 5 Kalfa vakası çözünce açılır.';return d.requires?`Bu vaka kilitli: önce ${CASES[d.requires].title.split(' · ')[0]}'i çöz.`:'Bu vaka kilitli.'};
 // Puan çarpanı ve seviye adı: Usta denemesi ×1,5; yoksa bölümün seviyesi. (Eski kayıtlardaki "kolay" ×0,7 kalır.)
 // Denge: rütbe eşikleri bölümün azami puanından (bulmaca×100 + mektup 50 + gizli×150) hesaplanır.
-// Çırak: en üst = azami+50, orta = azami×0,75. Kalfa/Usta: en üst = azami−50, orta = azami×0,65.
+// Çırak: en üst = azami + tam süre puanının ¼'ü, orta = azami×0,75. Kalfa/Usta: en üst = azami−50, orta = azami×0,65.
 function autoRanks(d){if(!d.ranks||d.ranks.length<2)return;const mx=d.puzzles.length*100+((d.letterFr||[]).length?50:0)+Object.keys(d.secrets||{}).length*150,ci=(d.tier||'kalfa')==='cirak',r50=x=>Math.round(x/50)*50;
- d.maxPts=mx;d.ranks=d.ranks.map((r,i,a)=>[i===a.length-1?-1e9:i===0?mx+(ci?50:-50):r50(mx*(ci?.75:.65)),r[1]])}
-// Süre bonusu: 300'den başlar, Çırak'ta 15, Kalfa ve Usta'da 35 dakikada sıfıra iner.
-const TBLIM=id=>tierOf(id)==='cirak'?15:35;
+ d.maxPts=mx;const tq=Math.round(mx*.2/4/10)*10;d.ranks=d.ranks.map((r,i,a)=>[i===a.length-1?-1e9:i===0?mx+(ci?tq:-50):r50(mx*(ci?.75:.65)),r[1]])}
+// Süre puanı: her bölümün bir hedef süresi var (bulmaca sayısı × seviye katsayısı dakika; Usta denemesinde ×1,2).
+// Tam süre puanı bölümün azami puanının %20'si. Basamaklar hedefe oranla: ≤%50 tam, ≤%75 ¾, ≤%100 yarım, ≤%125 ¼, sonrası 0.
+const PARM={cirak:1.5,kalfa:2.2,usta:2.6},TBST=[[.5,1],[.75,.75],[1,.5],[1.25,.25]];
+const maxPts=d=>d.maxPts||d.puzzles.length*100+((d.letterFr||[]).length?50:0)+Object.keys(d.secrets||{}).length*150;
+const parMs=(id,dz)=>{const d=CASES[id];return Math.max(3,Math.round(d.puzzles.length*(PARM[tierOf(id)]||2.2)*(dz==='usta'?1.2:1)))*60000};
+const tbMax=id=>Math.round(maxPts(CASES[id])*.2/10)*10;
+const tbSteps=(id,dz)=>{const p=parMs(id,dz),m=tbMax(id);return TBST.map(([f,v])=>[Math.round(p*f/60000*2)/2*60000,Math.round(m*v/5)*5])};
+const tbAt=(ms,id,dz)=>{for(const [t,v] of tbSteps(id,dz))if(ms<=t)return v;return 0};
+const tbNext=(ms,id,dz)=>tbSteps(id,dz).find(([t])=>ms<=t)||null;
+const fmtM=ms=>{const m=ms/60000;return (Number.isInteger(m)?m:m.toFixed(1).replace('.',','))+' dk'};
 const MUL=(id,z)=>z==='usta'?1.5:z==='kolay'?.7:TM(tierOf(id))[2];
 const DL=(id,z)=>z==='usta'&&tierOf(id)!=='usta'?'Usta denemesi':z==='kolay'?'Kolay':TM(tierOf(id))[1];
 const bestN=id=>{const st=SET.stars||{};return Math.max(st[id+':normal']||0,st[id+':kolay']||0)};
@@ -204,7 +212,7 @@ function go(n){S.scene=n;S.sel=null;C.onEnter&&C.onEnter(n);lx=300;ly=450;render
 function overlay(h,full){setTimeout(voiceUpdate,0);const ov=$('ov');ov.classList.toggle('full',!!full);ov.classList.toggle('dim',!!full&&!h.includes('class="title"'));if(full&&!$('ovbg').innerHTML){$('ovbg').innerHTML=titleBg();$('ovbg').dataset.thm=SET.thm}const bx=$('box'),same=!$('ov').hidden,st=bx.scrollTop;bx.innerHTML=h;$('ov').hidden=false;if(same)bx.scrollTop=st;else{bx.scrollTop=0;bx.focus({preventScroll:true})}}
 const fmtT=ms=>{const t=Math.floor((ms||0)/1000),h=Math.floor(t/3600),m=Math.floor(t/60)%60,x=t%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
 function paused(){const ov=$('ov');if(ov.hidden)return false;return ov.classList.contains('full')||!!$('box').querySelector('.pause,.op')}
-function tickT(){const el=$('hTime');if(!S||!el)return;if(S.started&&!S.final&&document.visibilityState==='visible'&&!paused()){S.pt=(S.pt||0)+1000}el.textContent=fmtT(S.final&&S.final.ms!=null?S.final.ms:S.pt)}
+function tickT(){const el=$('hTime');if(!S||!el)return;if(S.started&&!S.final&&document.visibilityState==='visible'&&!paused()){S.pt=(S.pt||0)+1000}el.textContent=fmtT(S.final&&S.final.ms!=null?S.final.ms:S.pt);const tbe=$('hTb');if(tbe&&C){const v=S.final?S.final.tb:tbAt(S.pt||0,C.id,S.diff);tbe.textContent=v?'+'+v:'';tbe.parentNode.classList.toggle('nob',!v)}}
 setInterval(tickT,1000);
 function closeOv(){if(!S.started)return;$('ov').hidden=true;voiceUpdate()}
 function secret(id){const el=$('hid').querySelector(`[data-h="${id}"]`);if(!el||el.dataset.vis!=='1')return toast('Burada bir şey var gibi… Fenerini tam üstüne getir.');
@@ -267,7 +275,7 @@ function bsub(qid){const q=C.questions.find(x=>x.id===qid),B=S.bd,ans=B.ans[qid]
 // ---------- son ----------
 function ending(){const mins=Math.max(1,Math.round((S.pt||0)/60000)),sec=Object.keys(S.sec).length,ns=Object.keys(C.secrets).length,np=C.puzzles.filter(k=>S.done[k]).length;
  const dz=DF(S.diff);
- if(!S.final){const tb=Math.max(0,Math.round(300*(1-(S.pt||0)/(TBLIM(C.id)*60000))/5)*5),raw=S.score+tb,mu=MUL(C.id,dz[0]),tot=Math.round(raw*mu);S.score=tot;S.final={tb,mins,ms:S.pt||0,raw,mult:mu,total:tot};SET.solved[C.id]=1;prof().games=(prof().games||0)+1;SET.stars=SET.stars||{};const sk=C.id+':'+dz[0];SET.stars[sk]=Math.max(SET.stars[sk]||0,tot);
+ if(!S.final){const tb=tbAt(S.pt||0,C.id,dz[0]),raw=S.score+tb,mu=MUL(C.id,dz[0]),tot=Math.round(raw*mu);S.score=tot;S.final={tb,mins,ms:S.pt||0,raw,mult:mu,total:tot};SET.solved[C.id]=1;prof().games=(prof().games||0)+1;SET.stars=SET.stars||{};const sk=C.id+':'+dz[0];SET.stars[sk]=Math.max(SET.stars[sk]||0,tot);
   LB.forEach(e=>delete e.me);LB.push({s:tot,c:S.code,k:C.id,z:dz[0],d:new Date().toLocaleDateString('tr-TR'),t:Date.now(),n:prof().name||'',me:1});LB.sort((a,b)=>b.s-a.s);const lk=e=>(e.k||'vaka1')+(e.z||'normal'),old=Date.now()-40*864e5;LB=LB.filter((e,i,a)=>a.filter(x=>lk(x)===lk(e)).indexOf(e)<8||lbT(e)>old).slice(0,400)}
  if(!S.final.badges){S.final.badges=checkBadges();if(S.final.badges.length)setTimeout(()=>{SFX.secret();toast('Yeni rozet!')},500)}
  const NB=allBadges().filter(b=>S.final.badges.includes(b.id));
@@ -282,7 +290,7 @@ function ending(){const mins=Math.max(1,Math.round((S.pt||0)/60000)),sec=Object.
  ${unl.length?`<p class="eunl">${unl.join(' ')}</p>`:''}
  ${sec===ns&&ns?`<p class="esec"><b>Gizli sayfa:</b> ${C.teaser}</p>`:''}
  <div class="row ebtn">${nx&&unlocked(nx)?`<button class="btn pri" data-k="case:${nx}">Sıradaki: ${CASES[nx].title.split(' · ')[1]}</button>`:''}<button class="btn ${nx?'':'pri'}" data-k="play">Bölümler</button><button class="btn" data-k="menu">Menü</button></div>
- <details class="code"><summary>Puan dökümü</summary><div class="score"><span>Çözülen bulmacalar (${np})</span><span>+${np*100}</span>${C.letterFr.length?`<span>Birleşen mektup</span><span>+${S.ltr.ok?50:0}</span>`:''}<span>Gizli noktalar (${sec}/${ns})</span><span>+${sec*150}</span><span>Hatalar (${S.miss})</span><span>−${S.pen}</span><span>İpuçları (${S.hints})</span><span>−${S.hints*25}</span><span>Süre bonusu (${fmtT(F.ms!=null?F.ms:F.mins*60000)})</span><span>+${F.tb}</span>${F.raw?`<span>Seviye: ${DL(C.id,dz[0])}</span><span>×${String(F.mult).replace('.',',')}</span>`:''}<span class="t">Toplam</span><span class="t">${T}</span></div>${NB.length?`<p class="muted">${NB.map(b=>`<b>${b.n}:</b> ${b.d}`).join('<br>')}</p>`:''}${sec===ns?'':'<p class="muted">Bütün gizli noktaları bulursan gizli bir sayfa açılır.</p>'}</details>
+ <details class="code"><summary>Puan dökümü</summary><div class="score"><span>Çözülen bulmacalar (${np})</span><span>+${np*100}</span>${C.letterFr.length?`<span>Birleşen mektup</span><span>+${S.ltr.ok?50:0}</span>`:''}<span>Gizli noktalar (${sec}/${ns})</span><span>+${sec*150}</span><span>Hatalar (${S.miss})</span><span>−${S.pen}</span><span>İpuçları (${S.hints})</span><span>−${S.hints*25}</span><span>Süre puanı (${fmtT(F.ms!=null?F.ms:F.mins*60000)} · hedef ${fmtM(parMs(C.id,dz[0]))})</span><span>+${F.tb}</span>${F.raw?`<span>Seviye: ${DL(C.id,dz[0])}</span><span>×${String(F.mult).replace('.',',')}</span>`:''}<span class="t">Toplam</span><span class="t">${T}</span></div>${NB.length?`<p class="muted">${NB.map(b=>`<b>${b.n}:</b> ${b.d}`).join('<br>')}</p>`:''}${sec===ns?'':'<p class="muted">Bütün gizli noktaları bulursan gizli bir sayfa açılır.</p>'}<p class="muted tbst">Süre basamakları: ${tbSteps(C.id,dz[0]).map(([t,v])=>`${fmtM(t)} içinde +${v}`).join(' · ')} · sonrası 0.</p></details>
  <details class="code"><summary>Sıralama (bu cihaz)</summary><table class="lb"><tr><th>#</th><th>Kod</th><th>Tarih</th><th>Puan</th></tr>${LBC.map((e,i)=>`<tr class="${e.me?'me':''}"><td>${i+1}</td><td>${e.c||'—'}</td><td>${e.d}</td><td>${e.s}</td></tr>`).join('')}</table><p class="muted">Vaka kodun <b>${S.code}</b>. Arkadaşına ver, aynı vakayı o da çözsün; puanlarınızı karşılaştırın.</p><div class="row"><button class="btn" data-k="new">Aynı vakayı yeni kodla oyna</button></div></details></div>`)}
 
 // ---------- rozetler, rütbe, vaka haritası ----------
@@ -341,7 +349,7 @@ const statusOf=id=>S.started&&!S.final&&S.case===id?['Devam ediyor','go']:SET.so
 const DEFTH=`<rect width="80" height="80" fill="#0b1328"/><text x="40" y="52" text-anchor="middle" font-family="Cinzel,serif" font-size="34" fill="#55657a">?</text>`;
 let BACK='menu';
 function pause(){BACK='pause';const nc=Object.keys(S.cards||{}).length;
- overlay(`<div class="pause"><p class="muted" style="margin:0">${C.title.replace(' · ',': ')} · ${DL(C.id,S.diff)}</p><h2>Duraklatıldı</h2><p class="pstat">Süre <b>${fmtT(S.pt)}</b> · Puan <b>${S.score}</b> · Parça <b>${C.fragments.filter(k=>S.fr[k]).length}/${C.fragments.length}</b> · Gizli <b>${Object.keys(S.sec).length}/${Object.keys(C.secrets).length}</b></p>
+ overlay(`<div class="pause"><p class="muted" style="margin:0">${C.title.replace(' · ',': ')} · ${DL(C.id,S.diff)}</p><h2>Duraklatıldı</h2><p class="pstat">Süre <b>${fmtT(S.pt)}</b>${(()=>{const n=tbNext(S.pt||0,C.id,S.diff);return n?` (süre puanı <b>+${n[1]}</b>, ${fmtT(n[0])} dolmadan)`:' (süre puanı yok)'})()} · Puan <b>${S.score}</b> · Parça <b>${C.fragments.filter(k=>S.fr[k]).length}/${C.fragments.length}</b> · Gizli <b>${Object.keys(S.sec).length}/${Object.keys(C.secrets).length}</b></p>
 <div class="menu"><button class="btn pri" data-k="close">Devam et</button>
 <div class="hrow">${C.noBook?'':'<button class="btn" data-k="pbook">Defter</button>'}${(C.questions||[]).length?`<button class="btn" data-k="pboard">Pano${nc?` · ${nc}`:''}</button>`:''}</div>
 <div class="hrow"><button class="btn" data-k="psnd">Ses: ${SET.snd?'açık':'kapalı'}</button><button class="btn" data-k="sets">Ayarlar</button></div>
@@ -401,7 +409,7 @@ let CODED='normal';
 function sheet(id){MC=id;CODED='normal';const d=CASES[id],t=tierOf(id),i=inTier(t).indexOf(id),st=SET.stars||{},[,sk]=statusOf(id),a=bestN(id),u=st[id+':usta']||0,canU=t==='kalfa'&&isSolved(id);
  const go=sk==='go';
  overlay(`<div class="sh"><svg class="th" viewBox="0 0 80 80">${d.thumb||DEFTH}</svg><div><small>${TM(t)[1]} · Bölüm ${i+1} · ${d.region||''}</small><h2>${d.title.split(' · ')[1]}</h2></div></div><p>${d.blurb||''}</p>
-<p class="sline">${TM(t)[1]} · puan ×${String(TM(t)[2]).replace('.',',')}${a?` · En iyi: <b>${a}</b>`:''}${u?` · Usta: <b>${u}</b>`:''}</p>
+<p class="sline">${TM(t)[1]} · puan ×${String(TM(t)[2]).replace('.',',')} · Hedef süre ${fmtM(parMs(id,'normal'))}, hızlı bitirene <b>+${tbMax(id)}</b>${a?` · En iyi: <b>${a}</b>`:''}${u?` · Usta: <b>${u}</b>`:''}</p>
 <div class="menu">${go?`<button class="btn pri" data-k="close">Devam et<small>${DL(id,S.diff)} · kod ${S.code}</small></button>`:''}<button class="btn ${go?'':'pri'}" data-k="new">${go||a?'Baştan başla':'Başla'}${a?'':`<small>${t==='kalfa'?'Kalfa vakası':TM(t)[1]+' bölümü'}</small>`}</button>
 ${canU?`<button class="btn amb" data-k="newu">Usta denemesi<small>Aynı vaka, daha zor bulmacalar · puan ×1,5</small></button>`:''}
 <details class="code"><summary>Arkadaşından vaka kodu mu aldın?</summary><div class="row" style="flex-wrap:nowrap;margin-top:8px"><input id="codeIn" maxlength="10" placeholder="Vaka kodu" autocomplete="off" autocapitalize="characters" aria-label="Vaka kodu"><button class="btn" data-k="code">Kodla oyna</button></div><p class="muted">Aynı kodla herkes aynı bulmacaları çözer.</p></details>
