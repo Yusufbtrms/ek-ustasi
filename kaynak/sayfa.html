@@ -423,6 +423,6 @@ html:has(#ov.full:not([hidden])),html:has(#ov.full:not([hidden])) body{overflow:
 <script src="usta10.js"></script>
 <script src="rehber.js"></script>
 <script>EK.start()</script>
-<script>if('serviceWorker' in navigator&&/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>if('serviceWorker' in navigator&&/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}))</script>
 </body>
 </html>
