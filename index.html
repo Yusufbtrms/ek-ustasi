@@ -234,7 +234,7 @@ body.light .rune{background:#fffcf5;border-color:#d8bf9488}body.light .rune.on{b
 body.light .mv{background:#fff;border-color:#2f7f8a55}
 body.light .talkq{background:#f3e7d0;color:#34404e}
 body.light .lvl b{color:#b0601a}
-body.light #ov.full:not(.dim){--ink:#e8f2ff;--dim:#9fb3c8;color:#e8f2ff}body.light #ov.full:not(.dim) .btn{color:#e8f2ff;border-color:#7fd8e655}body.light #ov.full:not(.dim) .btn small{color:#9fb3c8}body.light #ov.full:not(.dim) .btn.ghost{color:#cfe0f0;border-color:transparent}body.light .title h1{color:#ffe08a;text-shadow:0 0 22px #ffb54788,0 2px 0 #000}body.light #ov.full:not(.dim) .btn.pri{background:linear-gradient(#2f7f8acc,#1a4a5acc);border-color:#7fd8e6}body.light #ov.full:not(.dim) .st{background:#ffffff14;color:#9fb3c8}
+body.light #ov.full:not(.dim){background:#cfe8ee}body.light #ov.full .menu .btn{background:#fffcf5e0;backdrop-filter:none;color:var(--ink);border-color:#2f7f8a44}body.light #ov.full .menu .btn.pri{background:linear-gradient(#3fa3ad,#2a7c88);color:#fff;border-color:#24707b}body.light #ov.full .menu .btn.pri small{color:#e4fbff}body.light #ov.full .menu .btn.ghost{background:#fffcf599;color:#1f6270;border-color:transparent}body.light .title h1{color:#b0601a;text-shadow:0 1px 0 #fff8,0 0 18px #fff6}body.light .title p{color:#2c3a48;text-shadow:0 1px 3px #fff8}body.light .pchip{background:#fffcf5e0;border-color:#2f7f8a44;color:var(--ink)}body.light .pchip small{color:#5e6b78}body.light #ov.full:not(.dim) .st{background:#0000000f;color:#5e6b78}
 body.light .card{background:linear-gradient(#fffcf5,#f1e4cb);color:#1f6270;border-color:#3fa3ad;text-shadow:none}
 :root{--fz:1}body.fz1{--fz:1.15}body.fz2{--fz:1.3}
 body.rm .drift,body.rm .tw,body.rm .blink,body.rm .flick,body.rm .bob,body.rm .spin,body.rm .swing{animation:none!important}
@@ -318,9 +318,10 @@ const TM=k=>TIERS.find(t=>t[0]===k)||TIERS[1];
 const tierOf=id=>(CASES[id]&&CASES[id].tier)||'kalfa';
 const inTier=t=>ORDER.filter(id=>tierOf(id)===t);
 const isSolved=id=>!!(SET.solved&&SET.solved[id]);
-const kalfaOpen=()=>{const c=inTier('cirak').slice(0,5);return !!SET.skipC||c.every(isSolved)};
-const ustaOpen=()=>inTier('kalfa').filter(isSolved).length>=5;
-const unlocked=id=>{const d=CASES[id],t=tierOf(id);if(t==='kalfa'&&!kalfaOpen())return false;if(t==='usta'&&!ustaOpen())return false;return !d.requires||isSolved(d.requires)};
+const OPENALL=true; // DENEME: bütün bölümler açık. Yayından önce false yap.
+const kalfaOpen=()=>{if(OPENALL)return true;const c=inTier('cirak').slice(0,5);return !!SET.skipC||c.every(isSolved)};
+const ustaOpen=()=>OPENALL||inTier('kalfa').filter(isSolved).length>=5;
+const unlocked=id=>{if(OPENALL)return true;const d=CASES[id],t=tierOf(id);if(t==='kalfa'&&!kalfaOpen())return false;if(t==='usta'&&!ustaOpen())return false;return !d.requires||isSolved(d.requires)};
 const lockMsg=id=>{const t=tierOf(id),d=CASES[id];if(t==='kalfa'&&!kalfaOpen())return "Kalfa vakaları Çırak'ın 5. bölümü bitince açılır.";if(t==='usta'&&!ustaOpen())return 'Usta vakaları 5 Kalfa vakası çözünce açılır.';return d.requires?`Bu vaka kilitli: önce ${CASES[d.requires].title.split(' · ')[0]}'i çöz.`:'Bu vaka kilitli.'};
 // Puan çarpanı ve seviye adı: Usta denemesi ×1,5; yoksa bölümün seviyesi. (Eski kayıtlardaki "kolay" ×0,7 kalır.)
 const MUL=(id,z)=>z==='usta'?1.5:z==='kolay'?.7:TM(tierOf(id))[2];
@@ -421,7 +422,7 @@ svg.innerHTML=`<defs>
 </defs><g id="bg"></g><circle id="lglow" cx="300" cy="450" r="160" fill="url(#lglowG)" pointer-events="none"/><g id="hid"></g><rect id="dark" width="${W}" height="${H}" fill="#01020a" opacity=".5" mask="url(#lm)" pointer-events="none"/><circle id="vring" r="20" fill="none" stroke="#9ff3d0" stroke-width="2" opacity="0" pointer-events="none"/><g id="ui"></g>`;
 function applyQ(){$('gl').innerHTML=SET.q?'<feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>':'<feMerge><feMergeNode in="SourceGraphic"/></feMerge>';
  $('bl').innerHTML=`<feGaussianBlur stdDeviation="${SET.q?14:6}"/>`;document.body.classList.toggle('low',!SET.q);
- const bc=document.body.classList;bc.toggle('fz1',SET.fz===1);bc.toggle('fz2',SET.fz===2);bc.toggle('cb',!!SET.cb);bc.toggle('rm',!!SET.rm);bc.toggle('light',SET.thm==='light');const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=SET.thm==='light'?'#f6ecd9':'#05070f'}
+ const bc=document.body.classList;bc.toggle('fz1',SET.fz===1);bc.toggle('fz2',SET.fz===2);bc.toggle('cb',!!SET.cb);bc.toggle('rm',!!SET.rm);bc.toggle('light',SET.thm==='light');const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=SET.thm==='light'?'#f6ecd9':'#05070f';const ob=$('ovbg');if(ob&&ob.innerHTML&&ob.dataset.thm!==SET.thm){ob.innerHTML=titleBg()}if(ob)ob.dataset.thm=SET.thm}
 let lx=300,ly=450,curH=[];
 const sc=()=>C.scenes[S.scene];
 function renderUI(){const s=sc();$('ui').innerHTML=s.ui?s.ui():''}
@@ -464,7 +465,7 @@ svg.addEventListener('pointerdown',e=>{unlock();if(e.pointerType==='mouse')setLa
 svg.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')return setLamp(e,0);if(!(e.buttons||e.pressure))return;if(downAt&&Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])<10)return;downAt=null;setLamp(e,95)});
 svg.addEventListener('pointerup',()=>downAt=null);
 function go(n){S.scene=n;S.sel=null;C.onEnter&&C.onEnter(n);lx=300;ly=450;render();window.scrollTo({top:0,behavior:'smooth'})}
-function overlay(h,full){setTimeout(voiceUpdate,0);const ov=$('ov');ov.classList.toggle('full',!!full);ov.classList.toggle('dim',!!full&&!h.includes('class="title"'));if(full&&!$('ovbg').innerHTML)$('ovbg').innerHTML=titleBg();const bx=$('box'),same=!$('ov').hidden,st=bx.scrollTop;bx.innerHTML=h;$('ov').hidden=false;if(same)bx.scrollTop=st;else{bx.scrollTop=0;bx.focus({preventScroll:true})}}
+function overlay(h,full){setTimeout(voiceUpdate,0);const ov=$('ov');ov.classList.toggle('full',!!full);ov.classList.toggle('dim',!!full&&!h.includes('class="title"'));if(full&&!$('ovbg').innerHTML){$('ovbg').innerHTML=titleBg();$('ovbg').dataset.thm=SET.thm}const bx=$('box'),same=!$('ov').hidden,st=bx.scrollTop;bx.innerHTML=h;$('ov').hidden=false;if(same)bx.scrollTop=st;else{bx.scrollTop=0;bx.focus({preventScroll:true})}}
 const fmtT=ms=>{const t=Math.floor((ms||0)/1000),h=Math.floor(t/3600),m=Math.floor(t/60)%60,x=t%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
 function paused(){const ov=$('ov');if(ov.hidden)return false;return ov.classList.contains('full')||!!$('box').querySelector('.pause,.op')}
 function tickT(){const el=$('hTime');if(!S||!el)return;if(S.started&&!S.final&&document.visibilityState==='visible'&&!paused()){S.pt=(S.pt||0)+1000}el.textContent=fmtT(S.final&&S.final.ms!=null?S.final.ms:S.pt)}
@@ -593,13 +594,13 @@ ${(TT==='kalfa'?['normal','usta']:['normal']).map((d,j,A)=>{const on=d==='normal
 const LOGO=`<svg viewBox="0 0 200 130" width="150" aria-hidden="true"><defs><radialGradient id="lgG"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".6"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></radialGradient></defs>
 <circle cx="100" cy="76" r="58" fill="url(#lgG)"/><path d="M100 8 v14 M86 22 h28" stroke="#c9a46a" stroke-width="3" fill="none"/><path d="M84 22 Q100 14 116 22 L120 32 H80Z" fill="#2a1d0e" stroke="#ffb547" stroke-width="1.5"/>
 <path d="M82 32 H118 L114 96 H86Z" fill="#ffcf6b" opacity=".92" class="flick"/><path d="M82 32 H118 L114 96 H86Z M100 32 V96 M84 64 H116" fill="none" stroke="#2a1d0e" stroke-width="3"/><path d="M80 96 H120 L116 106 H84Z" fill="#2a1d0e" stroke="#ffb547" stroke-width="1.5"/></svg>`;
-function titleBg(){const A=Art;return `<svg viewBox="0 0 600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="tbS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03061a"/><stop offset=".55" stop-color="#10284e"/><stop offset=".8" stop-color="#2f6a78"/></linearGradient></defs>
-<rect width="600" height="1000" fill="url(#tbS)"/>${A.stars(120,91,620)}${A.moon(462,96,28)}${A.hills(640,80,'#132a4c',33)}${A.fog(560,120,.9)}${A.pines(700,14,'#0c1c38',35,50,120)}
+function titleBg(){const A=Art,day=SET.thm==='light';return `<svg viewBox="0 0 600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="tbS" x1="0" y1="0" x2="0" y2="1">${day?'<stop offset="0" stop-color="#8cc6e4"/><stop offset=".5" stop-color="#cfe8ee"/><stop offset=".8" stop-color="#f8dcb4"/>':'<stop offset="0" stop-color="#03061a"/><stop offset=".55" stop-color="#10284e"/><stop offset=".8" stop-color="#2f6a78"/>'}</linearGradient><radialGradient id="tbSun"><stop offset="0" stop-color="#fff6d0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe8a0" stop-opacity="0"/></radialGradient></defs>
+<rect width="600" height="1000" fill="url(#tbS)"/>${day?'<circle cx="462" cy="110" r="110" fill="url(#tbSun)"/><circle cx="462" cy="110" r="34" fill="#fff2c0"/>':A.stars(120,91,620)+A.moon(462,96,28)}${A.hills(640,80,day?'#7fa8bc':'#132a4c',33)}${A.fog(560,120,day?.5:.9)}${A.pines(700,14,day?'#4e7488':'#0c1c38',35,50,120)}
 <g transform="translate(150,760)"><path d="M-24 0 L-18 -110 L18 -110 L24 0Z" fill="${G}" stroke="${RIM}" stroke-width="1"/><g>${[45,135,225,315].map(r=>`<rect x="-6" y="-200" width="12" height="90" fill="${G}" stroke="${RIM}" stroke-width=".8" transform="rotate(${r} 0 -110)"/>`).join('')}</g><circle cy="-110" r="8" fill="${G}" stroke="${RIM}"/></g>
 ${A.house(230,800,90,70)}${A.house(340,790,70,50)}${A.house(440,810,110,90)}
 <g transform="translate(330,850)"><ellipse rx="40" ry="8" fill="#000" opacity=".5"/><path d="M-34 0 L-32 -30 Q0 -36 32 -30 L34 0Z" fill="#142a26" stroke="${RIM}"/><path d="M-26 -30 V-74 M26 -30 V-74 M-38 -70 L0 -96 L38 -70" stroke="${G}" stroke-width="6" fill="none"/></g>
-${A.ground(830,'#04060f')}${A.fog(840,120,.6)}${A.grass(835,60,37)}${A.flies(22,39,0,560,600,380)}
-<rect width="600" height="1000" fill="#02040c" opacity=".35"/></svg>`}
+${A.ground(830,day?'#2c3c46':'#04060f')}${A.fog(840,120,day?.3:.6)}${A.grass(835,60,37)}${day?'':A.flies(22,39,0,560,600,380)}
+${day?'':'<rect width="600" height="1000" fill="#02040c" opacity=".35"/>'}</svg>`}
 const statusOf=id=>S.started&&!S.final&&S.case===id?['Devam ediyor','go']:SET.solved&&SET.solved[id]?['Çözüldü','ok']:!unlocked(id)?['Kilitli','lock']:['Yeni','new'];
 const DEFTH=`<rect width="80" height="80" fill="#0b1328"/><text x="40" y="52" text-anchor="middle" font-family="Cinzel,serif" font-size="34" fill="#55657a">?</text>`;
 let BACK='menu';
@@ -608,8 +609,8 @@ function pause(){BACK='pause';const nc=Object.keys(S.cards||{}).length;
 <div class="menu"><button class="btn pri" data-k="close">Devam et</button>
 <div class="hrow">${C.noBook?'':'<button class="btn" data-k="pbook">Defter</button>'}${(C.questions||[]).length?`<button class="btn" data-k="pboard">Pano${nc?` · ${nc}`:''}</button>`:''}</div>
 <div class="hrow"><button class="btn" data-k="psnd">Ses: ${SET.snd?'açık':'kapalı'}</button><button class="btn" data-k="sets">Ayarlar</button></div>
-<button class="btn" data-k="pguide">Nasıl oynanır?</button>
-<div class="hrow"><button class="btn ghost" data-k="play">Bölümler</button><button class="btn ghost" data-k="menu">Ana menü</button></div></div>
+<div class="hrow"><button class="btn" data-k="play">Bölümler</button><button class="btn" data-k="menu">Ana menü</button></div>
+<button class="btn ghost" data-k="pguide">Nasıl oynanır?</button></div>
 <p class="muted" style="text-align:center;margin-top:10px">İlerlemen kendiliğinden kaydediliyor.</p></div>`)}
 function menu(){BACK='menu';MC=MC||C.id;const cur=S.started&&!S.final,L=lvl(),nb=Object.keys(SET.badges||{}).length,tp=Object.values(SET.stars||{}).reduce((a,b)=>a+b,0);
  const pp=prof();overlay(`<div class="title"><button class="pchip" data-k="prof">${avSvg(pp.av,34)}<span>${pp.name?escH(pp.name):'Profil'}<small>${L.name}</small></span></button><div class="logo">${LOGO}<h1>Ek Ustası</h1><p>Fenerin ışığında gizemler, kelimelerde sırlar.</p></div><div class="menu">

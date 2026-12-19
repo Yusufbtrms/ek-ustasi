@@ -45,6 +45,8 @@ Menüdeki **Nasıl oynanır?** bağlantısı oyunun döngüsünü 6 resimli sayf
 Sıralama şimdilik bu cihazdaki oyunlardan yapılır (son 40 günün oyunları saklanır). Herkesle ortak çevrimiçi sıralama çok oyunculu modla gelecek.
 
 ## Seviyeler: Çırak, Kalfa, Usta
+
+> **Deneme sürümü:** Şu an bütün bölümler açık (`kaynak/motor.js` içinde `OPENALL=true`). Yayından önce `false` yapılınca kilitler geri gelir.
 Bölümler zorluğa göre üç seviyeye ayrılır; her bölüm kendi seviyesinde oynanır.
 - **Çırak** (puan ×0,7): Fenerci'nin çıraklığı. Öğretmen Nazım her bölümde bir şey öğretir; bölümler kısa, yağ yavaş biter. 10 bölüm.
 - **Kalfa** (puan ×1): Oyunun asıl vakaları (Vaka 1–10). Çırak'ın ilk 5 bölümü bitince açılır; ya da "Bu türü biliyorum, Kalfa'dan başla" ile hemen açılır. En çok bölüm bu seviyede olacak.
