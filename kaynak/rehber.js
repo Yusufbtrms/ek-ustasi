@@ -70,11 +70,12 @@ E.tour=T;
 // ---------------- menü, bölüm listesi, bölüm sayfası ----------------
 const fresh=()=>!Object.keys(SET().solved||{}).length;
 E.on('menu',()=>{if(!fresh()||(S()&&S().started&&!S().final))return;T.run('menu',[
- {inOv:1,at:'#ov [data-k="play"]',h:'Hoş geldin!',t:'Ben Öğretmen Nazım. Sana kısaca yolu göstereyim. <b>Tekli mod</b>\'da bütün bölümler var: Çırak\'tan başlar, Kalfa ve Usta\'ya ilerlersin.'},
+ {inOv:1,at:'#ov .two [data-k="play"]',h:'Hoş geldin!',t:'Ben Öğretmen Nazım. Sana kısaca yolu göstereyim. <b>Tekli mod</b>\'da bütün bölümler var: Çırak\'tan başlar, Kalfa ve Usta\'ya ilerlersin.'},
+ {inOv:1,at:'#ov .rank',t:'Bu senin <b>rütben</b>. Puan topladıkça Kıvılcım\'dan Mum\'a, Kandil\'e, Fener\'e ve Deniz Feneri\'ne yükselirsin.'},
  {inOv:1,at:'#ov [data-k="muze"]',t:'<b>Lonca Müzesi</b>: çözdüğün her vaka buraya bir vitrin olarak gelir. Bulduğun gizli eşyalar ve verdiğin kararlar da burada saklanır.'},
  {inOv:1,at:'#ov .hrow',t:'Puan tablosu, rütbeni gösteren <b>Harita</b>, kazandığın <b>Rozetler</b> ve <b>Ayarlar</b> (ses, yazı boyutu, renk körü desteği) burada.'},
  {inOv:1,at:'#ov [data-k="guide"]',t:'Bir şeyi unutursan <b>Nasıl oynanır?</b> sayfası resimlerle anlatır.'},
- {inOv:1,at:'#ov [data-k="play"]',t:'Hazırsan başlayalım.',do:'Tekli mod\'a dokun',wait:W('play')}],{ctx:()=>!!document.querySelector('#ov:not([hidden]) .title'),delay:700})});
+ {inOv:1,at:'#ov .nextc',t:'Sıradaki vakan hep burada durur. Hazırsan ilk vakanla başlayalım.',do:'Oyna\'ya dokun',wait:W('play')}],{ctx:()=>!!document.querySelector('#ov:not([hidden]) .title'),delay:700})});
 E.on('pick',tab=>{if(!fresh()||tab!=='cirak')return;T.run('liste',[
  {inOv:1,at:'#ov .tiers',h:'Üç seviye',t:'<b>Çırak</b> oyunu öğretir, <b>Kalfa</b> gerçek vakalardır, <b>Usta</b> en zor dosyalardır. Kalfa, Çırak\'ın 5. bölümünden sonra açılır.'},
  {inOv:1,at:'#ov .chap',t:'Her bölümün resmi, yeri ve durumu burada. İlk bölümle başla.',do:'İlk Fener\'e dokun',wait:W(0,/^case:/)}],{ctx:()=>!!document.querySelector('#ov:not([hidden]) .tiers')})});

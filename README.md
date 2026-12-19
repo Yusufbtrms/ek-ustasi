@@ -6,7 +6,12 @@ Sen **Fenerci**sin: fenerinin ışığı gizli izleri gösterir, mühürlerin ke
 **Oyna:** https://yusufbtrms.github.io/ek-ustasi/
 
 ## Giriş ekranı ve bölümler
-Oyun tam ekran bir giriş ekranıyla açılır: gece köyü manzarası, fener logosu; Devam et, **Tekli mod**, **Çok oyunculu mod** (henüz kapalı, "Yakında"), Puan tablosu, Harita, Rozetler, Ayarlar.
+Oyun tam ekran bir giriş ekranıyla açılır: gece (ya da gündüz) köyü manzarası ve fener logosu.
+- **Rütbe çubuğu:** şimdiki rütbe, bir sonrakine kalan puan (dokununca Harita açılır).
+- **Öğretmen Nazım'ın günün sözü:** her gün değişen kısa bir öğüt.
+- **Sıradaki vaka kartı:** yarım kalan vaka varsa "Devam"; yoksa çözülmemiş ilk açık bölüm, tek dokunuşla bölüm sayfasına götürür. Hepsi çözüldüyse Usta zorluğunda yeniden denemeyi önerir.
+- **Tekli mod** ve **Lonca Müzesi** kutuları; altta ikonlu dört düğme: Puan, Harita, Rozetler, Ayarlar.
+- En altta **Nasıl oynanır?** ve "Çok oyunculu · yakında".
 **Tekli mod** bölüm listesini üç sekmede açar: **Çırak**, **Kalfa**, **Usta**. Her bölümün resmi, durumu (Yeni / Devam ediyor / Çözüldü / Kilitli), fenerleri ve en iyi puanı görünür. Bölüme dokununca o bölümün sayfası açılır: kısa tanıtım, en iyi puan ve Başla. Vaka kodu isteğe bağlı. Hiç vaka çözmemiş oyuncuya ilk açılışta "Oyuna yeni misin?" diye sorulur: Çırak'tan başlayabilir ya da "Bu türü biliyorum" deyip doğrudan Kalfa'ya geçebilir. Her bölüm resimli kısa bir giriş hikâyesiyle başlar ve kendi renk tonuna sahiptir.
 
 Oyun sırasında sağ üstteki **☰** düğmesi oyunu duraklatır: Devam et, Defter, Pano, ses, Ayarlar, Nasıl oynanır, Bölümler ve Ana menü. Bölüm bitince sade bir sonuç ekranı çıkar: rütbe, toplam puan, kısa özet, yeni rozetler ve Sıradaki bölüm; puan dökümü ve sıralama katlanır bölümlerdedir.

@@ -296,6 +296,30 @@ body.light .gl li{background:#0000000a;border-color:#00000014}
 .cert{margin:12px 0;padding:16px;border-radius:12px;background:linear-gradient(#f6ecd4,#e8d8b4);color:#2a2018;border:3px double #8a6a3a;text-align:center;position:relative}
 .cert h3{margin:2px 0;font:700 calc(20px*var(--fz)) Cinzel,serif;color:#6a3a1a}#ov .box .cert p{margin:6px 0;font-size:calc(14px*var(--fz));color:#3a2a1a}.cert p b{color:#6a3a1a}.cert li{color:#2a2018}.cert ul{text-align:left;margin:8px auto;max-width:300px;font-size:calc(13.5px*var(--fz));padding-left:18px}
 .cert .seal{position:absolute;right:12px;bottom:10px;width:54px;height:54px}.cert .sig{font:italic 600 calc(15px*var(--fz)) Georgia,serif;color:#4a2a10;margin-top:8px}
+
+/* Yeni ana menü */
+.title.nt{justify-content:flex-start;gap:10px}.title.nt .logo{margin-top:auto;padding-top:2vh}.title.nt .logo svg{width:112px}
+.title.nt h1{font-size:calc(40px*var(--fz))}
+.rank{display:flex;align-items:center;gap:8px;max-width:330px;margin:12px auto 0;padding:6px 12px;border-radius:20px;background:#0a1226b3;border:1px solid #ffcf6b33;cursor:pointer;font-size:calc(12px*var(--fz));color:#cfe0f0}
+.rank .rn{font:700 calc(13px*var(--fz)) Cinzel,serif;color:#ffcf6b;flex:none}.rank .bar{flex:1;height:7px;border-radius:4px;background:#ffffff1c;overflow:hidden}.rank .bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#ffb547,#ffe08a);box-shadow:0 0 8px #ffcf6b88}.rank .rx{flex:none;color:#9fb3c8;font-variant-numeric:tabular-nums}
+.soz{display:flex;gap:10px;align-items:flex-start;max-width:400px;margin:4px auto 0;padding:10px 12px;border-radius:14px;background:#0a1226a6;border:1px solid #ffffff1a;backdrop-filter:blur(3px)}.soz .f{width:34px;height:34px;flex:none}.soz .f svg{width:100%;height:100%}.title .soz p{margin:0;font-size:calc(13px*var(--fz));line-height:1.45;color:#dbe6f2;text-shadow:none}.soz p b{color:#ffcf6b;font-weight:700}
+.msheet{margin-top:auto;padding:14px 12px 6px;border-radius:22px 22px 16px 16px;background:linear-gradient(#0a122699,#060b1ae0);border:1px solid #ffffff1f;box-shadow:0 -10px 30px #0006;backdrop-filter:blur(2px)}
+#ov.full .msheet .btn{background:#ffffff0d;backdrop-filter:none}
+.nextc{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px 10px 10px;border-radius:16px;border:1px solid #ffcf6b88;background:linear-gradient(135deg,#2f7f8a,#1a4a5a 70%);color:#fff;text-align:left;cursor:pointer;box-shadow:0 0 0 3px #ffcf6b14,0 6px 18px #0007;font:inherit;transition:transform .12s}
+.nextc:active{transform:scale(.98)}.nextc .th{width:58px;height:58px;border-radius:12px;flex:none;border:1px solid #ffffff33}.nextc .ni{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.nextc small{font-size:calc(11px*var(--fz));letter-spacing:.5px;text-transform:uppercase;color:#bff0e8;opacity:.9}.nextc b{font:700 calc(18px*var(--fz)) Cinzel,serif;color:#fff4dc;line-height:1.15}.nextc em{font-style:normal;font-size:calc(12px*var(--fz));color:#d6ecef;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nextc .go{flex:none;display:flex;align-items:center;gap:4px;padding:8px 12px;border-radius:12px;background:#ffcf6b;color:#2a1a08;font:800 calc(14px*var(--fz)) Inter}.nextc .go svg{width:12px;height:12px}
+.nextc.done{border-color:#9ff3d088;justify-content:center;text-align:center}
+.msheet .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn.tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;min-height:84px;text-align:left}.btn.tile .mi{width:28px;height:28px;margin-bottom:2px}.btn.tile .mi svg{width:100%;height:100%}.btn.tile b{font-size:calc(15px*var(--fz))}
+.hrow.dock{grid-template-columns:repeat(4,1fr);gap:6px}.hrow.dock .btn{display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 2px 7px;min-height:0}.hrow.dock .btn svg{width:22px;height:22px;color:#ffcf6b;margin-bottom:2px}.hrow.dock b{font-size:calc(12.5px*var(--fz))}.hrow.dock small{font-size:calc(10.5px*var(--fz));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mfoot{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}.mfoot .btn{flex:0 1 auto;padding:6px 10px;min-height:34px}#ov .menu .mfoot .btn.soon{text-decoration:none;opacity:.6;font-size:calc(12.5px*var(--fz))}
+@media (max-height:700px){.title.nt .logo{margin-top:1vh}.title.nt .logo svg{width:80px}.title.nt h1{font-size:calc(32px*var(--fz))}.soz{display:none}}
+body.light .rank{background:#fffcf5e6;border-color:#b8862a55;color:#34404e}body.light .rank .rn{color:#9a5a10}body.light .rank .rx{color:#5a6a7a}body.light .rank .bar{background:#00000014}
+body.light .soz{background:#fffcf5e6;border-color:#2f7f8a33}body.light .title .soz p{color:#2a3440}body.light .soz p b{color:#9a5a10}
+body.light .msheet{background:linear-gradient(#fffaf0b3,#f6ecd9eb);border-color:#b8862a44;box-shadow:0 -8px 24px #6a4a2a22}
+body.light #ov.full .msheet .btn{background:#fff;border-color:#2f7f8a33}body.light .hrow.dock .btn svg{color:#b06a10}
+body.light .btn.tile .mi svg *{fill:#2a7c88}body.light .btn.tile[data-k="play"] .mi svg *{fill:#c07a10}body.light .nextc{background:linear-gradient(135deg,#3fa3ad,#2a7c88 70%);border-color:#b8862a}
 </style>
 </head>
 <body>
@@ -543,7 +567,7 @@ svg.addEventListener('pointerdown',e=>{unlock();if(e.pointerType==='mouse')setLa
 svg.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')return setLamp(e,0);if(!(e.buttons||e.pressure))return;if(downAt&&Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])<10)return;downAt=null;setLamp(e,95)});
 svg.addEventListener('pointerup',()=>downAt=null);
 function go(n){S.scene=n;S.sel=null;C.onEnter&&C.onEnter(n);lx=300;ly=450;render();window.scrollTo({top:0,behavior:'smooth'});const pn=$('panel');pn.classList.remove('pgo');void pn.offsetWidth;pn.classList.add('pgo');emit('go',n)}
-function overlay(h,full){setTimeout(voiceUpdate,0);const ov=$('ov');ov.classList.toggle('full',!!full);ov.classList.toggle('dim',!!full&&!h.includes('class="title"'));if(full&&!$('ovbg').innerHTML){$('ovbg').innerHTML=titleBg();$('ovbg').dataset.thm=SET.thm}const bx=$('box'),same=!$('ov').hidden,st=bx.scrollTop;bx.innerHTML=h;$('ov').hidden=false;if(same)bx.scrollTop=st;else{bx.scrollTop=0;bx.focus({preventScroll:true});bx.classList.remove('enter');void bx.offsetWidth;bx.classList.add('enter')}emit('ov')}
+function overlay(h,full){setTimeout(voiceUpdate,0);const ov=$('ov');ov.classList.toggle('full',!!full);ov.classList.toggle('dim',!!full&&!h.includes('class="title'));if(full&&!$('ovbg').innerHTML){$('ovbg').innerHTML=titleBg();$('ovbg').dataset.thm=SET.thm}const bx=$('box'),same=!$('ov').hidden,st=bx.scrollTop;bx.innerHTML=h;$('ov').hidden=false;if(same)bx.scrollTop=st;else{bx.scrollTop=0;bx.focus({preventScroll:true});bx.classList.remove('enter');void bx.offsetWidth;bx.classList.add('enter')}emit('ov')}
 const fmtT=ms=>{const t=Math.floor((ms||0)/1000),h=Math.floor(t/3600),m=Math.floor(t/60)%60,x=t%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
 function paused(){if(document.body.classList.contains('touring'))return true;const ov=$('ov');if(ov.hidden)return false;return ov.classList.contains('full')||!!$('box').querySelector('.pause,.op')}
 function tickT(){const el=$('hTime');if(!S||!el)return;if(S.started&&!S.final&&document.visibilityState==='visible'&&!paused()){S.pt=(S.pt||0)+1000}el.textContent=fmtT(S.final&&S.final.ms!=null?S.final.ms:S.pt);const tbe=$('hTb');if(tbe&&C){const v=S.final?S.final.tb:tbAt(S.pt||0,C.id,S.diff);tbe.textContent=v?'+'+v:'';tbe.parentNode.classList.toggle('nob',!v)}}
@@ -721,13 +745,27 @@ function pause(){BACK='pause';const nc=Object.keys(S.cards||{}).length;
 <div class="hrow"><button class="btn" data-k="play">Bölümler</button><button class="btn" data-k="menu">Ana menü</button></div>
 <button class="btn ghost" data-k="pguide">Nasıl oynanır?</button></div>
 <p class="muted" style="text-align:center;margin-top:10px">İlerlemen kendiliğinden kaydediliyor.</p></div>`)}
-function menu(){BACK='menu';MC=MC||C.id;const cur=S.started&&!S.final,L=lvl(),nb=Object.keys(SET.badges||{}).length,tp=Object.values(SET.stars||{}).reduce((a,b)=>a+b,0);
- const pp=prof();overlay(`<div class="title"><button class="pchip" data-k="prof">${avSvg(pp.av,34)}<span>${pp.name?escH(pp.name):'Profil'}<small>${L.name}</small></span></button><div class="logo">${LOGO}<h1>Ek Ustası</h1><p>Fenerin ışığında gizemler, kelimelerde sırlar.</p></div><div class="menu">
-${cur?`<button class="btn pri" data-k="close">Devam et<small>${C.title.replace(' · ',': ')} · ${DL(C.id,S.diff)}</small></button>`:''}
-<button class="btn mode ${cur?'':'pri'}" data-k="play"><span class="mi">${MODEI.solo}</span><span>Tekli mod<small>${ORDER.filter(id=>SET.solved&&SET.solved[id]).length}/${ORDER.length} vaka çözüldü</small></span></button>
-<button class="btn mode soonb" data-k="multi"><span class="mi">${MODEI.multi}</span><span>Çok oyunculu mod<small>Yakında</small></span><em class="st lock">Yakında</em></button>
-<button class="btn mode" data-k="muze"><span class="mi">${MODEI.muze}</span><span>Lonca Müzesi<small>${ORDER.filter(isSolved).length} vitrin · ${Object.keys(SET.choices||{}).length} karar</small></span></button>
-<div class="hrow h4"><button class="btn" data-k="scores">Puan tablosu<small>${tp} puan</small></button><button class="btn" data-k="cmap">Harita<small>${L.name}</small></button><button class="btn" data-k="badges">Rozetler<small>${nb}/${allBadges().length}</small></button><button class="btn" data-k="sets">Ayarlar<small>Ses, görüntü</small></button></div><button class="btn ghost" data-k="guide">Nasıl oynanır?</button></div></div>`,1);emit('menu')}
+const NFACE=`<svg viewBox="-20 -20 40 40" aria-hidden="true"><circle r="19" fill="#2a2440" stroke="#ffcf6b" stroke-width="1.5"/><circle cy="-2" r="9" fill="#e8d8c0"/><path d="M-9 -6 Q0 -16 9 -6 Q6 -12 0 -12 Q-6 -12 -9 -6Z" fill="#7a6a5a"/><circle cx="-4" cy="-2" r="3" fill="none" stroke="#2a2440" stroke-width="1.2"/><circle cx="4" cy="-2" r="3" fill="none" stroke="#2a2440" stroke-width="1.2"/><path d="M-1 -2 H1" stroke="#2a2440" stroke-width="1"/><path d="M-3 4 Q0 6 3 4" stroke="#2a2440" stroke-width="1" fill="none"/><path d="M-14 19 Q-12 8 0 8 Q12 8 14 19" fill="#4a5a7a"/></svg>`;
+const SOZ=['Fenerin ışığı tam üstüne gelmeden saklı şey görünmez. Yavaş gez.','Bir ipucu tek başına az şey söyler. İkisini yan yana koy.','Herkes doğruyu söylemez. Sözü bir kanıtla sına.','Ekler kelimenin yolunu gösterir: -de nerede, -den nereden, -e nereye.','Takıldığında Görevler kutusuna bak; sıradaki adım orada yazar.','Yağın azalırsa ateş böceklerini ara. Karanlıkta acele etme.','Mektup parçalarını sıraya dizmeden önce kenarlarına bak.','Hızlı bitirmek puan getirir, ama dikkatli bitirmek vakayı çözer.','Renkli camlar başka şeyler gösterir. Her camı her yerde dene.','Pano\'da en az kanıtla en sağlam cevabı ver.','Gizli noktalar zorunlu değil, ama Müze\'de vitrinini parlatır.','Usta dosyalarında her ayrıntı önemlidir; tarihleri ve saatleri not et.'];
+const MI={sc:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v3a5 5 0 0 1-10 0z M4 5h3v2a3 3 0 0 1-3-2z M17 5h3a3 3 0 0 1-3 2z" fill="currentColor"/><rect x="10.5" y="12" width="3" height="4" fill="currentColor"/><rect x="7.5" y="16.5" width="9" height="3" rx="1" fill="currentColor"/></svg>',
+ map:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="1.5"/></svg>',
+ bd:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8.5 14l-2 7 5.5-3 5.5 3-2-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="9" r="2.4" fill="currentColor"/></svg>',
+ set:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>'};
+function nextCase(){return ORDER.find(id=>!isSolved(id)&&unlocked(id))}
+function menu(){BACK='menu';MC=MC||C.id;const cur=S.started&&!S.final,L=lvl(),nb=Object.keys(SET.badges||{}).length,tp=Object.values(SET.stars||{}).reduce((a,b)=>a+b,0),ns=ORDER.filter(isSolved).length;
+ const pp=prof(),nx=nextCase(),day=Math.floor(Date.now()/864e5),soz=SOZ[day%SOZ.length];
+ const big=(k,d,ey,tt,sub,cta)=>`<button class="nextc" data-k="${k}"><svg class="th" viewBox="0 0 80 80">${d.thumb||DEFTH}</svg><span class="ni"><small>${ey}</small><b>${tt}</b><em>${sub}</em></span><span class="go">${cta}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></button>`;
+ const tierPos=id=>{const t=tierOf(id),i=inTier(t).indexOf(id);return `${TM(t)[1]} ${i+1}`};
+ const hero=cur?big('close',C,'Yarım kaldı · '+tierPos(C.id),C.title.split(' · ')[1]||C.title,`${DL(C.id,S.diff)} · ${S.score||0} puan`,'Devam')
+  :nx?big(ORDER.some(isSolved)?'next:'+nx:'play',CASES[nx],(ns?'Sıradaki · ':'İlk vakan · ')+tierPos(nx),CASES[nx].title.split(' · ')[1],CASES[nx].region||TM(tierOf(nx))[3],ns?'Başla':'Oyna')
+  :`<button class="nextc done" data-k="play"><span class="ni"><small>Bütün vakalar çözüldü</small><b>Usta zorluğunda yeniden dene</b><em>Daha yüksek puan, yeni kodlar</em></span></button>`;
+ const rk=`<div class="rank" data-k="cmap" role="button" tabindex="0"><span class="rn">${L.name}</span><span class="bar"><i style="width:${Math.round(L.p*100)}%"></i></span><span class="rx">${L.nx?`${L.tot} / ${L.nx[0]} · ${L.nx[1]}`:L.tot+' puan · en yüksek rütbe'}</span></div>`;
+ overlay(`<div class="title nt"><button class="pchip" data-k="prof">${avSvg(pp.av,34)}<span>${pp.name?escH(pp.name):'Profil'}<small>${L.name}</small></span></button><div class="logo">${LOGO}<h1>Ek Ustası</h1><p>Fenerin ışığında gizemler, kelimelerde sırlar.</p>${rk}</div>
+<div class="soz"><span class="f">${NFACE}</span><p><b>Öğretmen Nazım:</b> ${soz}</p></div>
+<div class="menu msheet">${hero}
+<div class="two"><button class="btn tile" data-k="play"><span class="mi">${MODEI.solo}</span><b>Tekli mod</b><small>${ns}/${ORDER.length} vaka çözüldü</small></button><button class="btn tile" data-k="muze"><span class="mi">${MODEI.muze}</span><b>Lonca Müzesi</b><small>${ns} vitrin · ${Object.keys(SET.choices||{}).length} karar</small></button></div>
+<div class="hrow dock"><button class="btn" data-k="scores">${MI.sc}<b>Puan</b><small>${tp}</small></button><button class="btn" data-k="cmap">${MI.map}<b>Harita</b><small>${L.name}</small></button><button class="btn" data-k="badges">${MI.bd}<b>Rozetler</b><small>${nb}/${allBadges().length}</small></button><button class="btn" data-k="sets">${MI.set}<b>Ayarlar</b><small>Ses, görüntü</small></button></div>
+<div class="mfoot"><button class="btn ghost" data-k="guide">Nasıl oynanır?</button><button class="btn ghost soon" data-k="multi">Çok oyunculu · yakında</button></div></div></div>`,1);emit('menu')}
 const MODEI={muze:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 14 L20 5 L36 14Z" fill="#9ff3d0"/><rect x="7" y="16" width="4" height="15" fill="#9ff3d0"/><rect x="18" y="16" width="4" height="15" fill="#9ff3d0"/><rect x="29" y="16" width="4" height="15" fill="#9ff3d0"/><rect x="4" y="32" width="32" height="4" fill="#9ff3d0"/></svg>',solo:'<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="13" r="7" fill="#ffcf6b"/><path d="M7 36 Q8 22 20 22 Q32 22 33 36Z" fill="#ffcf6b"/></svg>',
  multi:'<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="14" r="6" fill="#8fa3b8"/><circle cx="27" cy="14" r="6" fill="#8fa3b8"/><path d="M2 36 Q3 23 13 23 Q20 23 21 30 Q22 23 27 23 Q37 23 38 36Z" fill="#8fa3b8"/></svg>'};
 function multi(){overlay(`<div style="height:8vh"></div><h2>Çok oyunculu mod</h2><div class="emptyb">${MODEI.multi}<b>Yakında</b><p>Bu mod henüz açık değil. Burada arkadaşlarınla aynı vakayı çözüp yarışabileceksin.</p></div><div class="menu"><button class="btn mode" disabled><span>Düello<small>İki oyuncu, aynı kod, kim önce çözecek?</small></span><em class="st lock">Yakında</em></button><button class="btn mode" disabled><span>Ortak vaka<small>Birlikte ipucu topla</small></span><em class="st lock">Yakında</em></button><button class="btn pri" data-k="menu">Geri</button></div>`,1)}
@@ -895,6 +933,7 @@ function act(k){unlock();const i=k.indexOf(':'),a=i<0?k:k.slice(0,i),b=i<0?'':k.
   case 'pexp':return profExp();case 'pcopy':return profCopy();case 'pimp':return profImp();case 'pchk':return profChk();case 'pdo':return profDo();
   case 'guide':return guide(0,'menu');case 'gd':return guide(+b);case 'gdone':return guideDone();
   case 'op':return opening(+b);
+  case 'next':if(!unlocked(b))return pick();SFX.page();TAB=tierOf(b);MC=b;return sheet(b);
   case 'play':SFX.page();{const p=prof();if(!p.name&&!p.skip){PE=null;return profEdit(1)}}if(inTier('cirak').length&&!SET.askedC&&!SET.skipC&&!ORDER.some(isSolved))return firstRun();return pick();case 'sets':SFX.page();return sets();
   case 'new':return startCase(newCode());
   case 'daily':return startCase(dailyCode());
@@ -7709,11 +7748,12 @@ E.tour=T;
 // ---------------- menü, bölüm listesi, bölüm sayfası ----------------
 const fresh=()=>!Object.keys(SET().solved||{}).length;
 E.on('menu',()=>{if(!fresh()||(S()&&S().started&&!S().final))return;T.run('menu',[
- {inOv:1,at:'#ov [data-k="play"]',h:'Hoş geldin!',t:'Ben Öğretmen Nazım. Sana kısaca yolu göstereyim. <b>Tekli mod</b>\'da bütün bölümler var: Çırak\'tan başlar, Kalfa ve Usta\'ya ilerlersin.'},
+ {inOv:1,at:'#ov .two [data-k="play"]',h:'Hoş geldin!',t:'Ben Öğretmen Nazım. Sana kısaca yolu göstereyim. <b>Tekli mod</b>\'da bütün bölümler var: Çırak\'tan başlar, Kalfa ve Usta\'ya ilerlersin.'},
+ {inOv:1,at:'#ov .rank',t:'Bu senin <b>rütben</b>. Puan topladıkça Kıvılcım\'dan Mum\'a, Kandil\'e, Fener\'e ve Deniz Feneri\'ne yükselirsin.'},
  {inOv:1,at:'#ov [data-k="muze"]',t:'<b>Lonca Müzesi</b>: çözdüğün her vaka buraya bir vitrin olarak gelir. Bulduğun gizli eşyalar ve verdiğin kararlar da burada saklanır.'},
  {inOv:1,at:'#ov .hrow',t:'Puan tablosu, rütbeni gösteren <b>Harita</b>, kazandığın <b>Rozetler</b> ve <b>Ayarlar</b> (ses, yazı boyutu, renk körü desteği) burada.'},
  {inOv:1,at:'#ov [data-k="guide"]',t:'Bir şeyi unutursan <b>Nasıl oynanır?</b> sayfası resimlerle anlatır.'},
- {inOv:1,at:'#ov [data-k="play"]',t:'Hazırsan başlayalım.',do:'Tekli mod\'a dokun',wait:W('play')}],{ctx:()=>!!document.querySelector('#ov:not([hidden]) .title'),delay:700})});
+ {inOv:1,at:'#ov .nextc',t:'Sıradaki vakan hep burada durur. Hazırsan ilk vakanla başlayalım.',do:'Oyna\'ya dokun',wait:W('play')}],{ctx:()=>!!document.querySelector('#ov:not([hidden]) .title'),delay:700})});
 E.on('pick',tab=>{if(!fresh()||tab!=='cirak')return;T.run('liste',[
  {inOv:1,at:'#ov .tiers',h:'Üç seviye',t:'<b>Çırak</b> oyunu öğretir, <b>Kalfa</b> gerçek vakalardır, <b>Usta</b> en zor dosyalardır. Kalfa, Çırak\'ın 5. bölümünden sonra açılır.'},
  {inOv:1,at:'#ov .chap',t:'Her bölümün resmi, yeri ve durumu burada. İlk bölümle başla.',do:'İlk Fener\'e dokun',wait:W(0,/^case:/)}],{ctx:()=>!!document.querySelector('#ov:not([hidden]) .tiers')})});
