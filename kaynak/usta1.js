@@ -4,7 +4,7 @@
 // Bulmacalar: Türk alfabesiyle katalog dizme, kelimeyi eklerine ayırma, nöbet sırası mantığı, kitap şifresi, final: kayan raflar.
 // Suçlu, saklanma yeri ve bütün bulmacalar vaka koduna göre değişir.
 (()=>{
-const E=EK,SFX=E.SFX,K=E.kit,up=K.up,rng=K.rng;
+const E=EK,SFX=E.SFX,K=E.kit,up=K.up,rng=K.rng,U=EK.usta;
 const S=()=>E.S,P=()=>E.P;
 const INK='#1c2430',PARCH='#f6efe0',GOLD='#d8a840',OX='#8a2e2a',TEAL='#2a6a6a',WOOD='#4a3424',GREEN='#3a6a4a';
 const sky=`<rect width="600" height="800" fill="url(#sky)"/>`;
@@ -79,6 +79,10 @@ const PL=[['katalog','Katalog dolabı',150,300],['ek','Kâtip masası',450,300],
 const allDone=()=>PL.every(l=>S().done[l[0]]),qsDone=()=>{const d=S().done;return d.q1&&d.q2&&d.q3};
 function arch(k,n,x,y,done,glow){return `<g data-k="${k}" style="cursor:pointer"><path d="M${x-62} ${y+56} V${y-20} Q${x} ${y-86} ${x+62} ${y-20} V${y+56}Z" fill="${done?'#3a4a3a':'#1a1410'}" stroke="${glow?GOLD:'#8a6a4a'}" stroke-width="${glow?4:2.5}"/>${glow?`<path d="M${x-62} ${y+56} V${y-20} Q${x} ${y-86} ${x+62} ${y-20} V${y+56}" fill="none" stroke="${GOLD}" stroke-width="8" opacity=".25" class="pulse"/>`:''}<circle cx="${x}" cy="${y-6}" r="14" fill="${done?'#8ac09a':GOLD}" opacity="${done?.9:.75}"/><rect x="${x-74}" y="${y+62}" width="148" height="28" rx="14" fill="${done?TEAL:INK}" stroke="#8a6a4a"/><text x="${x}" y="${y+81}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="13" fill="#f6efe0">${n}${done?' ✓':''}</text></g>`}
 
+const ZONES=[
+ {t:'Okuma salonu katı',art:()=>`${rng(0,3).map(i=>`<path d="M${90+i*170} 470 V300 Q${150+i*170} 240 ${210+i*170} 300 V470Z" fill="#3a3a5a" opacity=".55"/><circle cx="${150+i*170}" cy="330" r="16" fill="#e8e0c0" opacity=".35"/>`).join('')}${rng(0,8).map(i=>`<rect x="${i*76}" y="470" width="70" height="330" fill="#20160e"/>${rng(0,5).map(j=>`<rect x="${i*76+4}" y="${480+j*62}" width="62" height="4" fill="#4a3424"/>${rng(0,6).map(b=>`<rect x="${i*76+6+b*10}" y="${490+j*62}" width="8" height="${40+((i+j+b)%3)*6}" fill="${['#5a2a1a','#2a4a3a','#4a4020','#2a2a4a'][(i+j+b)%4]}"/>`).join('')}`).join('')}`).join('')}`},
+ {t:'Avlu ve bekçi kulübesi',art:()=>`<path d="M0 560 Q300 520 600 560 V800 H0Z" fill="#c8d0dc" opacity=".55"/><path d="M60 560 V420 L120 380 L180 420 V560Z" fill="#1a1410"/><rect x="104" y="470" width="30" height="40" fill="#ffd27a" opacity=".6"/><path d="M470 560 V380 M470 440 L420 380 M470 420 L530 350 M470 470 L520 430" stroke="#120c08" stroke-width="12" stroke-linecap="round"/><path d="M0 300 H600" stroke="#2a2030" stroke-width="2"/>${rng(0,30).map(i=>`<circle cx="${(i*131)%600}" cy="${260+(i*71)%520}" r="2" fill="#fff" opacity=".5"/>`).join('')}`},
+ {t:'Gizli dehliz',art:()=>`${rng(0,6).map(i=>{const w=560-i*80,h=620-i*80;return `<path d="M${300-w/2} 800 V${800-h+w/2} Q300 ${800-h-w/4} ${300+w/2} ${800-h+w/2} V800" fill="none" stroke="#4a3a2a" stroke-width="${14-i*2}" opacity="${1-i*.13}"/>`}).join('')}<ellipse cx="300" cy="420" rx="40" ry="60" fill="#000"/>`}];
 const scenes={
  map:{dark:.42,sky:['#1a1420','#2a2030','#3a2c34'],
   sound:()=>({drone:[98,146.8],ev:[['tick',3,6],['creak',7,12],['owl',9,15]]}),
@@ -89,10 +93,10 @@ const scenes={
   ui:()=>{const s=S();let u='';PL.forEach(([k,n,x,y])=>u+=arch('go:'+k,n,x,y,s.done[k],!s.done[k]));
    if(qsDone())u+=arch('hideout',HN[P().hide],300,690,s.done.final,!s.done.final);return u},
   panel:()=>{const s=S(),n=PL.filter(l=>s.done[l[0]]).length;
-   const t=qsDone()?`Üç çıkarım tamam. Ziya'nın son defteri <b>${HL[P().hide]}</b>. Salonun dibindeki kapıya dokun.`:
+   const t=qsDone()?`Üç çıkarım tamam. Ziya'nın son defteri <b>${HL[P().hide]}</b>. Atlasın son sayfasındaki kapıya dokun.`:
     allDone()?"Dört köşeyi de çözdün. <b>Pano</b>'yu aç: kim, neden, nerede? Usta dosyasında yanlış çıkarım pahalıdır.":
     "Kırk yıl önce bir kış gecesi baş kâtip <b>Ziya</b>, içeriden kilitli okuma salonundan kayboldu. Dün loncaya onun el yazısıyla bir katalog kartı geldi: <i>\"Dosyamı kapatmayın.\"</i>";
-   return `<h2>Lonca kütüphanesi</h2><p>${t}</p><p class="muted">${n}/4 köşe · Kanıt kartı: ${Object.keys(s.cards).length}</p><div class="row">${K.talkRow(T)}</div><div class="row" style="margin-top:8px"><button class="btn amb" data-k="board">Panoyu aç</button><button class="btn" data-k="book">Defteri aç</button>${s.oil<70?`<button class="btn" data-k="refill"${s.ff<1?' disabled':''}>Yağ doldur (1 ateş böceği)</button>`:''}</div>`}},
+   return `<h2>Lonca kütüphanesi</h2><p>${t}</p><p class="muted">Atlası sağ ve sol kenardan çevir. İlk gidişte her yere bir patikadan varılır; tuzaklara dikkat.</p><p class="muted">${n}/4 köşe · Kanıt kartı: ${Object.keys(s.cards).length}</p><div class="row">${K.talkRow(T)}</div><div class="row" style="margin-top:8px"><button class="btn amb" data-k="board">Panoyu aç</button><button class="btn" data-k="book">Defteri aç</button>${s.oil<70?`<button class="btn" data-k="refill"${s.ff<1?' disabled':''}>Yağ doldur (1 ateş böceği)</button>`:''}</div>`}},
 
  katalog:{dark:.12,sky:['#3a2c24','#5a4434','#7a5c44'],
   sound:()=>({drone:[130.8,196],ev:[['tick',4,8]]}),
@@ -178,7 +182,7 @@ const QUESTIONS=[
  {id:'q1',q:'O gece Ziya\'yı kim korkuttu?',need:3,opts:()=>V.map((k,i)=>[k,VN[i]]),answer:o=>V[o.c],ok:'Doğru. Üç kanıt aynı kişiyi gösteriyor.',wrong:()=>'Salona en son kim girdi, eşikte kimin izi var, tanık kimi duydu?'},
  {id:'q2',q:'Neden?',need:2,opts:()=>[['sahte','Sahte nüshayı örtbas etmek'],['para','Ziya\'nın borcu yüzünden'],['intikam','Eski bir kavganın intikamı'],['kiskanclik','Baş kâtipliği kıskandığı için']],answer:()=>'sahte',ok:'Doğru. Ziya sahteciliği fark etmişti.',
   wrong:a=>({para:'Borç lafı bir dedikodu; Ziya\'nın kendi yazdıklarına bak.',intikam:'Kavga lafını kim ortaya attı?',kiskanclik:'Bunu destekleyen bir kanıt yok.'})[a]},
- {id:'q3',q:'Ziya\'nın son defteri nerede?',need:2,opts:()=>HIDES.map(k=>[k,HN[k]]),answer:o=>o.hide,ok:'Yer belli. Salonun dibindeki kapıya dokun.',wrong:()=>'Gece görülen ışık mı, Ziya\'nın kendi yazdıkları mı?'}];
+ {id:'q3',q:'Ziya\'nın son defteri nerede?',need:2,opts:()=>HIDES.map(k=>[k,HN[k]]),answer:o=>o.hide,ok:'Yer belli. Atlasın son sayfasındaki kapıya dokun.',wrong:()=>'Gece görülen ışık mı, Ziya\'nın kendi yazdıkları mı?'}];
 const T={TP:VS,TPF:VN,TALK:[0,1,2,3].map(i=>{const c=()=>P().c,r=()=>(i-c()+4)%4;return [
  {id:'gece',q:'O gece neredeydin?',a:o=>{const rr=(i-o.c+4)%4;return rr===0?`Evdeydim. Asıl ${VA[(o.c+2)%4]} sorun; o gece salonun önünde dolanıyordu.`:rr===1?`Kulübenin önündeydim. Salondan sesler geliyordu: Ziya ile ${VS[o.c]} tartışıyordu.`:['Cilt odasında çalışıyordum.','Kopyaları bitirip eve gittim.','Kapıları dolaştım, her yer sessizdi.','Bağış töreninin hazırlığındaydım.'][i]},card:null},
  [{id:'nusha',q:'Vitrindeki nüsha hakkında ne biliyorsun?',a:'Kırk yıl önce cildini ben yeniledim. Güzel iş çıkardım, herkes öyle der.'},{id:'borc',q:'Ziya neden gitti sence?',a:'Ziya\'nın borcu vardı derlerdi; kaçtı diyenler de oldu.',card:'borc'},{id:'anahtar',q:'Salonun anahtarı kimdeydi?',a:'Tek anahtar bendeydi. O gece kayboldu, sabah yerindeydi. Kimseye söylemedim.',card:'anahtar'},{id:'kavga',q:'Ziya\'nın düşmanı var mıydı?',a:'Ziya ile Hilmi\'nin eski bir kavgası vardı. Bilmem, belki önemlidir.',card:'kavga'}][i],
@@ -186,7 +190,7 @@ const T={TP:VS,TPF:VN,TALK:[0,1,2,3].map(i=>{const c=()=>P().c,r=()=>(i-c()+4)%4
 // konuşma kartları: tanık ve kuşkulu kişiye göre değişir
 T.TALK.forEach((L,i)=>{const g=L[0];Object.defineProperty(g,'card',{get:()=>{const rr=(i-P().c+4)%4;return rr===0?'yalan':rr===1?'tartisma':null}});const l=L[2];Object.defineProperty(l,'card',{get:()=>(i-P().c+4)%4===3?'isik':null})});
 
-EK.add({
+EK.add(U.make({PL,HN,zones:ZONES,crea:'hayalet',
  id:'usta1',tier:'usta',title:'Usta 1 · Kâtibin Son Sayfası',start:'map',scenes,
  thumb:`<rect width="80" height="80" fill="#2a2030"/>${rng(0,4).map(i=>`<rect x="${6+i*18}" y="14" width="14" height="40" fill="${['#7a3a2a','#3a5a4a','#6a5a2a','#3a3a5a'][i]}"/>`).join('')}<rect x="14" y="52" width="52" height="20" fill="${PARCH}" stroke="${GOLD}" stroke-width="2"/><path d="M20 62 H60" stroke="${OX}" stroke-width="2"/>`,
  blurb:'Lonca Arşivi, ilk dosya. Kırk yıl önce baş kâtip Ziya içeriden kilitli okuma salonundan kayboldu. Dün loncaya onun el yazısıyla bir kart geldi.',
@@ -244,5 +248,5 @@ EK.add({
  actions:{kt:kTap,eg:eTap,echk:eChk,nt:nTap,nchk:nChk,sw:sTap,rh:rMove,
   hideout:()=>{if(!qsDone())return;E.go('raf');setTimeout(()=>E.toast(`${HN[P().hide]}… Raflar kaymış!`),700)},
   talk:b=>K.talk(+b,T),ask:b=>K.ask(b,T)}
-});
+}));
 })();

@@ -101,6 +101,13 @@ Usta dosyaları **Kalfa hikâyesinden bağımsızdır**: her dosya kendi başın
 - **Daha az yardım:** 2 ateş böceğiyle başlanır (Kalfa'da 3); ipucu −50 (Kalfa'da −25); Öğretmen Nazım'ın öğütleri yok.
 - **Ağır hatalar:** bulmacada her yanlış −25; Pano'da yanlış çıkarım −60, yanlış kanıt −30. "Kim" sorusu **üç** kanıt ister.
 - **Her şey koda göre değişir:** suçlu, saklanma yeri ve bütün bulmacalar.
+- **Atlas (sayfalı harita):** Usta haritası tek ekran değil, çevrilen bir atlas. Her dosyada üç sayfa var (ör. Çalmayan Çan: Kasaba meydanı, Ocak ağzı, Yeraltı galerisi); her sayfada iki istasyon, kendi çizimi ve sayfa çevirme animasyonu. Üçüncü sayfa (saklanma yeri) Pano'daki üç çıkarım bitince açılır. Sayfalar sağ/sol kenardaki kıvrık köşeden çevrilir.
+- **Patikalar:** Bir istasyona ilk gidişte önce karanlık bir patikadan geçilir: her sırada üç taş, biri güvenli; bir adımda yalnız öndeki ya da çaprazdaki taşa geçilir (saklanma yerine giden patika 7 sıra). Patikanın kuralı koda göre değişir:
+  - **Çizme izleri:** güvenli taşta çizme izi var, tuzakta pençe izi; izler yalnız fener yaklaşınca görünür.
+  - **Sayılı taşlar:** "İlk taş 7, her adımda 5 ekle / 6 çıkar / iki katına çık".
+  - **Tabela:** girişte bir simge sırası 3,5 saniye görünür; ezberleyip alttan yukarı o simgelere basılır (tabelaya yeniden bakmak başa döndürür).
+  - **Yazılı taşlar:** yalnız doğru yazılmış kelimeye basılır (kitaplar / kitapler / kitablar).
+- **Tuzaklar:** Yanlış taşa basınca ekranı aniden dosyanın yaratığı kaplar (Arşiv hayaleti, Maden ruhu, Kar kurdu, Sis canavarı), ses ve titreşimle; −25 puan, fener yağı −8 ve patikanın başına dönüş. Basılan tuzak taş işaretli kalır. Ayarlar'da **Ani tuzak görüntüleri** kapatılabilir (o zaman yalnız kırmızı bir parlama olur). Geçilen patika bir daha yürünmez; istasyona kapı açılma animasyonuyla girilir. Patika başına bir ipucu sıradaki güvenli taşı söyler. Patikalar için hedef süreye 3 dakika eklenir.
 - Bulmacalar Kalfa'dakilerin tekrarı değil, yeni mekaniklerdir. Usta denemesi yoktur; puan zaten ×1,5. Usta sekmesinde önce Lonca Arşivi dosyaları, altında Kalfa vakalarının Usta denemeleri listelenir.
 
 ### Usta 1: Kâtibin Son Sayfası
@@ -260,7 +267,7 @@ Bütün vakaları tek bir kişi yönetiyordu: Usta. İzler ilk vakanın köyüne
 | `kaynak/cirak_ortak.js` | Çırak bölümlerinin ortak parçaları: Öğretmen Nazım'ın öğütleri, silüetler, harita işaretleri. |
 | `kaynak/cirak1.js` … `cirak10.js` | Çırak bölümlerinin hikâyeleri, sahneleri ve bulmacaları. |
 | `kaynak/usta1.js` | Usta 1 (Lonca Arşivi): Kâtibin Son Sayfası. |
-| `kaynak/usta_ortak.js` | Usta 2+ ortak parçaları: harita, konuşma düzeni, kuşkulu kartları, mektup. |
+| `kaynak/usta_ortak.js` | Usta ortak parçaları: atlas (sayfalı harita), patikalar, tuzak yaratıkları, konuşma düzeni, kuşkulu kartları, mektup. |
 | `kaynak/usta2.js` | Usta 2: Çalmayan Çan. |
 | `kaynak/usta3.js` | Usta 3: Mühürlü Mektuplar. |
 | `kaynak/usta4.js` | Usta 4: Haritacının Mirası. |

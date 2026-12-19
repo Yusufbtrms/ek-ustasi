@@ -65,6 +65,10 @@ const T=U.talk(VS,VN,VA,['Postanedeydim, çantayı ben teslim aldım ve kilitled
  [{id:'pul',q:'Çantada ne vardı?',a:'Mektuplar ve pullar. O zamanın pulları şimdi servet eder, bilen bilir.',card:'pul'},{id:'hat',q:'O gece telefon çaldı mı?',a:'Hatlar kardan kopuktu. Kimse kimseyi arayamazdı; ben de kimseyi aramadım.'},
   {id:'ask',q:'Mektuplar kime yazılmıştı?',a:"Çoğu askerden gelen mektuplardı. Nazlı Hanım'ın teyzesi nişanlısından mektup beklermiş, öyle derler.",card:'ask'},{id:'araba',q:'Posta arabasına ne olmuştu?',a:'Elli yıl önce kar fırtınasında kayboldu. Arabacı bir hafta sonra döndü ama çanta bulunamadı. Geçen hafta kar eriyince yol kenarında çıktı.'}],k=>HP[k],'postanenin arka kapısında fısıldaşıyordu');
 
+const ZONES=[
+ {t:'Postane sokağı',art:()=>`${rng(0,6).map(i=>`<path d="M${i*104} 800 V560 L${i*104+50} 500 L${i*104+100} 560 V800Z" fill="#1a1824"/><path d="M${i*104-4} 562 L${i*104+50} 500 L${i*104+104} 562" stroke="${SNOW}" stroke-width="7" fill="none"/><rect x="${i*104+36}" y="600" width="26" height="30" fill="#ffd27a" opacity=".55"/>`).join('')}${[100,500].map(x=>`<path d="M${x} 800 V420" stroke="#101018" stroke-width="7"/><circle cx="${x}" cy="414" r="12" fill="#ffe0a0"/><circle cx="${x}" cy="414" r="40" fill="#ffe0a0" opacity=".15"/>`).join('')}${rng(0,50).map(i=>`<circle cx="${(i*97)%600}" cy="${260+(i*53)%540}" r="${1+i%3}" fill="#fff" opacity=".6"/>`).join('')}`},
+ {t:'İstasyon yolu',art:()=>`<path d="M0 520 H600 V800 H0Z" fill="${SNOW}" opacity=".7"/><path d="M180 800 L292 520 M420 800 L308 520" stroke="#3a3a44" stroke-width="6"/>${rng(0,9).map(i=>{const y=800-i*32,w=260-i*28;return `<path d="M${300-w/2} ${y} H${300+w/2}" stroke="#5a4a3a" stroke-width="${8-i*.7}"/>`}).join('')}${rng(0,5).map(i=>`<path d="M${60+i*30} ${800-i*60} V${640-i*60}" stroke="#1a1824" stroke-width="${6-i}"/><path d="M${45+i*30} ${650-i*60} H${75+i*30}" stroke="#1a1824" stroke-width="3"/>`).join('')}<rect x="420" y="430" width="140" height="90" fill="#1a1824"/><path d="M410 430 L490 390 L570 430Z" fill="#101018"/>`},
+ {t:'Kar fırtınası',art:()=>`<rect width="600" height="800" fill="#c8d4e0" opacity=".25"/>${rng(0,14).map(i=>`<path d="M-50 ${250+i*42} Q150 ${230+i*42} 300 ${260+i*42} T650 ${245+i*42}" stroke="#fff" stroke-width="${2+i%3}" fill="none" opacity=".35"/>`).join('')}<path d="M0 640 Q300 600 600 650 V800 H0Z" fill="${SNOW}" opacity=".8"/>`}];
 const scenes={
  map:{dark:.4,sky:['#101828','#1c2a40','#2c3c54'],
   sound:()=>({drone:[98,146.8],ev:[['creak',4,8],['bell',14,24]]}),
@@ -131,7 +135,7 @@ const QUESTIONS=[
  {id:'q1',q:'Mektubu çantadan kim aldı?',need:3,opts:()=>V.map((k,i)=>[k,VN[i]]),answer:o=>V[o.c],ok:'Doğru. Üç kanıt aynı kişiyi gösteriyor.',wrong:()=>'Çantada kimin izi var, fişi kim imzaladı, tanık kimi duydu?'},
  {id:'q2',q:'Neden?',need:2,opts:()=>[['miras','Vasiyetnameyi gizlemek'],['para','Değerli pulları satmak'],['ask','Bir aşk mektubunu saklamak'],['merak','Sadece merak etti']],answer:()=>'miras',ok:'Doğru. Vasiyetname açılsaydı biri kaybedecekti.',
   wrong:a=>({para:'Pulları kim anlattı? Çantada pul eksik değil.',ask:'Bu bir dedikodu; mektubu alanın kendi notuna bak.',merak:'Meraktan alınan mektup saklanmaz.'})[a]},
- {id:'q3',q:'Mektup nerede?',need:2,opts:()=>HIDES.map(k=>[k,HN[k]]),answer:o=>o.hide,ok:'Yer belli. Haritanın dibindeki kapıya dokun.',wrong:()=>'Gece görülen ışık mı, saklayanın kendi notu mu?'}];
+ {id:'q3',q:'Mektup nerede?',need:2,opts:()=>HIDES.map(k=>[k,HN[k]]),answer:o=>o.hide,ok:'Yer belli. Atlasın son sayfasındaki kapıya dokun.',wrong:()=>'Gece görülen ışık mı, saklayanın kendi notu mu?'}];
 
 // örüntü üretimi
 function mkSeq(R,kind){const L=5;let s;
@@ -143,7 +147,7 @@ function mkSeq(R,kind){const L=5;let s;
  else {const a=5+R.int(20),p=2+R.int(6),q=-(1+R.int(4));s=[a];for(let i=1;i<=L;i++)s.push(s[i-1]+(i%2?p:q))}
  return s}
 
-EK.add({...U.base,
+EK.add(U.make({...U.base,PL,HN,zones:ZONES,crea:'kurt',
  id:'usta3',title:'Usta 3 · Mühürlü Mektuplar',scenes,requires:'usta2',
  thumb:`<rect width="80" height="80" fill="#1c2a40"/><path d="M0 62 Q40 54 80 62 V80 H0Z" fill="${SNOW}"/><rect x="18" y="22" width="44" height="30" fill="${PARCH}" stroke="#1c2430"/><path d="M18 22 L40 40 L62 22" stroke="#1c2430" fill="none"/><circle cx="40" cy="42" r="7" fill="#c83a3a"/>`,
  blurb:'Lonca Arşivi, üçüncü dosya. Elli yıl önce kar fırtınasında kaybolan posta çantası bulundu. Dün gece içinden tek bir mektup çalındı.',
@@ -187,5 +191,5 @@ EK.add({...U.base,
  actions:{dy:dyTap,or:orTap,hl:hlTap,dm:dmTap,dmu:dmUndo,ms:mmSlot,mc:mmCol,mtry:mmTry,
   hideout:()=>{if(!U.qs())return;E.go('raf');setTimeout(()=>E.toast(`${HN[P().hide]}… Mühürlü bir sandık!`),700)},
   talk:b=>K.talk(+b,T),ask:b=>K.ask(b,T)}
-});
+}));
 })();

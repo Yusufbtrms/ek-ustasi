@@ -72,6 +72,10 @@ const T=U.talk(VS,VN,VA,['Amcamın evinde değildim; handa kalıyordum.','Müzey
  [{id:'miras',q:'Haritacı mirasını kime bıraktı?',a:'Vasiyete göre mirası haritayı tamamlayan bulacakmış. Bana kalsa çoktan satardım o haritayı.',card:'sat'},{id:'muze',q:'Müzeye o gece kim girebilirdi?',a:'Anahtar bende. Ama arka pencerenin mandalı yıllardır bozuk, herkes bilir.'},
   {id:'sis',q:'Sis ne zaman çöktü?',a:'Gece yarısından hemen önce. Sisli gecede limandan kimse çıkmaz.'},{id:'kopya',q:'Haritayı hiç kopyaladın mı?',a:'Bir kere, gençken. Haritacı izin vermişti. Kopyam evimde, isteyen bakabilir.',card:'kopya'}],k=>HP[k],'iskele başında bir haritanın üstüne eğilmişti');
 
+const ZONES=[
+ {t:'Müze evi ve tepe',art:()=>`<path d="M0 520 Q200 380 380 440 T600 420 V800 H0Z" fill="#1a2228"/><g transform="translate(400,430)"><rect x="-70" y="-50" width="140" height="80" fill="#2a2a30"/><path d="M-82 -50 L0 -100 L82 -50Z" fill="#14181c"/><rect x="-46" y="-30" width="22" height="26" fill="#ffd27a" opacity=".55"/><rect x="24" y="-30" width="22" height="26" fill="#ffd27a" opacity=".25"/></g>${rng(0,5).map(i=>`<path d="M${40+i*60} 560 l20 -70 l20 70Z" fill="#0e1418"/>`).join('')}<rect x="0" y="560" width="600" height="240" fill="#141c20"/>`},
+ {t:'Liman',art:()=>`<rect x="0" y="480" width="600" height="320" fill="${SEA}"/>${rng(0,8).map(i=>`<path d="M${i*80} ${520+i%3*40} q20 -8 40 0" stroke="#4a6a7a" stroke-width="2" fill="none"/>`).join('')}<path d="M0 640 H330 V660 H0Z" fill="#2a2018"/>${rng(0,7).map(i=>`<path d="M${20+i*46} 660 V720" stroke="#2a2018" stroke-width="7"/>`).join('')}${[[420,560],[520,600]].map(([x,y])=>`<path d="M${x-50} ${y} Q${x} ${y+30} ${x+50} ${y}Z" fill="#141010"/><path d="M${x} ${y} V${y-90}" stroke="#141010" stroke-width="4"/><path d="M${x+2} ${y-86} L${x+40} ${y-12} H${x+2}Z" fill="#d8d0c0" opacity=".7"/>`).join('')}<g transform="translate(90,470)"><path d="M-16 0 L-10 -110 H10 L16 0Z" fill="#2a2a30"/><rect x="-14" y="-128" width="28" height="18" fill="#ffe08a" opacity=".7"/></g>`},
+ {t:'Sisli kıyı',art:()=>`<rect x="0" y="420" width="600" height="380" fill="${SEA}"/>${rng(0,6).map(i=>`<path d="M${i*110-30} 800 Q${i*110+20} ${560+(i%3)*40} ${i*110+70} 800Z" fill="#0e1418"/>`).join('')}${rng(0,8).map(i=>`<rect x="-20" y="${300+i*58}" width="640" height="30" rx="15" fill="#c8d8d8" opacity="${.14+.04*(i%3)}"/>`).join('')}`}];
 const scenes={
  map:{dark:.42,sky:['#142028','#20323c','#34484e'],
   sound:()=>({drone:[87.3,130.8],ev:[['crow',6,12],['creak',5,9],['bell',15,25]]}),
@@ -141,11 +145,11 @@ const QUESTIONS=[
  {id:'q1',q:'Haritanın son parçasını kim aldı?',need:3,opts:()=>V.map((k,i)=>[k,VN[i]]),answer:o=>V[o.c],ok:'Doğru. Üç kanıt aynı kişiyi gösteriyor.',wrong:()=>'Pencerede kimin izi var, haritayı en son kim inceledi, tanık kimi gördü?'},
  {id:'q2',q:'Neden?',need:2,opts:()=>[['miras','Mirası kendisi bulmak'],['para','Haritayı koleksiyoncuya satmak'],['kopya','Haritayı kopyalamak'],['intikam','Haritacıdan intikam almak']],answer:()=>'miras',ok:'Doğru. Parçayı alan, mirası tek başına bulmak istiyordu.',
   wrong:a=>({para:'"Satardım" demek, satmak değildir.',kopya:'Kopya zaten var; parçayı neden kesip alsın?',intikam:'Haritacı yıllar önce öldü; intikamı destekleyen kanıt yok.'})[a]},
- {id:'q3',q:'Parça nerede?',need:2,opts:()=>HIDES.map(k=>[k,HN[k]]),answer:o=>o.hide,ok:'Yer belli. Haritanın dibindeki kapıya dokun.',wrong:()=>'Gece görülen ışık mı, seyir defteri ve görünmez satır mı?'}];
+ {id:'q3',q:'Parça nerede?',need:2,opts:()=>HIDES.map(k=>[k,HN[k]]),answer:o=>o.hide,ok:'Yer belli. Atlasın son sayfasındaki kapıya dokun.',wrong:()=>'Gece görülen ışık mı, seyir defteri ve görünmez satır mı?'}];
 const fmtN=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const fmtK=x=>(Number.isInteger(x)?String(x):String(x).replace('.',','));
 
-EK.add({...U.base,
+EK.add(U.make({...U.base,PL,HN,zones:ZONES,crea:'sis',
  id:'usta4',title:'Usta 4 · Haritacının Mirası',scenes,requires:'usta3',
  thumb:`<rect width="80" height="80" fill="#20323c"/><rect x="12" y="16" width="56" height="44" fill="#e8dcc0" stroke="#1c2430"/><path d="M18 46 Q30 26 42 40 T64 28" stroke="${OX}" stroke-width="2" fill="none" stroke-dasharray="4 3"/><path d="M58 48 l6 6 m0 -6 l-6 6" stroke="${OX}" stroke-width="2.5"/><rect x="0" y="62" width="80" height="18" fill="${SEA}"/>`,
  blurb:'Lonca Arşivi, dördüncü dosya. Vasiyetin gösterdiği haritanın son parçası, sisli bir gecede haritacının müze evinden kesilip alındı.',
@@ -193,5 +197,5 @@ EK.add({...U.base,
  actions:{kc:kCell,kn:kNum,av:aTap,ol:olTap,kp:kpTap,kb:kbSel,kbgo:kbGo,kbr:kbReset,
   hideout:()=>{if(!U.qs())return;E.go('raf');setTimeout(()=>E.toast(`${HN[P().hide]}… Köprü çürümüş!`),700)},
   talk:b=>K.talk(+b,T),ask:b=>K.ask(b,T)}
-});
+}));
 })();

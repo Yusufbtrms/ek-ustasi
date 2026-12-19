@@ -60,6 +60,10 @@ const T=U.talk(VS,VN,VA,['Ocağın ağzındaydım, kazadan sonra yardım taşıd
  [{id:'kaza',q:'Kaza nasıl oldu?',a:'Tavan çöktü. Çan çalsaydı yarım saat önce çıkardık. Çan bekçisi uyuyordu diyorlar.',card:'uyku'},{id:'ip',q:'Çan neden çalmadı?',a:'İpi çektim, ses çıkmadı! Tokmak yerinde yoktu. Ben uyumuyordum.'},
   {id:'sigorta',q:'Ocak sigortalı mıydı?',a:'Elbette. Kazadan sonra sigorta her şeyi ödedi, kimse zarar görmedi.',card:'sigorta'},{id:'bordro',q:'O ayın bordrosunda ne vardı?',a:'Hatırlamıyorum… Bordrolar çoktan yakıldı.'}],k=>HP[k],'çan kulesinin dibinde tartışıyordu');
 
+const ZONES=[
+ {t:'Kasaba meydanı',art:()=>`${rng(0,7).map(i=>`<path d="M${i*90} 800 V${520+(i%3)*30} L${i*90+40} ${490+(i%3)*30} L${i*90+80} ${520+(i%3)*30} V800Z" fill="#1c1a1c"/><rect x="${i*90+50}" y="${470+(i%3)*30}" width="12" height="40" fill="#1c1a1c"/><rect x="${i*90+28}" y="${560+(i%3)*30}" width="16" height="18" fill="#ffd27a" opacity=".5"/>`).join('')}<g transform="translate(300,300)"><path d="M-36 200 V-60 H36 V200" fill="#2a2426"/><path d="M-46 -60 L0 -120 L46 -60Z" fill="#1c1a1c"/><path d="M-16 -40 Q-16 -62 0 -64 Q16 -62 16 -40Z" fill="${GOLD}"/></g>`},
+ {t:'Ocak ağzı',art:()=>`<path d="M0 300 L150 200 L330 260 L470 190 L600 250 V800 H0Z" fill="#2a2a30"/><path d="M200 800 V520 Q300 400 400 520 V800Z" fill="#050506" stroke="#6a4a2a" stroke-width="14"/><path d="M230 800 L290 560 M370 800 L310 560" stroke="#8a8a90" stroke-width="5"/>${rng(0,6).map(i=>`<path d="M${240+i*4} ${780-i*40} H${360-i*4}" stroke="#5a4a3a" stroke-width="4"/>`).join('')}<g transform="translate(110,700)"><path d="M-40 0 L-34 -40 H34 L40 0Z" fill="#3a3030"/><circle cx="-22" cy="6" r="9" fill="#1a1a1a"/><circle cx="22" cy="6" r="9" fill="#1a1a1a"/></g>`},
+ {t:'Yeraltı galerisi',art:()=>`<rect width="600" height="800" fill="#0c0a08"/>${rng(0,5).map(i=>{const s=1-i*.17,w=520*s,h=560*s;return `<path d="M${300-w/2} ${800-(800-300)*(1-s)} V${800-h} H${300+w/2} V${800-(800-300)*(1-s)}" fill="none" stroke="#6a4a2a" stroke-width="${18*s}"/>`}).join('')}<circle cx="300" cy="480" r="10" fill="#ffe08a" opacity=".5"/>`}];
 const scenes={
  map:{dark:.42,sky:['#141418','#24242c','#3a3438'],
   sound:()=>({drone:[82.4,123.5],ev:[['drip',3,7],['creak',6,11],['bell',12,20]]}),
@@ -127,9 +131,9 @@ const QUESTIONS=[
  {id:'q1',q:'Çanın tokmağını kim söktürdü ya da söktü?',need:3,opts:()=>V.map((k,i)=>[k,VN[i]]),answer:o=>V[o.c],ok:'Doğru. Üç kanıt aynı kişiyi gösteriyor.',wrong:()=>'Kuleye son kim girdi, eşikte kimin izi var, tanık kimi duydu?'},
  {id:'q2',q:'Neden?',need:2,opts:()=>[['yasak','Yasak gece vardiyasını gizlemek'],['para','Sigorta parası almak'],['intikam','Çan bekçisinden intikam almak'],['kaza','Tokmak kendiliğinden düştü']],answer:()=>'yasak',ok:'Doğru. Çan çalsaydı yasak vardiya ortaya çıkacaktı.',
   wrong:a=>({para:'Sigortayı anlatan kim, neden anlatıyor?',intikam:'"Bekçi uyuyordu" lafı bir dedikodu.',kaza:'Çarklar sağlam; tokmak sökülmüş.'})[a]},
- {id:'q3',q:'Tokmak nerede?',need:2,opts:()=>HIDES.map(k=>[k,HN[k]]),answer:o=>o.hide,ok:'Yer belli. Haritanın dibindeki kapıya dokun.',wrong:()=>'Gece görülen ışık mı, madencilerin sözü ve görünmez satır mı?'}];
+ {id:'q3',q:'Tokmak nerede?',need:2,opts:()=>HIDES.map(k=>[k,HN[k]]),answer:o=>o.hide,ok:'Yer belli. Atlasın son sayfasındaki kapıya dokun.',wrong:()=>'Gece görülen ışık mı, madencilerin sözü ve görünmez satır mı?'}];
 
-EK.add({...U.base,
+EK.add(U.make({...U.base,PL,HN,zones:ZONES,crea:'ruh',
  id:'usta2',title:'Usta 2 · Çalmayan Çan',scenes,requires:'usta1',
  thumb:`<rect width="80" height="80" fill="#24242c"/><path d="M0 50 L20 34 L40 46 L60 30 L80 42 V80 H0Z" fill="#141418"/><path d="M28 40 Q28 18 40 16 Q52 18 52 40Z" fill="${GOLD}" stroke="#1c2430"/><circle cx="40" cy="44" r="4" fill="${OX}"/>`,
  blurb:'Lonca Arşivi, ikinci dosya. Otuz yıl önce maden ocağı çöktüğünde uyarı çanı çalmadı. Dün gece tokmağı olmayan çan kendiliğinden çaldı.',
@@ -174,5 +178,5 @@ EK.add({...U.base,
  actions:{dt:dTap,so:sTap,yl:yTap,tg:tTap,hn:hTap,
   hideout:()=>{if(!U.qs())return;E.go('raf');setTimeout(()=>E.toast(`${HN[P().hide]}… Çanlar burada!`),700)},
   talk:b=>K.talk(+b,T),ask:b=>K.ask(b,T)}
-});
+}));
 })();

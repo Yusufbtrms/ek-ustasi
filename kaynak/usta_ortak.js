@@ -13,8 +13,8 @@ U.arch=(k,n,x,y,done,glow,col=U.INK)=>`<g data-k="${k}" style="cursor:pointer"><
 U.mapUI=(PL,HN)=>()=>{const s=S();let u='';PL.forEach(([k,n,x,y])=>u+=U.arch('go:'+k,n,x,y,s.done[k],!s.done[k]));if(U.qs())u+=U.arch('hideout',HN[P().hide],300,690,s.done.final,!s.done.final);return u};
 U.qs=()=>{const d=S().done;return d.q1&&d.q2&&d.q3};
 U.mapPanel=(title,PL,T,intro,HL)=>()=>{const s=S(),n=PL.filter(l=>s.done[l[0]]).length,all=n===PL.length;
- const t=U.qs()?`Üç çıkarım tamam. Aradığın şey <b>${HL[P().hide]}</b>. Haritanın dibindeki kapıya dokun.`:all?"Dört istasyonu da çözdün. <b>Pano</b>'yu aç: kim, neden, nerede? Usta dosyasında yanlış çıkarım pahalıdır.":intro;
- return `<h2>${title}</h2><p>${t}</p><p class="muted">${n}/${PL.length} istasyon · Kanıt kartı: ${Object.keys(s.cards).length}</p><div class="row">${K.talkRow(T)}</div><div class="row" style="margin-top:8px"><button class="btn amb" data-k="board">Panoyu aç</button><button class="btn" data-k="book">Defteri aç</button>${s.oil<70?`<button class="btn" data-k="refill"${s.ff<1?' disabled':''}>Yağ doldur (1 ateş böceği)</button>`:''}</div>`};
+ const t=U.qs()?`Üç çıkarım tamam. Aradığın şey <b>${HL[P().hide]}</b>. Atlasın <b>son sayfası</b> açıldı: oradaki kapıya dokun.`:all?"Dört istasyonu da çözdün. <b>Pano</b>'yu aç: kim, neden, nerede? Usta dosyasında yanlış çıkarım pahalıdır.":intro;
+ return `<h2>${title}</h2><p>${t}</p><p class="muted">Atlası sağ ve sol kenardan çevir. İlk gidişte her yere bir patikadan varılır; tuzaklara dikkat.</p><p class="muted">${n}/${PL.length} istasyon · Kanıt kartı: ${Object.keys(s.cards).length}</p><div class="row">${K.talkRow(T)}</div><div class="row" style="margin-top:8px"><button class="btn amb" data-k="board">Panoyu aç</button><button class="btn" data-k="book">Defteri aç</button>${s.oil<70?`<button class="btn" data-k="refill"${s.ff<1?' disabled':''}>Yağ doldur (1 ateş böceği)</button>`:''}</div>`};
 // Konuşmalar. VS kısa ad, VN tam ad, VA belirtme hâli ("Hilmi'yi"). alibi[i]: masum cevabı. extra[i]: kişiye özel ikinci soru {id,q,a,card}. HNl: küçük harfli yer adı fonksiyonu.
 U.talk=(VS,VN,VA,alibi,extra,place,ev='tartışıyordu')=>{const T={TP:VS,TPF:VN,TALK:[0,1,2,3].map(i=>{const rr=o=>(i-o.c+4)%4;
  const g={id:'gece',q:'O gece neredeydin?',a:o=>rr(o)===0?`Ben mi? Hiçbir yere gitmedim. Asıl ${VA[(o.c+2)%4]} sorun; o gece ortalıkta dolanıyordu.`:rr(o)===1?`Dışarıdaydım. Sesler duydum: ${VS[o.c]} biriyle ${ev}.`:alibi[i]};
@@ -32,4 +32,86 @@ U.base={tier:'usta',start:'map',runes:[],startLenses:['mavi','kirmizi'],inkLens:
 // Haritadaki kırmızı camla görünen iz.
 U.iz=()=>{const [x,y]=P().izp;return {id:'iz',card:'iz',x,y,kind:'card',lens:'kirmizi',art:`<g transform="translate(${x},${y})"><ellipse rx="18" ry="7" fill="#ff7060" opacity=".85"/><path d="M-10 -2 Q0 -8 10 -2" stroke="#ffd0c0" stroke-width="2" fill="none"/></g>`}};
 U.IZP=[[120,700],[300,620],[480,700],[220,760]];
+
+// ================= Atlas, patika, tuzak =================
+// Harita sayfalara bölünür (sayfa çevirerek gezilir). Bir istasyona ilk kez gidilirken önce patikadan geçilir:
+// her sırada üç taş var, biri güvenli. Patikanın kuralı koda göre değişir (iz, sayı, hafıza, ek). Tuzağa basınca
+// ekranı bir yaratık kaplar, −25 puan, fener yağı azalır ve patikanın başına dönülür.
+const CREA={
+ hayalet:`<svg viewBox="0 0 400 400"><defs><radialGradient id="jg1"><stop offset="0" stop-color="#d8f0ff"/><stop offset="1" stop-color="#d8f0ff" stop-opacity="0"/></radialGradient></defs><path d="M200 30 Q300 40 320 170 Q330 260 360 330 L330 310 L310 370 L280 320 L250 385 L220 325 L190 390 L165 322 L130 380 L115 318 L80 368 L72 300 L40 330 Q80 250 82 170 Q100 40 200 30Z" fill="#0a0c14" stroke="#4a5a7a" stroke-width="3"/><path d="M130 160 Q200 100 270 160 Q270 250 200 270 Q130 250 130 160Z" fill="#000"/><ellipse cx="170" cy="185" rx="22" ry="12" fill="url(#jg1)"/><ellipse cx="230" cy="185" rx="22" ry="12" fill="url(#jg1)"/><circle cx="170" cy="185" r="6" fill="#fff"/><circle cx="230" cy="185" r="6" fill="#fff"/><path d="M60 230 L10 200 M60 240 L5 250 M60 250 L20 290 M340 230 L390 200 M340 240 L395 250 M340 250 L380 290" stroke="#0a0c14" stroke-width="9" stroke-linecap="round"/></svg>`,
+ ruh:`<svg viewBox="0 0 400 400"><path d="M70 140 Q80 40 200 36 Q320 40 330 140 Q350 260 290 340 Q200 400 110 340 Q50 260 70 140Z" fill="#141418" stroke="#3a3a44" stroke-width="4"/><path d="M110 100 Q200 50 290 100 L280 70 Q200 30 120 70Z" fill="#2a2a30"/><circle cx="200" cy="72" r="20" fill="#ffe08a"/><circle cx="200" cy="72" r="40" fill="#ffe08a" opacity=".25"/><path d="M120 180 L180 200 L120 215Z M280 180 L220 200 L280 215Z" fill="#ff5a2a"/><path d="M130 270 Q200 230 270 270 Q250 340 200 345 Q150 340 130 270Z" fill="#000"/><path d="M145 272 L160 300 L175 268 L190 302 L205 266 L220 302 L235 268 L250 298 L258 274" stroke="#d8c8a8" stroke-width="5" fill="none"/><path d="M90 150 l-20 -10 M310 150 l20 -10 M100 240 l-30 6 M300 240 l30 6" stroke="#3a3a44" stroke-width="4"/></svg>`,
+ kurt:`<svg viewBox="0 0 400 400"><path d="M70 40 L140 150 L200 130 L260 150 L330 40 L320 190 Q370 250 300 320 L240 390 L200 360 L160 390 L100 320 Q30 250 80 190Z" fill="#0c1018" stroke="#8ab0d0" stroke-width="3"/><path d="M95 80 L135 150 M305 80 L265 150" stroke="#8ab0d0" stroke-width="3"/><path d="M130 210 L185 228 L135 240Z M270 210 L215 228 L265 240Z" fill="#9ff0ff"/><circle cx="160" cy="226" r="4" fill="#fff"/><circle cx="240" cy="226" r="4" fill="#fff"/><path d="M150 300 Q200 280 250 300 L238 352 Q200 368 162 352Z" fill="#300"/><path d="M160 302 L170 336 L180 300 M220 300 L230 336 L240 302 M172 352 L180 322 L188 354 M212 354 L220 322 L228 352" stroke="#f0f0f0" stroke-width="5" fill="none"/><ellipse cx="200" cy="282" rx="18" ry="10" fill="#000"/></svg>`,
+ sis:`<svg viewBox="0 0 400 400"><g fill="#0a1a20" stroke="#4a8a8a" stroke-width="3">${[0,1,2,3,4,5,6,7].map(i=>{const a=i/8*Math.PI*2,x=200+Math.cos(a)*190,y=210+Math.sin(a)*180;return `<path d="M200 210 Q${200+Math.cos(a+.6)*120} ${210+Math.sin(a+.6)*110} ${x.toFixed(0)} ${y.toFixed(0)} Q${200+Math.cos(a-.3)*110} ${210+Math.sin(a-.3)*100} 200 210" />`}).join('')}</g><circle cx="200" cy="210" r="96" fill="#0a1a20" stroke="#4a8a8a" stroke-width="4"/><circle cx="200" cy="210" r="66" fill="#e8f0d0"/><circle cx="200" cy="210" r="40" fill="#c84a1a"/><ellipse cx="200" cy="210" rx="9" ry="36" fill="#000"/><circle cx="186" cy="190" r="8" fill="#fff" opacity=".8"/></svg>`};
+const CREN={hayalet:'Arşiv hayaleti',ruh:'Maden ruhu',kurt:'Kar kurdu',sis:'Sis canavarı'};
+U.jump=kind=>{const SET=E.SET||{},soft=SET.jump===0;const d=document.createElement('div');d.className='jump'+(soft?' soft':'');d.innerHTML=CREA[kind]+(soft?'':`<b>${CREN[kind]}!</b>`);document.body.appendChild(d);setTimeout(()=>d.remove(),soft?750:1400);
+ const T=E.SFX.tone;if(!soft){T(1100,.5,'sawtooth',.14,140);T(70,.9,'square',.2,35);setTimeout(()=>T(600,.4,'sawtooth',.1,90),120);if(!SET.rm){const st=document.getElementById('stage');st&&(st.classList.add('shake'),setTimeout(()=>st.classList.remove('shake'),600))}try{navigator.vibrate&&navigator.vibrate([80,40,160])}catch(e){}}else E.SFX.bad()};
+const SYM=['☾','✶','▲','●','◆','✚','♥'];
+const EKW=[['kitaplar','kitapler','kitablar'],['ağaca','ağaçe','ağaça'],['evlerde','evlarda','evlerda'],['gözlükçü','gözlükcü','gözlükçi'],['dağlarda','dağlerde','dağlarde'],['sokağa','sokaka','sokağe'],['köprüden','köprüdan','köprüten'],['kapıyı','kapıyi','kapıı'],
+ ['yolcular','yolculer','yolcülar'],['çiçekçi','çiçekci','çiçekçı'],['denizde','denizda','denizte'],['kitabı','kitapı','kitabi'],['geliyor','geliyür','gelıyor'],['okulda','okulde','okulta'],['balıkçı','balıkcı','balıkçi'],['kuşlar','kuşler','kuşlır'],['taşta','taşda','taşte'],['güneşte','güneşta','güneşde']];
+const PTY={iz:'Çizme izleri',sayi:'Sayılı taşlar',hafiza:'Tabela',ek:'Yazılı taşlar'};
+function mkPath(R,type,n){const safe=[R.int(3)];for(let i=1;i<n;i++){const c=safe[i-1],nx=[c-1,c,c+1].filter(x=>x>=0&&x<3);safe.push(R.pick(nx))}const p={type,safe,cells:[]};
+ if(type==='iz'){p.cells=safe.map(c=>{const pw=R.pick([0,1,2].filter(x=>x!==c));return [0,1,2].map(x=>x===c?'boot':x===pw?'paw':'')})}
+ else if(type==='sayi'){const k=R.int(3);let a,f,txt;if(k===0){a=2+R.int(9);const d=3+R.int(6);f=i=>a+d*i;txt=`İlk taş ${a}. Her adımda ${d} ekle.`}else if(k===1){a=40+R.int(40);const d=3+R.int(5);f=i=>a-d*i;txt=`İlk taş ${a}. Her adımda ${d} çıkar.`}else{a=1+R.int(3);f=i=>a*2**i;txt=`İlk taş ${a}. Her adımda iki katına çık.`}
+  p.txt=txt;p.cells=safe.map((c,i)=>{const v=f(i),pool=R.shuffle([...new Set([v+1,v-1,v+2,v-2,f(i+1),i?f(i-1):v+3].filter(x=>x!==v&&x>0))]);const w=[pool[0],pool[1]];return [0,1,2].map(x=>x===c?v:w.pop())})}
+ else if(type==='hafiza'){const seq=safe.map(()=>R.pick(SYM));p.seq=seq;p.cells=safe.map((c,i)=>{const o=R.shuffle(SYM.filter(x=>x!==seq[i])).slice(0,2);return [0,1,2].map(x=>x===c?seq[i]:o.pop())})}
+ else {const ws=R.shuffle(EKW).slice(0,n);p.cells=safe.map((c,i)=>{const wr=R.shuffle(ws[i].slice(1));return [0,1,2].map(x=>x===c?ws[i][0]:wr.pop())})}
+ return p}
+// def: {PL:[[k,ad],…4], HN, zones:[{t,art},{t,art},{t,art}], crea, title, intro, T, HL, hideMsg}
+U.make=def=>{const PL=def.PL,keys=PL.map(l=>l[0]),sc=def.scenes,map=sc.map,mapArt=map.art,mapHid=map.hid||(()=>[]);
+ const pages=()=>U.qs()?3:2,pg=()=>Math.min(S().st.pg||0,pages()-1);
+ const POS=[[[170,330],[430,560]],[[430,330],[170,560]]];
+ map.art=()=>`<rect width="600" height="800" fill="url(#sky)"/>`+def.zones[pg()].art();
+ map.hid=()=>mapHid().filter(h=>(h.pg||0)===pg());
+ map.ui=()=>{const s=S(),p=pg(),z=def.zones[p];let u=`<rect x="150" y="196" width="300" height="38" rx="19" fill="#1a1410d0" stroke="${U.GOLD}"/><text x="300" y="221" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="16" fill="${U.PARCH}">${p+1}/${pages()} · ${z.t}</text>`;
+  if(p<2){const [a,b]=POS[p],A=PL[p*2],B=PL[p*2+1];u+=`<path d="M${a[0]} ${a[1]+90} Q${(a[0]+b[0])/2+60} ${(a[1]+b[1])/2} ${b[0]} ${b[1]-80}" stroke="${U.PARCH}" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" fill="none" opacity=".6"/>`;
+   [[A,a],[B,b]].forEach(([[k,n],[x,y]])=>u+=U.arch('yolto:'+k,n,x,y,s.done[k],!s.done[k]))}
+  else u+=U.arch('yolto:__h',def.HN[P().hide],300,450,s.done.final,!s.done.final);
+  const ar=(x,d,on)=>on?`<g data-k="pg:${d}" style="cursor:pointer"><rect x="${d>0?x-70:x}" y="330" width="70" height="140" fill="transparent"/><path d="M${x} 340 Q${x+(d>0?-50:50)} 400 ${x} 460" fill="${U.PARCH}" opacity=".92" stroke="#6a5a44" stroke-width="2"/><text x="${x+(d>0?-20:20)}" y="412" text-anchor="middle" font-family="Inter" font-weight="900" font-size="30" fill="${U.INK}">${d>0?'›':'‹'}</text></g>`:'';
+  u+=ar(600,1,p<pages()-1)+ar(0,-1,p>0);
+  u+=rng(0,pages()).map(i=>`<circle cx="${300+(i-(pages()-1)/2)*22}" cy="248" r="5" fill="${i===p?U.GOLD:'#ffffff55'}"/>`).join('');
+  if(U.qs()&&p<2)u+=`<text x="300" y="770" text-anchor="middle" font-family="Inter" font-weight="700" font-size="15" fill="${U.GOLD}">Son sayfa açıldı ›</text>`;return u};
+ // patika sahnesi
+ const ROWS=k=>k==='__h'?7:5,X=[150,300,450];
+ const rowY=(k,i)=>{const n=ROWS(k),top=410,bot=708;return bot-(bot-top)*i/(n-1)};
+ const cur=()=>P().pt[S().st.yk];
+ sc.yol={dark:.6,sky:map.sky.map(c=>c),sound:()=>({drone:[73.4,110],ev:[['creak',4,8],['drip',3,6]]}),
+  art:()=>`<rect width="600" height="800" fill="url(#sky)"/><path d="M0 300 Q120 250 220 290 T420 280 T600 300 V800 H0Z" fill="#0a0c10"/>${rng(0,9).map(i=>`<path d="M${i*70-10} 800 L${i*70+20} ${560+(i*37)%90} L${i*70+50} 800Z" fill="#06080c"/>`).join('')}<path d="M240 800 Q300 520 300 300" stroke="#1a1c22" stroke-width="160" fill="none" opacity=".7"/>`,
+  ui:()=>{const s=S(),st=s.st,k=st.yk,p=cur(),n=ROWS(k),showing=p.type==='hafiza'&&Date.now()<(st.ysh||0);let u='';
+   const name=k==='__h'?def.HN[P().hide]:PL.find(l=>l[0]===k)[1];u+=U.arch('',name,300,282,false,true).replace('data-k=""','');
+   for(let i=0;i<n;i++){const y=rowY(k,i);for(let c=0;c<3;c++){const x=X[c],tr=st.ytr.includes(i+':'+c),here=st.yr===i&&st.yc===c,reach=!showing&&st.yr===i-1&&(i===0||Math.abs(c-st.yc)<=1);
+     u+=`<g ${reach?`data-k="ys:${i}:${c}" style="cursor:pointer"`:''}><ellipse cx="${x}" cy="${y}" rx="64" ry="${n>5?21:26}" fill="${tr?'#3a1414':here?'#4a5a3a':'#2c2a26'}" stroke="${reach?'#e8dcc0':'#5a5448'}" stroke-width="${reach?2.5:1.5}" ${reach?'':'opacity=".85"'}/>`;
+     const v=p.cells[i][c];
+     if(tr)u+=`<path d="M${x-22} ${y-10} L${x+22} ${y+10} M${x+22} ${y-10} L${x-22} ${y+10}" stroke="#ff6a5a" stroke-width="5"/>`;
+     else if(p.type==='iz'){if(v)u+=`<g data-fp="${x},${y}" opacity="0">${v==='boot'?`<path d="M${x-18} ${y+6} q-4 -16 4 -18 q6 2 4 18Z M${x+8} ${y-2} q-4 -16 4 -18 q6 2 4 18Z" fill="#d8c8a0"/>`:`${[[-14,0],[-4,-8],[8,-8],[16,0]].map(([a,b])=>`<circle cx="${x+a}" cy="${y+b-4}" r="4" fill="#d8a0a0"/>`).join('')}<ellipse cx="${x+1}" cy="${y+8}" rx="10" ry="7" fill="#d8a0a0"/>`}</g>`}
+     else if(p.type==='hafiza')u+=`<text x="${x}" y="${y+11}" text-anchor="middle" font-size="30" fill="${U.PARCH}">${v}</text>`;
+     else u+=`<text x="${x}" y="${y+8}" text-anchor="middle" font-family="${p.type==='ek'?'Georgia,serif':'Inter'}" font-weight="700" font-size="${p.type==='ek'?20:24}" fill="${U.PARCH}">${v}</text>`;
+     if(here)u+=U.person(x,y-6,.42,U.GOLD);u+='</g>'}}
+   if(st.yr<0)u+=U.person(300,790,.36,U.GOLD);
+   if(showing)u+=`<rect x="60" y="360" width="480" height="150" rx="14" fill="#1a1410f0" stroke="${U.GOLD}" stroke-width="3"/><text x="300" y="398" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="18" fill="${U.GOLD}">Sırayı ezberle (alttan yukarı)</text><text x="300" y="470" text-anchor="middle" font-size="44" fill="${U.PARCH}" letter-spacing="10">${p.seq.join(' ')}</text>`;
+   return u},
+  onLamp:(lx,ly)=>{document.querySelectorAll('#ui [data-fp]').forEach(e=>{const [x,y]=e.dataset.fp.split(',').map(Number),d=Math.hypot(x-lx,y-ly);e.setAttribute('opacity',Math.max(0,Math.min(1,1-(d-25)/70)).toFixed(2))})},
+  panel:()=>{const st=S().st,k=st.yk,p=cur(),name=k==='__h'?def.HN[P().hide]:PL.find(l=>l[0]===k)[1];
+   const rule={iz:'Önden giden birinin <b>çizme izlerini</b> izle. İzler karanlıkta görünmez: fenerini taşların üstünde gezdir. Pençe izi olan taşa basma!',
+    sayi:`Taşlarda sayılar var. Kural: <b>${p.txt}</b> Alttan başla.`,hafiza:'Girişte tabela bir sıra gösterir. <b>Alttan yukarı</b> o sıradaki simgelere bas. Unutursan tabelaya yeniden bak (başa dönersin).',
+    ek:'Taşlarda kelimeler yazılı. Yalnız <b>doğru yazılmış</b> kelimeye bas: ses uyumuna ve sert-yumuşak ünsüzlere dikkat.'}[p.type];
+   return `<h2>Patika · ${name}</h2><p>${rule}</p><p class="muted">Bir adımda önündeki ya da çaprazdaki taşa geçebilirsin. Tuzak: −${U.PEN} ve başa dönüş.</p><div class="row">${p.type==='hafiza'?'<button class="btn amb" data-k="ysee">Tabelaya bak</button>':''}${E.hintBtn('yol_'+k)}<button class="btn" data-k="go:map">Haritaya dön</button></div>`}};
+ // eylemler
+ const A=def.actions;def.onHide=def.onHide||(()=>A.hideout());
+ A.pg=d=>{const st=S().st;st.pg=Math.max(0,Math.min(pages()-1,pg()+ +d));E.SFX.page();K.entry('pagein'+(+d<0?' back':''),800);E.render()};
+ A.yolto=k=>{const s=S(),st=s.st;if(k==='__h'?!U.qs():false)return;const fin=()=>k==='__h'?def.onHide():E.go(k);
+  if((k==='__h'?s.done.final:s.done[k])||st.yp[k])return fin();st.yk=k;st.yr=-1;st.yc=null;if(cur().type==='hafiza')st.ysh=Date.now()+3600;E.go('yol');if(cur().type==='hafiza')setTimeout(()=>S().scene==='yol'&&E.renderUI(),3700)};
+ A.ysee=()=>{const st=S().st;st.yr=-1;st.yc=null;st.ysh=Date.now()+3600;E.renderUI();setTimeout(()=>S().scene==='yol'&&E.renderUI(),3700)};
+ A.ys=b=>{const s=S(),st=s.st,[i,c]=b.split(':').map(Number),p=cur();if(st.yr!==i-1)return;
+  if(p.safe[i]!==c){st.ytr.includes(i+':'+c)||st.ytr.push(i+':'+c);U.jump(def.crea);E.pts(-U.PEN,X[c],rowY(st.yk,i));s.oil=Math.max(0,s.oil-8);st.yr=-1;st.yc=null;setTimeout(()=>E.toast('Tuzak! Patikanın başına döndün.'),700);return E.render()}
+  st.yr=i;st.yc=c;E.SFX.tone(260+i*50,.12,'triangle',.05);
+  if(i===ROWS(st.yk)-1){const k=st.yk;st.yp[k]=1;E.SFX.good();E.renderUI();setTimeout(()=>{if(k==='__h')def.onHide();else{E.go(k)}},650);return}E.renderUI()};
+ // ipuçları
+ [...keys,'__h'].forEach(k=>def.hints['yol_'+k]=()=>{const st=S().st,p=P().pt[k],i=st.yk===k?st.yr+1:0;if(i>=p.safe.length)return 'Kapıya vardın.';const c=p.safe[i];return `Sıradaki güvenli taş: ${['soldaki','ortadaki','sağdaki'][c]} (${i+1}. sıra).${p.type==='hafiza'?` Sıra: ${p.seq.join(' ')}.`:''}`});
+ // üretim ve durum
+ const gen=def.generate;def.generate=R=>{const o=gen(R),R2=R;const ty=R2.shuffle(['iz','sayi','hafiza','ek']);o.pt={};keys.forEach((k,i)=>o.pt[k]=mkPath(R2,ty[i],5));o.pt.__h=mkPath(R2,R2.pick(['iz','sayi','hafiza','ek']),7);return o};
+ const fr=def.freshState;def.freshState=o=>({...fr(o),pg:0,yk:null,yr:-1,yc:null,yp:{},ytr:[],ysh:0});
+ const fx=def.fixState;def.fixState=s=>{fx&&fx(s);const st=s.st;if(st.pg==null)Object.assign(st,{pg:0,yk:null,yr:-1,yc:null,yp:{},ytr:[],ysh:0})};
+ def.onEnter=n=>{if(n==='map')return;if(n==='yol')K.entry('fogin',1200);else K.entry('doorin',1200)};
+ def.pathPar=3;
+ return def};
 })();
