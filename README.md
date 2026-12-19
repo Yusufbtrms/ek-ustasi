@@ -10,8 +10,10 @@ Oyun tam ekran bir giriş ekranıyla açılır: gece (ya da gündüz) köyü man
 - **Rütbe çubuğu:** şimdiki rütbe, bir sonrakine kalan puan (dokununca Harita açılır).
 - **Öğretmen Nazım'ın günün sözü:** her gün değişen kısa bir öğüt.
 - **Sıradaki vaka kartı:** yarım kalan vaka varsa "Devam"; yoksa çözülmemiş ilk açık bölüm, tek dokunuşla bölüm sayfasına götürür. Hepsi çözüldüyse Usta zorluğunda yeniden denemeyi önerir.
-- **Tekli mod** ve **Lonca Müzesi** kutuları; altta ikonlu dört düğme: Puan, Harita, Rozetler, Ayarlar.
-- En altta **Nasıl oynanır?** ve "Çok oyunculu · yakında".
+- **Tekli mod**, **Lonca Müzesi** ve **Çok oyunculu** (Yakında: düello, ortak vaka) kutuları; altta ikonlu dört düğme: Puan, Harita, Rozetler, Ayarlar.
+- En altta **Nasıl oynanır?**.
+
+**Oyun ekranı:** durum çubuğu tek satırdır ve ikonludur: yıldız (puan), ateş böceği, parça, göz (gizli noktalar), alev (yağ), saat (süre ve süre puanı). Değer değişince kutu kısaca parlar. Kutulara dokununca ne oldukları anlatılır. **Görevler** düğmesi üst çubukta, Defter ve Pano'nun yanındadır. Kutular her temada koyu cam zemin üzerinde açık yazılıdır; dar ekranlarda süre puanı yalnızca duraklatma menüsünde görünür.
 **Tekli mod** bölüm listesini üç sekmede açar: **Çırak**, **Kalfa**, **Usta**. Her bölümün resmi, durumu (Yeni / Devam ediyor / Çözüldü / Kilitli), fenerleri ve en iyi puanı görünür. Bölüme dokununca o bölümün sayfası açılır: kısa tanıtım, en iyi puan ve Başla. Vaka kodu isteğe bağlı. Hiç vaka çözmemiş oyuncuya ilk açılışta "Oyuna yeni misin?" diye sorulur: Çırak'tan başlayabilir ya da "Bu türü biliyorum" deyip doğrudan Kalfa'ya geçebilir. Her bölüm resimli kısa bir giriş hikâyesiyle başlar ve kendi renk tonuna sahiptir.
 
 Oyun sırasında sağ üstteki **☰** düğmesi oyunu duraklatır: Devam et, Defter, Pano, ses, Ayarlar, Nasıl oynanır, Bölümler ve Ana menü. Bölüm bitince sade bir sonuç ekranı çıkar: rütbe, toplam puan, kısa özet, yeni rozetler ve Sıradaki bölüm; puan dökümü ve sıralama katlanır bölümlerdedir.

@@ -320,25 +320,47 @@ body.light .soz{background:#fffcf5e6;border-color:#2f7f8a33}body.light .title .s
 body.light .msheet{background:linear-gradient(#fffaf0b3,#f6ecd9eb);border-color:#b8862a44;box-shadow:0 -8px 24px #6a4a2a22}
 body.light #ov.full .msheet .btn{background:#fff;border-color:#2f7f8a33}body.light .hrow.dock .btn svg{color:#b06a10}
 body.light .btn.tile .mi svg *{fill:#2a7c88}body.light .btn.tile[data-k="play"] .mi svg *{fill:#c07a10}body.light .nextc{background:linear-gradient(135deg,#3fa3ad,#2a7c88 70%);border-color:#b8862a}
+
+/* Oyun ekranı: tek satır durum çubuğu */
+#hud{gap:4px;flex-wrap:wrap;align-items:center}
+#hud .chip{height:28px;padding:0 8px;gap:4px;color:#e8eef5;background:linear-gradient(#0b1430e0,#05081ae0);border-color:#ffffff24;box-shadow:0 2px 6px #0005;font-size:calc(12.5px*var(--fz));transition:transform .15s}
+#hud .chip b{font-variant-numeric:tabular-nums}
+#hud .chip .ci{width:13px;height:13px;flex:none}
+#hud .chip.sc .ci{color:#ffcf6b}#hud .chip.fr .ci{color:#9fd4ff}#hud .chip.se .ci{color:#d7b8ff}#hud .chip.oil .ci{color:#ffb547}#hud .chip.oil.low .ci{color:#ff6a4a}
+#hud .chip.tm{color:#cfe0f0}#hud .chip.tm .tbv{color:#9fe0a0}#hud .chip.gv{color:#9ff3d0}
+#hud .chip.oil .obar{width:34px}
+#hud .chip.bump{animation:chipB .5s ease-out}@keyframes chipB{0%{transform:scale(1)}35%{transform:scale(1.18);box-shadow:0 0 14px #ffcf6b99}100%{transform:scale(1)}}
+#hud .chip.bump b{color:#fff4c0}
+body.rm #hud .chip.bump{animation:none}
+body.light #hud .chip{color:#e8eef5}body.light #hud .chip.tm{color:#cfe0f0}body.light #hud .chip.tm .tbv{color:#9fe0a0}
+@media (max-width:360px){#hud .chip{padding:0 6px;font-size:calc(11.5px*var(--fz))}#hud .chip.oil .obar{width:26px}}
+
+.msheet .two.three{grid-template-columns:repeat(3,1fr);gap:6px}.two.three .btn.tile{padding:9px 9px;min-height:92px;position:relative}.two.three .btn.tile b{font-size:calc(13.5px*var(--fz));line-height:1.2}.two.three .btn.tile small{font-size:calc(11px*var(--fz));line-height:1.25}
+.btn.tile.soonb{opacity:.85}.btn.tile.soonb .mi svg *{fill:#8fa3b8}.btn.tile .st{position:absolute;top:7px;right:7px;font-size:calc(9.5px*var(--fz));padding:2px 6px}
+body.light .btn.tile.soonb .mi svg *{fill:#7a8a9a}
+
+#hud .chip{padding:0 6px}#hud{gap:3px;left:6px;right:6px}#hud .chip.oil .obar{width:30px}
+.hb .gvb{display:inline-flex;align-items:center;gap:5px;color:#9ff3d0}.hb .gvb[hidden]{display:none}.hb .gvb .ci{width:15px;height:15px}.hb .gvb b{font-variant-numeric:tabular-nums;font-size:calc(13px*var(--fz))}
+.hb .gvb.bump{animation:chipB .5s ease-out}body.light .hb .gvb{color:#1f6270}
+@media (max-width:380px){#hud .chip.tm .tbv{display:none}#hud .chip{padding:0 5px}#hud .chip.oil .obar{width:26px}}
 </style>
 </head>
 <body>
 <div class="app">
   <header>
     <h1>Ek Ustası<small id="hSub">Vaka 1 · Değirmencinin Kaybı</small></h1>
-    <div class="hb"><button class="btn amb" id="bBook">Defter</button><button class="btn amb" id="bBoard">Pano</button><button class="btn" id="bMenu" aria-label="Menü">☰</button></div>
+    <div class="hb"><button class="btn gvb" data-k="gorev" id="cGorev" aria-label="Görevler" title="Görevler" hidden><svg class="ci" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5 l1.4 1.4 l2.4 -2.6 M2 8.5 l1.4 1.4 l2.4 -2.6 M8 4 H14 M8 9 H14 M2 13.5 H14" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><b id="hTask"></b></button><button class="btn amb" id="bBook">Defter</button><button class="btn amb" id="bBoard">Pano</button><button class="btn" id="bMenu" aria-label="Menü">☰</button></div>
   </header>
   <div id="stage">
     <svg id="svg" aria-hidden="true"></svg>
     <div id="nojs" style="position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#cfdced;font:600 16px/1.5 Inter,sans-serif;z-index:5;background:#04060f">Oyun bu dosya önizlemesinde çalışamıyor.<br><br>Oyunu gönderen kişiden <b>oyunun bağlantısını</b> iste ve Safari'de aç.</div>
     <div id="hud">
-      <div class="chip" data-k="hc:puan">Puan <b id="hScore">0</b></div>
-      <div class="chip" data-k="hc:ff" title="Ateş böcekleri: ipucu için harcanır"><i></i><b id="hFf">3</b></div>
-      <div class="chip" data-k="hc:parca">Parça <b id="hFr">0/8</b></div>
-      <div class="chip" data-k="hc:gizli">Gizli <b id="hSe">0/3</b></div>
-      <div class="chip oil" data-k="hc:yag" title="Fenerin yağı"><span class="obar"><i id="hOil"></i></span></div>
+      <div class="chip sc" data-k="hc:puan" aria-label="Puan" title="Puan"><svg class="ci" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.9 4 4.3.5-3.2 3 .9 4.3L8 11.1 4.1 13.3l.9-4.3-3.2-3 4.3-.5z" fill="currentColor"/></svg><b id="hScore">0</b></div>
+      <div class="chip" data-k="hc:ff" aria-label="Ateş böcekleri" title="Ateş böcekleri: ipucu için harcanır"><i></i><b id="hFf">3</b></div>
+      <div class="chip fr" data-k="hc:parca" aria-label="Parça" title="Şifre parçaları"><svg class="ci" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h3.2a1.6 1.6 0 1 1 3.2 0H13v3.4a1.6 1.6 0 1 0 0 3.2V13H9.6a1.6 1.6 0 1 0-3.2 0H3z" fill="currentColor"/></svg><b id="hFr">0/8</b></div>
+      <div class="chip se" data-k="hc:gizli" aria-label="Gizli noktalar" title="Gizli noktalar"><svg class="ci" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8s2.6-4.6 7-4.6S15 8 15 8s-2.6 4.6-7 4.6S1 8 1 8z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="2.2" fill="currentColor"/></svg><b id="hSe">0/3</b></div>
+      <div class="chip oil" data-k="hc:yag" aria-label="Fenerin yağı" title="Fenerin yağı"><svg class="ci fl" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5c1 2.6 4 4.4 4 7.6A4 4 0 0 1 4 9.1c0-1.6.8-2.6 1.6-3.4.2 1.2.8 2 1.6 2.3C7 6 7 3.6 8 1.5z" fill="currentColor"/></svg><span class="obar"><i id="hOil"></i></span></div>
       <div class="chip tm" data-k="hc:sure" title="Oynama süresi (duraklatınca durur)"><svg viewBox="-8 -8 16 16" width="13" height="13" aria-hidden="true"><circle r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M0 -3.5 V0 L2.6 1.8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><b id="hTime">0:00</b><small id="hTb" class="tbv"></small></div>
-      <div class="chip gv" data-k="gorev" id="cGorev" hidden><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 3.5 l1.4 1.4 l2.4 -2.6 M2 8.5 l1.4 1.4 l2.4 -2.6 M8 4 H14 M8 9 H14 M2 13.5 H14" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>Görevler <b id="hTask"></b></div>
     </div>
     <div id="lensbar"></div><div id="vmeter" hidden title="Dinleme borusu: sesin gücü"><span>Ses</span><span class="vb"><i id="vbar"></i></span></div><div id="float"></div><div id="toast" role="status"></div>
   </div>
