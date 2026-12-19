@@ -249,7 +249,7 @@ function ending(){const mins=Math.max(1,Math.round((Date.now()-S.t0)/60000)),sec
 ${NB.length?`<h3>Yeni rozet${NB.length>1?'ler':''}</h3><div class="bdgs">${NB.map(b=>`<div class="bdgc">${medal(b,1)}<div><b>${b.n}</b><small>${b.d}</small></div></div>`).join('')}</div>`:''}
 ${sec===ns?`<p><b>Gizli sayfa açıldı:</b> ${C.teaser}</p>`:'<p class="muted">Bütün gizli noktaları bulursan gizli bir sayfa açılır.</p>'}
 <h3>Sıralama (bu cihaz · ${dz[1]})</h3><table class="lb"><tr><th>#</th><th>Kod</th><th>Tarih</th><th>Puan</th></tr>${LBC.map((e,i)=>`<tr class="${e.me?'me':''}"><td>${i+1}</td><td>${e.c||'—'}</td><td>${e.d}</td><td>${e.s}</td></tr>`).join('')}</table>
-<p class="muted">Aynı kodu arkadaşına ver, aynı vakayı o da çözsün: puanlarınızı karşılaştırın. ${nx?`<b>${CASES[nx].title}</b> açıldı!`:`Sonraki vaka: <b>${C.next}</b> (yakında).`}</p>
+<p class="muted">Aynı kodu arkadaşına ver, aynı vakayı o da çözsün: puanlarınızı karşılaştırın. ${nx?`<b>${CASES[nx].title}</b> açıldı!`:C.next?`Sonraki vaka: <b>${C.next}</b> (yakında).`:'<b>Bütün vakaları çözdün, Fenerci!</b>'}</p>
 <div class="row">${nx?`<button class="btn pri" data-k="case:${nx}">${CASES[nx].title.split(' · ')[0]}'ye geç</button>`:''}<button class="btn ${nx?'':'pri'}" data-k="new">Yeni vaka</button><button class="btn amb" data-k="cmap">Vaka haritası</button><button class="btn" data-k="menu">Menü</button><button class="btn" data-k="close">Kapat</button></div>`)}
 
 // ---------- rozetler, rütbe, vaka haritası ----------
@@ -278,7 +278,7 @@ function badges(){const B=SET.badges||{},L=allBadges(),n=L.filter(b=>B[b.id]).le
 const LVL=[[0,'Çırak'],[1500,'Kalfa'],[3500,'Usta'],[6000,'Usta-başı'],[9000,'Efsane']];
 function lvl(){const st=SET.stars||{},tot=ORDER.reduce((a,id)=>a+Math.max(0,...DIFF.map(d=>st[id+':'+d[0]]||0)),0);let i=0;while(LVL[i+1]&&tot>=LVL[i+1][0])i++;const nx=LVL[i+1];return{tot,name:LVL[i][1],nx,p:nx?(tot-LVL[i][0])/(nx[0]-LVL[i][0]):1}}
 const A_STARS=y0=>{as=7;let o='';for(let i=0;i<40;i++)o+=`<circle cx="${(arnd()*340).toFixed(0)}" cy="${(y0+arnd()*(500-y0)).toFixed(0)}" r="${(arnd()+.4).toFixed(1)}" fill="#e8f4ff" opacity="${(arnd()*.5+.2).toFixed(2)}"/>`;return o};
-const NPOS=[[95,395],[245,300],[105,200],[240,100],[110,20]];
+const NPOS=[[95,395],[245,300],[105,200],[240,100],[110,10],[245,-90],[105,-190],[240,-290],[110,-390],[245,-490],[110,-590]];
 function caseMap(){SFX.page();const st=SET.stars||{},L=lvl(),last=CASES[ORDER[ORDER.length-1]],N=[...ORDER.map(id=>({id,d:CASES[id]})),last.next?{soon:last.next}:null].filter(Boolean).slice(0,NPOS.length);
  const y0=NPOS[N.length-1][1]-50;
  let path='';N.forEach((_,i)=>{if(i){const [a,b]=NPOS[i-1],[c,d]=NPOS[i];path+=`<path d="M${a} ${b} Q${(a+c)/2+(i%2?40:-40)} ${(b+d)/2} ${c} ${d}" stroke="#ffcf6b55" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/>`}});

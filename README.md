@@ -121,6 +121,17 @@ Eski kâğıt ve ebru atölyesi: su yeşili, leylak ve şeftali; mermer desenli 
 - Panoda üç soru: defteri kim aldı, neden, nerede?
 - Özel rozet: **Ebrucu** (renk sırasını ilk denemede bul).
 
+## Vaka 10: Son Fener (final)
+Şafaktan önceki son gece: gece mavisinden gül kurusu ve şafak altınına dönen tonlar.
+Bütün vakaları tek bir kişi yönetiyordu: Usta. İzler ilk vakanın köyüne çıkıyor.
+
+- **Farklı giriş:** Harita bir yıldız haritası: her yıldız eski bir vakanın yeri. Gittiğin her yer takımyıldıza bir çizgi ekler, gökyüzü yavaş yavaş şafağa döner. Sahnelere girerken şafak ışığı yayılır.
+- **Bulmacalar:** köy tabelalarında **ek zinciri** (göz + lük + çü + lük), kuyunun yankısını taşlarla tekrar etme,
+  panayırda karışan bardaklarda bilyeyi izleme, rasathanede gök cisimleriyle sudoku (Usta'da 6×6),
+  fenerdeki kasanın kodunu ipuçlarından bulma ve finalde birbirine bağlı fenerlerin hepsini yakma.
+- Panoda üç soru: Usta kim, ne istiyordu, nerede?
+- Özel rozetler: **Şafak Fenercisi** (finali Usta seviyesinde çöz) ve **Kilit Ustası** (kasayı ilk denemede aç).
+
 ## Telefona kurmak
 - **iPhone (Safari):** Paylaş → Ana Ekrana Ekle
 - **Android (Chrome):** Menü → Uygulamayı yükle / Ana ekrana ekle
@@ -140,6 +151,7 @@ Eski kâğıt ve ebru atölyesi: su yeşili, leylak ve şeftali; mermer desenli 
 | `kaynak/vaka7.js` | Vaka 7'nin hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka8.js` | Vaka 8'in hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka9.js` | Vaka 9'un hikâyesi, sahneleri ve bulmacaları. |
+| `kaynak/vaka10.js` | Vaka 10'un (final) hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/sayfa.html` | Sayfa iskeleti ve görünüm (CSS). |
 | `build.py` | Kaynak dosyaları tek dosyalık `index.html` içinde birleştirir. |
 | `index.html` | Oynanan dosya (üretilir, elle düzenlenmez). |
