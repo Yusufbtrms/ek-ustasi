@@ -68,7 +68,7 @@ const ST_=[
   hid:()=>[{id:'kahve',x:35,y:775,kind:'secret',art:`<g transform="translate(35,775)"><path d="M-9 -6 H9 V6 Q0 12 -9 6Z" fill="#f0e8d8"/><path d="M9 -2 Q15 0 9 4" stroke="#f0e8d8" fill="none" stroke-width="2"/></g>`}]}))];
 
 const F=Z.nono({n:8});
-const def={ground:'#0c0604',rows:6,...U.base,PL,HN,zones:ZONES,mark:'harf',crea:'alev',oilRate:.25,
+const def={ground:'#0c0604',rows:6,...U.base,PL,HN,zones:ZONES,gate:'yangin',mark:'harf',crea:'alev',oilRate:.25,
  id:'usta7',title:'Usta 7 · Yanan Matbaa',scenes,requires:'usta6',
  thumb:`<rect width="80" height="80" fill="#22100a"/><path d="M16 80 V36 L40 24 L64 36 V80Z" fill="#100604"/><path d="M30 46 Q36 30 40 40 Q44 26 50 46Z" fill="${EMB}"/><rect x="0" y="66" width="80" height="14" fill="#0a0604"/>`,
  blurb:'Lonca Arşivi, yedinci dosya. "Fenerci Kim?" başlıklı haberin basılacağı gece gazete matbaası yandı. Karşıdaki sinemanın makinisti o gece sokağı film çekiyordu.',

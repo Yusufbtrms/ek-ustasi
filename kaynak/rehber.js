@@ -163,7 +163,7 @@ const HC={puan:'<b>Puan.</b> Bul, çöz, kazan. Hata ve ipucu biraz düşürür.
  parca:'<b>Parça.</b> Bulmaca çözünce kazanırsın. Son kilidi açar.',
  gizli:'<b>Gizli nokta.</b> Işık tam üstüne gelince belirir. +150 puan.',
  yag:'<b>Fener yağı.</b> Azalınca ışık küçülür. Kandil bul.',
- sure:'<b>Süre.</b> Hızlı bitir, ek puan al.'};
+ sure:'<b>Süre.</b> Oyunda geçen süre.'};
 X.hc=b=>{const s=S();if(!s||!s.started||!HC[b])return;E.SFX.click();
  if(b==='yag'&&s.oil<60&&s.ff>0)return E.overlay(`<p>${HC[b]}</p><div class="row"><button class="btn amb" data-k="refill">Ateş böceğiyle tazele</button><button class="btn" data-k="close">Kapat</button></div>`);E.toast(HC[b].replace(/<[^>]+>/g,''))};
 

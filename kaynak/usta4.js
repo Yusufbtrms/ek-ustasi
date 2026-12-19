@@ -149,7 +149,7 @@ const QUESTIONS=[
 const fmtN=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const fmtK=x=>(Number.isInteger(x)?String(x):String(x).replace('.',','));
 
-EK.add(U.make({ground:'#0e181c',...U.base,PL,HN,zones:ZONES,mark:'pusula',crea:'sis',
+EK.add(U.make({ground:'#0e181c',...U.base,PL,HN,zones:ZONES,gate:'duello',mark:'pusula',crea:'sis',
  id:'usta4',title:'Usta 4 · Haritacının Mirası',scenes,requires:'usta3',
  thumb:`<rect width="80" height="80" fill="#2c4650"/><rect x="12" y="16" width="56" height="44" fill="#e8dcc0" stroke="#1c2430"/><path d="M18 46 Q30 26 42 40 T64 28" stroke="${OX}" stroke-width="2" fill="none" stroke-dasharray="4 3"/><path d="M58 48 l6 6 m0 -6 l-6 6" stroke="${OX}" stroke-width="2.5"/><rect x="0" y="62" width="80" height="18" fill="${SEA}"/>`,
  blurb:'Lonca Arşivi, dördüncü dosya. Vasiyetin gösterdiği haritanın son parçası, sisli bir gecede haritacının müze evinden kesilip alındı.',

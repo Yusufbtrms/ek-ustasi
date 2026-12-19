@@ -14,7 +14,7 @@ Oyun tam ekran bir giriş ekranıyla açılır: gece (ya da gündüz) köyü man
 - Altta ikonlu beş düğme: Müze (Lonca Müzesi), Puan, Harita, Rozetler, Ayarlar.
 - En altta **Nasıl oynanır?**.
 
-**Oyun ekranı:** durum çubuğu tek satırdır ve ikonludur: yıldız (puan), ateş böceği, parça, göz (gizli noktalar), alev (yağ), saat (süre ve süre puanı). Değer değişince kutu kısaca parlar. Kutulara dokununca ne oldukları anlatılır. **Görevler** düğmesi üst çubukta, Defter ve Pano'nun yanındadır. Kutular her temada koyu cam zemin üzerinde açık yazılıdır; dar ekranlarda süre puanı yalnızca duraklatma menüsünde görünür.
+**Oyun ekranı:** durum çubuğu tek satırdır ve ikonludur: yıldız (puan), ateş böceği, parça, göz (gizli noktalar), alev (yağ), saat (süre). Değer değişince kutu kısaca parlar. Kutulara dokununca ne oldukları anlatılır. **Görevler** düğmesi üst çubukta, Defter ve Pano'nun yanındadır. Kutular her temada koyu cam zemin üzerinde açık yazılıdır; dar ekranlarda süre puanı yalnızca duraklatma menüsünde görünür.
 **Tekli mod** bölüm listesini üç sekmede açar: **Çırak**, **Kalfa**, **Usta**. Her bölümün resmi, durumu (Yeni / Devam ediyor / Çözüldü / Kilitli), fenerleri ve en iyi puanı görünür. Bölüme dokununca o bölümün sayfası açılır: kısa tanıtım, en iyi puan ve Başla. Vaka kodu isteğe bağlı. Hiç vaka çözmemiş oyuncuya ilk açılışta "Oyuna yeni misin?" diye sorulur: Çırak'tan başlayabilir ya da "Bu türü biliyorum" deyip doğrudan Kalfa'ya geçebilir. Her bölüm resimli kısa bir giriş hikâyesiyle başlar ve kendi renk tonuna sahiptir.
 
 Oyun sırasında sağ üstteki **☰** düğmesi oyunu duraklatır: Devam et, Defter, Pano, ses, Ayarlar, Nasıl oynanır, Bölümler ve Ana menü. Bölüm bitince sade bir sonuç ekranı çıkar: rütbe, toplam puan, kısa özet, yeni rozetler ve Sıradaki bölüm; puan dökümü ve sıralama katlanır bölümlerdedir.
@@ -68,7 +68,8 @@ Arkadaş geri bildirimi: "çok yazı var, sürükleyicilik önemli". Buna göre:
 - **Merak bağları** (`kaynak/merak.js`): her bölümün bir merak sorusu ve bir özeti var.
   - **Merak kartı:** bölüm bitince sıradaki bölümün karartılmış resmi ve sorusu çıkar ("Bahçeyi bir gecede kim darmadağın etti?"). Karta dokununca sıradaki bölüm açılır.
   - **Menü:** "Sıradaki" kartında bölümün yerine merak sorusu yazar.
-  - **Önceki bölümde:** açılışın ilk sayfasında bir satırlık özet (önceki bölüm çözüldüyse).
+  - **Önceki bölümde:** bölüm sayfasında bir satırlık özet (önceki bölüm çözüldüyse).
+- **Daha sade giriş:** bölüme girerken açılış sayfaları çıkmaz, oyun hemen başlar. Durum çubuğunda ve duraklatma menüsünde süre puanı yazmaz; puanlama **Nasıl oynanır**'ın son sayfasında anlatılır.
   - Çırak bölümlerinin sonları "— U." imzası ve Nazım'ın tuhaflıklarıyla (tebeşir tozu, kırmızı mürekkep) Kalfa'ya merak taşır.
 
 ## Puan tablosu
@@ -148,18 +149,29 @@ Usta dosyaları **Kalfa hikâyesinden bağımsızdır**: her dosya kendi başın
 - **Gündüzden geceye:** Usta dosyaları aydınlıktan karanlığa ilerler. Usta 1 kış günü (krem, ceviz), Usta 2 kasım ikindisi (altın, pas), Usta 3 kış alacakaranlığı (pembe, mor), Usta 4 sisli akşam (koyu petrol yeşili), Usta 5 fırtınalı gece (lacivert, altın). Usta 6–10 suç dosyalarıdır ve zifiri karanlıkta geçer: Usta 6 gece yarısı (mor), Usta 7 yangın gecesi (kor turuncu), Usta 8 zümrüt konak, Usta 9 çelik mavisi tren gecesi, Usta 10 kapkara gece ve altın fener ışığı. Gökyüzü, karanlık oranı, patika zemini ve bölüm listesindeki resim buna uyar.
 - **Her dosya başka görünür:** istasyon işaretleri dosyaya özgüdür (Usta 1 açık kitap, Usta 2 çan, Usta 3 mühürlü zarf, Usta 4 pusula); Usta 5'in haritası ve giriş şekli bambaşkadır (aşağıda).
 - **Atlas (Usta 1–4):** Usta haritası tek ekran değil, çevrilen bir atlas. Her dosyada üç sayfa var (ör. Çalmayan Çan: Kasaba meydanı, Ocak ağzı, Yeraltı galerisi); her sayfada iki istasyon, kendi çizimi ve sayfa çevirme animasyonu. Üçüncü sayfa (saklanma yeri) Pano'daki üç çıkarım bitince açılır. Sayfalar sağ/sol kenardaki kıvrık köşeden çevrilir.
-- **Patikalar:** Bir istasyona ilk gidişte önce karanlık bir patikadan geçilir: her sırada üç taş, biri güvenli; bir adımda yalnız öndeki ya da çaprazdaki taşa geçilir (saklanma yerine giden patika 7 sıra). Patikanın kuralı koda göre değişir:
-  - **Çizme izleri:** güvenli taşta çizme izi var, tuzakta pençe izi; izler yalnız fener yaklaşınca görünür.
-  - **Sayılı taşlar:** "İlk taş 7, her adımda 5 ekle / 6 çıkar / iki katına çık".
-  - **Tabela:** girişte bir simge sırası 3,5 saniye görünür; ezberleyip alttan yukarı o simgelere basılır (tabelaya yeniden bakmak başa döndürür).
-  - **Yazılı taşlar:** yalnız doğru yazılmış kelimeye basılır (kitaplar / kitapler / kitablar).
-- **Tuzaklar:** Yanlış taşa basınca ekranı aniden dosyanın yaratığı kaplar (Arşiv hayaleti, Maden ruhu, Kar kurdu, Sis canavarı), ses ve titreşimle; −25 puan, fener yağı −8 ve patikanın başına dönüş. Basılan tuzak taş işaretli kalır. Ayarlar'da **Ani tuzak görüntüleri** kapatılabilir (o zaman yalnız kırmızı bir parlama olur). Geçilen patika bir daha yürünmez; istasyona kapı açılma animasyonuyla girilir. Patika başına bir ipucu sıradaki güvenli taşı söyler. Patikalar için hedef süreye 3 dakika eklenir.
+- **İstasyonlara doğrudan girilir.** Eski patikalar (taşlardan adım adım geçmek: iz, sayı, simge ezberi, kelime) her dosyada aynı olduğu için kaldırıldı.
+- **Kapı: her dosyaya özgü aksiyon anı.** Saklanma yerine girmeden önce bir kez oynanır; her dosyada başka bir oyun (`kaynak/usta_ortak.js`, `GATES`):
+
+  | Dosya | Kapı | Ne yapılır |
+  |---|---|---|
+  | Usta 1 · Kâtibin Son Sayfası | Raflardaki hayalet | Rafta beliren hayalete hemen dokun, 6 kez yakala (18 sn). |
+  | Usta 2 · Çalmayan Çan | Göçük | Düşen kayalardan ◀ ▶ ile kaç, 12 sn dayan. |
+  | Usta 3 · Mühürlü Mektuplar | Donmuş köprü | Rüzgâra karşı ◀ ▶ ile dengede kal, 10 sn. |
+  | Usta 4 · Haritacının Mirası | Sisteki kaçak | Fenerini kaçan kişinin üstünde tut, çubuk dolsun. |
+  | Usta 5 · Loncanın İlk Feneri | Rüzgârlı merdiven | İğne yeşil alandayken adım at (aşağıda). |
+  | Usta 6 · Fenerci | Uçuşan mektuplar | Kara mühürlü mektupları kap, beyazlara dokunma (7 tane). |
+  | Usta 7 · Yanan Matbaa | Yanan matbaa | Alev alttan yükselirken makinelerin arasından çıkışa koş. |
+  | Usta 8 · Son Akşam Yemeği | Panzehir | Kadeh yeşil yanınca "Kap!"; kırmızıda ve erken basma (5 tur). |
+  | Usta 9 · Gece Treni | Tren damında | Köprüde "Eğil", boşlukta "Zıpla" (8 engel). |
+  | Usta 10 · Fenerci'nin Yüzü | Fenerin kalbi | Halka çembere oturunca "Yak" (6 kez). |
+
+  Kaybedince dosyanın yaratığı ekranı kaplar (Ayarlar'da **Ani tuzak görüntüleri** kapatılabilir): −25 puan, fener yağı −8, yeniden denenir. İki kayıptan sonra **Kolay geç** (−50 puan) çıkar; kimse takılı kalmaz. Dokunmalar anında alınır (hareketli sahnede bile kaybolmaz).
 - Bulmacalar Kalfa'dakilerin tekrarı değil, yeni mekaniklerdir. Usta denemesi yoktur; puan zaten ×1,5. Usta sekmesinde önce Lonca Arşivi dosyaları, altında Kalfa vakalarının Usta denemeleri listelenir.
 
 ### Usta 6–10: Suç dosyaları
 Beşinci dosyadan sonra Lonca Arşivi suç dosyalarına döner. Beş dosya tek bir hikâyeyle bağlıdır: şehri kırk yıldır şantajla yöneten **Fenerci**. Her dosya Fenerci'nin bir piyonunu yakalatır ve onun hakkında yeni bir iz bırakır: yaşlı ve yorgun bir ses (6), fener oyulmuş bir mühür yüzüğü (7), Lonca'yı kuran beş kişiden biri olduğu (8), adının kuruluş defterinden kazındığı (9). Onuncu dosyada yüzü ortaya çıkar. Fenerci her oyun kodunda dört eski kurucudan başka biridir.
 
-- **Zorluk artar:** patikalar uzar (6 → 8 sıra), "kim" sorusu Usta 8'den itibaren **dört** kanıt ister, kuşkuların kendi anlattıkları yanlış cevabı destekleyen yem kartlar bırakır, bedava film izleme hakkı 2'den 1'e düşer.
+- **Zorluk artar:** "kim" sorusu Usta 8'den itibaren **dört** kanıt ister, kuşkuların kendi anlattıkları yanlış cevabı destekleyen yem kartlar bırakır, bedava film izleme hakkı 2'den 1'e düşer.
 - **Yeni mekanikler** (`kaynak/usta_suc.js`, hepsi koda göre değişir):
   - **Sinematograf kaydı (kısa film):** siyah-beyaz, titreyen, çizik ve tanecikli bir film oynar. Saat ilerler, silüetler sokaktan geçer, bazıları kapılardan girer. Sorular ancak kayıt bitince açılır: hangi kapı, saat kaçta, kaç şapkalı, ilk giren ne taşıyordu? Bedava izleme hakkı bitince her izleme −25.
   - **El yazısı:** mektuptaki yazım hatalarını bul (de/da, ki, mı/mi, kesme işareti, herkez/yalnış), sonra aynı alışkanlığı taşıyan kuşkulunun yazısını seç. Usta 10'da iki alışkanlık birden.
@@ -219,7 +231,7 @@ Vasiyetin gösterdiği haritanın son parçası, sisli bir gecede haritacının 
 Yüz yıldır sönük olan ilk fener dün gece bir kez yandı; kulenin sandığındaki kuruluş beratı kayıp. Kayalık bir adacık, fırtınalı gece. Bu dosya öncekilere benzemez:
 
 - **Harita kulenin kesiti:** atlas yerine dört katlı fener kulesi; her kat bir pencere ve yanında tabela (kat no, basamak sayısı). Saklanma yeri, üç çıkarım bitince kulenin dibinde yanan bir ışık olarak belirir.
-- **Giriş: rüzgârlı merdiven.** Patika yerine her kata ilk çıkışta merdiven tırmanılır. Alttaki göstergede iğne gidip gelir; iğne yeşil (dingin) alandayken "Adım at". Sağanakta adım atınca ekranı **yarasa sürüsü** kaplar: −25, fener yağı −8, merdivenin dibi. Üst katlar daha çok basamak (3–6), her basamakta iğne hızlanır ve dingin alan daralır. "Hareketi azalt" açıksa iğne yavaşlar.
+- **Kapı: rüzgârlı merdiven.** Katlara doğrudan girilir; saklanma yerine çıkarken merdiven tırmanılır. Alttaki göstergede iğne gidip gelir; iğne yeşil (dingin) alandayken "Adım at". Sağanakta adım atınca ekranı **yarasa sürüsü** kaplar: −25, fener yağı −8, merdivenin dibi. Üst katlar daha çok basamak (3–6), her basamakta iğne hızlanır ve dingin alan daralır. "Hareketi azalt" açıksa iğne yavaşlar.
 - **Bulmacalar:** bekçi odasında **anagram** (anlamı verilen kelimeyi karışık harflerden kur; son ikisi ekli: DALGALAR, FENERCİLER), kitaplık katında **eş ve zıt anlam**, telsiz odasında **vapur tarifesi** (doğrudan sefer mi, Ada aktarması mı: en erken varış), ışık odasında **ışık şifresi** (fener kısa · ve uzun — yanıp söner; anahtardan harfleri çöz) ve finalde **sayı yolu**: 5×5 kutuda 1'den 25'e, yazılı sayılardan geçen tek bir çizgi.
 - Panoda: beratı kim aldı, neden (gerçek kurucuyu gizlemek), berat nerede?
 - Dört kuşkulu: Lonca başkanı Feride Hanım, Arşivci Tekin, Bekçi torunu Deniz, Dalgıç Kerem.
@@ -352,7 +364,7 @@ Bütün vakaları tek bir kişi yönetiyordu: Usta. İzler ilk vakanın köyüne
 | `kaynak/merak.js` | Merak bağları: her bölümün merak sorusu ve "Önceki bölümde" özeti. |
 | `kaynak/rehber.js` | Öğretici: gösterici tur motoru, ilk giriş ve Çırak 1–4 turları, Görevler, Takıldın mı?, Fenerci Adayı Belgesi. |
 | `kaynak/usta1.js` | Usta 1 (Lonca Arşivi): Kâtibin Son Sayfası. |
-| `kaynak/usta_ortak.js` | Usta ortak parçaları: atlas (sayfalı harita), patikalar, tuzak yaratıkları, konuşma düzeni, kuşkulu kartları, mektup. |
+| `kaynak/usta_ortak.js` | Usta ortak parçaları: atlas (sayfalı harita), kapı aksiyon oyunları, tuzak yaratıkları, konuşma düzeni, kuşkulu kartları, mektup. |
 | `kaynak/usta2.js` | Usta 2: Çalmayan Çan. |
 | `kaynak/usta3.js` | Usta 3: Mühürlü Mektuplar. |
 | `kaynak/usta4.js` | Usta 4: Haritacının Mirası. |

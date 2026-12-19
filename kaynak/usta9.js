@@ -69,7 +69,7 @@ const ST_=[
   hid:()=>[{id:'fenerci9',x:35,y:775,kind:'secret',art:`<g transform="translate(35,775)"><path d="M0 -14 V-8" stroke="${GOLD}" stroke-width="2"/><rect x="-7" y="-8" width="14" height="18" rx="3" fill="#ffd27a" stroke="${GOLD}"/></g>`}]}))];
 
 const F=Z.sudoku({word:'SİNYAL',givens:10});
-const def={ground:'#04060a',rows:7,...U.base,PL,HN,zones:ZONES,mark:'bilet',crea:'tren',oilRate:.27,
+const def={ground:'#04060a',rows:7,...U.base,PL,HN,zones:ZONES,gate:'tren',mark:'bilet',crea:'tren',oilRate:.27,
  id:'usta9',title:'Usta 9 · Gece Treni',scenes,requires:'usta8',
  thumb:`<rect width="80" height="80" fill="#0a1018"/>${[0,1,2].map(i=>`<circle cx="${10+i*27}" cy="${8+i*5}" r="1.2" fill="#cfe0ff"/>`).join('')}<rect x="6" y="36" width="68" height="28" rx="5" fill="#04060a" stroke="#2a3446" stroke-width="2"/><rect x="14" y="42" width="12" height="10" fill="#ffe0a0" opacity=".7"/><rect x="34" y="42" width="12" height="10" fill="#ffe0a0" opacity=".3"/><rect x="54" y="42" width="12" height="10" fill="#ffe0a0" opacity=".3"/><rect x="0" y="66" width="80" height="4" fill="#2a3446"/>`,
  blurb:'Lonca Arşivi, dokuzuncu dosya. Lonca\'nın kuryesi Melih, mühürlü bir zarfla gece treninde kayboldu. Çantası balkonda, zarf yok.',

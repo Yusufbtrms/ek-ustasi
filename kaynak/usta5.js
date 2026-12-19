@@ -1,6 +1,6 @@
 // Usta 5 · Lonca Arşivi, Dosya 5: Loncanın İlk Feneri. Kayalık bir adacıkta yüz yıllık terk edilmiş fener.
 // Öbür dosyalardan farklı: harita bir atlas değil, fener kulesinin kesiti (katlar pencere pencere).
-// Katlara giriş patika değil, rüzgâra karşı merdiven tırmanışı: rüzgâr dinince adım at; sağanakta yarasalar saldırır.
+// Katlara doğrudan girilir. Gizli yere çıkmadan önce rüzgâra karşı merdiven tırmanışı: rüzgâr dinince adım at; sağanakta yarasalar saldırır.
 // Bulmacalar: anagram, eş ve zıt anlam, vapur tarifesi, ışık şifresi; final: sayı yolu (1'den 25'e tek çizgi).
 (()=>{
 const E=EK,SFX=E.SFX,K=E.kit,rng=K.rng,U=EK.usta;
@@ -57,7 +57,7 @@ const needle=(st,now)=>{const i=st.cs;return (1+Math.sin((now-st.ct0)/per(i)*Mat
 const zone=(k,i)=>{const z=P().cl[k][i],w=Math.max(.16,.3-i*.025);return [z-w/2,z+w/2]};
 let raf=0;function anim(){cancelAnimationFrame(raf);const f=()=>{const st=S()&&S().st;if(!st||S().scene!=='tirman')return;const n=document.getElementById('ndl');if(n){const x=90+needle(st,Date.now())*420;n.setAttribute('transform',`translate(${x.toFixed(1)},0)`)}raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
 const STEPS=k=>k==='__h'?6:FL.find(f=>f[0]===k)[2]+2;
-function climbTo(k){const s=S(),st=s.st;if(k==='__h'&&!qs())return;const fin=()=>k==='__h'?toHide():E.go(k);if((k==='__h'?s.done.final:s.done[k])||st.cp[k])return fin();
+function climbTo(k){const s=S(),st=s.st;if(k!=='__h')return E.go(k);if(!qs())return;const fin=()=>k==='__h'?toHide():E.go(k);if((k==='__h'?s.done.final:s.done[k])||st.cp[k])return fin();
  st.ck=k;st.cs=0;st.ct0=Date.now();E.go('tirman');anim()}
 function step(){const s=S(),st=s.st;if(s.scene!=='tirman')return;const k=st.ck,[a,b]=zone(k,st.cs),v=needle(st,Date.now());
  if(v<a||v>b){U.jump('yarasa');E.pts(-U.PEN,300,600);s.oil=Math.max(0,s.oil-8);st.cs=0;st.ct0=Date.now();setTimeout(()=>E.toast('Sağanak! Yarasalar seni merdivenin dibine düşürdü.'),700);E.render();return anim()}
@@ -110,7 +110,7 @@ const scenes={
    if(qs()){const [x,y]=HPOS[P().hide];u+=`<g data-k="kat:__h" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="44" fill="${GOLD}" opacity=".25"/><circle cx="${x}" cy="${y}" r="20" fill="${s.done.final?'#8ac09a':'#ffe08a'}" stroke="${INK}" stroke-width="3"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="20" fill="${INK}">✦</text><rect x="${x-74}" y="${y-62}" width="148" height="26" rx="13" fill="#1a1410e8" stroke="${GOLD}"/><text x="${x}" y="${y-44}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="13" fill="${PARCH}">${HN[P().hide]}</text></g>`}
    return u},
   panel:()=>{const s=S(),n=FL.filter(l=>s.done[l[0]]).length;const t=qs()?`Üç çıkarım tamam. Berat <b>${HL[P().hide]}</b>. Kulenin dibinde yanan ışığa dokun.`:n===4?"Dört katı da çözdün. <b>Pano</b>'yu aç: kim, neden, nerede?":'Yüz yıldır sönük olan <b>ilk fener</b> dün gece bir kez yandı. Lonca heyeti adaya çıktığında kulenin sandığındaki <b>kuruluş beratı</b> yoktu.';
-   return `<h2>İlk fener</h2><p>${t}</p><p class="muted">Kulenin katlarına dokun. Her kata ilk çıkışta rüzgâra karşı merdivenden tırmanılır; üst katlar daha uzun ve rüzgârlı.</p><p class="muted">${n}/4 kat · Kanıt kartı: ${Object.keys(s.cards).length}</p><div class="row">${K.talkRow(T)}</div><div class="row" style="margin-top:8px"><button class="btn amb" data-k="board">Panoyu aç</button><button class="btn" data-k="book">Defteri aç</button>${s.oil<70?`<button class="btn" data-k="refill"${s.ff<1?' disabled':''}>Yağ doldur (1 ateş böceği)</button>`:''}</div>`}},
+   return `<h2>İlk fener</h2><p>${t}</p><p class="muted">Kulenin katlarına dokun. En tepeye çıkarken rüzgâra karşı tırmanacaksın.</p><p class="muted">${n}/4 kat · Kanıt kartı: ${Object.keys(s.cards).length}</p><div class="row">${K.talkRow(T)}</div><div class="row" style="margin-top:8px"><button class="btn amb" data-k="board">Panoyu aç</button><button class="btn" data-k="book">Defteri aç</button>${s.oil<70?`<button class="btn" data-k="refill"${s.ff<1?' disabled':''}>Yağ doldur (1 ateş böceği)</button>`:''}</div>`}},
  tirman:{dark:.55,sky:['#080c14','#121a28','#1c2838'],sound:()=>({drone:[65.4,98],ev:[['creak',2,4],['owl',6,10]]}),
   art:()=>`<rect width="600" height="800" fill="url(#sky)"/><path d="M120 800 L160 200 H440 L480 800Z" fill="#141820" stroke="#2a3040" stroke-width="4"/>${rng(0,8).map(i=>`<path d="M${170+((i%2)?0:120)} ${700-i*62} l${(i%2)?140:-0} 0" stroke="#2a3040" stroke-width="2"/>`).join('')}<rect x="250" y="210" width="100" height="70" rx="4" fill="#ffd27a" opacity=".2"/>`,
   ui:()=>{const st=S().st,k=st.ck,n=STEPS(k),[a,b]=zone(k,Math.min(st.cs,n-1));let u='';

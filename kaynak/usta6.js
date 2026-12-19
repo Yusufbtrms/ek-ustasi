@@ -74,7 +74,7 @@ const ST_=[
   hid:()=>[{id:'cepsaati',x:35,y:775,kind:'secret',art:`<g transform="translate(35,775)"><circle r="11" fill="${GOLD}"/><circle r="8" fill="#f0e8d0"/><path d="M0 0 V-6 M0 0 H4" stroke="${INK}" stroke-width="1.5"/></g>`}]}))];
 
 const F=Z.fener({presses:10});
-const def={ground:'#08060c',rows:6,...U.base,PL,HN,zones:ZONES,mark:'muhur',crea:'golge',oilRate:.24,
+const def={ground:'#08060c',rows:6,...U.base,PL,HN,zones:ZONES,gate:'mektup',mark:'muhur',crea:'golge',oilRate:.24,
  id:'usta6',title:'Usta 6 · Fenerci',scenes,requires:'usta5',
  thumb:`<rect width="80" height="80" fill="#0e0c1c"/><path d="M10 80 V44 L40 30 L70 44 V80Z" fill="#06050a"/><rect x="34" y="52" width="12" height="16" fill="#ffcf8a" opacity=".6"/><circle cx="58" cy="20" r="12" fill="${RED}"/><text x="58" y="25" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="14" fill="#ffd0c0">F</text>`,
  blurb:'Lonca Arşivi, altıncı dosya ve ilk suç dosyası. "Fenerci" imzalı şantaj mektupları dört lonca üyesinin kapısına bırakıldı; aynı gece kuruluş beratı arşivden çalındı.',

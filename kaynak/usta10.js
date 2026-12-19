@@ -90,7 +90,7 @@ const ST_=[
 const F=Z.ayna({n:7,mirrors:6,rocks:9});
 const ENDC={kural:'Kurallara güvenerek geldin buraya; kural da seni yarı yolda bırakmadı.',gonul:'İnsanlara güvenerek geldin buraya; Lonca\'yı onlar ayakta tutacak.',sir:'Sırları saklayarak geldin buraya; şimdi en büyük sır senin elinde.'};
 const endc=()=>{const d=dom();return d?' '+ENDC[d]:''};
-const def={ground:'#000000',rows:8,...U.base,PL,HN,zones:ZONES,mark:'fener',crea:'maske',oilRate:.28,
+const def={ground:'#000000',rows:8,...U.base,PL,HN,zones:ZONES,gate:'ritim',mark:'fener',crea:'maske',oilRate:.28,
  id:'usta10',title:'Usta 10 · Fenerci\'nin Yüzü',scenes,requires:'usta9',
  thumb:`<rect width="80" height="80" fill="#05040a"/><path d="M34 80 L36 30 H44 L46 80Z" fill="#0c0a10" stroke="${GOLD}"/><circle cx="40" cy="26" r="6" fill="#ffd27a"/><path d="M40 26 L80 16 V36Z" fill="#ffd27a" opacity=".25"/>`,
  blurb:'Lonca Arşivi, son dosya. Bütün izler eski fener kulesinde birleşiyor: yaşlı bir ses, fener oyulmuş bir yüzük, defterden kazınmış bir ad. Fenerci\'nin yüzü.',

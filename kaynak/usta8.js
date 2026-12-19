@@ -70,7 +70,7 @@ const ST_=[
   hid:()=>[{id:'yuzuk8',x:35,y:775,kind:'secret',art:`<g transform="translate(35,775)"><circle r="9" fill="none" stroke="${GOLD}" stroke-width="4"/><circle cy="-9" r="4" fill="#3ac88a"/></g>`}]}))];
 
 const F=Z.boru({n:6});
-const def={ground:'#040a08',rows:7,...U.base,PL,HN,zones:ZONES,mark:'kadeh',crea:'yilan',oilRate:.26,
+const def={ground:'#040a08',rows:7,...U.base,PL,HN,zones:ZONES,gate:'refleks',mark:'kadeh',crea:'yilan',oilRate:.26,
  id:'usta8',title:'Usta 8 · Son Akşam Yemeği',scenes,requires:'usta7',
  thumb:`<rect width="80" height="80" fill="#0a1c16"/><path d="M10 80 V40 L40 22 L70 40 V80Z" fill="#04100c"/><path d="M30 44 H50 Q50 58 40 60 Q30 58 30 44Z" fill="#8a1a2a" stroke="#d8d0c0"/><path d="M40 60 V70 M33 70 H47" stroke="#d8d0c0" stroke-width="2"/>`,
  blurb:'Lonca Arşivi, sekizinci dosya. Lonca\'nın hamisi Behice Hanım, vasiyetini imzalayacağı akşam yemeğinde zehirlendi. Kurtuldu ama vasiyet kayıp.',
