@@ -67,7 +67,7 @@ function sTap(i){const s=S(),st=s.st,o=P().sf;if(s.done.sifre)return;i=+i;if(st.
 const RN=6,RX=60,RY=170,RC=80;
 const occ=(B,pos,skip=-1)=>{const g=Array(RN*RN).fill(-1);B.forEach((b,i)=>{if(i===skip)return;for(let k=0;k<b.len;k++){const r=b.h?b.r:pos[i]+k,c=b.h?pos[i]+k:b.c;g[r*RN+c]=i}});return g};
 const canMove=(B,pos,i,d)=>{const b=B[i],g=occ(B,pos),p=pos[i]+(d>0?b.len:-1);if(p<0||p>=RN)return false;const r=b.h?b.r:p,c=b.h?p:b.c;return g[r*RN+c]<0};
-function rhSolve(B,start,cap=60000){const key=p=>p.join(','),goal=p=>p[0]===RN-2;if(goal(start))return [];const prev=new Map([[key(start),null]]);let q=[start];
+function rhSolve(B,start,cap=60000){const key=p=>{let x=0;for(let i=0;i<p.length;i++)x=x*6+p[i];return x},goal=p=>p[0]===RN-2;if(goal(start))return [];const prev=new Map([[key(start),null]]);let q=[start];
  while(q.length){const nq=[];for(const p of q){const g=occ(B,p),pk=key(p);for(let i=0;i<B.length;i++){const b=B[i];for(const d of [-1,1]){const x=p[i]+(d>0?b.len:-1);if(x<0||x>=RN||g[b.h?b.r*RN+x:x*RN+b.c]>=0)continue;
    const n=[...p];n[i]+=d;const k=key(n);if(prev.has(k))continue;prev.set(k,[pk,i,d]);
    if(goal(n)){const path=[];let kk=k;while(prev.get(kk)){const [qk,ii,dd]=prev.get(kk);path.unshift([ii,dd]);kk=qk}return path}nq.push(n)}}if(prev.size>cap)return null}q=nq}return null}

@@ -131,7 +131,7 @@ Z.sira=c=>{const k=c.key;
   if(st.seq.length===n)u+=tile(190,170+n*h,220,56,'Kontrol et',{k:k+'_ok',fs:20,ff:'Inter'});return u};
  const panel=()=>{const o=P()[k];return `<h2>${c.title}</h2><p>${c.intro} Olaylara doğru sırayla dokun; sağdaki bir olaya dokunursan o ve sonrası geri alınır. Yanlış sıra −${U.PEN}.</p><ol class="clues">${o.Q.map(q=>`<li>${clueTxt(q,o.L)}</li>`).join('')}</ol><div class="row">${hb(k)}${back}</div>`};
  return {key:k,
-  gen(R,o){const L=c.events(o),n=L.length,PP=perms(n);let best=null;
+  gen(R,o){const L=c.events(o),n=L.length,PP=perms(n);let best=null,best0=null;
    for(let at=0;at<40&&!best;at++){const ord=R.shuffle(rng(0,n)),pos=[];ord.forEach((e,i)=>pos[e]=i);const pool=[];
     for(let a=0;a<n;a++)for(let b=0;b<n;b++)if(a!==b){if(pos[a]<pos[b])pool.push(['b',a,b]);if(a<b&&Math.abs(pos[a]-pos[b])===1)pool.push(['ad',a,b]);if(a<b&&Math.abs(pos[a]-pos[b])===2)pool.push(['g',a,b])}
     for(let a=0;a<n;a++){if(pos[a])pool.push(['nf',a]);if(pos[a]<n-1)pool.push(['nl',a])}
@@ -140,7 +140,8 @@ Z.sira=c=>{const k=c.key;
     for(const q of sh){if(cand.length===1)break;if(q[0]==='p'&&ps)continue;const nc=cand.filter(p=>{const ps2=[];p.forEach((e,i)=>ps2[e]=i);return ok(q,ps2,n)});if(nc.length<cand.length){Q.push(q);cand=nc;if(q[0]==='p')ps=1}}
     if(cand.length!==1)continue;
     for(let i=Q.length-1;i>=0;i--){const Q2=Q.filter((_,j)=>j!==i);const cnt=PP.filter(p=>{const ps2=[];p.forEach((e,j)=>ps2[e]=j);return Q2.every(q=>ok(q,ps2,n))}).length;if(cnt===1)Q=Q2}
-    best={ord,Q:R.shuffle(Q)}}
+    const cur={ord,Q:R.shuffle(Q)};if(Q.length<(c.minQ||0)&&at<39){best0=best0&&best0.Q.length>=Q.length?best0:cur;continue}best=cur}
+   best=best||best0;
    o[k]={L,ord:best.ord,Q:best.Q,D:R.shuffle(rng(0,n))}},
   fresh:()=>({seq:[]}),scene:scene(c,ui,panel),
   acts:{[k+'_t']:b=>{const st=ST(k);if(S().done[k]||st.seq.includes(+b))return;st.seq.push(+b);E.SFX.click();E.renderUI()},
@@ -253,7 +254,7 @@ Z.fark=c=>{const k=c.key,TOP=150,BOT=448;
   if(after)SL.forEach((p,s)=>u+=`<rect data-k="${k}_t:${s}" x="${p[0]-62}" y="${y0+p[1]-30}" width="124" height="72" fill="transparent" style="cursor:pointer"/>`);
   return u+`<text x="44" y="${y0+252}" font-family="Georgia" font-style="italic" font-size="14" fill="#2a2018">${after?c.after||'Bu sabah':c.before||'Dün akşam'}</text>`};
  const ui=()=>{const o=P()[k],st=ST(k);return pic(o,TOP,0,st)+pic(o,BOT-16,1,st)+`<text x="300" y="${BOT+268}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="15" fill="${PARCH}">Bulunan fark: ${st.f.length}/${o.D.length}</text>`};
- const panel=()=>{const st=ST(k),o=P()[k];return `<h2>${c.title}</h2><p>${c.intro} Alttaki fotoğrafta <b>${o.D.length} fark</b> var: eksilen, yer değiştiren ya da değişen eşyaya dokun. Boş yere dokunmak −10.</p>${st.f.length?`<p class="muted">${st.f.map(i=>o.D[i].t).join(' · ')}</p>`:''}<div class="row">${hb(k)}${back}</div>`};
+ const panel=()=>{const st=ST(k),o=P()[k];return `<h2>${c.title}</h2><p>${c.intro} Alttaki fotoğrafta <b>${o.D.length} fark</b> var: eksilen, yer değiştiren ya da değişen eşyaya dokun. Boş yere dokunmak −${U.PEN}.</p>${st.f.length?`<p class="muted">${st.f.map(i=>o.D[i].t).join(' · ')}</p>`:''}<div class="row">${hb(k)}${back}</div>`};
  return {key:k,
   gen(R,o){const keyOb=c.keyOb,obs=R.shuffle(Object.keys(OB).filter(x=>x!==keyOb)).slice(0,8).concat([keyOb]);const slots=R.shuffle(rng(0,12));
    const before=obs.map((ob,i)=>[ob,slots[i],0]);const free=slots.slice(9);const nd=c.nd||5;const D=[];const after=before.map(x=>[...x]);
@@ -262,7 +263,7 @@ Z.fark=c=>{const k=c.key,TOP=150,BOT=448;
    apply(kd,kt);R.shuffle(after.filter(x=>x!==kd)).slice(0,nd-1).forEach(it=>apply(it,R.pick(free.length?['yok','tasi','degis','degis']:['yok','degis'])));
    o[k]={before,after:after.filter(x=>x[1]>=0),D:R.shuffle(D)}},
   fresh:()=>({f:[]}),scene:scene(c,ui,panel),
-  acts:{[k+'_t']:b=>{const s=S(),st=ST(k),o=P()[k],sl=+b;if(s.done[k])return;const i=o.D.findIndex((d,j)=>d.s.includes(sl));if(i<0){E.SFX.bad();E.pts(-10,SL[sl][0],BOT+SL[sl][1]);return}if(st.f.includes(i))return;
+  acts:{[k+'_t']:b=>{const s=S(),st=ST(k),o=P()[k],sl=+b;if(s.done[k])return;const i=o.D.findIndex((d,j)=>d.s.includes(sl));if(i<0){E.SFX.bad();E.pts(-U.PEN,SL[sl][0],BOT+SL[sl][1]);return}if(st.f.includes(i))return;
     st.f.push(i);E.SFX.good();E.toast(o.D[i].t+'.');if(st.f.length>=o.D.length)return fin(c);E.renderUI();E.panel()}},
   hint:o=>{const st=ST(k),d=o[k].D.find((x,i)=>!st.f.includes(i));return d?`${d.t}.`:'Hepsi bulundu.'}}};
 
@@ -331,7 +332,7 @@ Z.fener=c=>{const n=5;const nb=i=>{const r=Math.floor(i/n),q=i%n;return [i,...[[
  const solve=L=>{const N=n*n,rows=rng(0,N).map(i=>{let m=0;nb(i).forEach(j=>m|=1<<j);return [m,L[i]?0:1]});// A sym: row i = komşu kümesi
   const A=rows.map(([m,b])=>[m,b]);let r=0;const piv=[];for(let col=0;col<N&&r<N;col++){let p=-1;for(let i=r;i<N;i++)if(A[i][0]>>col&1){p=i;break}if(p<0)continue;[A[r],A[p]]=[A[p],A[r]];for(let i=0;i<N;i++)if(i!==r&&(A[i][0]>>col&1)){A[i][0]^=A[r][0];A[i][1]^=A[r][1]}piv.push(col);r++}
   const x=Array(N).fill(0);piv.forEach((col,i)=>x[col]=A[i][1]);return x};
- return {gen(R,o){const L=Array(25).fill(1);let pr;do{pr=R.shuffle(rng(0,25)).slice(0,(c.presses||10)+R.int(3));pr.forEach(i=>nb(i).forEach(j=>L[j]^=1))}while(L.every(v=>v));o.fl={L0:[...L],min:solve(L).filter(Boolean).length}},
+ return {gen(R,o){const L=Array(25).fill(1);let pr;let mn=0;for(let t=0;t<80;t++){L.fill(1);pr=R.shuffle(rng(0,25)).slice(0,(c.presses||10)+R.int(3));pr.forEach(i=>nb(i).forEach(j=>L[j]^=1));if(L.every(v=>v))continue;mn=solve(L).filter(Boolean).length;if(mn>=(c.minP||9)&&mn<=(c.maxP||15))break}o.fl={L0:[...L],min:mn}},
   fresh:o=>({fl:[...o.fl.L0],fm:0}),
   ui:()=>{const st=S().st;let u='';for(let i=0;i<25;i++){const x=110+(i%5)*80,y=190+Math.floor(i/5)*80,on=st.fl[i];u+=`<g data-k="fl:${i}" style="cursor:pointer"><rect x="${x}" y="${y}" width="70" height="70" rx="12" fill="${on?'#3a2e10':'#10141c'}" stroke="${on?GOLD:'#3a4a5a'}" stroke-width="3"/>${on?`<circle cx="${x+35}" cy="${y+35}" r="22" fill="#ffd27a"/><circle cx="${x+35}" cy="${y+35}" r="32" fill="#ffd27a" opacity=".25"/>`:`<circle cx="${x+35}" cy="${y+35}" r="18" fill="#2a3040"/>`}</g>`}
    return u+`<text x="300" y="630" text-anchor="middle" font-family="Inter" font-weight="800" font-size="16" fill="${PARCH}">Yanan: ${st.fl.filter(Boolean).length}/25 · dokunuş: ${st.fm}</text>`},

@@ -63,12 +63,12 @@ const ST_=[
  Z.parmak(st({key:'parmak',title:'Parmak izleri',intro:'Balkon korkuluğunda, kurye çantasında ve kompartıman kapısında birer iz var. Kayıtlı izlerle karşılaştır.',objs:['Balkon korkuluğu','Kurye çantası','Kompartıman kapısı'],names:()=>VS,owners:o=>[o.c,...o.pw],frag:'p3',card:'parmak',
   msg:o=>`Korkuluktaki iz ${VG[o.c]}. Çantanın astarında bir kâğıt parçası var.`,done:o=>`Balkon korkuluğundaki iz <b>${VG[o.c]}</b>. Çantadaki iz ${VG[o.pw[0]]}, kapıdaki ${VG[o.pw[1]]}.`,
   hid:()=>[{id:'duduk',x:565,y:775,kind:'secret',art:`<g transform="translate(565,775)"><rect x="-12" y="-5" width="20" height="10" rx="5" fill="${GOLD}"/><circle cx="8" r="7" fill="${GOLD}"/></g>`}]})),
- Z.sira(st({key:'sira',title:'Yolcu defteri',intro:'Kondüktörün defteri, yolcuların sözleri ve telgrafçının kayıtları o geceyi parça parça anlatıyor. Sekiz olayı sıraya koy. Tren tünelde bir dakika karanlıkta kaldı.',card:'sira',
+ Z.sira(st({key:'sira',title:'Yolcu defteri',minQ:8,intro:'Kondüktörün defteri, yolcuların sözleri ve telgrafçının kayıtları o geceyi parça parça anlatıyor. Sekiz olayı sıraya koy. Tren tünelde bir dakika karanlıkta kaldı.',card:'sira',
   events:()=>['Yemekli vagonda bir bardak kırıldı','Kompartıman ışıkları titreyip söndü','Balkon kapısı çarptı','Kondüktör düdüğü çaldı','Bagaj vagonunda bir sandık devrildi','Bir yolcu imdat frenine uzandı','Melih\'in kompartımanında radyo sustu','Tren uzun bir düdük çaldı'],
   msg:()=>'Sıra kurulunca anlaşılıyor: çanta, ışıkların söndüğü karanlık dakikada açılmış. Paraya dokunulmamış.',done:()=>'Çanta, tren tüneldeyken ışıkların söndüğü karanlık dakikada açılmış. <b>Paraya dokunulmamış; yalnız mühürlü defter alınmış.</b>',
   hid:()=>[{id:'fenerci9',x:35,y:775,kind:'secret',art:`<g transform="translate(35,775)"><path d="M0 -14 V-8" stroke="${GOLD}" stroke-width="2"/><rect x="-7" y="-8" width="14" height="18" rx="3" fill="#ffd27a" stroke="${GOLD}"/></g>`}]}))];
 
-const F=Z.sudoku({word:'SİNYAL',givens:11});
+const F=Z.sudoku({word:'SİNYAL',givens:10});
 const def={ground:'#04060a',rows:7,...U.base,PL,HN,zones:ZONES,mark:'bilet',crea:'tren',oilRate:.27,
  id:'usta9',title:'Usta 9 · Gece Treni',scenes,requires:'usta8',
  thumb:`<rect width="80" height="80" fill="#0a1018"/>${[0,1,2].map(i=>`<circle cx="${10+i*27}" cy="${8+i*5}" r="1.2" fill="#cfe0ff"/>`).join('')}<rect x="6" y="36" width="68" height="28" rx="5" fill="#04060a" stroke="#2a3446" stroke-width="2"/><rect x="14" y="42" width="12" height="10" fill="#ffe0a0" opacity=".7"/><rect x="34" y="42" width="12" height="10" fill="#ffe0a0" opacity=".3"/><rect x="54" y="42" width="12" height="10" fill="#ffe0a0" opacity=".3"/><rect x="0" y="66" width="80" height="4" fill="#2a3446"/>`,

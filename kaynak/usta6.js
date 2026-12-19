@@ -68,7 +68,7 @@ const ST_=[
   msg:o=>`BERAT ${HL[o.hide].toLocaleUpperCase('tr')} SAKLI FENERCİ GECE YARISI ALACAK`,q:'Not, beratın nerede saklandığını söylüyor. Nerede?',opts:()=>HIDES.map(k=>[k,HN[k]]),ans:o=>o.hide,
   msg2:0,done:o=>`Not çözüldü: "Berat ${HL[o.hide]} saklı. Fenerci gece yarısı alacak."`,
   hid:()=>[{id:'damga',x:565,y:775,kind:'secret',lens:'mavi',art:`<g transform="translate(565,775)"><circle r="12" fill="none" stroke="#7ab0ff" stroke-width="3"/><text y="5" text-anchor="middle" font-size="13" fill="#7ab0ff">F</text></g>`}]})),
- Z.sira(st({key:'sira',title:'Olay gecesi',intro:'Kapıcı defteri, bekçi raporu ve komşuların sözleri dün geceyi parça parça anlatıyor. Olayları sıraya koy.',card:'sira',
+ Z.sira(st({key:'sira',title:'Olay gecesi',minQ:6,intro:'Kapıcı defteri, bekçi raporu ve komşuların sözleri dün geceyi parça parça anlatıyor. Olayları sıraya koy.',card:'sira',
   events:()=>['Mektuplar kapıların altına atıldı','Konağın ışıkları söndü','Arşivin kilidi açıldı','Sokakta bir fayton durdu','Bekçi düdüğü çaldı','Kulede bir fener yandı'],
   msg:()=>'Sıra kurulunca anlaşılıyor: her adım bir öncekinin işaretiyle başlamış. Biri bu geceyi uzaktan yönetiyor.',done:()=>'Her adım bir öncekinin işaretiyle başlamış: biri bu geceyi uzaktan yönetmiş. <b>Fenerci emir vermiş, başkası yapmış.</b>',
   hid:()=>[{id:'cepsaati',x:35,y:775,kind:'secret',art:`<g transform="translate(35,775)"><circle r="11" fill="${GOLD}"/><circle r="8" fill="#f0e8d0"/><path d="M0 0 V-6 M0 0 H4" stroke="${INK}" stroke-width="1.5"/></g>`}]}))];

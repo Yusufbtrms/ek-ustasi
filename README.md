@@ -62,6 +62,7 @@ Genel sıralama şimdilik yalnızca bu cihazdaki oyuncuyu içerir; çevrimiçi s
 - **Rütbe eşikleri** her bölümün azami puanından otomatik hesaplanır (azami = bulmaca×100 + mektup 50 + gizli×150). Çırak: en üst rütbe azami puan. Kalfa/Usta: en üst azami−50, orta azami×0,65. Yeni bölümler de bu kurala uyar.
 - **Fener yağı:** Çırak'ta sahnede yaklaşık 15 dakika, Kalfa'da yaklaşık 10 dakika yeter (yağ kandili +35, ateş böceği +50). Usta zorluğunda 1,4 kat hızlı biter.
 - **Denge testi (Aralık 2026):** 20 bölümün her biri 300 vaka koduyla (Kalfa'da üç zorlukta) üretildi; hata, takılma ya da tutarsızlık yok. Üç oyuncu tipiyle yapılan simülasyonda usta oyuncu üst, ortalama oyuncu orta, yeni başlayan alt rütbeyi alıyor.
+- **Denge testi 2 (Aralık 2026, Usta 6–10):** 30 bölümün hepsi üretildi (Usta 6–10'da 60, ötekilerde 300 kod); hata ya da tutarsızlık yok. Düzeltmeler: fotoğraf farkında boş yere dokunmak artık −25 (Usta kuralı; −10 iken bütün kareleri denemek düşünmekten ucuzdu), fener panosu her kodda 9–15 dokunuşla çözülür (önce 6–18), olay sırası Usta 6'da en az 6, Usta 9'da en az 8 ipucu verir, Usta 9'un sudokusunda 10 hazır harf var, el yazısı üretimi bazı kodlarda takılmıyor, Usta 1'in kayan raf bulmacası 4 kat hızlı üretiliyor (aynı kodlar aynı bulmacayı verir). Simülasyonda (her dosya 3000 oyun) usta oyuncu Usta 6–10'da %82–86 üst rütbe alıyor; ortalama oyuncunun orta rütbe şansı Usta 1–6'da yaklaşık %60, Usta 7–9'da %50–55, Usta 10'da %39: final bilerek en zoru.
 
 ## Seviyeler: Çırak, Kalfa, Usta
 

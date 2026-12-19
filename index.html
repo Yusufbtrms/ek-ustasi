@@ -5593,7 +5593,7 @@ function sTap(i){const s=S(),st=s.st,o=P().sf;if(s.done.sifre)return;i=+i;if(st.
 const RN=6,RX=60,RY=170,RC=80;
 const occ=(B,pos,skip=-1)=>{const g=Array(RN*RN).fill(-1);B.forEach((b,i)=>{if(i===skip)return;for(let k=0;k<b.len;k++){const r=b.h?b.r:pos[i]+k,c=b.h?pos[i]+k:b.c;g[r*RN+c]=i}});return g};
 const canMove=(B,pos,i,d)=>{const b=B[i],g=occ(B,pos),p=pos[i]+(d>0?b.len:-1);if(p<0||p>=RN)return false;const r=b.h?b.r:p,c=b.h?p:b.c;return g[r*RN+c]<0};
-function rhSolve(B,start,cap=60000){const key=p=>p.join(','),goal=p=>p[0]===RN-2;if(goal(start))return [];const prev=new Map([[key(start),null]]);let q=[start];
+function rhSolve(B,start,cap=60000){const key=p=>{let x=0;for(let i=0;i<p.length;i++)x=x*6+p[i];return x},goal=p=>p[0]===RN-2;if(goal(start))return [];const prev=new Map([[key(start),null]]);let q=[start];
  while(q.length){const nq=[];for(const p of q){const g=occ(B,p),pk=key(p);for(let i=0;i<B.length;i++){const b=B[i];for(const d of [-1,1]){const x=p[i]+(d>0?b.len:-1);if(x<0||x>=RN||g[b.h?b.r*RN+x:x*RN+b.c]>=0)continue;
    const n=[...p];n[i]+=d;const k=key(n);if(prev.has(k))continue;prev.set(k,[pk,i,d]);
    if(goal(n)){const path=[];let kk=k;while(prev.get(kk)){const [qk,ii,dd]=prev.get(kk);path.unshift([ii,dd]);kk=qk}return path}nq.push(n)}}if(prev.size>cap)return null}q=nq}return null}
@@ -6748,7 +6748,7 @@ Z.sira=c=>{const k=c.key;
   if(st.seq.length===n)u+=tile(190,170+n*h,220,56,'Kontrol et',{k:k+'_ok',fs:20,ff:'Inter'});return u};
  const panel=()=>{const o=P()[k];return `<h2>${c.title}</h2><p>${c.intro} Olaylara doğru sırayla dokun; sağdaki bir olaya dokunursan o ve sonrası geri alınır. Yanlış sıra −${U.PEN}.</p><ol class="clues">${o.Q.map(q=>`<li>${clueTxt(q,o.L)}</li>`).join('')}</ol><div class="row">${hb(k)}${back}</div>`};
  return {key:k,
-  gen(R,o){const L=c.events(o),n=L.length,PP=perms(n);let best=null;
+  gen(R,o){const L=c.events(o),n=L.length,PP=perms(n);let best=null,best0=null;
    for(let at=0;at<40&&!best;at++){const ord=R.shuffle(rng(0,n)),pos=[];ord.forEach((e,i)=>pos[e]=i);const pool=[];
     for(let a=0;a<n;a++)for(let b=0;b<n;b++)if(a!==b){if(pos[a]<pos[b])pool.push(['b',a,b]);if(a<b&&Math.abs(pos[a]-pos[b])===1)pool.push(['ad',a,b]);if(a<b&&Math.abs(pos[a]-pos[b])===2)pool.push(['g',a,b])}
     for(let a=0;a<n;a++){if(pos[a])pool.push(['nf',a]);if(pos[a]<n-1)pool.push(['nl',a])}
@@ -6757,7 +6757,8 @@ Z.sira=c=>{const k=c.key;
     for(const q of sh){if(cand.length===1)break;if(q[0]==='p'&&ps)continue;const nc=cand.filter(p=>{const ps2=[];p.forEach((e,i)=>ps2[e]=i);return ok(q,ps2,n)});if(nc.length<cand.length){Q.push(q);cand=nc;if(q[0]==='p')ps=1}}
     if(cand.length!==1)continue;
     for(let i=Q.length-1;i>=0;i--){const Q2=Q.filter((_,j)=>j!==i);const cnt=PP.filter(p=>{const ps2=[];p.forEach((e,j)=>ps2[e]=j);return Q2.every(q=>ok(q,ps2,n))}).length;if(cnt===1)Q=Q2}
-    best={ord,Q:R.shuffle(Q)}}
+    const cur={ord,Q:R.shuffle(Q)};if(Q.length<(c.minQ||0)&&at<39){best0=best0&&best0.Q.length>=Q.length?best0:cur;continue}best=cur}
+   best=best||best0;
    o[k]={L,ord:best.ord,Q:best.Q,D:R.shuffle(rng(0,n))}},
   fresh:()=>({seq:[]}),scene:scene(c,ui,panel),
   acts:{[k+'_t']:b=>{const st=ST(k);if(S().done[k]||st.seq.includes(+b))return;st.seq.push(+b);E.SFX.click();E.renderUI()},
@@ -6870,7 +6871,7 @@ Z.fark=c=>{const k=c.key,TOP=150,BOT=448;
   if(after)SL.forEach((p,s)=>u+=`<rect data-k="${k}_t:${s}" x="${p[0]-62}" y="${y0+p[1]-30}" width="124" height="72" fill="transparent" style="cursor:pointer"/>`);
   return u+`<text x="44" y="${y0+252}" font-family="Georgia" font-style="italic" font-size="14" fill="#2a2018">${after?c.after||'Bu sabah':c.before||'Dün akşam'}</text>`};
  const ui=()=>{const o=P()[k],st=ST(k);return pic(o,TOP,0,st)+pic(o,BOT-16,1,st)+`<text x="300" y="${BOT+268}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="15" fill="${PARCH}">Bulunan fark: ${st.f.length}/${o.D.length}</text>`};
- const panel=()=>{const st=ST(k),o=P()[k];return `<h2>${c.title}</h2><p>${c.intro} Alttaki fotoğrafta <b>${o.D.length} fark</b> var: eksilen, yer değiştiren ya da değişen eşyaya dokun. Boş yere dokunmak −10.</p>${st.f.length?`<p class="muted">${st.f.map(i=>o.D[i].t).join(' · ')}</p>`:''}<div class="row">${hb(k)}${back}</div>`};
+ const panel=()=>{const st=ST(k),o=P()[k];return `<h2>${c.title}</h2><p>${c.intro} Alttaki fotoğrafta <b>${o.D.length} fark</b> var: eksilen, yer değiştiren ya da değişen eşyaya dokun. Boş yere dokunmak −${U.PEN}.</p>${st.f.length?`<p class="muted">${st.f.map(i=>o.D[i].t).join(' · ')}</p>`:''}<div class="row">${hb(k)}${back}</div>`};
  return {key:k,
   gen(R,o){const keyOb=c.keyOb,obs=R.shuffle(Object.keys(OB).filter(x=>x!==keyOb)).slice(0,8).concat([keyOb]);const slots=R.shuffle(rng(0,12));
    const before=obs.map((ob,i)=>[ob,slots[i],0]);const free=slots.slice(9);const nd=c.nd||5;const D=[];const after=before.map(x=>[...x]);
@@ -6879,7 +6880,7 @@ Z.fark=c=>{const k=c.key,TOP=150,BOT=448;
    apply(kd,kt);R.shuffle(after.filter(x=>x!==kd)).slice(0,nd-1).forEach(it=>apply(it,R.pick(free.length?['yok','tasi','degis','degis']:['yok','degis'])));
    o[k]={before,after:after.filter(x=>x[1]>=0),D:R.shuffle(D)}},
   fresh:()=>({f:[]}),scene:scene(c,ui,panel),
-  acts:{[k+'_t']:b=>{const s=S(),st=ST(k),o=P()[k],sl=+b;if(s.done[k])return;const i=o.D.findIndex((d,j)=>d.s.includes(sl));if(i<0){E.SFX.bad();E.pts(-10,SL[sl][0],BOT+SL[sl][1]);return}if(st.f.includes(i))return;
+  acts:{[k+'_t']:b=>{const s=S(),st=ST(k),o=P()[k],sl=+b;if(s.done[k])return;const i=o.D.findIndex((d,j)=>d.s.includes(sl));if(i<0){E.SFX.bad();E.pts(-U.PEN,SL[sl][0],BOT+SL[sl][1]);return}if(st.f.includes(i))return;
     st.f.push(i);E.SFX.good();E.toast(o.D[i].t+'.');if(st.f.length>=o.D.length)return fin(c);E.renderUI();E.panel()}},
   hint:o=>{const st=ST(k),d=o[k].D.find((x,i)=>!st.f.includes(i));return d?`${d.t}.`:'Hepsi bulundu.'}}};
 
@@ -6948,7 +6949,7 @@ Z.fener=c=>{const n=5;const nb=i=>{const r=Math.floor(i/n),q=i%n;return [i,...[[
  const solve=L=>{const N=n*n,rows=rng(0,N).map(i=>{let m=0;nb(i).forEach(j=>m|=1<<j);return [m,L[i]?0:1]});// A sym: row i = komşu kümesi
   const A=rows.map(([m,b])=>[m,b]);let r=0;const piv=[];for(let col=0;col<N&&r<N;col++){let p=-1;for(let i=r;i<N;i++)if(A[i][0]>>col&1){p=i;break}if(p<0)continue;[A[r],A[p]]=[A[p],A[r]];for(let i=0;i<N;i++)if(i!==r&&(A[i][0]>>col&1)){A[i][0]^=A[r][0];A[i][1]^=A[r][1]}piv.push(col);r++}
   const x=Array(N).fill(0);piv.forEach((col,i)=>x[col]=A[i][1]);return x};
- return {gen(R,o){const L=Array(25).fill(1);let pr;do{pr=R.shuffle(rng(0,25)).slice(0,(c.presses||10)+R.int(3));pr.forEach(i=>nb(i).forEach(j=>L[j]^=1))}while(L.every(v=>v));o.fl={L0:[...L],min:solve(L).filter(Boolean).length}},
+ return {gen(R,o){const L=Array(25).fill(1);let pr;let mn=0;for(let t=0;t<80;t++){L.fill(1);pr=R.shuffle(rng(0,25)).slice(0,(c.presses||10)+R.int(3));pr.forEach(i=>nb(i).forEach(j=>L[j]^=1));if(L.every(v=>v))continue;mn=solve(L).filter(Boolean).length;if(mn>=(c.minP||9)&&mn<=(c.maxP||15))break}o.fl={L0:[...L],min:mn}},
   fresh:o=>({fl:[...o.fl.L0],fm:0}),
   ui:()=>{const st=S().st;let u='';for(let i=0;i<25;i++){const x=110+(i%5)*80,y=190+Math.floor(i/5)*80,on=st.fl[i];u+=`<g data-k="fl:${i}" style="cursor:pointer"><rect x="${x}" y="${y}" width="70" height="70" rx="12" fill="${on?'#3a2e10':'#10141c'}" stroke="${on?GOLD:'#3a4a5a'}" stroke-width="3"/>${on?`<circle cx="${x+35}" cy="${y+35}" r="22" fill="#ffd27a"/><circle cx="${x+35}" cy="${y+35}" r="32" fill="#ffd27a" opacity=".25"/>`:`<circle cx="${x+35}" cy="${y+35}" r="18" fill="#2a3040"/>`}</g>`}
    return u+`<text x="300" y="630" text-anchor="middle" font-family="Inter" font-weight="800" font-size="16" fill="${PARCH}">Yanan: ${st.fl.filter(Boolean).length}/25 · dokunuş: ${st.fm}</text>`},
@@ -7115,7 +7116,7 @@ const ST_=[
   msg:o=>`BERAT ${HL[o.hide].toLocaleUpperCase('tr')} SAKLI FENERCİ GECE YARISI ALACAK`,q:'Not, beratın nerede saklandığını söylüyor. Nerede?',opts:()=>HIDES.map(k=>[k,HN[k]]),ans:o=>o.hide,
   msg2:0,done:o=>`Not çözüldü: "Berat ${HL[o.hide]} saklı. Fenerci gece yarısı alacak."`,
   hid:()=>[{id:'damga',x:565,y:775,kind:'secret',lens:'mavi',art:`<g transform="translate(565,775)"><circle r="12" fill="none" stroke="#7ab0ff" stroke-width="3"/><text y="5" text-anchor="middle" font-size="13" fill="#7ab0ff">F</text></g>`}]})),
- Z.sira(st({key:'sira',title:'Olay gecesi',intro:'Kapıcı defteri, bekçi raporu ve komşuların sözleri dün geceyi parça parça anlatıyor. Olayları sıraya koy.',card:'sira',
+ Z.sira(st({key:'sira',title:'Olay gecesi',minQ:6,intro:'Kapıcı defteri, bekçi raporu ve komşuların sözleri dün geceyi parça parça anlatıyor. Olayları sıraya koy.',card:'sira',
   events:()=>['Mektuplar kapıların altına atıldı','Konağın ışıkları söndü','Arşivin kilidi açıldı','Sokakta bir fayton durdu','Bekçi düdüğü çaldı','Kulede bir fener yandı'],
   msg:()=>'Sıra kurulunca anlaşılıyor: her adım bir öncekinin işaretiyle başlamış. Biri bu geceyi uzaktan yönetiyor.',done:()=>'Her adım bir öncekinin işaretiyle başlamış: biri bu geceyi uzaktan yönetmiş. <b>Fenerci emir vermiş, başkası yapmış.</b>',
   hid:()=>[{id:'cepsaati',x:35,y:775,kind:'secret',art:`<g transform="translate(35,775)"><circle r="11" fill="${GOLD}"/><circle r="8" fill="#f0e8d0"/><path d="M0 0 V-6 M0 0 H4" stroke="${INK}" stroke-width="1.5"/></g>`}]}))];
@@ -7433,12 +7434,12 @@ const ST_=[
  Z.parmak(st({key:'parmak',title:'Parmak izleri',intro:'Balkon korkuluğunda, kurye çantasında ve kompartıman kapısında birer iz var. Kayıtlı izlerle karşılaştır.',objs:['Balkon korkuluğu','Kurye çantası','Kompartıman kapısı'],names:()=>VS,owners:o=>[o.c,...o.pw],frag:'p3',card:'parmak',
   msg:o=>`Korkuluktaki iz ${VG[o.c]}. Çantanın astarında bir kâğıt parçası var.`,done:o=>`Balkon korkuluğundaki iz <b>${VG[o.c]}</b>. Çantadaki iz ${VG[o.pw[0]]}, kapıdaki ${VG[o.pw[1]]}.`,
   hid:()=>[{id:'duduk',x:565,y:775,kind:'secret',art:`<g transform="translate(565,775)"><rect x="-12" y="-5" width="20" height="10" rx="5" fill="${GOLD}"/><circle cx="8" r="7" fill="${GOLD}"/></g>`}]})),
- Z.sira(st({key:'sira',title:'Yolcu defteri',intro:'Kondüktörün defteri, yolcuların sözleri ve telgrafçının kayıtları o geceyi parça parça anlatıyor. Sekiz olayı sıraya koy. Tren tünelde bir dakika karanlıkta kaldı.',card:'sira',
+ Z.sira(st({key:'sira',title:'Yolcu defteri',minQ:8,intro:'Kondüktörün defteri, yolcuların sözleri ve telgrafçının kayıtları o geceyi parça parça anlatıyor. Sekiz olayı sıraya koy. Tren tünelde bir dakika karanlıkta kaldı.',card:'sira',
   events:()=>['Yemekli vagonda bir bardak kırıldı','Kompartıman ışıkları titreyip söndü','Balkon kapısı çarptı','Kondüktör düdüğü çaldı','Bagaj vagonunda bir sandık devrildi','Bir yolcu imdat frenine uzandı','Melih\'in kompartımanında radyo sustu','Tren uzun bir düdük çaldı'],
   msg:()=>'Sıra kurulunca anlaşılıyor: çanta, ışıkların söndüğü karanlık dakikada açılmış. Paraya dokunulmamış.',done:()=>'Çanta, tren tüneldeyken ışıkların söndüğü karanlık dakikada açılmış. <b>Paraya dokunulmamış; yalnız mühürlü defter alınmış.</b>',
   hid:()=>[{id:'fenerci9',x:35,y:775,kind:'secret',art:`<g transform="translate(35,775)"><path d="M0 -14 V-8" stroke="${GOLD}" stroke-width="2"/><rect x="-7" y="-8" width="14" height="18" rx="3" fill="#ffd27a" stroke="${GOLD}"/></g>`}]}))];
 
-const F=Z.sudoku({word:'SİNYAL',givens:11});
+const F=Z.sudoku({word:'SİNYAL',givens:10});
 const def={ground:'#04060a',rows:7,...U.base,PL,HN,zones:ZONES,mark:'bilet',crea:'tren',oilRate:.27,
  id:'usta9',title:'Usta 9 · Gece Treni',scenes,requires:'usta8',
  thumb:`<rect width="80" height="80" fill="#0a1018"/>${[0,1,2].map(i=>`<circle cx="${10+i*27}" cy="${8+i*5}" r="1.2" fill="#cfe0ff"/>`).join('')}<rect x="6" y="36" width="68" height="28" rx="5" fill="#04060a" stroke="#2a3446" stroke-width="2"/><rect x="14" y="42" width="12" height="10" fill="#ffe0a0" opacity=".7"/><rect x="34" y="42" width="12" height="10" fill="#ffe0a0" opacity=".3"/><rect x="54" y="42" width="12" height="10" fill="#ffe0a0" opacity=".3"/><rect x="0" y="66" width="80" height="4" fill="#2a3446"/>`,
