@@ -84,8 +84,8 @@ U.make=def=>{const M=U.MARK[def.mark]||U.arch,PL=def.PL,keys=PL.map(l=>l[0]),sc=
  const ROWS=k=>k==='__h'?7:5,X=[150,300,450];
  const rowY=(k,i)=>{const n=ROWS(k),top=410,bot=708;return bot-(bot-top)*i/(n-1)};
  const cur=()=>P().pt[S().st.yk];
- sc.yol={dark:.6,sky:map.sky.map(c=>c),sound:()=>({drone:[73.4,110],ev:[['creak',4,8],['drip',3,6]]}),
-  art:()=>`<rect width="600" height="800" fill="url(#sky)"/><path d="M0 300 Q120 250 220 290 T420 280 T600 300 V800 H0Z" fill="#0a0c10"/>${rng(0,9).map(i=>`<path d="M${i*70-10} 800 L${i*70+20} ${560+(i*37)%90} L${i*70+50} 800Z" fill="#06080c"/>`).join('')}<path d="M240 800 Q300 520 300 300" stroke="#1a1c22" stroke-width="160" fill="none" opacity=".7"/>`,
+ sc.yol={dark:Math.min(.6,(map.dark||.4)+.22),sky:map.sky.map(c=>c),sound:()=>({drone:[73.4,110],ev:[['creak',4,8],['drip',3,6]]}),
+  art:()=>`<rect width="600" height="800" fill="url(#sky)"/><path d="M0 300 Q120 250 220 290 T420 280 T600 300 V800 H0Z" fill="${def.ground||'#0a0c10'}"/>${rng(0,9).map(i=>`<path d="M${i*70-10} 800 L${i*70+20} ${560+(i*37)%90} L${i*70+50} 800Z" fill="#06080c"/>`).join('')}<path d="M240 800 Q300 520 300 300" stroke="#1a1c22" stroke-width="160" fill="none" opacity=".7"/>`,
   ui:()=>{const s=S(),st=s.st,k=st.yk,p=cur(),n=ROWS(k),showing=p.type==='hafiza'&&Date.now()<(st.ysh||0);let u='';
    const name=k==='__h'?def.HN[P().hide]:PL.find(l=>l[0]===k)[1];u+=M('',name,300,282,false,true).replace('data-k=""','');
    for(let i=0;i<n;i++){const y=rowY(k,i);for(let c=0;c<3;c++){const x=X[c],tr=st.ytr.includes(i+':'+c),here=st.yr===i&&st.yc===c,reach=!showing&&st.yr===i-1&&(i===0||Math.abs(c-st.yc)<=1);

@@ -1,4 +1,4 @@
-// Usta 2 · Lonca Arşivi, Dosya 2: Çalmayan Çan. Maden kasabası, kasım gecesi.
+// Usta 2 · Lonca Arşivi, Dosya 2: Çalmayan Çan. Maden kasabası, kasım ikindisi.
 // Otuz yıl önce ocağın tavanı çöktü; uyarı çanı çalmadı. Dün gece tokmağı olmayan çan kendiliğinden bir kez çaldı.
 // Bulmacalar: dişli çarklar, ses olayları, yalancıyı bulma, takvim hesabı; final: çanları kancalar arasında taşıma.
 (()=>{
@@ -65,13 +65,13 @@ const ZONES=[
  {t:'Ocak ağzı',art:()=>`<path d="M0 300 L150 200 L330 260 L470 190 L600 250 V800 H0Z" fill="#2a2a30"/><path d="M200 800 V520 Q300 400 400 520 V800Z" fill="#050506" stroke="#6a4a2a" stroke-width="14"/><path d="M230 800 L290 560 M370 800 L310 560" stroke="#8a8a90" stroke-width="5"/>${rng(0,6).map(i=>`<path d="M${240+i*4} ${780-i*40} H${360-i*4}" stroke="#5a4a3a" stroke-width="4"/>`).join('')}<g transform="translate(110,700)"><path d="M-40 0 L-34 -40 H34 L40 0Z" fill="#3a3030"/><circle cx="-22" cy="6" r="9" fill="#1a1a1a"/><circle cx="22" cy="6" r="9" fill="#1a1a1a"/></g>`},
  {t:'Yeraltı galerisi',art:()=>`<rect width="600" height="800" fill="#0c0a08"/>${rng(0,5).map(i=>{const s=1-i*.17,w=520*s,h=560*s;return `<path d="M${300-w/2} ${800-(800-300)*(1-s)} V${800-h} H${300+w/2} V${800-(800-300)*(1-s)}" fill="none" stroke="#6a4a2a" stroke-width="${18*s}"/>`}).join('')}<circle cx="300" cy="480" r="10" fill="#ffe08a" opacity=".5"/>`}];
 const scenes={
- map:{dark:.42,sky:['#141418','#24242c','#3a3438'],
+ map:{dark:.14,sky:['#d89060','#ecb888','#f8dcb0'],
   sound:()=>({drone:[82.4,123.5],ev:[['drip',3,7],['creak',6,11],['bell',12,20]]}),
   hid:()=>[U.iz(),{id:'kanarya',x:540,y:150,kind:'secret',art:`<g transform="translate(540,150)"><rect x="-16" y="-20" width="32" height="34" rx="4" fill="none" stroke="${GOLD}" stroke-width="2"/><ellipse cx="0" cy="2" rx="8" ry="6" fill="#ffd84a"/></g>`},{id:'yagu3',x:60,y:760,kind:'oil',art:K.oil(60,760)}],
   art:()=>sky+`<path d="M0 260 L120 150 L240 230 L380 120 L520 210 L600 170 V640 H0Z" fill="${COAL}"/><g transform="translate(520,250)"><path d="M-30 0 V-90 H30 V0" fill="#3a3030"/><path d="M-20 -90 Q0 -120 20 -90" fill="${RUST}"/></g><rect x="0" y="640" width="600" height="160" fill="#1c1a1c"/>`,
   ui:U.mapUI(PL,HN),
   panel:U.mapPanel('Maden kasabası',PL,T,'Otuz yıl önce bir kasım gecesi ocağın tavanı çöktü. Uyarı çanı <b>çalmadı</b>; madenciler son anda çıktı. Dün gece yarısı, tokmağı olmayan çan kendiliğinden bir kez çaldı.',HL)},
- disli:{dark:.12,sky:['#3a3434','#5a4c44','#7a6454'],sound:()=>({ev:[['tick',.8,1]]}),
+ disli:{dark:.1,sky:['#b88060','#d0a07c','#e8c4a0'],sound:()=>({ev:[['tick',.8,1]]}),
   hid:()=>[{id:'lamba',x:560,y:110,kind:'secret',art:`<g transform="translate(560,110)"><rect x="-8" y="-14" width="16" height="22" rx="3" fill="#ffd27a" stroke="${INK}"/><path d="M-6 -14 Q0 -24 6 -14" stroke="${INK}" fill="none"/></g>`}],
   art:()=>sky+`<rect x="30" y="140" width="540" height="420" rx="10" fill="#2a2420" stroke="#5a4a3a" stroke-width="4"/>`,
   ui:()=>{const s=S(),o=P().dl,st=s.st;if(s.done.disli)return `<text x="300" y="340" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="22" fill="${PARCH}">Çan çarkı gece vardiyası saatine kurulu</text>`;
@@ -81,7 +81,7 @@ const scenes={
    Q.opt.forEach((t,i)=>u+=tile(40+(i%2)*270,580+Math.floor(i/2)*80,250,66,t,{k:'dt:'+i,fs:18,ff:'Inter'}));return u+`<text x="300" y="770" text-anchor="middle" font-family="Inter" font-weight="700" font-size="15" fill="${PARCH}">${st.dq+1}/${o.length}</text>`},
   panel:()=>S().done.disli?`<h2>Çan kulesi</h2><p>Çarklar sağlam; biri yalnızca tokmağı sökmüş. Saat çarkı ise gece vardiyasının bittiği saate kurulu: o gece ocakta çalışan vardı.</p><div class="row">${back}</div>`:
    `<h2>Çan kulesi</h2><p>Çanın saat düzeneği. Soldaki altın çark verilen yönde döner. Birbirine geçen çarklar <b>ters yöne</b> döner; çarkın üstündeki sayı diş sayısıdır. Son çark kaç tur, hangi yöne döner?</p><div class="row">${E.hintBtn('disli')}${back}</div>`},
- ses:{dark:.12,sky:['#34302c','#4c443c','#665a4c'],sound:()=>({drone:[110,164.8],ev:[['tick',5,9]]}),
+ ses:{dark:.1,sky:['#a88468','#c4a080','#e0c4a0'],sound:()=>({drone:[110,164.8],ev:[['tick',5,9]]}),
   hid:()=>[{id:'kask',x:520,y:200,kind:'secret',lens:'mavi',art:`<g transform="translate(520,200)"><path d="M-18 6 Q-18 -16 0 -16 Q18 -16 18 6Z" fill="#7ab0ff"/><circle cx="0" cy="-8" r="4" fill="#fff"/></g>`}],
   art:()=>sky+`<rect x="40" y="140" width="520" height="300" rx="8" fill="${PARCH}" stroke="#8a6a4a" stroke-width="3"/>`,
   ui:()=>{const s=S(),o=P().so,st=s.st;if(s.done.ses)return `<text x="300" y="260" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="19" fill="${INK}">"14 Kasım gecesi: 12 kişi, ikinci vardiya."</text><text x="300" y="300" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="16" fill="${OX}">(silinmiş, deftere yazılmamış)</text>`;
@@ -89,7 +89,7 @@ const scenes={
    SO.forEach(([k,n],i)=>u+=tile(40+(i%2)*270,470+Math.floor(i/2)*84,250,68,n,{k:'so:'+k,fs:19,ff:'Inter'}));return u},
   panel:()=>S().done.ses?`<h2>Maden defteri</h2><p>Islanıp bozulan kayıtlar düzeldi. Satır aralarında silinmiş bir kayıt: <i>"14 Kasım gecesi: 12 kişi, ikinci vardiya."</i> Resmî defterde o gece ocak kapalı görünüyor.</p><div class="row">${back}</div>`:
    `<h2>Maden defteri</h2><p>Kâtip kelimeleri hep eksik yazmış. Her satırda bir kelimeye ek gelince ne oluyor? <b>Ses olayını</b> seç. Usta dosyası: yanlış −${U.PEN}.</p><div class="row">${E.hintBtn('ses')}${back}</div>`},
- yalan:{dark:.2,sky:['#24201c','#3a3028','#4c4034'],sound:()=>({drone:[98,146.8],ev:[['drip',2,5]]}),
+ yalan:{dark:.18,sky:['#7a5a44','#9a7656','#b8946c'],sound:()=>({drone:[98,146.8],ev:[['drip',2,5]]}),
   hid:()=>[{id:'yagu4',x:540,y:760,kind:'oil',art:K.oil(540,760)}],
   art:()=>sky+`<rect x="0" y="600" width="600" height="200" fill="#1c1814"/>`,
   ui:()=>{const s=S(),o=P().yl,st=s.st,ok=s.done.yalan;let u='';
@@ -97,7 +97,7 @@ const scenes={
    return u},
   panel:()=>S().done.yalan?`<h2>Madenciler</h2><p>Yalancı ${MN[P().yl.l]}. Doğru söyleyen üçüne göre tokmak <b>${HL[P().hide]}</b>.</p><div class="row">${back}</div>`:
    `<h2>Madenciler</h2><p>O gece ocakta çalışan dört madenci tokmağın nerede olduğunu biliyor. Ama <b>tam biri yalan söylüyor</b>. Yalancıya dokun.</p><div class="row">${E.hintBtn('yalan')}${back}</div>`},
- takvim:{dark:.12,sky:['#3a3430','#544a40','#706050'],sound:()=>({ev:[['tick',1,1]]}),
+ takvim:{dark:.1,sky:['#c09470','#d8b08c','#ecd0ac'],sound:()=>({ev:[['tick',1,1]]}),
   hid:()=>[{id:'cuzdan',x:70,y:200,kind:'secret',art:`<g transform="translate(70,200)"><rect x="-16" y="-10" width="32" height="20" rx="3" fill="#6a3a2a"/><circle cx="10" cy="0" r="3" fill="${GOLD}"/></g>`,}],
   art:()=>sky+`<rect x="90" y="200" width="420" height="230" rx="6" fill="${PARCH}" stroke="#8a6a4a" stroke-width="3"/><rect x="90" y="200" width="420" height="50" fill="${OX}"/>`,
   ui:()=>{const s=S(),o=P().tk,st=s.st;if(s.done.takvim)return `<text x="300" y="234" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="22" fill="${PARCH}">KASIM</text><foreignObject x="110" y="270" width="380" height="150"><div xmlns="http://www.w3.org/1999/xhtml" style="font:600 18px/1.35 Inter,sans-serif;color:${INK};text-align:center">Kulenin anahtar defterine kaza gecesi son imzayı atan: <b>${VN[P().c]}</b></div></foreignObject>`;
@@ -105,7 +105,7 @@ const scenes={
    GUN.forEach((g,i)=>u+=tile(30+(i%4)*137,470+Math.floor(i/4)*84,127,66,g,{k:'tg:'+i,fs:17,ff:'Inter'}));return u+`<text x="300" y="660" text-anchor="middle" font-family="Inter" font-weight="700" font-size="15" fill="${PARCH}">${st.tq+1}/${o.q.length}</text>`},
   panel:()=>S().done.takvim?`<h2>Muhasebe odası</h2><p>Defterler gün gün tutmuyor; ama kulenin anahtar defteri tutuyor: kaza gecesi çan kulesine son giren <b>${VN[P().c]}</b>.</p><div class="row">${back}</div>`:
    `<h2>Muhasebe odası</h2><p>Duvardaki takvim kaza gününde açık kalmış. Defterlerdeki kayıtların hangi güne düştüğünü bul; anahtar defterinin doğru sayfası ancak öyle açılır.</p><div class="row">${E.hintBtn('takvim')}${back}</div>`},
- raf:{dark:.3,sky:['#1a1816','#2a2622','#3a342c'],sound:()=>({drone:[82.4,110],ev:[['drip',3,6]]}),
+ raf:{dark:.28,sky:['#4a3a2e','#64503e','#806450'],sound:()=>({drone:[82.4,110],ev:[['drip',3,6]]}),
   art:()=>sky+`<rect x="40" y="200" width="520" height="16" fill="#5a4a3a"/>${HX.map(x=>`<rect x="${x-6}" y="210" width="12" height="40" fill="#5a4a3a"/>`).join('')}<rect x="0" y="640" width="600" height="160" fill="#1c1814"/>`,
   ui:()=>{const s=S(),st=s.st;let u='';HX.forEach((x,h)=>{const sel=st.hs===h,ds=rng(0,NB).filter(d=>st.hb[d]===h).sort((a,b)=>b-a);
    u+=`<g data-k="hn:${h}" style="cursor:pointer"><rect x="${x-80}" y="230" width="160" height="380" fill="${sel?'#ffffff14':'transparent'}" rx="10"/><path d="M${x} 250 V${600}" stroke="#8a7a6a" stroke-width="5"/>`;
@@ -133,11 +133,11 @@ const QUESTIONS=[
   wrong:a=>({para:'Sigortayı anlatan kim, neden anlatıyor?',intikam:'"Bekçi uyuyordu" lafı bir dedikodu.',kaza:'Çarklar sağlam; tokmak sökülmüş.'})[a]},
  {id:'q3',q:'Tokmak nerede?',need:2,opts:()=>HIDES.map(k=>[k,HN[k]]),answer:o=>o.hide,ok:'Yer belli. Atlasın son sayfasındaki kapıya dokun.',wrong:()=>'Gece görülen ışık mı, madencilerin sözü ve görünmez satır mı?'}];
 
-EK.add(U.make({...U.base,PL,HN,zones:ZONES,mark:'can',crea:'ruh',
+EK.add(U.make({ground:'#2a1a12',...U.base,PL,HN,zones:ZONES,mark:'can',crea:'ruh',
  id:'usta2',title:'Usta 2 · Çalmayan Çan',scenes,requires:'usta1',
- thumb:`<rect width="80" height="80" fill="#24242c"/><path d="M0 50 L20 34 L40 46 L60 30 L80 42 V80 H0Z" fill="#141418"/><path d="M28 40 Q28 18 40 16 Q52 18 52 40Z" fill="${GOLD}" stroke="#1c2430"/><circle cx="40" cy="44" r="4" fill="${OX}"/>`,
+ thumb:`<rect width="80" height="80" fill="#e8a870"/><path d="M0 50 L20 34 L40 46 L60 30 L80 42 V80 H0Z" fill="#2a1a12"/><path d="M28 40 Q28 18 40 16 Q52 18 52 40Z" fill="${GOLD}" stroke="#1c2430"/><circle cx="40" cy="44" r="4" fill="${OX}"/>`,
  blurb:'Lonca Arşivi, ikinci dosya. Otuz yıl önce maden ocağı çöktüğünde uyarı çanı çalmadı. Dün gece tokmağı olmayan çan kendiliğinden çaldı.',
- region:'Maden kasabası, kasım gecesi',color:'#a0603a',dark:.42,
+ region:'Maden kasabası, kasım ikindisi',color:'#a0603a',dark:.14,
  badges:[{id:'canci',n:'Çancı',d:'Çalmayan Çan\'da çanları en az hamleyle taşı.',g:'three',t:s=>s.st.hm<=P().hn.min}],
  opening:[{art:`<rect width="300" height="170" fill="#141418"/><path d="M0 120 L80 60 L160 100 L240 50 L300 80 V170 H0Z" fill="#2a2a30"/><path d="M200 70 Q200 40 220 38 Q240 40 240 70Z" fill="${GOLD}"/>`,t:'Lonca Arşivi\'nin ikinci dosyası bir maden kasabasından. Otuz yıl önce bir kasım gecesi ocağın tavanı çöktü; <b>uyarı çanı çalmadı</b>.'},
   {art:`<rect width="300" height="170" fill="#24242c"/><path d="M130 50 Q130 20 150 18 Q170 20 170 50Z" fill="${GOLD}" stroke="#000"/><text x="150" y="110" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="22" fill="${PARCH}">DONG</text>`,t:'Madenciler son anda çıktı; kimse ölmedi. Ama çanın <b>tokmağı</b> sökülmüştü. Dün gece yarısı, tokmağı olmayan çan kendiliğinden bir kez çaldı.'},

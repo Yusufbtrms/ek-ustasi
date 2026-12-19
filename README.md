@@ -111,6 +111,7 @@ Usta dosyaları **Kalfa hikâyesinden bağımsızdır**: her dosya kendi başın
 - **Daha az yardım:** 2 ateş böceğiyle başlanır (Kalfa'da 3); ipucu −50 (Kalfa'da −25); Öğretmen Nazım'ın öğütleri yok.
 - **Ağır hatalar:** bulmacada her yanlış −25; Pano'da yanlış çıkarım −60, yanlış kanıt −30. "Kim" sorusu **üç** kanıt ister.
 - **Her şey koda göre değişir:** suçlu, saklanma yeri ve bütün bulmacalar.
+- **Gündüzden geceye:** Usta dosyaları aydınlıktan karanlığa ilerler. Usta 1 kış günü (krem, ceviz), Usta 2 kasım ikindisi (altın, pas), Usta 3 kış alacakaranlığı (pembe, mor), Usta 4 sisli akşam (koyu petrol yeşili), Usta 5 fırtınalı gece (lacivert, altın). Gökyüzü, karanlık oranı, patika zemini ve bölüm listesindeki resim buna uyar; sonraki dosyalar zifiri karanlıkta geçecek.
 - **Her dosya başka görünür:** istasyon işaretleri dosyaya özgüdür (Usta 1 açık kitap, Usta 2 çan, Usta 3 mühürlü zarf, Usta 4 pusula); Usta 5'in haritası ve giriş şekli bambaşkadır (aşağıda).
 - **Atlas (Usta 1–4):** Usta haritası tek ekran değil, çevrilen bir atlas. Her dosyada üç sayfa var (ör. Çalmayan Çan: Kasaba meydanı, Ocak ağzı, Yeraltı galerisi); her sayfada iki istasyon, kendi çizimi ve sayfa çevirme animasyonu. Üçüncü sayfa (saklanma yeri) Pano'daki üç çıkarım bitince açılır. Sayfalar sağ/sol kenardaki kıvrık köşeden çevrilir.
 - **Patikalar:** Bir istasyona ilk gidişte önce karanlık bir patikadan geçilir: her sırada üç taş, biri güvenli; bir adımda yalnız öndeki ya da çaprazdaki taşa geçilir (saklanma yerine giden patika 7 sıra). Patikanın kuralı koda göre değişir:

@@ -70,13 +70,13 @@ const ZONES=[
  {t:'İstasyon yolu',art:()=>`<path d="M0 520 H600 V800 H0Z" fill="${SNOW}" opacity=".7"/><path d="M180 800 L292 520 M420 800 L308 520" stroke="#3a3a44" stroke-width="6"/>${rng(0,9).map(i=>{const y=800-i*32,w=260-i*28;return `<path d="M${300-w/2} ${y} H${300+w/2}" stroke="#5a4a3a" stroke-width="${8-i*.7}"/>`}).join('')}${rng(0,5).map(i=>`<path d="M${60+i*30} ${800-i*60} V${640-i*60}" stroke="#1a1824" stroke-width="${6-i}"/><path d="M${45+i*30} ${650-i*60} H${75+i*30}" stroke="#1a1824" stroke-width="3"/>`).join('')}<rect x="420" y="430" width="140" height="90" fill="#1a1824"/><path d="M410 430 L490 390 L570 430Z" fill="#101018"/>`},
  {t:'Kar fırtınası',art:()=>`<rect width="600" height="800" fill="#c8d4e0" opacity=".25"/>${rng(0,14).map(i=>`<path d="M-50 ${250+i*42} Q150 ${230+i*42} 300 ${260+i*42} T650 ${245+i*42}" stroke="#fff" stroke-width="${2+i%3}" fill="none" opacity=".35"/>`).join('')}<path d="M0 640 Q300 600 600 650 V800 H0Z" fill="${SNOW}" opacity=".8"/>`}];
 const scenes={
- map:{dark:.4,sky:['#101828','#1c2a40','#2c3c54'],
+ map:{dark:.22,sky:['#4a4a7a','#9a7aa0','#e8b0a8'],
   sound:()=>({drone:[98,146.8],ev:[['creak',4,8],['bell',14,24]]}),
   hid:()=>[U.iz(),{id:'kardan',x:60,y:620,kind:'secret',art:`<g transform="translate(60,620)"><circle cy="10" r="16" fill="${SNOW}"/><circle cy="-14" r="11" fill="${SNOW}"/><path d="M0 -14 l10 3 l-10 2Z" fill="#e08a3a"/></g>`},{id:'yagu5',x:540,y:770,kind:'oil',art:K.oil(540,770)}],
   art:()=>sky+rng(0,40).map(i=>`<circle cx="${(i*137)%600}" cy="${(i*89)%640}" r="${1+i%3}" fill="#fff" opacity=".5"/>`).join('')+`<path d="M0 640 Q300 600 600 640 V800 H0Z" fill="${SNOW}" opacity=".85"/><g transform="translate(300,170)"><rect x="-70" y="-40" width="140" height="70" fill="#2a2030"/><path d="M-84 -40 L0 -92 L84 -40Z" fill="#1a1420"/><rect x="-14" y="-4" width="28" height="34" fill="#ffd27a" opacity=".7"/></g>`,
   ui:U.mapUI(PL,HN),
   panel:U.mapPanel('Kış postanesi',PL,T,'Elli yıl önce kar fırtınasında kaybolan posta çantası geçen hafta bulundu; mektuplar hâlâ <b>mühürlü</b>. Dün gece çanta açılmış, içinden <b>tek bir mektup</b> çalınmış.',HL)},
- deyim:{dark:.12,sky:['#2a2a34','#3a3a4a','#4c4c5c'],sound:()=>({ev:[['tick',1,1]]}),
+ deyim:{dark:.14,sky:['#5a5070','#7a6a8a','#a08aa4'],sound:()=>({ev:[['tick',1,1]]}),
   hid:()=>[{id:'mavipul',x:540,y:220,kind:'secret',lens:'mavi',art:`<g transform="translate(540,220)"><rect x="-14" y="-18" width="28" height="36" fill="#7ab0ff" stroke="#fff" stroke-dasharray="3 2"/><circle r="7" fill="#fff" opacity=".8"/></g>`}],
   art:()=>sky+`<rect x="40" y="200" width="520" height="250" rx="8" fill="${PARCH}" stroke="#8a6a4a" stroke-width="3"/>`,
   ui:()=>{const s=S(),o=P().dy,st=s.st;if(s.done.deyim)return `<foreignObject x="70" y="230" width="460" height="200"><div xmlns="http://www.w3.org/1999/xhtml" style="font:italic 21px/1.4 Georgia,serif;color:${INK};text-align:center">"Çantada bir tek mektup değerliydi: kasabanın eski ağasının <b>vasiyetnamesi</b>."</div></foreignObject>`;
@@ -84,7 +84,7 @@ const scenes={
    Q.opt.forEach((w,i)=>u+=tile(40+(i%2)*270,490+Math.floor(i/2)*84,250,68,w,{k:'dy:'+i,fs:21,ff:'Georgia'}));return u},
   panel:()=>S().done.deyim?`<h2>Müdürün günlüğü</h2><p>Eski postane müdürü günlüğünü deyimlerle şifrelemiş. Çözülünce: çantadaki tek değerli mektup kasabanın eski ağasının <b>vasiyetnamesi</b>.</p><div class="row">${back}</div>`:
    `<h2>Müdürün günlüğü</h2><p>Müdür günlüğünü yarım deyimlerle yazmış. Her satırda deyimin anlamı verili; boşluğa gelen kelimeyi seç. Usta dosyası: yanlış −${U.PEN}.</p><div class="row">${E.hintBtn('deyim')}${back}</div>`},
- oruntu:{dark:.12,sky:['#2a2a34','#3a3a4a','#4c4c5c'],sound:()=>({ev:[['tick',2,4]]}),
+ oruntu:{dark:.14,sky:['#5a5070','#7a6a8a','#a08aa4'],sound:()=>({ev:[['tick',2,4]]}),
   hid:()=>[{id:'eldiven',x:70,y:740,kind:'secret',art:`<g transform="translate(70,740)"><path d="M-12 12 V-6 Q-12 -16 -4 -16 V-22 Q0 -26 4 -22 V-16 Q12 -16 12 -6 V12Z" fill="#a04a3a"/></g>`}],
   art:()=>sky+rng(0,12).map(i=>`<rect x="${60+(i%4)*125}" y="${200+Math.floor(i/4)*60}" width="110" height="50" rx="4" fill="#5a4a3a" stroke="#8a6a4a"/><circle cx="${150+(i%4)*125}" cy="${225+Math.floor(i/4)*60}" r="4" fill="${GOLD}"/>`).join(''),
   ui:()=>{const s=S(),o=P().or,st=s.st;if(s.done.oruntu)return `<rect x="150" y="390" width="300" height="70" rx="8" fill="${PARCH}" stroke="${GOLD}" stroke-width="3"/><text x="300" y="436" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="26" fill="${INK}">KUTU ${P().kn} ✓</text>`;
@@ -92,7 +92,7 @@ const scenes={
    Q.opt.forEach((n,i)=>u+=tile(40+(i%2)*270,540+Math.floor(i/2)*84,250,68,String(n),{k:'or:'+i,fs:26,ff:'Georgia'}));return u},
   panel:()=>S().done.oruntu?`<h2>Posta kutuları</h2><p>Kutu ${P().kn}: içinde dün geceye ait bir teslim fişi. Fişin altındaki imza belli.</p><div class="row">${back}</div>`:
    `<h2>Posta kutuları</h2><p>Kutuların numaraları bir düzene göre dizilmiş; çalınan mektubun teslim fişi bu düzenin sonundaki kutuda. Her dizide <b>sıradaki sayıyı</b> bul.</p><div class="row">${E.hintBtn('oruntu')}${back}</div>`},
- hal:{dark:.15,sky:['#24242e','#343444','#464656'],sound:()=>({drone:[110,164.8],ev:[['creak',5,9]]}),
+ hal:{dark:.16,sky:['#504a6a','#706484','#94849e'],sound:()=>({drone:[110,164.8],ev:[['creak',5,9]]}),
   hid:()=>[{id:'yagu6',x:540,y:760,kind:'oil',art:K.oil(540,760)}],
   art:()=>sky+`<rect x="40" y="200" width="520" height="230" rx="8" fill="${PARCH}" stroke="#8a6a4a" stroke-width="3"/>`,
   ui:()=>{const s=S(),o=P().hl,st=s.st;if(s.done.hal)return `<foreignObject x="70" y="230" width="460" height="180"><div xmlns="http://www.w3.org/1999/xhtml" style="font:italic 20px/1.4 Georgia,serif;color:${INK};text-align:center">"Çantayı yol kenarına ben gömmedim; kar gömdü. Ama o gece biri çantayı arıyordu."</div></foreignObject>`;
@@ -100,7 +100,7 @@ const scenes={
    HAL.forEach(([k,n],i)=>u+=tile(i<4?40+(i%2)*270:175,470+Math.floor(i/2)*84,250,68,n,{k:'hl:'+k,fs:19,ff:'Inter'}));return u},
   panel:()=>S().done.hal?`<h2>Arabacının ifadesi</h2><p>Elli yıllık ifade sonunda doğru okundu: "O gece biri çantayı arıyordu." Defterin arasında bir adres kâğıdı.</p><div class="row">${back}</div>`:
    `<h2>Arabacının ifadesi</h2><p>Arabacının elli yıl önce verdiği ifade, eklerinden okunmazsa karışık görünüyor. Altı çizili kelimenin <b>hâl ekini</b> seç.</p><div class="row">${E.hintBtn('hal')}${back}</div>`},
- domino:{dark:.15,sky:['#2a2420','#3a3028','#4c3e32'],sound:()=>({drone:[98,130.8],ev:[['tick',3,6]]}),
+ domino:{dark:.16,sky:['#604a50','#80646a','#a08488'],sound:()=>({drone:[98,130.8],ev:[['tick',3,6]]}),
   hid:()=>[{id:'bilet',x:540,y:180,kind:'secret',art:`<g transform="translate(540,180)"><rect x="-20" y="-11" width="40" height="22" fill="#e8d0a0" stroke="${INK}"/><path d="M-8 -11 V11" stroke="${INK}" stroke-dasharray="2 2"/></g>`}],
   art:()=>sky+`<rect x="20" y="190" width="560" height="560" rx="14" fill="#2a4a3a" stroke="#5a4a3a" stroke-width="8"/>`,
   ui:()=>{const s=S(),st=s.st;if(s.done.domino)return `<foreignObject x="60" y="300" width="480" height="200"><div xmlns="http://www.w3.org/1999/xhtml" style="font:italic 21px/1.4 Georgia,serif;color:${PARCH};text-align:center">İkinci kutunun dibinde bir not: <b>"Mektubu ${HL[P().hide]} sakladım; kar kalkınca alacağım."</b></div></foreignObject>`;
@@ -110,7 +110,7 @@ const scenes={
    o.pc.forEach(([a,b],i)=>{if(st.used.includes(i))return;u+=dom(40+(i%4)*132,490+Math.floor(i/4)*76,a,b,{k:'dm:'+i})});return u},
   panel:()=>S().done.domino?`<h2>Bekleme salonu</h2><p>İki domino kutusu da tamam. İkinci kutunun dibindeki not: <i>"Mektubu ${HL[P().hide]} sakladım."</i></p><div class="row">${back}</div>`:
    `<h2>Bekleme salonu</h2><p>Masada iki kilitli domino kutusu. Kilit, taşların hepsi tek bir <b>zincire</b> dizilince açılır: yan yana gelen yarılar aynı sayıda olmalı. Taşa dokun, zincirin ucuna eklensin; çıkmaza girersen son taşa dokunup geri al.</p><div class="row">${E.hintBtn('domino')}${back}</div>`},
- raf:{dark:.3,sky:['#141c28','#1c2838','#2a3a4c'],sound:()=>({drone:[82.4,110],ev:[['creak',3,6]]}),
+ raf:{dark:.3,sky:['#2a2a44','#3a3a58','#4e4c6c'],sound:()=>({drone:[82.4,110],ev:[['creak',3,6]]}),
   art:()=>sky+`<rect x="60" y="190" width="480" height="150" rx="12" fill="#5a3a2a" stroke="#2a1a10" stroke-width="5"/><rect x="60" y="190" width="480" height="30" fill="#4a2a1a"/>`,
   ui:()=>{const s=S(),st=s.st;let u='';rng(0,NS).forEach(i=>u+=seal(150+i*100,280,34,st.mg[i],{k:s.done.final?null:'ms:'+i,sel:!s.done.final&&st.ms===i}));
    if(!s.done.final){MC.forEach(([c],i)=>u+=seal(75+i*90,385,28,i,{k:'mc:'+i}));u+=tile(200,430,200,54,'Mühürle',{k:'mtry',fs:20,ff:'Inter'})}
@@ -147,11 +147,11 @@ function mkSeq(R,kind){const L=5;let s;
  else {const a=5+R.int(20),p=2+R.int(6),q=-(1+R.int(4));s=[a];for(let i=1;i<=L;i++)s.push(s[i-1]+(i%2?p:q))}
  return s}
 
-EK.add(U.make({...U.base,PL,HN,zones:ZONES,mark:'zarf',crea:'kurt',
+EK.add(U.make({ground:'#1c1a2c',...U.base,PL,HN,zones:ZONES,mark:'zarf',crea:'kurt',
  id:'usta3',title:'Usta 3 · Mühürlü Mektuplar',scenes,requires:'usta2',
- thumb:`<rect width="80" height="80" fill="#1c2a40"/><path d="M0 62 Q40 54 80 62 V80 H0Z" fill="${SNOW}"/><rect x="18" y="22" width="44" height="30" fill="${PARCH}" stroke="#1c2430"/><path d="M18 22 L40 40 L62 22" stroke="#1c2430" fill="none"/><circle cx="40" cy="42" r="7" fill="#c83a3a"/>`,
+ thumb:`<rect width="80" height="80" fill="#8a72a0"/><path d="M0 62 Q40 54 80 62 V80 H0Z" fill="${SNOW}"/><rect x="18" y="22" width="44" height="30" fill="${PARCH}" stroke="#1c2430"/><path d="M18 22 L40 40 L62 22" stroke="#1c2430" fill="none"/><circle cx="40" cy="42" r="7" fill="#c83a3a"/>`,
  blurb:'Lonca Arşivi, üçüncü dosya. Elli yıl önce kar fırtınasında kaybolan posta çantası bulundu. Dün gece içinden tek bir mektup çalındı.',
- region:'Kış postanesi, kar fırtınası',color:'#5a7a9a',dark:.4,
+ region:'Kış postanesi, alacakaranlık',color:'#5a7a9a',dark:.22,
  badges:[{id:'muhurcu',n:'Mühürcü',d:'Mühürlü Mektuplar\'da sandığı en fazla 6 denemede aç.',g:'check',t:s=>s.st.mh.length<=6}],
  opening:[{art:`<rect width="300" height="170" fill="#101828"/>${rng(0,30).map(i=>`<circle cx="${(i*73)%300}" cy="${(i*41)%170}" r="1.5" fill="#fff" opacity=".6"/>`).join('')}<rect x="100" y="70" width="100" height="70" fill="#5a3a2a"/><path d="M100 70 Q150 40 200 70" stroke="${GOLD}" stroke-width="3" fill="none"/>`,t:'Elli yıl önce bir kar fırtınasında kasabanın <b>posta arabası</b> kayboldu. Arabacı bir hafta sonra döndü; posta çantası hiç bulunamadı.'},
   {art:`<rect width="300" height="170" fill="#1c2a40"/><rect x="80" y="50" width="140" height="90" fill="${PARCH}" stroke="#000"/><path d="M80 50 L150 100 L220 50" stroke="#000" fill="none"/><circle cx="150" cy="104" r="12" fill="#c83a3a"/>`,t:'Geçen hafta kar eriyince çanta yol kenarında çıktı. Mektuplar hâlâ <b>mühürlü</b>. Postaneye kilitlendi; dün gece biri açmış ve <b>tek bir mektup</b> almış.'},

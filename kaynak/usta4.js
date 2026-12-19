@@ -77,13 +77,13 @@ const ZONES=[
  {t:'Liman',art:()=>`<rect x="0" y="480" width="600" height="320" fill="${SEA}"/>${rng(0,8).map(i=>`<path d="M${i*80} ${520+i%3*40} q20 -8 40 0" stroke="#4a6a7a" stroke-width="2" fill="none"/>`).join('')}<path d="M0 640 H330 V660 H0Z" fill="#2a2018"/>${rng(0,7).map(i=>`<path d="M${20+i*46} 660 V720" stroke="#2a2018" stroke-width="7"/>`).join('')}${[[420,560],[520,600]].map(([x,y])=>`<path d="M${x-50} ${y} Q${x} ${y+30} ${x+50} ${y}Z" fill="#141010"/><path d="M${x} ${y} V${y-90}" stroke="#141010" stroke-width="4"/><path d="M${x+2} ${y-86} L${x+40} ${y-12} H${x+2}Z" fill="#d8d0c0" opacity=".7"/>`).join('')}<g transform="translate(90,470)"><path d="M-16 0 L-10 -110 H10 L16 0Z" fill="#2a2a30"/><rect x="-14" y="-128" width="28" height="18" fill="#ffe08a" opacity=".7"/></g>`},
  {t:'Sisli kıyı',art:()=>`<rect x="0" y="420" width="600" height="380" fill="${SEA}"/>${rng(0,6).map(i=>`<path d="M${i*110-30} 800 Q${i*110+20} ${560+(i%3)*40} ${i*110+70} 800Z" fill="#0e1418"/>`).join('')}${rng(0,8).map(i=>`<rect x="-20" y="${300+i*58}" width="640" height="30" rx="15" fill="#c8d8d8" opacity="${.14+.04*(i%3)}"/>`).join('')}`}];
 const scenes={
- map:{dark:.42,sky:['#142028','#20323c','#34484e'],
+ map:{dark:.34,sky:['#1c3038','#34505a','#5a7678'],
   sound:()=>({drone:[87.3,130.8],ev:[['crow',6,12],['creak',5,9],['bell',15,25]]}),
   hid:()=>[U.iz(),{id:'marti',x:520,y:140,kind:'secret',art:`<g transform="translate(520,140)"><path d="M-18 0 Q-9 -10 0 0 Q9 -10 18 0" stroke="#eef" stroke-width="3" fill="none"/></g>`},{id:'yagu7',x:60,y:770,kind:'oil',art:K.oil(60,770)}],
   art:()=>sky+`<rect x="0" y="560" width="600" height="240" fill="${SEA}"/>${rng(0,6).map(i=>`<path d="M${i*110} ${600+i%2*30} q20 -8 40 0" stroke="#4a6a7a" stroke-width="2" fill="none"/>`).join('')}<path d="M0 560 L80 520 L160 540 L240 500 L330 530 L420 490 L520 520 L600 500 V560Z" fill="#1a2228"/><g transform="translate(300,150)"><rect x="-60" y="-36" width="120" height="60" fill="#2a2a30"/><path d="M-72 -36 L0 -80 L72 -36Z" fill="#1a1a20"/><rect x="-10" y="-6" width="20" height="30" fill="#ffd27a" opacity=".6"/></g>`,
   ui:U.mapUI(PL,HN),
   panel:U.mapPanel('Liman kasabası',PL,T,'Vasiyetin dediği harita, haritacı <b>Sadri Efendi</b>\'nin müze evinde. Dün gece sis çökünce biri içeri girmiş ve haritanın <b>son parçasını</b> kesip almış. Mirasın yeri o parçada.',HL)},
- kare:{dark:.12,sky:['#2a2824','#3c3830','#504a3e'],sound:()=>({ev:[['tick',1,1]]}),
+ kare:{dark:.12,sky:['#38362e','#4e4a3e','#666052'],sound:()=>({ev:[['tick',1,1]]}),
   hid:()=>[{id:'pergel',x:540,y:200,kind:'secret',lens:'mavi',art:`<g transform="translate(540,200)"><path d="M0 -20 L-10 16 M0 -20 L10 16" stroke="#7ab0ff" stroke-width="3"/><circle cy="-20" r="4" fill="#fff"/></g>`}],
   art:()=>sky+`<rect x="110" y="236" width="380" height="380" rx="12" fill="#3a3028" stroke="#6a5a44" stroke-width="5"/>`,
   ui:()=>{const s=S(),st=s.st,done=s.done.kare,o=P().kr[Math.min(st.kq,P().kr.length-1)],v=done?o.m:st.kv;let u='';
@@ -93,7 +93,7 @@ const scenes={
    return u+`<text x="300" y="736" text-anchor="middle" font-family="Inter" font-weight="700" font-size="15" fill="${PARCH}">Kare ${st.kq+1}/${P().kr.length} · kutuya, sonra sayıya dokun</text>`},
   panel:()=>S().done.kare?`<h2>Haritacının kasası</h2><p>Kasa açıldı. İçinde müzenin ziyaretçi defteri: haritayı dün en son kimin incelediği yazıyor.</p><div class="row">${back}</div>`:
    `<h2>Haritacının kasası</h2><p>Kasanın kilidi bir <b>sihirli kare</b>. 1'den 9'a kadar her sayı bir kez kullanılır; her satır, her sütun ve iki köşegen aynı toplamı verir. Boş kutuya, sonra sayıya dokun. Dolu kutuya dokunursan silinir.</p><div class="row">${E.hintBtn('kare')}${back}</div>`},
- avi:{dark:.12,sky:['#24282a','#343a3c','#464e50'],sound:()=>({ev:[['tick',3,6]]}),
+ avi:{dark:.12,sky:['#30383a','#444e50','#5c6668'],sound:()=>({ev:[['tick',3,6]]}),
   hid:()=>[{id:'sise',x:560,y:760,kind:'secret',art:`<g transform="translate(560,760)"><rect x="-7" y="-20" width="14" height="28" rx="5" fill="#6ac0a0" opacity=".8"/><rect x="-4" y="-28" width="8" height="8" fill="#8a6a4a"/></g>`}],
   art:()=>sky+`<rect x="40" y="222" width="520" height="466" rx="10" fill="${PARCH}" stroke="#8a6a4a" stroke-width="3"/>`,
   ui:()=>{const s=S(),st=s.st,o=P().av,done=s.done.avi;let u='';const C=62,X0=52,Y0=228;
@@ -101,7 +101,7 @@ const scenes={
    o.w.forEach((x,j)=>{const f=done||st.af.includes(j),cx=j<3?60:330,cy=716+(j%3)*30;u+=`<text x="${cx}" y="${cy}" font-family="Inter" font-weight="700" font-size="16" fill="${f?'#8ac09a':PARCH}">${f?'✓ '+UP(WD[x][1]):`${WD[x][0]} + ek: ${WD[x][2]}`}</text>`});return u},
   panel:()=>S().done.avi?`<h2>Kelime levhası</h2><p>Kalan harflerin arasında haritacının notu: <i>"Mirasım, haritanın son parçasının gösterdiği yerdedir. Onu bulan, bana hak kazanır."</i></p><div class="row">${back}</div>`:
    `<h2>Kelime levhası</h2><p>Haritacı torunlarına bir kelime levhası bırakmış. Aşağıdaki köklere ek gelince oluşan kelimeleri bul: kelimenin <b>ilk harfine, sonra son harfine</b> dokun. Yatay, dikey ya da çapraz olabilir.</p><div class="row">${E.hintBtn('avi')}${back}</div>`},
- olcek:{dark:.12,sky:['#2a2824','#3c3830','#504a3e'],sound:()=>({ev:[['tick',2,3]]}),
+ olcek:{dark:.12,sky:['#38362e','#4e4a3e','#666052'],sound:()=>({ev:[['tick',2,3]]}),
   hid:()=>[{id:'yagu8',x:540,y:770,kind:'oil',art:K.oil(540,770)}],
   art:()=>sky+`<rect x="40" y="190" width="520" height="250" rx="8" fill="#e8dcc0" stroke="#8a6a4a" stroke-width="3"/><path d="M80 400 H520" stroke="${INK}" stroke-width="2"/>${rng(0,11).map(i=>`<path d="M${80+i*44} 392 V408" stroke="${INK}" stroke-width="2"/>`).join('')}`,
   ui:()=>{const s=S(),o=P().ol,st=s.st;if(s.done.olcek)return `<foreignObject x="70" y="220" width="460" height="160"><div xmlns="http://www.w3.org/1999/xhtml" style="font:600 19px/1.4 Inter,sans-serif;color:${INK};text-align:center">Pergelin altında ziyaretçi defteri açık: dün haritayı en son <b>${VN[P().c]}</b> incelemiş.</div></foreignObject>`;
@@ -109,7 +109,7 @@ const scenes={
    Q.opt.forEach((t,i)=>u+=tile(40+(i%2)*270,480+Math.floor(i/2)*84,250,68,t,{k:'ol:'+i,fs:21,ff:'Inter'}));return u},
   panel:()=>S().done.olcek?`<h2>Çizim masası</h2><p>Ölçekler doğru. Pergelin altındaki ziyaretçi defterine göre haritayı dün en son <b>${VN[P().c]}</b> incelemiş.</p><div class="row">${back}</div>`:
    `<h2>Çizim masası</h2><p>Haritacının çizim masasında ölçek cetvelleri. Haritadaki uzaklıkla gerçek uzaklığı hesapla. Unutma: <b>1 km = 100.000 cm</b>.</p><div class="row">${E.hintBtn('olcek')}${back}</div>`},
- kip:{dark:.15,sky:['#1c2a30','#2a3c44','#3a5058'],sound:()=>({drone:[98,146.8],ev:[['creak',3,6]]}),
+ kip:{dark:.15,sky:['#24363e','#344a54','#486068'],sound:()=>({drone:[98,146.8],ev:[['creak',3,6]]}),
   hid:()=>[{id:'yildiz',x:70,y:760,kind:'secret',art:`<g transform="translate(70,760)"><path d="M0 -16 L4 -5 L16 -5 L6 2 L10 14 L0 6 L-10 14 L-6 2 L-16 -5 L-4 -5Z" fill="#e08a5a"/></g>`}],
   art:()=>sky+`<rect x="60" y="190" width="480" height="190" rx="8" fill="${PARCH}" stroke="#8a6a4a" stroke-width="3"/>`,
   ui:()=>{const s=S(),o=P().kp,st=s.st;if(s.done.kip)return `<foreignObject x="80" y="210" width="440" height="160"><div xmlns="http://www.w3.org/1999/xhtml" style="font:italic 20px/1.4 Georgia,serif;color:${INK};text-align:center">Son sayfa: <b>"Parçayı ${HL[P().hide]} sakladım. Sis kalkınca gidip mirası bulacağım."</b></div></foreignObject>`;
@@ -149,11 +149,11 @@ const QUESTIONS=[
 const fmtN=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const fmtK=x=>(Number.isInteger(x)?String(x):String(x).replace('.',','));
 
-EK.add(U.make({...U.base,PL,HN,zones:ZONES,mark:'pusula',crea:'sis',
+EK.add(U.make({ground:'#0e181c',...U.base,PL,HN,zones:ZONES,mark:'pusula',crea:'sis',
  id:'usta4',title:'Usta 4 · Haritacının Mirası',scenes,requires:'usta3',
- thumb:`<rect width="80" height="80" fill="#20323c"/><rect x="12" y="16" width="56" height="44" fill="#e8dcc0" stroke="#1c2430"/><path d="M18 46 Q30 26 42 40 T64 28" stroke="${OX}" stroke-width="2" fill="none" stroke-dasharray="4 3"/><path d="M58 48 l6 6 m0 -6 l-6 6" stroke="${OX}" stroke-width="2.5"/><rect x="0" y="62" width="80" height="18" fill="${SEA}"/>`,
+ thumb:`<rect width="80" height="80" fill="#2c4650"/><rect x="12" y="16" width="56" height="44" fill="#e8dcc0" stroke="#1c2430"/><path d="M18 46 Q30 26 42 40 T64 28" stroke="${OX}" stroke-width="2" fill="none" stroke-dasharray="4 3"/><path d="M58 48 l6 6 m0 -6 l-6 6" stroke="${OX}" stroke-width="2.5"/><rect x="0" y="62" width="80" height="18" fill="${SEA}"/>`,
  blurb:'Lonca Arşivi, dördüncü dosya. Vasiyetin gösterdiği haritanın son parçası, sisli bir gecede haritacının müze evinden kesilip alındı.',
- region:'Liman kasabası, sisli gece',color:'#4a7a8a',dark:.42,
+ region:'Liman kasabası, sisli akşam',color:'#4a7a8a',dark:.34,
  badges:[{id:'koprucu',n:'Köprücü',d:'Haritacının Mirası\'nda fener hiç sönmeden karşıya geç.',g:'check',t:s=>!s.st.krs}],
  opening:[{art:`<rect width="300" height="170" fill="#20323c"/><rect x="70" y="40" width="160" height="96" fill="#e8dcc0" stroke="#000"/><path d="M84 110 Q120 60 160 96 T216 70" stroke="${OX}" stroke-width="2" fill="none" stroke-dasharray="5 4"/><path d="M196 40 L230 40 L230 136 L210 136 Z" fill="#20323c"/>`,t:'Açılmamış mektuptaki vasiyet haritacı <b>Sadri Efendi</b>\'nin haritasını gösteriyordu. Harita, liman kasabasındaki müze evinde duruyor.'},
   {art:`<rect width="300" height="170" fill="#34484e"/><rect x="0" y="0" width="300" height="170" fill="#fff" opacity=".25"/><path d="M0 120 H300" stroke="#20323c" stroke-width="40" opacity=".5"/>`,t:'Dün gece kasabaya yoğun bir <b>sis</b> çöktü. Sabah haritanın köşesi kesilmiş bulundu: mirasın yerini gösteren <b>son parça</b> yok.'},
