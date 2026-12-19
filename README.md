@@ -9,6 +9,8 @@ Sen **Fenerci**sin: fenerinin ışığı gizli izleri gösterir, mühürlerin ke
 Oyun tam ekran bir giriş ekranıyla açılır: gece köyü manzarası, fener logosu; Devam et, **Tekli mod**, **Çok oyunculu mod** (henüz kapalı, "Yakında"), Puan tablosu, Harita, Rozetler, Ayarlar.
 **Tekli mod** bölüm listesini üç sekmede açar: **Çırak**, **Kalfa**, **Usta**. Her bölümün resmi, durumu (Yeni / Devam ediyor / Çözüldü / Kilitli), fenerleri ve en iyi puanı görünür. Bölüme dokununca o bölümün sayfası açılır: kısa tanıtım, en iyi puan ve Başla. Vaka kodu isteğe bağlı. Hiç vaka çözmemiş oyuncuya ilk açılışta "Oyuna yeni misin?" diye sorulur: Çırak'tan başlayabilir ya da "Bu türü biliyorum" deyip doğrudan Kalfa'ya geçebilir. Her bölüm resimli kısa bir giriş hikâyesiyle başlar ve kendi renk tonuna sahiptir.
 
+Oyun sırasında sağ üstteki **☰** düğmesi oyunu duraklatır: Devam et, Defter, Pano, ses, Ayarlar, Nasıl oynanır, Bölümler ve Ana menü. Bölüm bitince sade bir sonuç ekranı çıkar: rütbe, toplam puan, kısa özet, yeni rozetler ve Sıradaki bölüm; puan dökümü ve sıralama katlanır bölümlerdedir.
+
 ## Oyuncu profili
 Giriş ekranının sağ üstündeki profil çipi profil sayfasını açar.
 - **Takma ad ve simge:** Tekli moda ilk girişte sorulur ("Şimdi değil" ile geçilebilir). Takma ad 3–16 karakter olur; harf, rakam, boşluk, nokta, tire ve alt çizgi kullanılabilir. Basit bir uygunsuz kelime filtresi vardır. 8 simgeden biri seçilir.

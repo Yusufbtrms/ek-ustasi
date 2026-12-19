@@ -194,7 +194,7 @@ svg.addEventListener('pointerdown',e=>{unlock();if(e.pointerType==='mouse')setLa
 svg.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')return setLamp(e,0);if(!(e.buttons||e.pressure))return;if(downAt&&Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])<10)return;downAt=null;setLamp(e,95)});
 svg.addEventListener('pointerup',()=>downAt=null);
 function go(n){S.scene=n;S.sel=null;C.onEnter&&C.onEnter(n);lx=300;ly=450;render();window.scrollTo({top:0,behavior:'smooth'})}
-function overlay(h,full){setTimeout(voiceUpdate,0);const ov=$('ov');ov.classList.toggle('full',!!full);if(full&&!$('ovbg').innerHTML)$('ovbg').innerHTML=titleBg();const bx=$('box'),same=!$('ov').hidden,st=bx.scrollTop;bx.innerHTML=h;$('ov').hidden=false;if(same)bx.scrollTop=st;else{bx.scrollTop=0;bx.focus({preventScroll:true})}}
+function overlay(h,full){setTimeout(voiceUpdate,0);const ov=$('ov');ov.classList.toggle('full',!!full);ov.classList.toggle('dim',!!full&&!h.includes('class="title"'));if(full&&!$('ovbg').innerHTML)$('ovbg').innerHTML=titleBg();const bx=$('box'),same=!$('ov').hidden,st=bx.scrollTop;bx.innerHTML=h;$('ov').hidden=false;if(same)bx.scrollTop=st;else{bx.scrollTop=0;bx.focus({preventScroll:true})}}
 function closeOv(){if(!S.started)return;$('ov').hidden=true;voiceUpdate()}
 function secret(id){const el=$('hid').querySelector(`[data-h="${id}"]`);if(!el||el.dataset.vis!=='1')return toast('Burada bir şey var gibi… Fenerini tam üstüne getir.');
  const hh=curH.find(x=>x.id===id);if(hh&&hh.kind==='card'){card(hh.card);return render()}
@@ -287,7 +287,7 @@ const BADGES=[
  {id:'gizli',n:'Gölge Avcısı',d:'Bir vakada bütün gizli noktaları bul.',g:'eye',t:s=>Object.keys(C.secrets).length>0&&Object.keys(s.sec).length===Object.keys(C.secrets).length},
  {id:'hizli',n:'Rüzgâr Gibi',d:'Bir vakayı 15 dakikadan kısa sürede çöz.',g:'clock',t:s=>s.final.mins<15},
  {id:'yag',n:'Hiç Sönmeyen',d:'Fenerin yağı hiç bitmeden bir vaka çöz.',g:'drop',t:s=>!s.dark},
- {id:'usta',n:'Usta Eli',d:'Usta seviyede bir vaka çöz.',g:'tas',t:s=>s.diff==='usta'},
+ {id:'usta',n:'Usta Eli',d:'Bir Kalfa vakasını Usta denemesinde çöz.',g:'tas',t:s=>s.diff==='usta'},
  {id:'efsane',n:'Efsane',d:'Bir vakada Efsane Fenerci rütbesi al.',g:'crown',t:s=>tierOf(C.id)!=='cirak'&&(s.final.raw||s.final.total)>=C.ranks[0][0]},
  {id:'uc',n:'İki Fener',d:'Bir Kalfa vakasını hem normal hem Usta denemesinde çöz.',g:'three',t:()=>!!(bestN(C.id)&&SET.stars[C.id+':usta'])},
  {id:'hepsi',n:'Bütün Yollar',d:'Açık olan bütün vakaları çöz.',g:'map',t:()=>ORDER.every(id=>SET.solved[id])}];
@@ -327,7 +327,16 @@ ${A.ground(830,'#04060f')}${A.fog(840,120,.6)}${A.grass(835,60,37)}${A.flies(22,
 <rect width="600" height="1000" fill="#02040c" opacity=".35"/></svg>`}
 const statusOf=id=>S.started&&!S.final&&S.case===id?['Devam ediyor','go']:SET.solved&&SET.solved[id]?['Çözüldü','ok']:!unlocked(id)?['Kilitli','lock']:['Yeni','new'];
 const DEFTH=`<rect width="80" height="80" fill="#0b1328"/><text x="40" y="52" text-anchor="middle" font-family="Cinzel,serif" font-size="34" fill="#55657a">?</text>`;
-function menu(){MC=MC||C.id;const cur=S.started&&!S.final,L=lvl(),nb=Object.keys(SET.badges||{}).length,tp=Object.values(SET.stars||{}).reduce((a,b)=>a+b,0);
+let BACK='menu';
+function pause(){BACK='pause';const nc=Object.keys(S.cards||{}).length;
+ overlay(`<div class="pause"><p class="muted" style="margin:0">${C.title.replace(' · ',': ')} · ${DL(C.id,S.diff)}</p><h2>Duraklatıldı</h2><p class="pstat">Puan <b>${S.score}</b> · Parça <b>${C.fragments.filter(k=>S.fr[k]).length}/${C.fragments.length}</b> · Gizli <b>${Object.keys(S.sec).length}/${Object.keys(C.secrets).length}</b></p>
+<div class="menu"><button class="btn pri" data-k="close">Devam et</button>
+<div class="hrow">${C.noBook?'':'<button class="btn" data-k="pbook">Defter</button>'}${(C.questions||[]).length?`<button class="btn" data-k="pboard">Pano${nc?` · ${nc}`:''}</button>`:''}</div>
+<div class="hrow"><button class="btn" data-k="psnd">Ses: ${SET.snd?'açık':'kapalı'}</button><button class="btn" data-k="sets">Ayarlar</button></div>
+<button class="btn" data-k="pguide">Nasıl oynanır?</button>
+<div class="hrow"><button class="btn ghost" data-k="play">Bölümler</button><button class="btn ghost" data-k="menu">Ana menü</button></div></div>
+<p class="muted" style="text-align:center;margin-top:10px">İlerlemen kendiliğinden kaydediliyor.</p></div>`)}
+function menu(){BACK='menu';MC=MC||C.id;const cur=S.started&&!S.final,L=lvl(),nb=Object.keys(SET.badges||{}).length,tp=Object.values(SET.stars||{}).reduce((a,b)=>a+b,0);
  const pp=prof();overlay(`<div class="title"><button class="pchip" data-k="prof">${avSvg(pp.av,34)}<span>${pp.name?escH(pp.name):'Profil'}<small>${L.name}</small></span></button><div class="logo">${LOGO}<h1>Ek Ustası</h1><p>Fenerin ışığında gizemler, kelimelerde sırlar.</p></div><div class="menu">
 ${cur?`<button class="btn pri" data-k="close">Devam et<small>${C.title.replace(' · ',': ')} · ${DL(C.id,S.diff)}</small></button>`:''}
 <button class="btn mode ${cur?'':'pri'}" data-k="play"><span class="mi">${MODEI.solo}</span><span>Tekli mod<small>${ORDER.filter(id=>SET.solved&&SET.solved[id]).length}/${ORDER.length} vaka çözüldü</small></span></button>
@@ -370,9 +379,9 @@ let CODED='normal';
 function sheet(id){MC=id;CODED='normal';const d=CASES[id],t=tierOf(id),i=inTier(t).indexOf(id),st=SET.stars||{},[,sk]=statusOf(id),a=bestN(id),u=st[id+':usta']||0,canU=t==='kalfa'&&isSolved(id);
  const go=sk==='go';
  overlay(`<div class="sh"><svg class="th" viewBox="0 0 80 80">${d.thumb||DEFTH}</svg><div><small>${TM(t)[1]} · Bölüm ${i+1} · ${d.region||''}</small><h2>${d.title.split(' · ')[1]}</h2></div></div><p>${d.blurb||''}</p>
-<div class="sumb"${t==='kalfa'?'':' style="grid-template-columns:1fr 1fr"'}><div><b>${TM(t)[1]}</b><small>seviye · ×${String(TM(t)[2]).replace('.',',')}</small></div><div><b>${a||'—'}</b><small>en iyi puan</small></div>${t==='kalfa'?`<div><b>${u||(canU?'açık':'kilitli')}</b><small>Usta denemesi</small></div>`:''}</div>
-<div class="menu">${go?`<button class="btn pri" data-k="close">Devam et<small>${DL(id,S.diff)} · kod ${S.code}</small></button>`:''}<button class="btn ${go?'':'pri'}" data-k="new">${go||a?'Baştan başla':'Başla'}<small>${TM(t)[1]} seviyesi</small></button>
-${t==='kalfa'?`<button class="btn amb" data-k="newu"${canU?'':' disabled'}>Usta denemesi<small>${canU?'Aynı vaka, daha zor bulmacalar · puan ×1,5'+(u?' · en iyi '+u:''):'Önce vakayı çöz, sonra açılır'}</small></button>`:''}
+<p class="sline">${TM(t)[1]} · puan ×${String(TM(t)[2]).replace('.',',')}${a?` · En iyi: <b>${a}</b>`:''}${u?` · Usta: <b>${u}</b>`:''}</p>
+<div class="menu">${go?`<button class="btn pri" data-k="close">Devam et<small>${DL(id,S.diff)} · kod ${S.code}</small></button>`:''}<button class="btn ${go?'':'pri'}" data-k="new">${go||a?'Baştan başla':'Başla'}${a?'':`<small>${t==='kalfa'?'Kalfa vakası':TM(t)[1]+' bölümü'}</small>`}</button>
+${canU?`<button class="btn amb" data-k="newu">Usta denemesi<small>Aynı vaka, daha zor bulmacalar · puan ×1,5</small></button>`:''}
 <details class="code"><summary>Arkadaşından vaka kodu mu aldın?</summary><div class="row" style="flex-wrap:nowrap;margin-top:8px"><input id="codeIn" maxlength="10" placeholder="Vaka kodu" autocomplete="off" autocapitalize="characters" aria-label="Vaka kodu"><button class="btn" data-k="code">Kodla oyna</button></div><p class="muted">Aynı kodla herkes aynı bulmacaları çözer.</p></details>
 <button class="btn" data-k="play">Bölümlere dön</button></div>`,1)}
 // ---------- oyuncu profili ----------
@@ -447,14 +456,14 @@ const GUIDE=[
 function guide(i,from){const o=GUIDE[i],n=GUIDE.length,last=i+1>=n;SFX.page();GFROM=from||GFROM;
  overlay(`<div class="op"><p class="muted" style="margin:0 0 6px">Nasıl oynanır · ${i+1}/${n}</p><svg viewBox="0 0 300 170" aria-hidden="true">${o.a}</svg><h3 style="margin:12px 0 4px">${o.h}</h3><p>${o.t}</p><div class="dots">${GUIDE.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><div class="row">${i?`<button class="btn" data-k="gd:${i-1}">Geri</button>`:''}${last?'':'<button class="btn" data-k="gdone">Atla</button>'}<button class="btn pri" data-k="${last?'gdone':'gd:'+(i+1)}">${last?(GFROM==='start'?'Vakaya başla':'Anladım'):'İleri'}</button></div></div>`,GFROM!=='start')}
 let GFROM='menu';
-function guideDone(){SET.tut=1;save();if(GFROM==='start'){GFROM='menu';if(C.opening)return opening(0);return closeOv()}menu()}
+function guideDone(){SET.tut=1;save();if(GFROM==='start'){GFROM='menu';if(C.opening)return opening(0);return closeOv()}if(GFROM==='pause'){GFROM='menu';return pause()}menu()}
 function sets(){const fz=SET.fz||0,seg=(k,v,opts)=>`<div class="seg">${opts.map(([x,n])=>`<button class="tab${v===x?' on':''}" data-k="${k}:${x}">${n}</button>`).join('')}</div>`;
  overlay(`<div style="height:4vh"></div><h2>Ayarlar</h2><div class="menu"><button class="btn" data-k="snd">Ses: ${SET.snd?'açık':'kapalı'}</button><button class="btn" data-k="amb">Ortam sesi: ${SET.amb?'açık':'kapalı'}</button><button class="btn" data-k="stest">Sesi dene<small>Duymuyorsan telefonun ses düzeyini aç</small></button><button class="btn" data-k="q">Görüntü: ${SET.q?'yüksek':'düşük'}<small>Eski telefonlarda düşük seç</small></button></div>
 <h3>Erişilebilirlik</h3><p class="muted" style="margin:0 0 6px">Yazı boyutu</p>${seg('afz',fz,[[0,'Normal'],[1,'Büyük'],[2,'En büyük']])}
 <div class="menu" style="margin-top:10px"><button class="btn" data-k="cb">Renk körü desteği: ${SET.cb?'açık':'kapalı'}<small>Renklerin yanına şekil ve numara koyar; boya karışımında yakınlık göstergesi açar</small></button>
 <button class="btn" data-k="rm">Hareketi azalt: ${SET.rm?'açık':'kapalı'}<small>Titreyen, süzülen süs animasyonlarını durdurur</small></button></div>
 <p class="muted">Ses gerektiren bulmacaların hepsinde görsel bir karşılık var (ışık, gösterge, halka); sesi kapalı da oynayabilirsin. İlerlemen her hamlede bu cihaza kendiliğinden kaydedilir.</p>
-<div class="menu"><button class="btn pri" data-k="menu">Geri</button></div>`,1)}
+<div class="menu"><button class="btn pri" data-k="${BACK}">Geri</button></div>`,1)}
 function startCase(code,dk){NEWD=dk||'normal';if(MC&&MC!==C.id){if(!unlocked(MC))return;C=CASES[MC]}stopVoice();S=fresh(code);S.started=1;S.t0=Date.now();setSub();$('ov').hidden=true;go(C.start);if(!SET.tut&&tierOf(C.id)!=='cirak'&&!Object.keys(SET.solved||{}).length)return guide(0,'start');if(C.opening)opening(0)}
 // Bölüm girişi: her vakanın kendi resimli kısa hikâyesi.
 function opening(i){const L=C.opening,o=L[i],n=L.length,last=i+1>=n;SFX.page();
@@ -465,7 +474,7 @@ function act(k){unlock();const i=k.indexOf(':'),a=i<0?k:k.slice(0,i),b=i<0?'':k.
  switch(a){
   case 'go':return go(b);
   case 'hint':return hint(b);case 'sec':return secret(b);
-  case 'book':return book();case 'close':return closeOv();case 'menu':return menu();
+  case 'book':return book();case 'pause':return pause();case 'pbook':return book();case 'pboard':return board();case 'psnd':SET.snd^=1;save();if(SET.snd)unlock();else HA&&HA.pause();ambFor(true);return pause();case 'pguide':return guide(0,'pause');case 'close':return closeOv();case 'menu':return menu();
   case 'lflip':S.ltr.flip[+b]^=1;SFX.page();return lcheck();
   case 'lup':{const o=S.ltr.ord,p=+b;[o[p-1],o[p]]=[o[p],o[p-1]];SFX.page();return lcheck()}
   case 'card':S.sel=S.sel===b?null:b;SFX.click();return render();
@@ -508,7 +517,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t&
 // Otomatik kayıt: oyuncu hiçbir şey yapmadan ilerleme saklanır.
 let asT=0;function autoSave(){clearTimeout(asT);asT=setTimeout(save,250)}
 addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});setInterval(()=>{if(S&&S.started&&!S.final)save()},15000);
-$('bBook').onclick=()=>{unlock();book()};$('bBoard').onclick=()=>{unlock();board()};$('bMenu').onclick=()=>{unlock();menu()};
+$('bBook').onclick=()=>{unlock();book()};$('bBoard').onclick=()=>{unlock();board()};$('bMenu').onclick=()=>{unlock();(S&&S.started&&!S.final)?pause():menu()};
 addEventListener('keydown',e=>{if(!$('ov').hidden){if(e.key==='Escape')closeOv();if(e.key==='Enter'&&e.target.id==='codeIn')act('code');if(e.key==='Enter'&&e.target.id==='pnIn')act('psave');return}C.onKey&&C.onKey(e);autoSave()});
 
 function boot(d){const nj=$('nojs');if(nj)nj.remove();d=d&&d.S?d:load();if(d.SET)SET=Object.assign(SET,d.SET);if(d.LB)LB=d.LB;if(!SET.solved)SET.solved={};if(SET.rm==null)SET.rm=matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?1:0;if(LB.length&&!Object.keys(SET.solved).length)SET.solved.vaka1=1;applyQ();
