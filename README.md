@@ -89,6 +89,16 @@ Bölümler zorluğa göre üç seviyeye ayrılır; her bölüm kendi seviyesinde
 
 Suçlu, saklama yeri ve bulmacalar vaka koduna göre değişir.
 
+## Lonca Müzesi ve seçimli sonlar
+
+- **Lonca Müzesi** (ana menüde): kapattığın her dosya bir vitrine girer. Çırak, Kalfa ve Arşiv salonları ayrıdır. Çözülmemiş dosyaların vitrini karanlıktır ve yalnız "?" görünür.
+- Vitrine dokununca dosyanın künyesi açılır: kapanış yazısı, unvan, her seviyedeki en iyi puan, en iyi süre, bulunan gizli noktalar (eksikler "???"), dosyanın rozeti ve verdiğin karar. Buradan dosyayı yeniden oynayabilirsin.
+- Gizli noktalar dosya bitince kayda geçer. Müzeden önce kapatılan dosyalar için bu kayıt, dosya yeniden oynanınca dolar.
+- **Seçimli son:** Usta dosyalarında "Dosyayı kapat"a basınca bir karar ekranı açılır; her dosyada üç seçenek vardır (ör. Usta 1: loncaya bildir / sırrı sakla / Ziya'nın izini sür). Seçtiğin sona göre kapanış metni değişir.
+- Karar puanı değiştirmez; bitiş ekranında ve müzede görünür ve kayıtta kalır. Sonraki dosyalar (Usta 6 "Fenerci") bu kararları kullanacak.
+- Yeni rozet **Vicdan Defteri:** karar isteyen bütün Usta dosyalarında bir karar ver.
+- Bir vaka `choices:{q, opts:[{k,n,d,h,t}]}` tanımlarsa karar ekranı kendiliğinden gelir; Kalfa ve Çırak vakalarına da aynı yolla eklenebilir.
+
 ## Rozetler ve vaka haritası
 - **Rozetler:** 10 genel rozet (ipucusuz, hatasız, bütün gizli noktalar, 15 dakikanın altında, yağ hiç bitmeden, Usta denemesi, İki Fener…) ve her vakaya özel bir rozet.
 - **Vaka haritası:** Vakalar seviyelerine göre bir yolculuk haritasında dizili; Kalfa vakalarının altındaki iki fener çözünce ve Usta denemesinde yanar.
