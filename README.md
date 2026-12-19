@@ -69,7 +69,7 @@ Genel sıralama şimdilik yalnızca bu cihazdaki oyuncuyu içerir; çevrimiçi s
 Bölümler zorluğa göre üç seviyeye ayrılır; her bölüm kendi seviyesinde oynanır.
 - **Çırak** (puan ×0,7): Fenerci'nin çıraklığı. Öğretmen Nazım her bölümde bir şey öğretir; bölümler kısa, yağ yavaş biter. 10 bölüm.
 - **Kalfa** (puan ×1): Oyunun asıl vakaları (Vaka 1–10). Çırak'ın ilk 5 bölümü bitince açılır; ya da "Bu türü biliyorum, Kalfa'dan başla" ile hemen açılır. En çok bölüm bu seviyede olacak.
-- **Usta** (puan ×1,5): Daha uzun, iç içe bulmacalı vakalar (yakında; Kalfa'dan daha az bölüm). Usta sekmesi 5 Kalfa vakası çözülünce açılır.
+- **Usta** (puan ×1,5): **Lonca Arşivi**, Fenerciler Loncası'nın kapanmamış eski dosyaları. Ayrıntılar aşağıda, "Usta: Lonca Arşivi" bölümünde.
 
 **Usta denemesi:** Çözülmüş bir Kalfa vakası, bölüm sayfasından daha zor bulmacalarla yeniden oynanabilir (puan ×1,5): uzun diziler, 5×5 mantık çizelgesi, değişmeyen şifre tahtası, sahte delikli harita, 6 kavşaklı kanal, yağ hızlı biter. Aynı kod Usta denemesinde farklı bulmacalar verir.
 
@@ -93,6 +93,23 @@ Suçlu, saklama yeri ve bulmacalar vaka koduna göre değişir.
 - **Rozetler:** 10 genel rozet (ipucusuz, hatasız, bütün gizli noktalar, 15 dakikanın altında, yağ hiç bitmeden, Usta denemesi, İki Fener…) ve her vakaya özel bir rozet.
 - **Vaka haritası:** Vakalar seviyelerine göre bir yolculuk haritasında dizili; Kalfa vakalarının altındaki iki fener çözünce ve Usta denemesinde yanar.
 - **Fenerci rütbesi:** Her vakadaki en iyi puanların toplamıyla Kıvılcım → Mum → Kandil → Fener → Deniz Feneri.
+
+## Usta: Lonca Arşivi
+Usta dosyaları **Kalfa hikâyesinden bağımsızdır**: her dosya kendi başına bir hikâye. Böylece Kalfa vakaları çoğaldıkça (hikâye sürdükçe) Usta dosyalarıyla çelişmez.
+
+- **Açılış Kalfa ilerlemesine bağlı:** 1. dosya 5 Kalfa vakası çözülünce açılır, sonraki her dosya için bir Kalfa vakası daha gerekir (2. dosya 6, 3. dosya 7…) ve önceki dosyanın çözülmüş olması gerekir. Kalfa ile Usta birlikte ilerler.
+- **Daha az yardım:** 2 ateş böceğiyle başlanır (Kalfa'da 3); ipucu −50 (Kalfa'da −25); Öğretmen Nazım'ın öğütleri yok.
+- **Ağır hatalar:** bulmacada her yanlış −25; Pano'da yanlış çıkarım −60, yanlış kanıt −30. "Kim" sorusu **üç** kanıt ister.
+- **Her şey koda göre değişir:** suçlu, saklanma yeri ve bütün bulmacalar.
+- Bulmacalar Kalfa'dakilerin tekrarı değil, yeni mekaniklerdir. Usta denemesi yoktur; puan zaten ×1,5. Usta sekmesinde önce Lonca Arşivi dosyaları, altında Kalfa vakalarının Usta denemeleri listelenir.
+
+### Usta 1: Kâtibin Son Sayfası
+Kırk yıl önce bir kış gecesi loncanın baş kâtibi Ziya, içeriden kilitli okuma salonundan kayboldu. Dün loncaya onun el yazısıyla bir katalog kartı geldi: "Dosyamı kapatmayın." Lonca kütüphanesi, kış gecesi; koyu ahşap, parşömen ve mum ışığı.
+
+- **Bulmacalar:** dökülen katalog kartlarını **Türk alfabesine** göre dizme (C/Ç, I/İ, O/Ö, S/Ş, U/Ü tuzakları), Ziya'nın notlarındaki uzun kelimeleri **kök ve eklerine ayırma** (kitap + lık + lar + ımız + da + ki + ler + den), yanmış nöbet defterinden kayıtlarla salona giriş sırasını çıkarma, satır·kelime **kitap şifresi** ve finalde **kayan raflar**: rafları kaydırıp Ziya'nın defterini aralıktan çıkarma (her kodda en az 13 hamlelik, çözülebilirliği bilgisayarla denetlenmiş dizilim).
+- Panoda üç soru: o gece Ziya'yı kim korkuttu (3 kanıt), neden, son defter nerede?
+- Dört kuşkulu: Ciltçi Hilmi, Yardımcı kâtip Nermin, Bekçi Fikret, Bağışçı Bedia Hanım. Suçlu koda göre değişir; konuşmalarda biri başkasını gösterir, biri tanıklık eder.
+- Özel rozet: **Katalogcu** (katalogu hiç hata yapmadan diz).
 
 ## Vaka 1: Değirmencinin Kaybı
 Köyde beş yerde bulmaca var (kuyu, ahır, tarla, meydan, orman kenarı). Her bulmaca bir parça verir;
@@ -216,6 +233,7 @@ Bütün vakaları tek bir kişi yönetiyordu: Usta. İzler ilk vakanın köyüne
 | `kaynak/motor.js` | Oyun motoru: fener, sahne, Defter, puan, menü, kayıt. Bütün vakalarda ortak. |
 | `kaynak/cirak_ortak.js` | Çırak bölümlerinin ortak parçaları: Öğretmen Nazım'ın öğütleri, silüetler, harita işaretleri. |
 | `kaynak/cirak1.js` … `cirak10.js` | Çırak bölümlerinin hikâyeleri, sahneleri ve bulmacaları. |
+| `kaynak/usta1.js` | Usta 1 (Lonca Arşivi): Kâtibin Son Sayfası. |
 | `kaynak/vaka1.js` | Vaka 1'in hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka2.js` | Vaka 2'nin hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka3.js` | Vaka 3'ün hikâyesi, sahneleri ve bulmacaları. |
