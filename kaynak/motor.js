@@ -60,7 +60,7 @@ function autoRanks(d){if(!d.ranks||d.ranks.length<2)return;const mx=d.puzzles.le
  d.maxPts=mx;d.ranks=d.ranks.map((r,i,a)=>[i===a.length-1?-1e9:i===0?mx+(ci?0:-50):r50(mx*(ci?.75:.65)),r[1]])}
 // Süre puanı: her bölümün bir hedef süresi var (bulmaca sayısı × seviye katsayısı dakika; Usta denemesinde ×1,2).
 // Tam süre puanı bölümün azami puanının %12'si (TBP). Basamaklar hedefe oranla: ≤%50 tam, ≤%75 ¾, ≤%100 yarım, ≤%125 ¼, sonrası 0.
-const TBP=.12,PARM={cirak:1,kalfa:1.5,usta:1.8},TBST=[[.5,1],[.75,.75],[1,.5],[1.25,.25]];
+const TBP=.12,PARM={cirak:1.25,kalfa:1.8,usta:2.1},TBST=[[.5,1],[.75,.75],[1,.5],[1.25,.25]];
 const maxPts=d=>d.maxPts||d.puzzles.length*100+((d.letterFr||[]).length?50:0)+Object.keys(d.secrets||{}).length*150;
 const parMs=(id,dz)=>{const d=CASES[id];return Math.max(3,Math.round(d.puzzles.length*(PARM[tierOf(id)]||2.2)*(dz==='usta'?1.2:1)))*60000};
 const tbMax=id=>Math.round(maxPts(CASES[id])*TBP/10)*10;
