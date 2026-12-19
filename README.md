@@ -6,8 +6,14 @@ Sen **Fenerci**sin: fenerinin ışığı gizli izleri gösterir, mühürlerin ke
 **Oyna:** https://yusufbtrms.github.io/ek-ustasi/
 
 ## Giriş ekranı ve bölümler
-Oyun tam ekran bir giriş ekranıyla açılır: gece köyü manzarası, fener logosu; Devam et, Bölümler, Harita, Rozetler, Ayarlar.
-**Bölümler** ekranında vakalar sırayla dizilir: her bölümün resmi, durumu (Yeni / Devam ediyor / Çözüldü / Kilitli / Yakında) ve üç seviye feneri. Bölüme dokununca kısa tanıtım, zorluk seçimi ve Başla açılır. Vaka kodu isteğe bağlı. Her bölüm resimli kısa bir giriş hikâyesiyle başlar ve kendi renk tonuna sahiptir.
+Oyun tam ekran bir giriş ekranıyla açılır: gece köyü manzarası, fener logosu; Devam et, **Tekli mod**, **Çok oyunculu mod** (henüz kapalı, "Yakında"), Puan tablosu, Harita, Rozetler, Ayarlar.
+**Tekli mod** bölüm listesini açar: her bölümün resmi, durumu (Yeni / Devam ediyor / Çözüldü / Kilitli), üç seviye feneri ve en iyi puanı. Bölüme dokununca o bölümün sayfası açılır: kısa tanıtım, **zorluk seçimi** (Kolay / Normal / Usta, her birinin çarpanı ve en iyi puanı) ve Başla. Vaka kodu isteğe bağlı. Her bölüm resimli kısa bir giriş hikâyesiyle başlar ve kendi renk tonuna sahiptir.
+
+## Puan tablosu
+- **Bölümler:** her bölümde her zorluk için en iyi puan, toplam puan, çözülen vaka ve yanan fener sayısı.
+- **Haftalık** (pazartesiden beri) ve **Aylık** (ayın başından beri): o dönemde bitirilen vakalar puana göre sıralanır; dönem toplamı ve en iyi oyun gösterilir.
+
+Sıralama şimdilik bu cihazdaki oyunlardan yapılır (son 40 günün oyunları saklanır). Herkesle ortak çevrimiçi sıralama çok oyunculu modla gelecek.
 
 ## Zorluk seviyeleri
 Her vaka üç seviyede oynanır; hikâye aynı, bulmacalar değişir:
