@@ -133,7 +133,7 @@ const QUESTIONS=[
   wrong:a=>({para:'Sigortayı anlatan kim, neden anlatıyor?',intikam:'"Bekçi uyuyordu" lafı bir dedikodu.',kaza:'Çarklar sağlam; tokmak sökülmüş.'})[a]},
  {id:'q3',q:'Tokmak nerede?',need:2,opts:()=>HIDES.map(k=>[k,HN[k]]),answer:o=>o.hide,ok:'Yer belli. Atlasın son sayfasındaki kapıya dokun.',wrong:()=>'Gece görülen ışık mı, madencilerin sözü ve görünmez satır mı?'}];
 
-EK.add(U.make({...U.base,PL,HN,zones:ZONES,crea:'ruh',
+EK.add(U.make({...U.base,PL,HN,zones:ZONES,mark:'can',crea:'ruh',
  id:'usta2',title:'Usta 2 · Çalmayan Çan',scenes,requires:'usta1',
  thumb:`<rect width="80" height="80" fill="#24242c"/><path d="M0 50 L20 34 L40 46 L60 30 L80 42 V80 H0Z" fill="#141418"/><path d="M28 40 Q28 18 40 16 Q52 18 52 40Z" fill="${GOLD}" stroke="#1c2430"/><circle cx="40" cy="44" r="4" fill="${OX}"/>`,
  blurb:'Lonca Arşivi, ikinci dosya. Otuz yıl önce maden ocağı çöktüğünde uyarı çanı çalmadı. Dün gece tokmağı olmayan çan kendiliğinden çaldı.',

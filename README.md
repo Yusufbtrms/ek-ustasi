@@ -101,7 +101,8 @@ Usta dosyaları **Kalfa hikâyesinden bağımsızdır**: her dosya kendi başın
 - **Daha az yardım:** 2 ateş böceğiyle başlanır (Kalfa'da 3); ipucu −50 (Kalfa'da −25); Öğretmen Nazım'ın öğütleri yok.
 - **Ağır hatalar:** bulmacada her yanlış −25; Pano'da yanlış çıkarım −60, yanlış kanıt −30. "Kim" sorusu **üç** kanıt ister.
 - **Her şey koda göre değişir:** suçlu, saklanma yeri ve bütün bulmacalar.
-- **Atlas (sayfalı harita):** Usta haritası tek ekran değil, çevrilen bir atlas. Her dosyada üç sayfa var (ör. Çalmayan Çan: Kasaba meydanı, Ocak ağzı, Yeraltı galerisi); her sayfada iki istasyon, kendi çizimi ve sayfa çevirme animasyonu. Üçüncü sayfa (saklanma yeri) Pano'daki üç çıkarım bitince açılır. Sayfalar sağ/sol kenardaki kıvrık köşeden çevrilir.
+- **Her dosya başka görünür:** istasyon işaretleri dosyaya özgüdür (Usta 1 açık kitap, Usta 2 çan, Usta 3 mühürlü zarf, Usta 4 pusula); Usta 5'in haritası ve giriş şekli bambaşkadır (aşağıda).
+- **Atlas (Usta 1–4):** Usta haritası tek ekran değil, çevrilen bir atlas. Her dosyada üç sayfa var (ör. Çalmayan Çan: Kasaba meydanı, Ocak ağzı, Yeraltı galerisi); her sayfada iki istasyon, kendi çizimi ve sayfa çevirme animasyonu. Üçüncü sayfa (saklanma yeri) Pano'daki üç çıkarım bitince açılır. Sayfalar sağ/sol kenardaki kıvrık köşeden çevrilir.
 - **Patikalar:** Bir istasyona ilk gidişte önce karanlık bir patikadan geçilir: her sırada üç taş, biri güvenli; bir adımda yalnız öndeki ya da çaprazdaki taşa geçilir (saklanma yerine giden patika 7 sıra). Patikanın kuralı koda göre değişir:
   - **Çizme izleri:** güvenli taşta çizme izi var, tuzakta pençe izi; izler yalnız fener yaklaşınca görünür.
   - **Sayılı taşlar:** "İlk taş 7, her adımda 5 ekle / 6 çıkar / iki katına çık".
@@ -142,7 +143,17 @@ Vasiyetin gösterdiği haritanın son parçası, sisli bir gecede haritacının 
 - Dört kuşkulu: Yeğen Selim, Müze bekçisi Hatice, Kaptan Orhan, Ressam Zerrin.
 - Özel rozet: **Köprücü** (fener hiç sönmeden karşıya geç).
 
-Usta dosyaları kendi aralarında bağlıdır (kayıp kâtip → çan → vasiyet → harita) ama Kalfa hikâyesine bağlı değildir. Sonraki dosya loncanın kuruluş defterini açacak: "İlk fener nerede yandı?"
+### Usta 5: Loncanın İlk Feneri
+Yüz yıldır sönük olan ilk fener dün gece bir kez yandı; kulenin sandığındaki kuruluş beratı kayıp. Kayalık bir adacık, fırtınalı gece. Bu dosya öncekilere benzemez:
+
+- **Harita kulenin kesiti:** atlas yerine dört katlı fener kulesi; her kat bir pencere ve yanında tabela (kat no, basamak sayısı). Saklanma yeri, üç çıkarım bitince kulenin dibinde yanan bir ışık olarak belirir.
+- **Giriş: rüzgârlı merdiven.** Patika yerine her kata ilk çıkışta merdiven tırmanılır. Alttaki göstergede iğne gidip gelir; iğne yeşil (dingin) alandayken "Adım at". Sağanakta adım atınca ekranı **yarasa sürüsü** kaplar: −25, fener yağı −8, merdivenin dibi. Üst katlar daha çok basamak (3–6), her basamakta iğne hızlanır ve dingin alan daralır. "Hareketi azalt" açıksa iğne yavaşlar.
+- **Bulmacalar:** bekçi odasında **anagram** (anlamı verilen kelimeyi karışık harflerden kur; son ikisi ekli: DALGALAR, FENERCİLER), kitaplık katında **eş ve zıt anlam**, telsiz odasında **vapur tarifesi** (doğrudan sefer mi, Ada aktarması mı: en erken varış), ışık odasında **ışık şifresi** (fener kısa · ve uzun — yanıp söner; anahtardan harfleri çöz) ve finalde **sayı yolu**: 5×5 kutuda 1'den 25'e, yazılı sayılardan geçen tek bir çizgi.
+- Panoda: beratı kim aldı, neden (gerçek kurucuyu gizlemek), berat nerede?
+- Dört kuşkulu: Lonca başkanı Feride Hanım, Arşivci Tekin, Bekçi torunu Deniz, Dalgıç Kerem.
+- Özel rozet: **Işıkçı** (ışık şifresini hatasız çöz). Son sahnede ilk dosyanın kayıp kâtibi Ziya çıkar ve Lonca Arşivi'nin ilk beş dosyası kapanır.
+
+Usta dosyaları kendi aralarında bağlıdır (kayıp kâtip → çan → vasiyet → harita → ilk fener) ama Kalfa hikâyesine bağlı değildir. Sonraki dosyanın kapağında yalnız bir kelime var: "Fenerci."
 
 ## Vaka 1: Değirmencinin Kaybı
 Köyde beş yerde bulmaca var (kuyu, ahır, tarla, meydan, orman kenarı). Her bulmaca bir parça verir;
@@ -271,6 +282,7 @@ Bütün vakaları tek bir kişi yönetiyordu: Usta. İzler ilk vakanın köyüne
 | `kaynak/usta2.js` | Usta 2: Çalmayan Çan. |
 | `kaynak/usta3.js` | Usta 3: Mühürlü Mektuplar. |
 | `kaynak/usta4.js` | Usta 4: Haritacının Mirası. |
+| `kaynak/usta5.js` | Usta 5: Loncanın İlk Feneri (kule haritası, rüzgârlı merdiven). |
 | `kaynak/vaka1.js` | Vaka 1'in hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka2.js` | Vaka 2'nin hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka3.js` | Vaka 3'ün hikâyesi, sahneleri ve bulmacaları. |

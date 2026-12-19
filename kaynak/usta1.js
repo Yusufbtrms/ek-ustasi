@@ -190,7 +190,7 @@ const T={TP:VS,TPF:VN,TALK:[0,1,2,3].map(i=>{const c=()=>P().c,r=()=>(i-c()+4)%4
 // konuşma kartları: tanık ve kuşkulu kişiye göre değişir
 T.TALK.forEach((L,i)=>{const g=L[0];Object.defineProperty(g,'card',{get:()=>{const rr=(i-P().c+4)%4;return rr===0?'yalan':rr===1?'tartisma':null}});const l=L[2];Object.defineProperty(l,'card',{get:()=>(i-P().c+4)%4===3?'isik':null})});
 
-EK.add(U.make({PL,HN,zones:ZONES,crea:'hayalet',
+EK.add(U.make({PL,HN,zones:ZONES,mark:'kitap',crea:'hayalet',
  id:'usta1',tier:'usta',title:'Usta 1 · Kâtibin Son Sayfası',start:'map',scenes,
  thumb:`<rect width="80" height="80" fill="#2a2030"/>${rng(0,4).map(i=>`<rect x="${6+i*18}" y="14" width="14" height="40" fill="${['#7a3a2a','#3a5a4a','#6a5a2a','#3a3a5a'][i]}"/>`).join('')}<rect x="14" y="52" width="52" height="20" fill="${PARCH}" stroke="${GOLD}" stroke-width="2"/><path d="M20 62 H60" stroke="${OX}" stroke-width="2"/>`,
  blurb:'Lonca Arşivi, ilk dosya. Kırk yıl önce baş kâtip Ziya içeriden kilitli okuma salonundan kayboldu. Dün loncaya onun el yazısıyla bir kart geldi.',

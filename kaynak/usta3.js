@@ -147,7 +147,7 @@ function mkSeq(R,kind){const L=5;let s;
  else {const a=5+R.int(20),p=2+R.int(6),q=-(1+R.int(4));s=[a];for(let i=1;i<=L;i++)s.push(s[i-1]+(i%2?p:q))}
  return s}
 
-EK.add(U.make({...U.base,PL,HN,zones:ZONES,crea:'kurt',
+EK.add(U.make({...U.base,PL,HN,zones:ZONES,mark:'zarf',crea:'kurt',
  id:'usta3',title:'Usta 3 · Mühürlü Mektuplar',scenes,requires:'usta2',
  thumb:`<rect width="80" height="80" fill="#1c2a40"/><path d="M0 62 Q40 54 80 62 V80 H0Z" fill="${SNOW}"/><rect x="18" y="22" width="44" height="30" fill="${PARCH}" stroke="#1c2430"/><path d="M18 22 L40 40 L62 22" stroke="#1c2430" fill="none"/><circle cx="40" cy="42" r="7" fill="#c83a3a"/>`,
  blurb:'Lonca Arşivi, üçüncü dosya. Elli yıl önce kar fırtınasında kaybolan posta çantası bulundu. Dün gece içinden tek bir mektup çalındı.',
