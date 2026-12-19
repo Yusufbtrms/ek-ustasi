@@ -2,7 +2,7 @@
 import pathlib
 d=pathlib.Path(__file__).parent/'kaynak'
 s=(d/'sayfa.html').read_text()
-for f in ['motor.js','vaka1.js','vaka2.js','vaka3.js','vaka4.js','vaka5.js','vaka6.js','vaka7.js','vaka8.js','vaka9.js','vaka10.js']:
+for f in ['motor.js','cirak_ortak.js','cirak1.js','cirak2.js','cirak3.js','cirak4.js','cirak5.js','vaka1.js','vaka2.js','vaka3.js','vaka4.js','vaka5.js','vaka6.js','vaka7.js','vaka8.js','vaka9.js','vaka10.js']:
     tag=f'<script src="{f}"></script>'
     assert tag in s, f
     if not (d/f).exists():

@@ -7,7 +7,7 @@ Sen **Fenerci**sin: fenerinin ışığı gizli izleri gösterir, mühürlerin ke
 
 ## Giriş ekranı ve bölümler
 Oyun tam ekran bir giriş ekranıyla açılır: gece köyü manzarası, fener logosu; Devam et, **Tekli mod**, **Çok oyunculu mod** (henüz kapalı, "Yakında"), Puan tablosu, Harita, Rozetler, Ayarlar.
-**Tekli mod** bölüm listesini açar: her bölümün resmi, durumu (Yeni / Devam ediyor / Çözüldü / Kilitli), üç seviye feneri ve en iyi puanı. Bölüme dokununca o bölümün sayfası açılır: kısa tanıtım, **zorluk seçimi** (Kolay / Normal / Usta, her birinin çarpanı ve en iyi puanı) ve Başla. Vaka kodu isteğe bağlı. Her bölüm resimli kısa bir giriş hikâyesiyle başlar ve kendi renk tonuna sahiptir.
+**Tekli mod** bölüm listesini üç sekmede açar: **Çırak**, **Kalfa**, **Usta**. Her bölümün resmi, durumu (Yeni / Devam ediyor / Çözüldü / Kilitli), fenerleri ve en iyi puanı görünür. Bölüme dokununca o bölümün sayfası açılır: kısa tanıtım, en iyi puan ve Başla. Vaka kodu isteğe bağlı. Hiç vaka çözmemiş oyuncuya ilk açılışta "Oyuna yeni misin?" diye sorulur: Çırak'tan başlayabilir ya da "Bu türü biliyorum" deyip doğrudan Kalfa'ya geçebilir. Her bölüm resimli kısa bir giriş hikâyesiyle başlar ve kendi renk tonuna sahiptir.
 
 ## Oyuncu profili
 Giriş ekranının sağ üstündeki profil çipi profil sayfasını açar.
@@ -26,30 +26,41 @@ Giriş ekranının sağ üstündeki profil çipi profil sayfasını açar.
 
 ## Çevrimiçi dönem için ilkeler (henüz yapılmadı)
 - **Kayıt hep otomatik:** Bulut kaydı da oyuncudan bir şey istemeden, arka planda olur. İnternet yoksa sıraya alınır, gelince gönderilir.
-- **Hesap bağlama:** Oyuncu önce misafir hesabıyla oynar (bugünkü yerel profil). İsterse Google / Apple ile ya da e-postasına gelen tek kullanımlık bağlantıyla hesabını bağlar. Başka bir cihazda aynı yolla girince ilerlemesi doğrudan gelir; kod yapıştırmak gerekmez. İki cihazda farklı ilerleme varsa her vaka ve zorlukta en iyi sonuç birleştirilir. Kayıt yedeği kodu, hesap gelene kadar geçici çözümdür.
+- **Hesap bağlama:** Oyuncu önce misafir hesabıyla oynar (bugünkü yerel profil). İsterse Google / Apple ile ya da e-postasına gelen tek kullanımlık bağlantıyla hesabını bağlar. Başka bir cihazda aynı yolla girince ilerlemesi doğrudan gelir; kod yapıştırmak gerekmez. İki cihazda farklı ilerleme varsa her vakada en iyi sonuç birleştirilir. Kayıt yedeği kodu, hesap gelene kadar geçici çözümdür.
 - **Sohbet:** Çok oyunculu modda oyun içi sohbet olacak. Önce hazır mesajlar ve ifadeler; serbest yazı filtreli olur. Oyuncu engelleme ve şikâyet, sunucu tarafında küfür denetimi bulunur, çocuk oyuncular için serbest yazı kapatılabilir. Takma ad kuralları (profil) buna göre kuruldu.
 
 ## Nasıl oynanır
 Menüdeki **Nasıl oynanır?** bağlantısı oyunun döngüsünü 6 resimli sayfada anlatır: haritada dolaş → fenerle saklı şeyleri bul → bulmacaları çöz → Defter'de mektubu birleştir → Pano'da cevabı kanıt kartlarıyla çıkar → puan ve ödüller. Hiç vaka çözmemiş bir oyuncu ilk vakaya başladığında rehber kendiliğinden açılır (bir kez); atlanabilir.
 
 ## Puan tablosu
-- **Bölümler:** her bölümde her zorluk için en iyi puan, toplam puan, çözülen vaka ve yanan fener sayısı.
+- **Bölümler:** seviyelere göre gruplu; her bölümün en iyi puanı ve Usta denemesi puanı, toplam puan, çözülen vaka ve yanan fener sayısı.
 - **Haftalık** (pazartesiden beri) ve **Aylık** (ayın başından beri): o dönemde bitirilen vakalar puana göre sıralanır; dönem toplamı ve en iyi oyun gösterilir.
 
 Sıralama şimdilik bu cihazdaki oyunlardan yapılır (son 40 günün oyunları saklanır). Herkesle ortak çevrimiçi sıralama çok oyunculu modla gelecek.
 
-## Zorluk seviyeleri
-Her vaka üç seviyede oynanır; hikâye aynı, bulmacalar değişir:
-- **Kolay** (puan ×0,7): kısa diziler, kolay çizelgeler, bol mürekkep, yağ yavaş biter.
-- **Normal** (puan ×1)
-- **Usta** (puan ×1,5): uzun diziler, 5×5 mantık çizelgesi, değişmeyen şifre tahtası, sahte delikli harita, 6 kavşaklı kanal, yağ hızlı biter.
+## Seviyeler: Çırak, Kalfa, Usta
+Bölümler zorluğa göre üç seviyeye ayrılır; her bölüm kendi seviyesinde oynanır.
+- **Çırak** (puan ×0,7): Fenerci'nin çıraklığı. Öğretmen Nazım her bölümde bir şey öğretir; bölümler kısa, yağ yavaş biter. Şimdilik 5 bölüm var, 10'a çıkacak.
+- **Kalfa** (puan ×1): Oyunun asıl vakaları (Vaka 1–10). Çırak'ın ilk 5 bölümü bitince açılır; ya da "Bu türü biliyorum, Kalfa'dan başla" ile hemen açılır. En çok bölüm bu seviyede olacak.
+- **Usta** (puan ×1,5): Daha uzun, iç içe bulmacalı vakalar (yakında; Kalfa'dan daha az bölüm). Usta sekmesi 5 Kalfa vakası çözülünce açılır.
 
-Aynı kod farklı seviyede farklı bulmacalar verir. Sıralama her vaka ve seviye için ayrıdır.
+**Usta denemesi:** Çözülmüş bir Kalfa vakası, bölüm sayfasından daha zor bulmacalarla yeniden oynanabilir (puan ×1,5): uzun diziler, 5×5 mantık çizelgesi, değişmeyen şifre tahtası, sahte delikli harita, 6 kavşaklı kanal, yağ hızlı biter. Aynı kod Usta denemesinde farklı bulmacalar verir.
+
+## Çırak bölümleri
+| Bölüm | Öğrettiği | Hikâye |
+|---|---|---|
+| 1 · İlk Fener | Haritada dolaşmak, fenerle saklı şeyleri bulmak | Okul zilinin tokmağı kayboldu. |
+| 2 · Harf Bahçesi | Bulmaca, ipucu düğmesi, parçalardan şifre | Bahçe kulübesinin kilidi. |
+| 3 · Yırtık Mektup | Defter, mektubu birleştirmek, mavi cam ve görünmez mürekkep | Gezgin Selim'in mektubu; "Usta" adı ilk kez geçer. |
+| 4 · Kurabiye Kavanozu | Konuşmak, kanıt kartı, Pano'da çıkarım; yanıltıcı sözler | Yağmurlu teneffüste boşalan kavanoz. |
+| 5 · Fener Bayramı | Hepsi bir arada: fener, 3 bulmaca, mektup, kırmızı cam, konuşma, Pano, fener kilidi | Büyük Fener'in camı çalındı; notta "— U." imzası. |
+
+Suçlu, saklama yeri ve bulmacalar vaka koduna göre değişir.
 
 ## Rozetler ve vaka haritası
-- **Rozetler:** 10 genel rozet (ipucusuz, hatasız, bütün gizli noktalar, 15 dakikanın altında, yağ hiç bitmeden, Usta seviye, üç seviyede çözmek…) ve her vakaya özel bir rozet.
-- **Vaka haritası:** Vakalar bir yolculuk haritasında dizili; her vakanın altındaki üç fener Kolay, Normal ve Usta seviyelerinde yanar.
-- **Fenerci rütbesi:** Her vakadaki en iyi puanların toplamıyla Çırak → Kalfa → Usta → Usta-başı → Efsane.
+- **Rozetler:** 10 genel rozet (ipucusuz, hatasız, bütün gizli noktalar, 15 dakikanın altında, yağ hiç bitmeden, Usta denemesi, İki Fener…) ve her vakaya özel bir rozet.
+- **Vaka haritası:** Vakalar seviyelerine göre bir yolculuk haritasında dizili; Kalfa vakalarının altındaki iki fener çözünce ve Usta denemesinde yanar.
+- **Fenerci rütbesi:** Her vakadaki en iyi puanların toplamıyla Kıvılcım → Mum → Kandil → Fener → Deniz Feneri.
 
 ## Vaka 1: Değirmencinin Kaybı
 Köyde beş yerde bulmaca var (kuyu, ahır, tarla, meydan, orman kenarı). Her bulmaca bir parça verir;
@@ -171,6 +182,8 @@ Bütün vakaları tek bir kişi yönetiyordu: Usta. İzler ilk vakanın köyüne
 | Dosya | Ne işe yarar |
 |---|---|
 | `kaynak/motor.js` | Oyun motoru: fener, sahne, Defter, puan, menü, kayıt. Bütün vakalarda ortak. |
+| `kaynak/cirak_ortak.js` | Çırak bölümlerinin ortak parçaları: Öğretmen Nazım'ın öğütleri, silüetler, harita işaretleri. |
+| `kaynak/cirak1.js` … `cirak5.js` | Çırak bölümlerinin hikâyeleri, sahneleri ve bulmacaları. |
 | `kaynak/vaka1.js` | Vaka 1'in hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka2.js` | Vaka 2'nin hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka3.js` | Vaka 3'ün hikâyesi, sahneleri ve bulmacaları. |
