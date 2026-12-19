@@ -68,7 +68,7 @@ const scenes={
    return o},
   panel:()=>{const s=S(),n=LOC.filter(l=>s.done[l[0]]).length;
    const t=qsDone()?`Üç çıkarım tamam. Kâtip Ferit harf kalıplarını <b>${HN[P().hide].toLocaleLowerCase('tr')}</b> saklıyor. Sokağın başındaki büyük tabelaya dokun.`:
-    allDone()?"Çarşının bütün sırlarını topladın. <b>Pano</b>'yu aç: harfleri kim çalıyor, neden, kalıplar nerede? Kanıtın eksikse meydandakilerle konuş.":
+    allDone()?"<b>Pano</b>'yu aç: kim çalıyor, kalıplar nerede?":
     'Güneş batarken Yazıcılar Çarşısı\'nın tabelaları sallanıyor. Her tabela bir yere açılıyor. Bir tabelaya dokun.';
    return `<h2>Yazıcılar Çarşısı</h2><p>${t}</p><p class="muted">${n}/5 yer çözüldü · Alacakaranlık: fenerin ışığı zayıf ama gizli şeyleri hâlâ gösterir.</p><div class="row"><button class="btn amb" data-k="board">Panoyu aç</button><button class="btn" data-k="book">Defteri aç</button>${s.oil<70?`<button class="btn" data-k="refill"${s.ff<1?' disabled':''}>Yağ doldur (1 ateş böceği)</button>`:''}</div>`}},
 
@@ -103,8 +103,8 @@ ${s.done.tabela?'':`<div class="row"><button class="btn" data-k="tclear">Harfler
     parts.forEach((p,i)=>{[...up(p)].forEach(ch=>{u+=tile(x+1,272,tw-2,58,ch,{bg:i?'#ffe0b0':'#d8c8b0',fs:tw>30?26:20});x+=tw})});
     const B=R.bank,cols=4,bw=126;B.forEach((b,i)=>{const cx=38+(i%cols)*(bw+10),cy=480+Math.floor(i/cols)*78;u+=tile(cx,cy,bw,62,'-'+b,{k:'mt:'+b,bg:'#f4e6cc',fs:26})});}
    return u},
-  panel:()=>{const s=S();if(s.done.matbaa)return `<h2>Matbaa</h2><p>Bütün bilmeceleri eklerle bastın. Selim kasaya bakıp yüzünü buruşturuyor: "Çalınan kalıplar hep <b>büyük harfler</b>. Biri isim yazacak kadar harf almış."</p><div class="row">${back}</div>`;
-   return `<h2>Matbaa</h2><p>Matbaacı Selim'in kalıpları çalınmış; elinde yalnız kökler ve ekler kalmış. Bilmecedeki kelimeyi dizmek için kökün arkasına <b>doğru ekleri doğru sırayla</b> ekle. Ünlü uyumuna dikkat: <i>-lık, -lik, -luk, -lük</i> aynı ek değil!</p><div class="row"><button class="btn" data-k="mundo">Son eki çıkar</button><button class="btn pri" data-k="mprint">Bas</button>${E.hintBtn('matbaa')}${back}</div>`}},
+  panel:()=>{const s=S();if(s.done.matbaa)return `<h2>Matbaa</h2><p>Selim: "Çalınan kalıplar hep <b>büyük harfler</b>. Biri isim yazacak!"</p><div class="row">${back}</div>`;
+   return `<h2>Matbaa</h2><p>Kökün arkasına <b>doğru ekleri sırayla</b> ekle. Dikkat: <i>-lık, -lik, -luk, -lük</i> farklı!</p><div class="row"><button class="btn" data-k="mundo">Son eki çıkar</button><button class="btn pri" data-k="mprint">Bas</button>${E.hintBtn('matbaa')}${back}</div>`}},
 
  kule:{sky:['#3a3a7a','#9a7ab0','#e8b8c0'],
   sound:()=>({wind:[400,.03],drone:[98,146.8],ev:[['tick',1,1.02],['bell',20,34]]}),
@@ -116,7 +116,7 @@ ${s.done.tabela?'':`<div class="row"><button class="btn" data-k="tclear">Harfler
    u+=`<text x="300" y="512" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="30" fill="#fff0c8">${fmt(h*60+m)}</text>`;
    if(!s.done.kule)[['h:-1','Saat −',110],['h:1','Saat +',230],['m:-5','Dk −',370],['m:5','Dk +',490]].forEach(([k,t,x])=>u+=`<g data-k="ck:${k}" style="cursor:pointer"><rect x="${x-54}" y="550" width="108" height="56" rx="12" fill="#f4e6cc" stroke="${GOLD}" stroke-width="2"/><text x="${x}" y="586" text-anchor="middle" font-family="Inter" font-weight="700" font-size="19" fill="#3a2410">${t}</text></g>`);
    return u},
-  panel:()=>{const s=S(),o=P();return `<h2>Saat kulesi</h2>${s.done.kule?`<p>Doğru saat: <b>${fmt(o.real)}</b>. Pelerinli gölge o saatte geçmiş, ve o saatte çarşıda yalnız <b>kâtipliğin ışığı</b> yanıyormuş. Kulenin dibinde bir kâğıt parçası daha.</p><div class="row">${back}</div>`:
+  panel:()=>{const s=S(),o=P();return `<h2>Saat kulesi</h2>${s.done.kule?`<p>Doğru saat: <b>${fmt(o.real)}</b>. O saatte yalnız <b>kâtipliğin ışığı</b> yanıyordu! Bir parça daha buldun.</p><div class="row">${back}</div>`:
    `<p>Bekçi: "Pelerinli gölge kulenin önünden geçerken kule saati tam <b>${fmt(o.t1)}</b> gösteriyordu. Gölge ${HDIR[o.hide]} doğru gitti."</p><p>${o.clkTxt}</p><p class="muted">Kulenin saatini gölgenin geçtiği <b>gerçek</b> saate ayarla.</p><div class="row"><button class="btn pri" data-k="cset">Ayarla</button>${E.hintBtn('kule')}${back}</div>`}`}},
 
  kushane:{sky:['#4a5a9a','#a0a0d0','#f0d8c0'],
@@ -128,7 +128,7 @@ ${s.done.tabela?'':`<div class="row"><button class="btn" data-k="tclear">Harfler
     if(gi<0||ok)u+=tile(x0+j*tw+1,y,tw-2,th,ch,{bg:gi<0?'#f4e6cc':'#d8ffe8',fs:24});else{const v=g[gi];u+=tile(x0+j*tw+1,y,tw-2,th,v||'·',{k:'vw:'+gi,bg:v?'#ffe0b0':'#00000040',st:s.st.vbad&&s.st.vbad.includes(gi)?'#ff6a5a':GOLD,sw:1.8,fs:24,c:v?'#3a2410':'#fff0c8'})}})});
    return u},
   panel:()=>{const s=S();if(s.done.kushane)return `<h2>Güvercinlik</h2><p>Güvercinin ayağındaki mesaj okundu: <b>${P().msg}</b> Kutunun dibinde bir kâğıt parçası daha vardı.</p><div class="row">${back}</div>`;
-   return `<h2>Güvercinlik</h2><p>Bir güvercinin ayağına bağlı mesaj: biri bütün <b>ünlü harfleri</b> kazımış. Boşluklara dokunarak ünlüleri sırayla değiştir: A, E, I, İ, O, Ö, U, Ü.</p><div class="row"><button class="btn pri" data-k="vcheck">Oku</button>${E.hintBtn('kushane')}${back}</div>`}},
+   return `<h2>Güvercinlik</h2><p>Mesajın <b>ünlü harfleri</b> silinmiş. Boşluklara dokun, doğru ünlüyü bul.</p><div class="row"><button class="btn pri" data-k="vcheck">Oku</button>${E.hintBtn('kushane')}${back}</div>`}},
 
  katip:{sky:['#4a3a4a','#6a4a5a','#9a6a7a'],dark:.4,
   sound:()=>({drone:[87.3,130.8],ev:[['tick',1,1.02],['creak',5,10]]}),
@@ -154,13 +154,13 @@ ${s.done.tabela?'':`<div class="row"><button class="btn" data-k="tclear">Harfler
    if(!s.done.defter){u+=`<g data-k="lerase" style="cursor:pointer"><rect x="40" y="600" width="130" height="60" rx="10" fill="#e8dcc8" stroke="${GOLD}" stroke-width="2"/><text x="105" y="638" text-anchor="middle" font-family="Inter" font-weight="700" font-size="19" fill="#3a2410">Silgi</text></g>`;
     o.lbank.forEach((b,i)=>u+=tile(190+i*68,600,62,60,'-'+b,{k:'lst:'+b,fs:20}));}
    return u},
-  panel:()=>{const s=S();return `<h2>${HN[P().hide]}</h2><p>Kalıplar burada, bir çuvalın içinde. Yanında kâtibin tapu defteri: bazı kelimelere mor mürekkeple <b>sahte ekler</b> eklenmiş. Bir satıra dokun, <b>Silgi</b> ile sahte eki sil, sonra doğru eki mühürle.</p><p class="muted">Ünlü uyumu: kökteki son ünlüye bak.</p><div class="row">${E.hintBtn('defter')}</div>`}},
+  panel:()=>{const s=S();return `<h2>${HN[P().hide]}</h2><p>Kalıplar burada! Defterde <b>sahte ekler</b> var. Satıra dokun, <b>Silgi</b> ile sil, doğru eki bas.</p><p class="muted">Ünlü uyumu: kökteki son ünlüye bak.</p><div class="row">${E.hintBtn('defter')}</div>`}},
 
  son:{noDark:1,sky:['#f0b0a0','#f8d8b0','#fff0d0'],
   sound:()=>({drone:[130.8,164.8,196],ev:[['bell',3,6],['coo',2,5]]}),
   art:()=>A.sky(111,470,620)+fac(20,800,180,320,1,'#6a4a6a')+fac(400,800,180,300,1,'#6a4a6a')+`<rect x="0" y="760" width="600" height="40" fill="#6a4a6a"/>`+person('nergis',260,780,1.1,'#ffd890')+person('selim',380,790,1.05,'#ffd890')+person('ali',170,795,1)+person('ferit',520,790,.95,'#c0303a'),
   ui:()=>`<g class="swing"><rect x="180" y="250" width="240" height="70" rx="8" fill="${WOOD}" stroke="${GOLD}" stroke-width="2"/><text x="300" y="296" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="26" fill="#fff0c8">NERGİS · TABELA</text></g>`,
-  panel:()=>`<h2>Şafak</h2><p>Kalıpları matbaaya geri götürdünüz. Selim tapu defterinin doğrusunu yeniden bastı; Nergis tabelaları boyuyor. Kâtip Ferit başını eğiyor: "Çarşıyı kendi adıma yazacaktım… Ama harfler sahiplerini tanıyor."</p><div class="row"><button class="btn pri" data-k="end">Vakayı kapat</button></div>`}
+  panel:()=>`<h2>Şafak</h2><p>Kalıplar matbaada. Kâtip Ferit başını eğiyor: "Çarşıyı kendi adıma yazacaktım… Ama harfler sahiplerini tanıyor."</p><div class="row"><button class="btn pri" data-k="end">Vakayı kapat</button></div>`}
 };
 
 // ---------- eylemler ----------
@@ -250,7 +250,7 @@ const OP2=`<rect width="300" height="170" fill="#c07aa0"/><rect width="300" heig
 EK.add({
  id:'vaka3',title:'Vaka 3 · Kayıp Harfler',start:'map',scenes,
  thumb:`<rect width="80" height="80" fill="#c07aa0"/><rect width="80" height="44" fill="#f6c8a0"/><circle cx="40" cy="46" r="12" fill="#ffd890"/><path d="M0 80 V30 L14 26 V80Z M80 80 V30 L66 26 V80Z" fill="${PS}"/><path d="M14 34 H40 M26 34 V40 M34 34 V40" stroke="${PS}" stroke-width="2"/><rect x="18" y="40" width="30" height="12" rx="2" fill="${WOOD}" stroke="${GOLD}" stroke-width=".8"/><text x="33" y="49.5" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="8" fill="#fff0c8">A_C</text>`,
- blurb:'Tabelalardan harfler çalınıyor, önce de isimler. Alacakaranlıkta Yazıcılar Çarşısı\'nda harf hırsızının peşine düş.',
+ blurb:'Tabelalardan harfler çalınıyor! Harf hırsızını yakala.',
  region:'Yazıcılar çarşısı',color:'#f0a0c0',dark:.28,
  badges:[{id:'uyum',n:'Ünlü Uyumu',d:'Matbaada ve defterde hiç yanlış ek basmadan bölümü bitir.',g:'tas',t:s=>!s.st.ekmiss}],
  opening:[{art:OP1,t:'Cemil\'in kuyusundan çıkan bakır paralarda tuhaf harfler vardı. İzleri seni nehrin öbür yakasındaki <b>Yazıcılar Çarşısı</b>\'na götürdü.'},

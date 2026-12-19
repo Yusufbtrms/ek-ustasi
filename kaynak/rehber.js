@@ -10,9 +10,9 @@ const FACE=`<svg viewBox="-20 -20 40 40" aria-hidden="true"><circle r="19" fill=
 
 // ---------------- tur motoru ----------------
 const lay=document.createElement('div');lay.id='tour';lay.hidden=true;
-lay.innerHTML='<div class="hole"></div><div class="ring"></div><div class="arr"></div><div class="bub" role="dialog" aria-live="polite"></div>';
+lay.innerHTML='<div class="hole"></div><div class="ring"></div><div class="arr"></div><div class="hand"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M14 4a4 4 0 0 1 8 0v16l2-.4a4 4 0 0 1 4 2.2l1 .2a4 4 0 0 1 5 3.6v9c0 7-5 12-12 12h-2c-5 0-8-2-11-6L3 31a4 4 0 0 1 6-5l5 4z" fill="#fff8e6" stroke="#2a2440" stroke-width="2.2" stroke-linejoin="round"/></svg></div><div class="bub" role="dialog" aria-live="polite"></div>';
 document.body.appendChild(lay);
-const hole=lay.querySelector('.hole'),ring=lay.querySelector('.ring'),arr=lay.querySelector('.arr'),bub=lay.querySelector('.bub');
+const hand=lay.querySelector('.hand'),hole=lay.querySelector('.hole'),ring=lay.querySelector('.ring'),arr=lay.querySelector('.arr'),bub=lay.querySelector('.bub');
 const Q=[];let cur=null,moves=0,lastAct=Date.now(),lastIdle=0;
 const T={};Object.defineProperty(T,'now',{get:()=>cur?cur.id+':'+cur.i:''});
 const done=id=>!!(SET().tours||{})[id];
@@ -44,10 +44,11 @@ function place(){if(!cur)return;const st=step();if(!st)return;
  if(!t&&st.at){cur.miss++;if(cur.miss>6&&okb&&okb.hidden){okb.hidden=false;okb.textContent='Tamam'}}
  lay.hidden=false;document.body.classList.add('touring');
  const vw=innerWidth,vh=innerHeight,bw=bub.offsetWidth,bh=bub.offsetHeight,pad=6;
+ if(!t||!st.hand)hand.style.display='none';
  if(!t){hole.classList.add('none');hole.style.cssText=`left:${vw/2}px;top:${vh/2}px`;ring.style.display='none';arr.style.display='none';
   bub.style.left=((vw-bw)/2)+'px';bub.style.top=(st.pos==='top'?70:vh-bh-16)+'px';return}
  const r=t.r,x=r.left-pad,y=r.top-pad,w=r.width+pad*2,h=r.height+pad*2;
- hole.classList.remove('none');hole.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;ring.style.display='';ring.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+ hole.classList.remove('none');if(st.hand){const big2=r.height>innerHeight*.42;hand.style.display='';hand.className='hand '+st.hand;hand.style.left=(r.left+r.width/2-(st.hand==='drag'?Math.min(70,r.width/4):0))+'px';hand.style.top=(big2?r.top+r.height*.35:r.top+r.height/2)+'px'}hole.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;ring.style.display='';ring.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
  const big=h>vh*.42;let by,dn=false;
  if(big){by=Math.min(vh-bh-12,Math.max(y+h-bh-12,12));arr.style.display='none'}
  else if(y+h+bh+22<vh){by=y+h+14;arr.style.display=''}else if(y-bh-14>8){by=y-bh-14;dn=true;arr.style.display=''}else{by=vh-bh-12;arr.style.display='none'}
@@ -68,23 +69,14 @@ T.svgRect=(x,y,w,h)=>{const m=$('svg').getScreenCTM();return {left:m.e+x*m.a,top
 E.tour=T;
 
 // ---------------- menü, bölüm listesi, bölüm sayfası ----------------
+// Kural: her balon en çok 6–8 kelime, tek eylem. Ayrıntıyı oyun gösterir.
 const fresh=()=>!Object.keys(SET().solved||{}).length;
 E.on('menu',()=>{if(!fresh()||(S()&&S().started&&!S().final))return;T.run('menu',[
- {inOv:1,at:'#ov .modec[data-k="play"]',h:'Hoş geldin!',t:'Ben Öğretmen Nazım. Sana kısaca yolu göstereyim. <b>Tekli mod</b>\'da bütün bölümler var: Çırak\'tan başlar, Kalfa ve Usta\'ya ilerlersin.'},
- {inOv:1,at:'#ov .modec[data-k="multi"]',t:'<b>Çok oyunculu mod</b> yakında açılacak: arkadaşınla aynı vakada düello ya da birlikte ortak vaka.'},
- {inOv:1,at:'#ov .rank',t:'Bu senin <b>rütben</b>. Puan topladıkça Kıvılcım\'dan Mum\'a, Kandil\'e, Fener\'e ve Deniz Feneri\'ne yükselirsin.'},
- {inOv:1,at:'#ov [data-k="muze"]',t:'<b>Lonca Müzesi</b>: çözdüğün her vaka buraya bir vitrin olarak gelir. Bulduğun gizli eşyalar ve verdiğin kararlar da burada saklanır.'},
- {inOv:1,at:'#ov .hrow',t:'Puan tablosu, rütbeni gösteren <b>Harita</b>, kazandığın <b>Rozetler</b> ve <b>Ayarlar</b> (ses, yazı boyutu, renk körü desteği) burada.'},
- {inOv:1,at:'#ov [data-k="guide"]',t:'Bir şeyi unutursan <b>Nasıl oynanır?</b> sayfası resimlerle anlatır.'},
- {inOv:1,at:'#ov .nextc',t:'Sıradaki vakan hep burada durur. Hazırsan ilk vakanla başlayalım.',do:'Oyna\'ya dokun',wait:W('play')}],{ctx:()=>!!document.querySelector('#ov:not([hidden]) .title'),delay:700})});
+ {inOv:1,at:'#ov .nextc',h:'Merhaba!',t:'Ben Öğretmen Nazım. <b>Buradan başla.</b>',do:'Oyna\'ya dokun',hand:'tap',wait:W(0,/^(play|next:)/)}],{ctx:()=>!!document.querySelector('#ov:not([hidden]) .title'),delay:700})});
 E.on('pick',tab=>{if(!fresh()||tab!=='cirak')return;T.run('liste',[
- {inOv:1,at:'#ov .tiers',h:'Üç seviye',t:'<b>Çırak</b> oyunu öğretir, <b>Kalfa</b> gerçek vakalardır, <b>Usta</b> en zor dosyalardır. Kalfa, Çırak\'ın 5. bölümünden sonra açılır.'},
- {inOv:1,at:'#ov .chap',t:'Her bölümün resmi, yeri ve durumu burada. İlk bölümle başla.',do:'İlk Fener\'e dokun',wait:W(0,/^case:/)}],{ctx:()=>!!document.querySelector('#ov:not([hidden]) .tiers')})});
+ {inOv:1,at:'#ov .chap',t:'İlk vakan burada.',do:'Dokun',hand:'tap',wait:W(0,/^case:/)}],{ctx:()=>!!document.querySelector('#ov:not([hidden]) .tiers')})});
 E.on('sheet',id=>{if(!fresh()||E.tierOf(id)!=='cirak')return;T.run('sheet',[
- {inOv:1,at:'#ov .learn',if:()=>!!document.querySelector('#ov .learn'),h:'Bölüm sayfası',t:'Bu bölümde neler öğreneceğin burada yazar.'},
- {inOv:1,at:'#ov .sline',t:'Puan çarpanı ve <b>hedef süre</b>: hızlı bitirirsen ek puan alırsın.'},
- {inOv:1,at:'#ov details.code',t:'Arkadaşının <b>vaka kodu</b> varsa buraya yazarsın. Aynı kodla herkes aynı bulmacaları çözer.'},
- {inOv:1,at:'#ov [data-k="new"]',t:'Haydi başlayalım!',do:'Başla\'ya dokun',wait:W('new')}],{ctx:()=>!!document.querySelector('#ov:not([hidden]) .sh')})});
+ {inOv:1,at:'#ov [data-k="new"]',t:'Hazır mısın?',do:'Başla\'ya dokun',hand:'tap',wait:W('new')}],{ctx:()=>!!document.querySelector('#ov:not([hidden]) .sh')})});
 
 // ---------------- Çırak 1–4: adım adım ----------------
 // Eski tek seferlik yazılı pencerelerin yerini gösterici adımlar alır.
@@ -92,55 +84,49 @@ const SKIPC=new Set(['kart','fener','parca','bulmaca','defter','ink','pano']);
 if(EK.cirak){const old=EK.cirak.coach;EK.cirak.coach=(id,...a)=>{if(SKIPC.has(id)&&SET().rehber!==0)return;return old(id,...a)}}
 const goMark='#svg [data-k^="go:"]:not([data-k="go:map"])';
 E.on('close',()=>{if(cid()!=='cirak1'||!playing()||S().scene!=='map')return;T.run('c1harita',[
- {at:'#hud',h:'Durum çubuğu',t:'Burası senin durum çubuğun. Kutulardan birine dokunursan ne olduğunu söylerim.'},
- {at:chip('hScore'),t:'<b>Puanın.</b> Bulduğun her ipucu, çözdüğün her bulmaca puan getirir.'},
- {at:chip('hOil'),t:'Bu <b>fenerinin yağı</b>. Zamanla azalır ve ışık küçülür. Etrafta yağ kandilleri var; bulursan dolar.'},
- {at:chip('hTime'),t:'Bu <b>süre</b>. Bir pencere açıkken durur. Hızlı bitirirsen yanında yazan süre puanını kazanırsın.'},
- {at:'#cGorev',t:'<b>Görevler</b>: ne yapacağını unutursan buraya dokun. Yapılacakları ve sıradaki adımı gösterir.'},
- {at:'#panel',t:'Aşağıdaki panel nerede olduğunu ve ne yapacağını anlatır. Her yeni yerde önce buraya bak.'},
- {at:goMark,t:'Haritadaki <b>fenerli direkler</b> gidebileceğin yerler. Birine dokun.',do:'Bir yere dokun',wait:(n,a)=>n==='go'&&a!=='map'}])});
+ {at:goMark,h:'Haritadasın',t:'Fenerli direkler gidilecek yerler.',do:'Birine dokun',hand:'tap',wait:(n,a)=>n==='go'&&a!=='map'}])});
 E.on('go',n=>{const c=cid();if(!playing())return;
  if(c==='cirak1'&&n!=='map')T.run('c1fener',[
-  {at:'#stage',h:'Fenerle ara',t:'Burası karanlık. Parmağını ekranda <b>sürükle</b> (bilgisayarda fareyi gezdir): fenerin ışığı onu izler.',do:'Feneri biraz gezdir',until:()=>moves-cur.m0>=25},
-  {at:'#stage',t:'Saklı şeyler ışık <b>tam üstlerine</b> gelince belirir. Belirince üstüne dokun.',do:'Saklı bir şey bul ve dokun',until:()=>found()>cur.f0},
-  {at:'#panel',t:'Bulduğun her ipucu cebine girer; hepsini toplayınca olanların resmi ortaya çıkar. Panel neyi bulduğunu anlatır.'},
-  {at:'#panel [data-k="go:map"]',t:'Burada işin bitince <b>Haritaya dön</b> ve öbür yerlere bak.'}]);
+  {at:'#stage',h:'Burası karanlık',t:'Parmağını <b>sürükle</b>. Fener onu izler.',do:'Feneri gezdir',hand:'drag',until:()=>moves-cur.m0>=25},
+  {at:'#stage',t:'Işık değince bir şey parlar.',do:'Bul ve dokun',until:()=>found()>cur.f0},
+  {at:'#panel [data-k="go:map"]',t:'Buldun! Şimdi <b>haritaya dön</b>.',btn:'Tamam'}]);
  if(c==='cirak2'&&['etiket','saksi','yuva'].includes(n))T.run('c2bulmaca',[
-  {at:'#panel',h:'Bulmaca',t:'Her yerde bir bulmaca var. <b>Kuralı</b> bu panelde okursun.'},
-  {at:'#ui',t:'Bulmacanın kendisi burada: parçalara dokunarak çözersin. Yanlış hamle biraz puan götürür ama denemek serbest.'},
-  {at:'#panel [data-k^="hint:"]',t:'Takılırsan <b>İpucu</b>\'na bas. Bir ateş böceği harcar.'},
-  {at:chip('hFf'),t:'Ateş böceklerin burada. İpucuna ya da fenerin yağını tazelemeye harcarsın; idareli kullan.'}]);
+  {at:'#ui',h:'Bulmaca!',t:'Parçalara dokunarak çöz.',btn:'Tamam'},
+  {at:'#panel [data-k^="hint:"]',t:'Takılırsan <b>İpucu</b>\'na bas.',btn:'Tamam'}]);
  if(c==='cirak4')setTimeout(c4talk,400)});
 E.on('close',()=>{if(cid()==='cirak4')setTimeout(c4talk,400)});
 function c4talk(){if(!playing()||ovOpen()||!document.querySelector('#panel [data-k^="talk:"]'))return;T.run('c4konus',[
- {at:'#panel [data-k^="talk:"]',h:'Konuşmak',t:'İnsanlarla konuşarak ipucu toplarsın. Birinin adına dokun.',do:'Birine dokun',wait:W(0,/^talk:/)},
- {inOv:1,at:'#box [data-k^="ask:"]',t:'Ne sormak istediğini seç.',do:'Bir soruya dokun',wait:W(0,/^ask:/)},
- {inOv:1,at:'#box .talkq',t:'Cevap burada. Önemli sözler <b>kanıt kartı</b> olur. Ama dikkat: herkes doğruyu söylemez!'}])}
-E.on('secret',()=>{if(E.tierOf(cid())!=='cirak')return;T.run('gizli',[{at:chip('hSe'),h:'Gizli nokta!',t:'Gizli noktalar <b>+150</b> puan getirir. Her bölümde birkaç tane saklı; kaçını bulduğun burada yazar.'}])});
+ {at:'#panel [data-k^="talk:"]',h:'Konuş',t:'İnsanlar ipucu verir.',do:'Birine dokun',hand:'tap',wait:W(0,/^talk:/)},
+ {inOv:1,at:'#box [data-k^="ask:"]',t:'Bir soru seç.',do:'Dokun',hand:'tap',wait:W(0,/^ask:/)},
+ {inOv:1,at:'#box .talkq',t:'Bu söz bir <b>kanıt</b>. Ama herkes doğruyu söylemez!',btn:'Tamam'}])}
+E.on('secret',()=>{if(E.tierOf(cid())!=='cirak')return;T.run('gizli',[{at:chip('hSe'),h:'Gizli nokta!',t:'Her biri <b>+150</b> puan.',btn:'Süper'}])});
 E.on('gain',()=>{const c=cid(),s=S();if(!playing())return;
- if(c==='cirak2')T.run('c2parca',[{at:chip('hFr'),h:'Parça',t:'Bulmacaları çözünce <b>parça</b> kazanırsın; sayacı burada. Bu bölümde her parçanın üstünde bir rakam var: bahçe kulübesinin kilidi onlarla açılacak.'}]);
+ if(c==='cirak2')T.run('c2parca',[{at:chip('hFr'),h:'Parça!',t:'Parçalar kilidi açacak.',btn:'Tamam'}]);
  if(c==='cirak3'){const lf=C().letterFr||[],n=lf.filter(k=>s.fr[k]).length;
   if(n>=1&&n<lf.length)T.run('c3defter',[
-   {at:'#bBook',h:'Defter',t:'Bir <b>mektup parçası</b> buldun! Parçalar Defter\'ine girer.',do:'Defter\'e dokun',wait:W('book')},
-   {inOv:1,at:'#box .strip',t:'Parçalar burada birikir. Hepsini bulunca burada birleştireceksin.'},
-   {inOv:1,at:'#box [data-k="close"]',t:'Şimdi kapat ve aramaya devam et.',do:'Kapat\'a dokun',wait:W('close')}]);
+   {at:'#bBook',h:'Mektup parçası!',t:'Parçalar Defter\'e girer.',do:'Defter\'e dokun',hand:'tap',wait:W('book')},
+   {inOv:1,at:'#box .strip',t:'Hepsini bulunca burada birleştirirsin.',btn:'Tamam'},
+   {inOv:1,at:'#box [data-k="close"]',t:'Aramaya devam!',do:'Kapat',hand:'tap',wait:W('close')}]);
   if(n===lf.length&&!s.ltr.ok)T.run('c3birles',[
-   {at:'#bBook',h:'Mektubu birleştir',t:'Bütün parçalar tamam! Mektubu birleştirme zamanı.',do:'Defter\'e dokun',wait:W('book')},
-   {inOv:1,at:'#box .strip',t:'Parçaya dokunursan döner: ters duran yazıyı düzelt.'},
-   {inOv:1,at:'#box .mv:not([disabled])',t:'▲ parçayı bir üste taşır. Cümleler okunur sırada olsun.',do:'Mektubu birleştir',until:()=>S().ltr.ok}])}});
+   {at:'#bBook',h:'Parçalar tamam!',t:'Mektubu birleştir.',do:'Defter\'e dokun',hand:'tap',wait:W('book')},
+   {inOv:1,at:'#box .strip',t:'Parçaya dokun: döner.',btn:'Tamam'},
+   {inOv:1,at:'#box .mv:not([disabled])',t:'<b>▲</b> parçayı yukarı taşır.',do:'Mektubu düzelt',until:()=>S().ltr.ok}])}});
 E.on('ov',()=>{if(cid()!=='cirak3'||!playing())return;const s=S();if(!s.ltr||!s.ltr.ok||s.ltr.ink||!document.querySelector('#box #ink'))return;T.run('c3ink',[
- {inOv:1,at:'#box #ink',h:'Görünmez mürekkep',t:'Mektubun altındaki boş görünen şerit <b>görünmez mürekkep</b>. Doğru ışıkta belirir.'},
- {inOv:1,at:'#box [data-k="lens:mavi:book"]',if:()=>!!document.querySelector('#box [data-k="lens:mavi:book"]'),t:'Mavi camın var: feneri maviye çevir.',do:'Düğmeye dokun',wait:W('lens:mavi:book')},
- {inOv:1,at:'#box #letter',if:()=>!!S().lenses.mavi,t:'Şimdi parmağını şeridin üstünde gezdir.',do:'Şeridi ov',until:()=>S().ltr.ink},
- {inOv:1,at:'#box #ink',if:()=>!S().lenses.mavi,t:'Mavi camı henüz bulmadın. Karanlık yerlerde fenerinle parlayan bir şey ara.'}])});
+ {inOv:1,at:'#box #ink',h:'Gizli yazı!',t:'Bu şerit doğru ışıkta okunur.',btn:'Tamam'},
+ {inOv:1,at:'#box [data-k="lens:mavi:book"]',if:()=>!!document.querySelector('#box [data-k="lens:mavi:book"]'),t:'Işığı <b>maviye</b> çevir.',do:'Dokun',hand:'tap',wait:W('lens:mavi:book')},
+ {inOv:1,at:'#box #letter',if:()=>!!S().lenses.mavi,t:'Şimdi şeridi parmağınla ov.',do:'Ov',hand:'drag',until:()=>S().ltr.ink},
+ {inOv:1,at:'#box #ink',if:()=>!S().lenses.mavi,t:'Önce <b>mavi camı</b> bul.',btn:'Tamam'}])});
 E.on('card',()=>{if(cid()!=='cirak4'||!playing())return;const n=Object.keys(S().cards).length;
- T.run('c4kart',[{at:'#bBoard',h:'Kanıt kartı',t:'Yeni bir <b>kanıt kartı</b>! Kartlar Pano\'da toplanır; kaç tane olduğu düğmenin üstünde yazar.'}]);
+ T.run('c4kart',[{at:'#bBoard',h:'Kanıt kartı!',t:'Kartlar <b>Pano</b>\'da toplanır.',btn:'Tamam'}]);
  if(n>=3)T.run('c4pano',[
-  {at:'#bBoard',h:'Çıkarım Panosu',t:'Kanıt kartların birikti. Şimdi düşünme zamanı: <b>Pano</b>\'yu aç.',do:'Pano\'ya dokun',wait:W('board')},
-  {inOv:1,at:'#box [data-k^="bq:"]',t:'Panoda cevaplaman gereken sorular var. Birine dokun.',do:'Bir soruya dokun',wait:W(0,/^bq:/)},
-  {inOv:1,at:()=>{const e=document.querySelector('#box [data-k^="bans:"]');return e&&e.parentNode},t:'Doğru olduğunu düşündüğün cevabı seç.',do:'Bir cevap seç',wait:W(0,/^bans:/)},
-  {inOv:1,at:'#box .cork',t:'Şimdi o cevabı <b>kanıtlayan</b> kartlara dokun. Bazı kartlar yanıltıcı olabilir!',do:'Kartları seç',until:()=>{const B=S().bd,q=(C().questions||[]).find(x=>x.id===B.q);return !!q&&(B.ev[B.q]||[]).length>=q.need}},
-  {inOv:1,at:'#box [data-k^="bsub:"]',t:'Hazırsan <b>Çıkarımı sabitle</b>. Yanlışsa biraz puan gider; yeniden denersin.',do:'Sabitle',wait:W(0,/^bsub:/)}])});
+  {at:'#bBoard',h:'Düşünme zamanı',t:'<b>Pano</b>\'yu aç.',do:'Dokun',hand:'tap',wait:W('board')},
+  {inOv:1,at:'#box [data-k^="bq:"]',t:'Bir soru seç.',do:'Dokun',hand:'tap',wait:W(0,/^bq:/)},
+  {inOv:1,at:()=>{const e=document.querySelector('#box [data-k^="bans:"]');return e&&e.parentNode},t:'Cevabını seç.',do:'Dokun',wait:W(0,/^bans:/)},
+  {inOv:1,at:'#box .cork',t:'Cevabı <b>kanıtlayan</b> kartları seç.',do:'Kartlara dokun',until:()=>{const B=S().bd,q=(C().questions||[]).find(x=>x.id===B.q);return !!q&&(B.ev[B.q]||[]).length>=q.need}},
+  {inOv:1,at:'#box [data-k^="bsub:"]',t:'Eminsen <b>sabitle</b>!',do:'Sabitle',hand:'tap',wait:W(0,/^bsub:/)}])});
+// Durum çubuğu: kutu, işe yaradığı ilk anda kısaca tanıtılır.
+E.on('hud',()=>{const s=S(),c=C();if(!playing()||!c||E.tierOf(c.id)!=='cirak'||ovOpen())return;
+ if(s.oil<35)T.run('yagaz',[{at:chip('hOil'),h:'Işık azalıyor!',t:'Yağ kandili bul ya da buraya dokun.',btn:'Tamam'}],{delay:200})});
 
 // ---------------- görev listesi ----------------
 const isQ=k=>/^q\d/.test(k);
@@ -148,18 +134,18 @@ function pnames(){const c=C(),m={};if(c.PL)c.PL.forEach(([k,n])=>m[k]=n);
  else{try{const sc=c.scenes[c.start];const h=(sc.art?sc.art():'')+(sc.ui?sc.ui():'');const re=/data-k="go:(\w+)"[\s\S]*?<text[^>]*>([^<]+)<\/text>/g;let x;while((x=re.exec(h)))if(!m[x[1]])m[x[1]]=x[2].replace(/\s*✓$/,'').trim()}catch(e){}}
  return m}
 function nextHint(){const c=C(),s=S(),pn=pnames(),lf=c.letterFr||[],hl=lf.filter(k=>s.fr[k]).length;
- if(lf.length&&hl===lf.length&&!s.ltr.ok)return {t:'Mektubun bütün parçaları elinde. <b>Defter</b>\'i aç ve parçaları sıraya diz.',at:'#bBook'};
+ if(lf.length&&hl===lf.length&&!s.ltr.ok)return {t:'Parçalar tamam. <b>Defter</b>\'i aç, mektubu birleştir.',at:'#bBook'};
  const pz=c.puzzles.filter(k=>!isQ(k)&&k!=='final'),open=pz.filter(k=>!s.done[k]);
  if(open.length){const k=open.includes(s.scene)?s.scene:open[0];
-  if(s.scene===k)return {t:'Paneldeki kuralı yeniden oku. Takılırsan <b>İpucu</b> bir ateş böceği karşılığında yol gösterir.',at:'#panel [data-k^="hint:"]'};
-  return {t:`Henüz çözmediğin bir yer var${pn[k]?`: <b>${pn[k]}</b>`:''}. Haritaya dönüp oraya git.`,at:s.scene===c.start?`#svg [data-k="go:${k}"]`:'#panel [data-k="go:map"]'}}
+  if(s.scene===k)return {t:'Kuralı panelde oku. Takılırsan <b>İpucu</b>\'na bas.',at:'#panel [data-k^="hint:"]'};
+  return {t:`Sıradaki yer${pn[k]?`: <b>${pn[k]}</b>`:''}. Oraya git.`,at:s.scene===c.start?`#svg [data-k="go:${k}"]`:'#panel [data-k="go:map"]'}}
  const qs=(c.questions||[]).filter(q=>!s.done[q.id]);
- if(qs.length)return {t:Object.keys(s.cards||{}).length?`Pano\'da çözülmemiş ${qs.length} soru var. <b>Pano</b>\'yu aç: cevabı seç, onu kanıtlayan kartları işaretle.`:'Kanıt kartı topla: fenerle ara, kişilerle konuş.',at:'#bBoard'};
- if(c.puzzles.includes('final')&&!s.done.final)return {t:'Bütün sorular çözüldü: son yer açıldı. Haritada parlayan yere git.',at:null};
- if(lf.length&&s.ltr.ok&&c.ink&&!s.ltr.ink)return {t:'Mektuptaki <b>görünmez mürekkebi</b> henüz okumadın. Defter\'i aç; doğru cam gerekebilir.',at:'#bBook'};
+ if(qs.length)return {t:Object.keys(s.cards||{}).length?`<b>Pano</b>\'yu aç. ${qs.length} soru seni bekliyor.`:'Kanıt topla: fenerle ara, insanlarla konuş.',at:'#bBoard'};
+ if(c.puzzles.includes('final')&&!s.done.final)return {t:'Son yer açıldı! Haritada parlayan yere git.',at:null};
+ if(lf.length&&s.ltr.ok&&c.ink&&!s.ltr.ink)return {t:'Mektupta <b>gizli yazı</b> var. Defter\'i aç.',at:'#bBook'};
  const ns=Object.keys(c.secrets||{}).length-Object.keys(s.sec||{}).length;
- if(ns>0)return {t:`Daha ${ns} gizli nokta var. Fenerinle köşeleri, çatıları, kapı diplerini tara.`,at:null};
- return {t:'Her şey tamam! Son yere git ya da vakayı kapat.',at:null}}
+ if(ns>0)return {t:`${ns} gizli nokta kaldı. Köşelere ışık tut.`,at:null};
+ return {t:'Her şey tamam!',at:null}}
 const li=(ok,t,sm)=>`<li class="${ok?'ok':''}"><span class="ck">${ok?'✓':''}</span><span>${t}${sm?`<small>${sm}</small>`:''}</span></li>`;
 X.gorev=()=>{const c=C(),s=S();if(!s||!s.started)return;E.SFX.page();const pn=pnames(),pz=c.puzzles.filter(k=>!isQ(k)&&k!=='final'),lf=c.letterFr||[],hl=lf.filter(k=>s.fr[k]).length,sec=Object.keys(c.secrets||{}),nh=nextHint();
  E.overlay(`<h2>Görevler</h2><div class="gnext"><b>Şimdi:</b> ${nh.t}</div>
@@ -172,12 +158,12 @@ ${sec.length?`<h3>Gizli noktalar · ${Object.keys(s.sec).length}/${sec.length}</
 E.on('hud',()=>{const g=$('cGorev'),s=S(),c=C();if(!g||!s||!c)return;g.hidden=!s.started||!!s.final;const n=c.puzzles.length,d=c.puzzles.filter(k=>s.done[k]).length;$('hTask').textContent=d+'/'+n});
 
 // ---------------- HUD kutuları: dokununca açıklama ----------------
-const HC={puan:'<b>Puan:</b> bulmaca +100, gizli nokta +150, birleşen mektup +50. Hatalar ve ipuçları puan düşürür.',
- ff:'<b>Ateş böceği:</b> ipucu almak için harcanır. Fenerin yağı azalınca da ışığı tazeler.',
- parca:'<b>Parça:</b> bulmacaları çözünce kazanılır; mektubu ya da son kilidi tamamlar.',
- gizli:'<b>Gizli noktalar:</b> fenerin ışığı tam üstlerine gelince belirir. Her biri +150 puan.',
- yag:'<b>Fenerin yağı:</b> zamanla azalır, ışık küçülür. Yağ kandili bul ya da ateş böceği kullan.',
- sure:'<b>Süre:</b> bir pencere açıkken durur. Hızlı bitirirsen yanındaki süre puanını alırsın.'};
+const HC={puan:'<b>Puan.</b> Bul, çöz, kazan. Hata ve ipucu biraz düşürür.',
+ ff:'<b>Ateş böceği.</b> İpucu alırsın ya da fenerini doldurursun.',
+ parca:'<b>Parça.</b> Bulmaca çözünce kazanırsın. Son kilidi açar.',
+ gizli:'<b>Gizli nokta.</b> Işık tam üstüne gelince belirir. +150 puan.',
+ yag:'<b>Fener yağı.</b> Azalınca ışık küçülür. Kandil bul.',
+ sure:'<b>Süre.</b> Hızlı bitir, ek puan al.'};
 X.hc=b=>{const s=S();if(!s||!s.started||!HC[b])return;E.SFX.click();
  if(b==='yag'&&s.oil<60&&s.ff>0)return E.overlay(`<p>${HC[b]}</p><div class="row"><button class="btn amb" data-k="refill">Ateş böceğiyle tazele</button><button class="btn" data-k="close">Kapat</button></div>`);E.toast(HC[b].replace(/<[^>]+>/g,''))};
 

@@ -110,7 +110,7 @@ const scenes={
    o.cap.forEach((c,i)=>u+=can(x0+i*w,i,`${c} litrelik`,c,st.jv[i]));
    u+=`<text x="300" y="690" text-anchor="middle" font-family="Inter" font-size="15" fill="${INK}">Bir kaba dokun, sonra dökeceğin yere dokun · Hamle: ${st.jm}</text>`;
    return u},
-  panel:()=>{const s=S(),o=P().jg;return s.done.yag?`<h2>Fener odası</h2><p>Lamba yeniden yanıyor. Yağ vanası birileri tarafından kapatılmış; vananın koluna bir <b>kaptan düğümü</b> atılmış. O düğümü ancak gemi kaptanları atar.</p><div class="row">${back}</div>`:
+  panel:()=>{const s=S(),o=P().jg;return s.done.yag?`<h2>Fener odası</h2><p>Lamba yanıyor! Vanayı biri kapatmış: kolunda bir <b>kaptan düğümü</b> var.</p><div class="row">${back}</div>`:
    `<h2>Fener odası</h2><p>Fenerin lambası tam <b>${o.t} litre</b> yağla yanar, ne eksik ne fazla. Elinde yalnız ${o.cap.join(' ve ')} litrelik kaplar var.${o.src?' Depodan istediğin kadar yağ alabilirsin; fazlasını depoya geri dökebilirsin.':' Depo yok: kaplardaki yağı birbirine aktararak ölç.'}</p><p class="muted">Bir kapta tam ${o.t} litre olunca lamba dolar.</p><div class="row"><button class="btn" data-k="jr">Baştan</button>${E.hintBtn('yag')}${back}</div>`}},
 
  iskele:{dark:.12,sky:['#b0c8d0','#d8e6e8','#f4f0e8'],
@@ -122,8 +122,8 @@ const scenes={
    o.rp.forEach((R,i)=>{const [x,y]=R[0];u+=`<circle cx="${x}" cy="${y}" r="${i===q?16:10}" fill="${i===q?CORAL:'#f8f4ec'}" stroke="${INK}" stroke-width="2"/>${E.cb&&i===q?`<text x="${x}" y="${y+6}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="16" fill="#fff">★</text>`:''}`});
    o.bx.forEach((x,j)=>u+=`<g data-k="ib:${j}" style="cursor:pointer"><rect x="${x-40}" y="640" width="80" height="90" fill="transparent"/>${boat(x,690,1,['#8a5a3a','#5a7a8a','#7a6a3a','#6a4a6a','#4a6a4a','#8a4a3a','#5a5a7a'][j])}<text x="${x}" y="726" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="18" fill="${INK}">${j+1}</text></g>`);
    return u},
-  panel:()=>{const s=S();return s.done.iskele?`<h2>İskele</h2><p>İplerden biri Martı'nın <b>filikasına</b> bağlı. Filika batıştan <b>önce</b> denize indirilmiş ve içinde kuru erzak var: biri batışı önceden biliyormuş.</p><div class="row">${back}</div>`:
-   `<h2>İskele</h2><p>Fırtınada iskeledeki ipler birbirine dolanmış. Kırmızı şamandıradan başlayan ipi gözünle izle ve bağlı olduğu kayığa dokun.</p><p class="muted">İp ${s.st.iq+1}/${P().ip.q.length}</p><div class="row">${E.hintBtn('iskele')}${back}</div>`}},
+  panel:()=>{const s=S();return s.done.iskele?`<h2>İskele</h2><p>Filika batıştan <b>önce</b> indirilmiş! Biri batışı önceden biliyordu.</p><div class="row">${back}</div>`:
+   `<h2>İskele</h2><p>İpler dolanmış. <b>Kırmızı şamandıradan</b> başlayan ipi izle, kayığa dokun.</p><p class="muted">İp ${s.st.iq+1}/${P().ip.q.length}</p><div class="row">${E.hintBtn('iskele')}${back}</div>`}},
 
  kulube:{dark:.15,sky:['#d8ccb8','#ece4d4','#f8f4ec'],
   sound:()=>({wind:[600,.025],drone:[110,146.8],ev:[['creak',6,12],['drip',4,8]]}),
@@ -134,7 +134,7 @@ const scenes={
    if(!ok){const W=o.vb[st.vq],B=W.bank,bw=Math.min(110,520/B.length);B.forEach((b,i)=>u+=tile(300-B.length*bw/2+i*bw+4,620,bw-8,62,'-'+up(b),{k:'vt:'+b,fs:22}))}
    return u},
   panel:()=>{const s=S();return s.done.kulube?`<h2>Balıkçı kulübesi</h2><p>Zehra'nın gece tuttuğu not çözüldü: <i>"Kaptan filikaya bindi, yükü önceden indirdiler; gemi kayalara bile bile sürüldü."</i></p><div class="row">${back}</div>`:
-   `<h2>Balıkçı kulübesi</h2><p>Balıkçı Zehra o gece duyduklarını defterine yazmış, ama ıslanan sayfada fiillerin ekleri silinmiş. Her satırın altında ne anlattığı yazıyor: kökün arkasına ekleri <b>doğru sırayla</b> diz.</p><p class="muted">Sıra: kök → olumsuzluk → zaman → kişi</p><div class="row"><button class="btn" data-k="vundo">Son eki sil</button>${E.hintBtn('kulube')}${back}</div>`}},
+   `<h2>Balıkçı kulübesi</h2><p>Zehra'nın notunda ekler silinmiş. Kökün arkasına ekleri <b>doğru sırayla</b> diz.</p><p class="muted">Sıra: kök → olumsuzluk → zaman → kişi</p><div class="row"><button class="btn" data-k="vundo">Son eki sil</button>${E.hintBtn('kulube')}${back}</div>`}},
 
  gelgit:{dark:.1,sky:['#a8c0cc','#d0e0e4','#f4f0e6'],
   sound:()=>({wind:[800,.04],drone:[98,146.8],ev:[['drip',2,4]]}),
@@ -148,7 +148,7 @@ const scenes={
    u+=`<text x="300" y="${gy-14}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="18" fill="${INK}">Gelgit çizelgesi · deniz seviyesi (m)</text>`;
    return u},
   panel:()=>{const s=S(),o=P().gt;return s.done.gelgit?`<h2>Kayalık geçit</h2><p>Geçit o gece yalnız <b>${o.opts[o.ans]}</b> arası açıktı. Yükü taşıyanlar tam o saatlerde geçmiş; geçidin öbür ucu ${HDIR[P().hide]} çıkıyor.</p><div class="row">${back}</div>`:
-   `<h2>Kayalık geçit</h2><p>Kayalıklardaki geçit ancak deniz <b>eşik çizgisinin altındayken</b> yürünebiliyor. Yük gece yarısından sonra geçitten taşındı.${o.storm?' Ama Yaşar Reis uyarıyor: "O gece fırtına denizi <b>yarım metre</b> yükseltti."':''} Geçit hangi saatler arasında açıktı?</p><div class="row">${o.opts.map((t,i)=>`<button class="btn ${s.st.gbad.includes(i)?'':'amb'}" data-k="gp:${i}"${s.st.gbad.includes(i)?' disabled':''}>${t}</button>`).join('')}</div><div class="row" style="margin-top:8px">${E.hintBtn('gelgit')}${back}</div>`}},
+   `<h2>Kayalık geçit</h2><p>Geçit, deniz <b>çizginin altındayken</b> açık.${o.storm?' Ama Yaşar Reis uyarıyor: "O gece fırtına denizi <b>yarım metre</b> yükseltti."':''} Geçit hangi saatler arasında açıktı?</p><div class="row">${o.opts.map((t,i)=>`<button class="btn ${s.st.gbad.includes(i)?'':'amb'}" data-k="gp:${i}"${s.st.gbad.includes(i)?' disabled':''}>${t}</button>`).join('')}</div><div class="row" style="margin-top:8px">${E.hintBtn('gelgit')}${back}</div>`}},
 
  harita:{dark:.12,sky:['#d8d0c0','#ece6d8','#f8f4ec'],
   sound:()=>({drone:[130.8,196],ev:[['tick',1,1.02],['creak',8,14]]}),
@@ -162,7 +162,7 @@ const scenes={
    const ly=gy+N*cs+40;u+=`<rect x="40" y="${ly-26}" width="520" height="${o.steps.length*26+24}" rx="8" fill="#fffaf0" stroke="#8a6a40"/>`+o.steps.map((t,i)=>`<text x="60" y="${ly+i*26}" font-family="Georgia" font-style="italic" font-size="17" fill="${INK}">${i+1}. ${t}</text>`).join('');
    return u},
   panel:()=>{const s=S(),o=P().hr;return s.done.harita?`<h2>Kaptan köşkü</h2><p>Kaptan Mahir'in seyir defterinde gizli rota: fenerden başlayıp ${HDIR[P().hide]} varan yol. Rotanın yanında Mahir'in kendi el yazısı.</p><div class="row">${back}</div>`:
-   `<h2>Kaptan köşkü</h2><p>Kaptanın masasında bir harita ve fenerden başlayan yönergeler var. Yönergeleri izle ve rotanın <b>bittiği kareye</b> dokun.${o.rel?' Yönergeler gemiye göre: başta burun <b>kuzeye</b> bakıyor; "sağa dön" dersen burun da döner.':''}</p><div class="row">${E.hintBtn('harita')}${back}</div>`}},
+   `<h2>Kaptan köşkü</h2><p>Yönergeleri fenerden başlayarak izle. <b>Bittiği kareye</b> dokun.${o.rel?' Yönergeler gemiye göre: başta burun <b>kuzeye</b> bakıyor; "sağa dön" dersen burun da döner.':''}</p><div class="row">${E.hintBtn('harita')}${back}</div>`}},
 
  saklanma:{dark:.18,sky:['#8aa0a8','#b8c8cc','#dce4e0'],
   sound:()=>({wind:[600,.04],drone:[73.4,110],ev:[['drip',2,4],['bell',10,18]]}),
@@ -174,13 +174,13 @@ const scenes={
    const last=st.fp[st.fp.length-1];if(last!=null)u+=boat(gx+(last%W+.5)*cs,gy+(Math.floor(last/W)+.5)*cs,.7,CORAL);
    u+=`<text x="${gx}" y="${gy-12}" font-family="Inter" font-weight="700" font-size="15" fill="${INK}">▶ Başlangıç</text><text x="${gx+W*cs}" y="${gy-12}" text-anchor="end" font-family="Inter" font-weight="700" font-size="15" fill="${INK}">${HN[P().hide]} ▶</text>`;
    return u},
-  panel:()=>{const s=S(),o=P().fn;return `<h2>${HN[P().hide]}</h2><p>Kaptan Mahir yükü sise saklanarak kaçırmaya çalışıyor! Kayıkla peşine düş. Feneri çevirince kayalar <b>${(o.ms/1000).toFixed(1)} saniye</b> görünür, sonra sis kapanır. Soldan başla, kayalara çarpmadan sağ kıyıya kadar yan yana kareleri seç.</p><div class="row"><button class="btn pri" data-k="fshow"${s.st.fshow?' disabled':''}>Feneri çevir</button>${E.hintBtn('final')}</div>`}},
+  panel:()=>{const s=S(),o=P().fn;return `<h2>${HN[P().hide]}</h2><p>Kaptan Mahir <b>kaçıyor!</b> Kayalar <b>${(o.ms/1000).toFixed(1)} saniye</b> görünür, sonra sis kapanır. Kayalara çarpmadan karşıya geç!</p><div class="row"><button class="btn pri" data-k="fshow"${s.st.fshow?' disabled':''}>Feneri çevir</button>${E.hintBtn('final')}</div>`}},
 
  son:{noDark:1,sky:['#ffd8c0','#ffeede','#fff8f0'],
   sound:()=>({drone:[130.8,164.8,196],ev:[['bell',3,6]]}),
   art:()=>sky+`<circle cx="420" cy="240" r="70" fill="#fff4d8"/>`+sea(500,'#a8d0d8')+lighthouse(150,520,1.2,1)+`<path d="M0 800 V640 Q300 600 600 640 V800Z" fill="${SAND}"/>`+person('yasar',260,800,1,GOLD)+person('zehra',360,800,.95,GOLD)+person('deniz',450,800,.85,GOLD)+person('mahir',550,800,.9,CORAL),
   ui:()=>'',
-  panel:()=>`<h2>Sis kalktı</h2><p>Martı'nın yükü sandık sandık iskeleye geri taşındı. Sigortacı Kaptan Mahir'in belgelerini yırttı; Yaşar Reis feneri bir daha hiç söndürmeyeceğine yemin etti.</p><div class="row"><button class="btn pri" data-k="end">Vakayı kapat</button></div>`}
+  panel:()=>`<h2>Sis kalktı</h2><p>Yük iskeleye döndü. Mahir'in sigorta belgeleri yırtıldı. Fener bir daha hiç sönmeyecek.</p><div class="row"><button class="btn pri" data-k="end">Vakayı kapat</button></div>`}
 };
 
 // ---------- kanıt kartları, sorular, konuşmalar ----------
@@ -221,7 +221,7 @@ const OPC=`<rect width="300" height="170" fill="#9ab0b8"/>${lighthouse(220,168,.
 EK.add({
  id:'vaka6',title:'Vaka 6 · Sisli Fener',start:'map',scenes,
  thumb:`<rect width="80" height="80" fill="#d4e2e4"/><rect y="50" width="80" height="30" fill="#8ab8c0"/>${lighthouse(52,62,.3,1)}<ellipse cx="22" cy="40" rx="26" ry="6" fill="#fff" opacity=".7"/><ellipse cx="50" cy="56" rx="30" ry="5" fill="#fff" opacity=".6"/>`,
- blurb:'Sisli gecede fener söndü, Martı gemisi kayalıklara oturdu. Ama yükünden tek sandık bile kıyıya vurmadı.',
+ blurb:'Fener söndü, gemi kayalara oturdu! Ama tek sandık bile kıyıya vurmadı.',
  region:'Sisli kıyı ve deniz feneri',color:'#e8a090',dark:.15,
  badges:[{id:'pusula',n:'Pusula Ustası',d:'Kaptanın rotasını ilk denemede bul.',g:'compass',t:s=>!s.st.hmiss}],
  opening:[{art:OPA,t:"Rıfat'ın sandığından çıkan harita seni sisli bir kıyıya, eski bir deniz fenerine götürdü."},

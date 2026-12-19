@@ -37,7 +37,7 @@ function gChk(){const s=S(),st=s.st,o=P();if(done('cizelge'))return;const ok=rng
  if(ok){E.card('cizelge',1);return station('cizelge',null,3,'Çizelge tamam!')}bad(st.gr.filter(v=>v===1).length<3?'Her satırda bir ✓ olmalı. Önce olamayanlara ✗ koy.':'Bir ipucuyla çelişen bir ✓ var.')}
 // ---------- kilit ----------
 function kTap(d){const s=S(),st=s.st,o=P();if(done('kilit'))return;if(d==='del'){st.kc=st.kc.slice(0,-1);return E.renderUI()}if(st.kc.length>=4)return;st.kc+=d;SFX.tone(500+(+d)*40,.06,'square',.03);
- if(st.kc.length===4){if(st.kc===o.code.join('')){s.done.kilit=1;E.pts(100,300,300);SFX.good();E.toast('Kilit açıldı! Tapu defteri içeride.');return E.render()}st.kc='';return bad('Kilit açılmadı. Rakamları istasyon sırasıyla gir: yön, saat, şifre, çizelge.')}E.renderUI()}
+ if(st.kc.length===4){if(st.kc===o.code.join('')){s.done.kilit=1;E.pts(100,300,300);SFX.good();E.toast('Kilit açıldı! Tapu defteri içeride.');return E.render()}st.kc='';return bad('Açılmadı. Sıra: yön, saat, şifre, çizelge.')}E.renderUI()}
 // ---------- konuşmalar ----------
 function TT(){const o=P(),c=o.c;return {TP:VS,TPF:VN,TALK:VN.map((n,i)=>{const r=(i-c+3)%3,oth=(c+2)%3;return [
  {id:'gece',q:'Dün gece neredeydin?',a:r===0?`Evdeydim! Asıl ${VA[oth]} sorun, gece okulun etrafında dolanıyordu.`:r===1?'Evdeydim, ama gece okulun bahçesinden bir kapı gıcırtısı duydum.':['Okulu süpürdüm, sonra eve gittim.','Amcamın evinde ders çalıştım.','Sobaları yaktım, sonra yattım.'][i],card:r===0?'yalan':null},
@@ -54,7 +54,7 @@ const scenes={
   panel:()=>{const s=S(),o=P(),nd=['yon','saat','sifre','cizelge'].filter(done).length,nc=Object.keys(s.cards).length;
    if(done('kilit'))return `<h2>Sınav günü</h2><p>Tapu defteri bulundu!</p><div class="row"><button class="btn pri" data-k="go:son">Nazım'a götür</button></div>`;
    if(s.done.q1&&s.done.q2)return `<h2>Sınav günü</h2><p>Defter <b>${sakL(o.sak)}</b>, kilitli bir sandıkta. Haritada oraya dokun; kilidi istasyon rakamlarıyla aç.</p><p class="muted">Rakamlar: ${['yon','saat','sifre','cizelge'].map((k,i)=>done(k)?o.code[i]:'?').join(' ')}</p>`;
-   const tip=nd<4?'Dört istasyonu bitir; her biri bir rakam verir. Mektup parçaları Defter\'ine girer.':!s.ltr.ok?'<b>Defter</b>\'de mektubu birleştir.':!s.ltr.ink?'Mektubun altında görünmez yazı var. Hangi renkte? İki camı da dene.':'<b>Pano</b>\'da kim aldı, nereye sakladı, çıkar.';
+   const tip=nd<4?'Dört istasyonu bitir. Her biri bir rakam verir.':!s.ltr.ok?'<b>Defter</b>\'de mektubu birleştir.':!s.ltr.ink?'Gizli yazı var. İki camı da dene.':'<b>Pano</b>\'yu aç: kim, nereye?';
    return `<h2>Sınav günü</h2><p>Bugün çıraklık sınavın. Ama sabah kötü bir haber: okulun sandığından <b>muhtarın tapu defteri</b> kaybolmuş! Öğretmen Nazım: "Sınavın gerçek olsun o zaman. Bildiğin her şeyi kullan."</p><p class="muted">İstasyon: ${nd}/4 · Rakamlar: ${['yon','saat','sifre','cizelge'].map((k,i)=>done(k)?o.code[i]:'?').join(' ')} · Kanıt kartı: ${nc}</p>${CR.tip(tip)}<div class="row">${K.talkRow(TT())}</div>`}},
  yon:{dark:.1,sky:['#b8c8d8','#d0dce4','#ecf0f0'],
   sound:()=>({water:[900,.05]}),
@@ -62,12 +62,12 @@ const scenes={
   ui:()=>{const s=S(),o=P().ta,st=s.st;if(done('yon'))return '';const Q=o[st.yq];let u='';
    for(let i=0;i<16;i++){const x=GX+(i%4)*CS+CS/2,y=GY+Math.floor(i/4)*CS+CS/2;u+=`<g data-k="yt:${i}" style="cursor:pointer"><ellipse cx="${x}" cy="${y}" rx="38" ry="30" fill="#9a9a8a" stroke="${INK}" stroke-width="2"/>${i===Q.st?`<g transform="translate(${x},${y-4})" fill="#4a8a3a"><ellipse rx="16" ry="11"/><circle cx="-7" cy="-10" r="5"/><circle cx="7" cy="-10" r="5"/></g>`:''}</g>`}
    return u+`<rect x="40" y="620" width="520" height="56" rx="12" fill="${CREAM}" stroke="${INK}" stroke-width="2"/><text x="300" y="656" text-anchor="middle" font-family="Inter" font-weight="800" font-size="18" fill="${INK}">Kurbağadan: ${Q.m.map(([d,n])=>`${n} ${DN[d]}`).join(', ')}</text><text x="300" y="720" text-anchor="middle" font-family="Inter" font-weight="700" font-size="15" fill="${INK}">${st.yq+1}/${o.length}</text>`},
-  panel:()=>done('yon')?`<h2>Yön istasyonu</h2><p>Tamam. Rakam: <b>${P().code[0]}</b>.</p><div class="row">${CR.back}</div>`:`<h2>Yön istasyonu</h2><p>Kurbağadan başla, adımları say, varacağın taşa dokun. Bu sefer adımlar daha uzun.</p><div class="row">${E.hintBtn('yon')}${CR.back}</div>`},
+  panel:()=>done('yon')?`<h2>Yön istasyonu</h2><p>Tamam. Rakam: <b>${P().code[0]}</b>.</p><div class="row">${CR.back}</div>`:`<h2>Yön istasyonu</h2><p>Kurbağadan başla, adımları say, <b>taşa dokun</b>.</p><div class="row">${E.hintBtn('yon')}${CR.back}</div>`},
  saat:{dark:.1,sky:['#c8c0d8','#dcd4e4','#f0ecf0'],
   sound:()=>({ev:[['tick',1,1]]}),
   art:()=>sky+`<rect x="80" y="120" width="440" height="560" rx="16" fill="#6a6a80"/>`,
   ui:()=>{const s=S(),o=P().ok,st=s.st;if(done('saat'))return '';const Q=o[st.cq];let u=clock(300,300,130,Q.h,Q.m);Q.opt.forEach(([h,m],i)=>u+=tile(55+i*125,470,110,66,tStr(h,m),{k:'cs:'+i,fs:24,ff:'Inter'}));return u+`<text x="300" y="580" text-anchor="middle" font-family="Inter" font-weight="700" font-size="15" fill="${CREAM}">${st.cq+1}/${o.length}</text>`},
-  panel:()=>done('saat')?`<h2>Saat istasyonu</h2><p>Tamam. Rakam: <b>${P().code[1]}</b>.</p><div class="row">${CR.back}</div>`:`<h2>Saat istasyonu</h2><p>Saatleri oku. Dikkat: bazı seçenekler ibreleri karıştıranları yanıltmak için konmuş.</p><div class="row">${E.hintBtn('saat')}${CR.back}</div>`},
+  panel:()=>done('saat')?`<h2>Saat istasyonu</h2><p>Tamam. Rakam: <b>${P().code[1]}</b>.</p><div class="row">${CR.back}</div>`:`<h2>Saat istasyonu</h2><p>Saatleri oku. <b>Dikkat:</b> tuzak seçenekler var!</p><div class="row">${E.hintBtn('saat')}${CR.back}</div>`},
  sifre:{dark:.1,sky:['#c0b0d8','#d8cce4','#f0ecf4'],
   sound:()=>({ev:[['coo',3,6]]}),
   art:()=>sky,
@@ -85,7 +85,7 @@ const scenes={
     YN.forEach((t,c)=>{const i=r*3+c,v=ok?(o.perm[r]===c?1:2):st.gr[i];u+=`<g ${ok?'':`data-k="gc:${i}" style="cursor:pointer"`}><rect x="${X+c*CW+3}" y="${Y+r*RH+3}" width="${CW-6}" height="${RH-6}" rx="8" fill="${v===1?'#d8f0d8':v===2?'#f8dcd4':'#fff'}" stroke="#8a6a4a" stroke-width="2"/><text x="${X+c*CW+CW/2}" y="${Y+r*RH+RH/2+14}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="38" fill="${v===1?GREEN:RED}">${v===1?'✓':v===2?'✗':''}</text></g>`})});
    if(!ok)u+=tile(200,620,200,66,'Kontrol et',{k:'gchk',fs:22,ff:'Inter',bg:'#ffe9c8'});return u},
   panel:()=>done('cizelge')?`<h2>Çizelge istasyonu</h2><p>Tamam. Rakam: <b>${P().code[3]}</b>. Kart Pano'na eklendi.</p><div class="row">${CR.back}</div>`:
-   `<h2>Çizelge istasyonu</h2><p>Dün gece yarısı üç kişi üç ayrı yerdeydi. İpuçlarıyla kim nerede, bul.</p><div class="row">${E.hintBtn('cizelge')}${CR.back}</div>`},
+   `<h2>Çizelge istasyonu</h2><p>Gece kim neredeydi? <b>Çizelgeyi</b> doldur.</p><div class="row">${E.hintBtn('cizelge')}${CR.back}</div>`},
  kilit:{dark:.55,sky:['#2a2040','#3a2a50','#4a3a60'],
   sound:()=>({drone:[98,146.8],ev:[['drip',3,7]]}),
   art:()=>sky+`<path d="M0 800 V600 H600 V800Z" fill="#2a2030"/><rect x="140" y="200" width="320" height="400" rx="14" fill="#6a4a2a" stroke="${INK}" stroke-width="5"/>`,
@@ -93,12 +93,12 @@ const scenes={
    let u=`<rect x="190" y="230" width="220" height="70" rx="10" fill="#1a1020" stroke="${GOLD}" stroke-width="2"/><text x="300" y="278" text-anchor="middle" font-family="Inter" font-weight="800" font-size="34" fill="${GOLD}" letter-spacing="10">${(st.kc+'____').slice(0,4)}</text>`;
    rng(0,10).forEach(d=>u+=tile(165+(d%5)*56,330+Math.floor(d/5)*66,50,56,String(d),{k:'kk:'+d,fs:22,ff:'Inter'}));u+=tile(250,470,100,50,'Sil',{k:'kk:del',fs:18,ff:'Inter'});return u},
   panel:()=>done('kilit')?`<h2>${sakN(P().sak)}</h2><p>Tapu defteri bulundu!</p><div class="row"><button class="btn pri" data-k="go:son">Nazım'a götür</button></div>`:
-   `<h2>${sakN(P().sak)}</h2><p>Burada dört rakamlı kilidi olan bir sandık var. İstasyonlardan topladığın rakamları <b>istasyon sırasıyla</b> gir: yön, saat, şifre, çizelge.</p><div class="row">${E.hintBtn('kilit')}${CR.back}</div>`},
+   `<h2>${sakN(P().sak)}</h2><p>Kilitli bir sandık! Rakamları <b>sırayla</b> gir: yön, saat, şifre, çizelge.</p><div class="row">${E.hintBtn('kilit')}${CR.back}</div>`},
  son:{noDark:1,sky:['#4a3a7a','#9a6a8a','#f0b080'],
   sound:()=>({drone:[261.6,329.6,392],ev:[['bell',2,4]]}),
   art:()=>sky+`<path d="M0 800 V600 H600 V800Z" fill="#5a4a5a"/>`+CR.school(300,600,1,INK,'#ffe08a')+CR.person('x',110,800,1.05,'#3a3050',GOLD)+CR.person('cirak',260,800,1,INK,GOLD)+CR.person('nazim',420,800,1,INK,GOLD)+`<g transform="translate(520,700)"><rect x="-34" y="-24" width="68" height="48" fill="${CREAM}" stroke="${GOLD}" stroke-width="3"/><circle cx="20" cy="12" r="8" fill="${RED}"/></g>`,
   ui:()=>'',
-  panel:()=>{const o=P();return `<h2>Çıraklık bitti!</h2><p><b>${VN[o.c]}</b> itiraf ediyor: "Defteri saklarsam bana bir tarla tapusu yazılacaktı. Not kapıma bırakılmıştı… <b>— U.</b>" Muhtar tapu defterini göğsüne bastırıyor.</p><p>Öğretmen Nazım sana bir <b>Kalfa belgesi</b> uzatıyor: "Artık kendi vakalarını çözebilirsin." Belgenin altındaki imzaya bakıyorsun: Nazım'ın N'si, tıpkı notlardaki U gibi kıvrılarak bitiyor. Gözlerini kırpıyorsun; belki de yorgunluktandır.</p>${CR.tip('Çıraklığın bitti! Kalfa vakalarında bütün bu araçları kendi başına kullanacaksın. Ben hep yakınında olacağım.')}<div class="row"><button class="btn pri" data-k="end">Çıraklığı bitir</button></div>`}}
+  panel:()=>{const o=P();return `<h2>Çıraklık bitti!</h2><p><b>${VN[o.c]}</b> itiraf ediyor: "Bana tarla sözü verdiler. Not yine aynı imzalı… <b>— U.</b>"</p><p>Nazım sana <b>Kalfa belgesi</b> veriyor. Altındaki imzaya bakıyorsun…</p><p>Nazım'ın <b>N</b>'si, notlardaki <b>U</b> gibi kıvrılıyor. Yoksa…?</p><div class="row"><button class="btn pri" data-k="end">Çıraklığı bitir</button></div>`}}
 };
 
 const CARDS_={
@@ -108,17 +108,17 @@ const CARDS_={
  isik:{t:'Yanıp sönen fener',x:o=>`"Gece yarısı ${sakN(o.sak).toLocaleLowerCase('tr')} tarafında bir fener yanıp söndü."`,src:'Bir kuşkulu',sup:{q2:o=>o.sak}},
  murekkep:{t:'Görünmez yazı',x:o=>`Mektubun altındaki kırmızı yazı: "Defteri ${sakL(o.sak)} sakla."`,src:'Defter (kırmızı cam)',sup:{q2:o=>o.sak}}};
 const QUESTIONS=[
- {id:'q1',q:'Tapu defterini kim aldı?',need:2,opts:()=>V.map((k,i)=>[k,VN[i]]),answer:o=>V[o.c],ok:'Doğru! Gece arka kapıda olan ve sandıktaki iz aynı kişiyi gösteriyor.',wrong:()=>'Gece yarısı okulun arka kapısında kim vardı? Sandığın yanındaki iz kimin işinden?'},
- {id:'q2',q:'Defteri nereye sakladı?',need:2,opts:()=>SAK.map(m=>[m[0],m[1]]),answer:o=>o.sak,ok:'Doğru! Görünmez yazı ve tanık aynı yeri söylüyor.',wrong:()=>'Mektubun altındaki görünmez yazıyı okudun mu? Hangi cam gerekiyordu?'}];
+ {id:'q1',q:'Tapu defterini kim aldı?',need:2,opts:()=>V.map((k,i)=>[k,VN[i]]),answer:o=>V[o.c],ok:'Doğru! Gece arka kapıda olan ve sandıktaki iz aynı kişiyi gösteriyor.',wrong:()=>'Gece arka kapıda kim vardı? İz kimin?'},
+ {id:'q2',q:'Defteri nereye sakladı?',need:2,opts:()=>SAK.map(m=>[m[0],m[1]]),answer:o=>o.sak,ok:'Doğru! Görünmez yazı ve tanık aynı yeri söylüyor.',wrong:()=>'Gizli yazıyı okudun mu?'}];
 
 EK.add({...CR.base,
  id:'cirak10',title:'Çırak 10 · Nazım\'ın Sınavı',start:'map',scenes,requires:'cirak9',
  thumb:`<rect width="80" height="80" fill="#7a5a8a"/>${CR.school(40,74,.28,'#2a2440','#ffe08a')}<rect x="48" y="44" width="26" height="20" fill="#fffaf0" stroke="#ffcf6b" stroke-width="2"/><circle cx="68" cy="58" r="4" fill="#c8503a"/>`,
- blurb:'Çıraklık sınavı günü muhtarın tapu defteri kayboldu. Dört istasyon, bütün araçlar, son sınav.',region:'Köy okulu, sınav günü',color:'#8a6aa0',dark:.25,
+ blurb:'Sınav günü tapu defteri kayboldu! Son sınav.',region:'Köy okulu, sınav günü',color:'#8a6aa0',dark:.25,
  badges:[{id:'kalfabelgesi',n:'Kalfa Belgesi',d:'Nazım\'ın Sınavı\'nı hiç ipucu almadan bitir.',g:'crown',t:s=>!s.hints}],
- opening:[{art:`<rect width="300" height="170" fill="#c88a7a"/>${CR.school(150,168,.6,INK,'#ffe08a')}`,t:'Bugün <b>çıraklık sınavın</b>. Okulun bahçesine dört istasyon kurulmuş.'},
-  {art:`<rect width="300" height="170" fill="#3a2a50"/><rect x="100" y="60" width="100" height="70" fill="#6a4a2a" stroke="#000" stroke-width="3"/><path d="M100 60 L120 40 H220 L200 60Z" fill="#8a6a4a"/>`,t:'Ama sabah muhtar koşa koşa geldi: okulun sandığındaki <b>tapu defteri</b> kaybolmuş!'},
-  {art:`<rect width="300" height="170" fill="#e8d8e8"/>${CR.person('nazim',110,168,.7,INK,GOLD)}${CR.person('cirak',190,168,.62,INK,GOLD)}`,t:'Öğretmen Nazım: "Öyleyse sınavın gerçek olsun. Yön, saat, şifre, çizelge: hepsini kullan."'}],
+ opening:[{art:`<rect width="300" height="170" fill="#c88a7a"/>${CR.school(150,168,.6,INK,'#ffe08a')}`,t:'Bugün <b>sınav</b> günü. Bahçede dört istasyon var.'},
+  {art:`<rect width="300" height="170" fill="#3a2a50"/><rect x="100" y="60" width="100" height="70" fill="#6a4a2a" stroke="#000" stroke-width="3"/><path d="M100 60 L120 40 H220 L200 60Z" fill="#8a6a4a"/>`,t:'Ama <b>tapu defteri</b> kaybolmuş!'},
+  {art:`<rect width="300" height="170" fill="#e8d8e8"/>${CR.person('nazim',110,168,.7,INK,GOLD)}${CR.person('cirak',190,168,.62,INK,GOLD)}`,t:'Nazım: "Sınavın gerçek olsun. Hepsini kullan!"'}],
  fragments:['s1','s2','s3'],puzzles:['yon','saat','sifre','cizelge','q1','q2','kilit'],letterFr:['s1','s2','s3'],letterTitle:'Kapıya bırakılan not',
  startLenses:['mavi','kirmizi'],lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık mavi mürekkebi gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık kırmızı mürekkebi gösterir.'}},inkLens:'kirmizi',
  onInk:()=>E.card('murekkep'),
@@ -126,7 +126,7 @@ EK.add({...CR.base,
  fixState:s=>{s.st.asked=s.st.asked||{};s.st.gr=s.st.gr||Array(9).fill(0)},
  secrets:{baykus10:{name:'Okul baykuşu',msg:'Okulun çatısında her sınavı izleyen yaşlı baykuş.'}},
  ranks:[[900,'Kalfa Adayı'],[700,'Usta Çırak'],[-1e9,'Çalışkan Çırak']],
- endText:'Çıraklığını bitirdin: yön, saat, şifre ve çizelgeyi bir arada kullandın.',
+ endText:'Çıraklığını bitirdin! Bütün araçları kullandın.',
  teaser:'Nazım\'ın masasında kırmızı mürekkep, tebeşir tozu ve köşesi yırtık bir yoklama defteri… Kalfa vakaları seni bekliyor.',
  generate(R){const o={};o.c=R.int(3);o.sak=R.pick(SAK)[0];o.code=rng(0,4).map(()=>R.int(10));
   o.ta=rng(0,2).map(()=>{for(;;){const st=R.int(16);let x=st%4,y=Math.floor(st/4);const m=[];let last=-1,ok=true;
@@ -148,7 +148,7 @@ EK.add({...CR.base,
  hints:{yon:o=>{const Q=o.ta[Math.min(S().st.yq,1)];return `${Math.floor(Q.end/4)+1}. sıra, soldan ${Q.end%4+1}. taş.`},saat:o=>{const Q=o.ok[Math.min(S().st.cq,1)];return `Saat ${tStr(Q.h,Q.m)}.`},
   sifre:o=>{const Q=o.sf[Math.min(S().st.sq,1)];return `${Q.enc} → ${Q.w}.`},cizelge:o=>`Doğru eşleşme: ${VS.map((m,r)=>`${m} → ${['arka kapı','meydan','fırın'][o.perm[r]]}`).join(', ')}.`,
   kilit:o=>`Kod: ${o.code.join('')}.`,
-  pano:'Kim için: gece yarısı okulun arka kapısında kim vardı (çizelge) ve sandığın yanındaki iz. Nereye için: kırmızı mürekkep ve yanıp sönen feneri gören.'},
+  pano:'Kim: çizelge ve iz. Nereye: kırmızı yazı ve feneri gören.'},
  actions:{yt:yTap,cs:cTap,ss:sTap,gc:gTap,gchk:gChk,kk:kTap,talk:b=>K.talk(+b,TT()),ask:b=>K.ask(b,TT())}
 });
 })();

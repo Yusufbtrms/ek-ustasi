@@ -103,7 +103,7 @@ const scenes={
    for(let i=5;i<N;i+=5)u+=`<path d="M${gx+i*cs} ${gy} V${gy+N*cs} M${gx} ${gy+i*cs} H${gx+N*cs}" stroke="${INK}" stroke-width="2"/>`;
    return u},
   panel:()=>{const s=S();return s.done.tohum?`<h2>Tohum tablası</h2><p>Tabla düzeldi. Altından ince bir lastik eldiven çıktı; bileğinde işlenmiş iki harf: <b>L.Ç.</b> Üstünde ${RES[P().hide]} var.</p><div class="row">${back}</div>`:
-   `<h2>Tohum tablası</h2><p>Biri tohum tablasını devirmiş. Hüsnü'nün ekim planı yalnız sayılardan ibaret: her satırın ve sütunun yanındaki sayılar, art arda kaç saksıya tohum ekildiğini söyler. Ekili saksılara dokun (ikinci dokunuş "boş" işareti koyar).</p><div class="row">${E.hintBtn('tohum')}${back}</div>`}},
+   `<h2>Tohum tablası</h2><p>Sayılar, <b>art arda kaç saksı</b> ekili olduğunu söyler. Ekili saksılara dokun (2. dokunuş = boş).</p><div class="row">${E.hintBtn('tohum')}${back}</div>`}},
 
  sulama:{dark:.12,sky:['#c8e0e0','#e0f0ee','#f4faf8'],
   sound:()=>({drone:[110,164.8],ev:[['drip',1,3]]}),
@@ -113,8 +113,8 @@ const scenes={
    for(let i=0;i<W*H;i++){const x=gx+(i%W)*cs,y=gy+Math.floor(i/W)*cs,m=rotM(o.m[i],ok?o.sol[i]:st.pr[i]),wet=con.has(i),c=wet?'#3a8ac8':'#8a9a9a',h=cs/2;
     u+=`<g data-k="pt:${i}" style="cursor:pointer"><rect x="${x+2}" y="${y+2}" width="${cs-4}" height="${cs-4}" rx="8" fill="${CREAM}" stroke="#c8d8d0"/>${[[1,0,-h],[2,h,0],[4,0,h],[8,-h,0]].filter(([b])=>m&b).map(([b,dx,dy])=>`<path d="M${x+h} ${y+h} l${dx} ${dy}" stroke="${c}" stroke-width="${cs*.2}" stroke-linecap="round"/>`).join('')}<circle cx="${x+h}" cy="${y+h}" r="${cs*.12}" fill="${c}"/>${i===o.src?`<rect x="${x+h-cs*.22}" y="${y+h-cs*.22}" width="${cs*.44}" height="${cs*.44}" rx="6" fill="#5a7a8a"/><path d="M${x+h-6} ${y+h} h12 M${x+h} ${y+h-6} v12" stroke="#fff" stroke-width="3"/>`:o.lf.includes(i)?flower(x+h,y+h-6,cs/110,wet?PINK:'#c8b8b8'):''}</g>`}
    return u},
-  panel:()=>{const s=S();return s.done.sulama?`<h2>Sulama odası</h2><p>Su yeniden akıyor. Sulama kesilince seranın nem alarmı çalmalıydı, ama alarm <b>şifreyle susturulmuş</b>. Şifreyi bilen tek kişi baş botanikçi.</p><div class="row">${back}</div>`:
-   `<h2>Sulama odası</h2><p>Gece biri boruları söküp ters takmış; saksılar susuz kaldı. Boru parçalarına dokunarak çevir: su musluktan bütün saksılara ulaşsın.</p><p class="muted">Dönüş: ${s.st.pm}</p><div class="row">${E.hintBtn('sulama')}${back}</div>`}},
+  panel:()=>{const s=S();return s.done.sulama?`<h2>Sulama odası</h2><p>Su akıyor! Alarm <b>şifreyle susturulmuş</b>. Şifreyi yalnız baş botanikçi bilir.</p><div class="row">${back}</div>`:
+   `<h2>Sulama odası</h2><p>Borular ters takılmış! Dokunup çevir, su <b>bütün saksılara</b> ulaşsın.</p><p class="muted">Dönüş: ${s.st.pm}</p><div class="row">${E.hintBtn('sulama')}${back}</div>`}},
 
  arilik:{dark:.06,sky:['#f4ecc0','#faf4dc','#fffcf0'],
   sound:()=>({drone:[220,330],ev:[['bird',6,12]]}),
@@ -136,7 +136,7 @@ const scenes={
    u+=`<rect x="40" y="540" width="520" height="${o.far!=null&&o.dist?118:92}" rx="10" fill="${CREAM}" stroke="${GREEN}"/><text x="60" y="570" font-family="Inter" font-size="15" fill="${INK}">• Peteğin <tspan font-weight="700">yukarısı</tspan> güneşin yönüdür.</text><text x="60" y="598" font-family="Inter" font-size="15" fill="${INK}">• Sallanarak yürünen çizginin yukarıyla açısı,</text><text x="74" y="620" font-family="Inter" font-size="15" fill="${INK}">çiçeklerin güneşe göre açısıdır.</text>${o.dist?`<text x="60" y="646" font-family="Inter" font-size="15" fill="${INK}">• Uzun sallantı uzak, kısa sallantı yakın demektir.</text>`:''}`;
    return u},
   panel:()=>{const s=S();return s.done.arilik?`<h2>Arılık</h2><p>Arılar gece sümbül poleniyle dönmüş. Polenin izi ${HDIR[P().hide]} çıkıyor: sümbül orada saklanıyor.</p><div class="row">${back}</div>`:
-   `<h2>Arılık</h2><p>Arıcı Sevgi: "Arılarım dün gece bir yere üşüştü, döndüklerinde peteğin üstünde hep aynı dansı yaptılar." Dansı çöz ve arıların gittiği çiçek öbeğine dokun.</p><div class="row">${E.hintBtn('arilik')}${back}</div>`}},
+   `<h2>Arılık</h2><p>Arılar gece bir yere gitti. <b>Dansı çöz</b>, gittikleri çiçeğe dokun.</p><div class="row">${E.hintBtn('arilik')}${back}</div>`}},
 
  etiket:{dark:.1,sky:['#ecdcd0','#f6ece4','#fffaf6'],
   sound:()=>({drone:[130.8,196],ev:[['tick',3,6]]}),
@@ -148,7 +148,7 @@ const scenes={
    else o.w.forEach((W,i)=>u+=`<text x="300" y="${230+i*40}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="22" fill="${INK}">${up(W.r)} → ${up(W.r+W.s)}</text>`);
    return u},
   panel:()=>{const s=S();return s.done.etiket?`<h2>Etiket masası</h2><p>Çekmecede Dr. Lale'nin defteri: <i>"Gece Sümbülü: alıcı C., fiyat: bir servet. Açtığı gece kes."</i></p><div class="row">${back}</div>`:
-   `<h2>Etiket masası</h2><p>Saksı etiketlerinin sonu yırtılmış. Her etikette bir açıklama ve bir <b>fiil kökü</b> var: köke hangi ek gelirse açıklamadaki isim olur?</p><div class="row">${E.hintBtn('etiket')}${back}</div>`}},
+   `<h2>Etiket masası</h2><p>Etiketler yırtık. <b>Fiil köküne</b> hangi ek gelirse açıklamadaki isim olur?</p><div class="row">${E.hintBtn('etiket')}${back}</div>`}},
 
  saat:{dark:.06,sky:['#e4f0d8','#f0f8e8','#fffcf4'],
   sound:()=>({drone:[146.8,220],ev:[['bird',4,9],['tick',1,1.02]]}),
@@ -160,7 +160,7 @@ const scenes={
    const wy=270+o.fl.length*44;u+=`<rect x="30" y="${wy}" width="540" height="${o.cl.length*28+50}" rx="10" fill="#fff" stroke="${ROSE}" stroke-width="2"/><text x="50" y="${wy+30}" font-family="Georgia" font-style="italic" font-size="16" fill="${INK}">Bekçinin notu: hırsız çiçek saatinin yanından geçerken…</text>`+o.cl.map(([f,op],i)=>`<text x="66" y="${wy+58+i*28}" font-family="Georgia" font-style="italic" font-size="16" fill="${INK}">• ${FL[f][0]} ${op?'açıktı':'kapalıydı'}.</text>`).join('');
    return u},
   panel:()=>{const s=S(),o=P().fs;return s.done.saat?`<h2>Çiçek saati</h2><p>Hırsız serayı saat <b>${o.h}:00</b> sularında geçmiş. Kapı kaydına göre o saatte içeride yalnız bir kişinin kartı var: <b>Dr. Lale</b>.</p><div class="row">${back}</div>`:
-   `<h2>Çiçek saati</h2><p>Seranın ortasındaki çiçek saatinde her çiçek günün belli saatlerinde açar. Bekçi Hüsnü hırsızı görmemiş ama çiçekleri not etmiş. Hırsız saat kaçta geçti?</p><div class="row">${o.opts.map((h,i)=>`<button class="btn ${s.st.sbad.includes(i)?'':'amb'}" data-k="sp:${i}"${s.st.sbad.includes(i)?' disabled':''}>${h}:00</button>`).join('')}</div><div class="row" style="margin-top:8px">${E.hintBtn('saat')}${back}</div>`}},
+   `<h2>Çiçek saati</h2><p>Her çiçek belli saatte açar. Bekçi çiçekleri not etmiş. Hırsız <b>saat kaçta</b> geçti?</p><div class="row">${o.opts.map((h,i)=>`<button class="btn ${s.st.sbad.includes(i)?'':'amb'}" data-k="sp:${i}"${s.st.sbad.includes(i)?' disabled':''}>${h}:00</button>`).join('')}</div><div class="row" style="margin-top:8px">${E.hintBtn('saat')}${back}</div>`}},
 
  saklanma:{dark:.12,sky:['#c8d8c0','#dce8d4','#f0f4ec'],
   sound:()=>({drone:[98,146.8],ev:[['drip',3,6]]}),
@@ -172,13 +172,13 @@ const scenes={
    const w=520/n;rng(0,n).forEach(i=>{const x=40+w*(i+.5),[nm,c]=PG[i];u+=`<g><path d="M${x-30} 470 h60 l-6 80 h-48Z" fill="${rgb(c)}" stroke="${INK}" stroke-width="2"/><text x="${x}" y="456" text-anchor="middle" font-family="Inter" font-weight="700" font-size="15" fill="${INK}">${nm}</text><text x="${x}" y="520" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="24" fill="${i===3||i===1?INK:'#fff'}">${st.dc[i]}</text>
     <g data-k="dm:${i}" style="cursor:pointer"><circle cx="${x-30}" cy="590" r="22" fill="${INK}"/><text x="${x-30}" y="598" text-anchor="middle" font-size="24" fill="#fff">−</text></g><g data-k="dp:${i}" style="cursor:pointer"><circle cx="${x+30}" cy="590" r="22" fill="${INK}"/><text x="${x+30}" y="598" text-anchor="middle" font-size="24" fill="#fff">+</text></g></g>`});
    return u},
-  panel:()=>`<h2>${HN[P().hide]}</h2><p>Sümbül burada, ama Cemil'e gönderilmek üzere bir koleksiyon kutusuna kilitlenmiş. Kutunun kilidi renkli bir mühür: içine <b>aynı rengi</b> damlatırsan açılır. Boyaları damla damla karıştır; damlaların <b>oranı</b> tutunca kilit açılır.</p><div class="row"><button class="btn" data-k="dclr">Kabı boşalt</button>${E.hintBtn('final')}</div>`},
+  panel:()=>`<h2>${HN[P().hide]}</h2><p>Sümbül kilitli kutuda! Boyaları damlat, <b>aynı rengi</b> tuttur. Önemli olan <b>oran</b>.</p><div class="row"><button class="btn" data-k="dclr">Kabı boşalt</button>${E.hintBtn('final')}</div>`},
 
  son:{noDark:1,sky:['#ffe4ec','#fff0f4','#fffaf8'],
   sound:()=>({drone:[130.8,164.8,196],ev:[['bird',2,5]]}),
   art:()=>sky+`<path d="M30 560 V200 Q300 90 570 200 V560Z" fill="${GLASS}" opacity=".6" stroke="${INK}" stroke-width="4"/>`+hyacinth(300,420,1.6)+`<rect x="0" y="560" width="600" height="240" fill="#a8c890"/>`+person('husnu',150,800,1,GOLD)+person('sevgi',260,800,.95,GOLD)+person('lale',450,800,.9,ROSE)+person('cemil',550,800,.9,ROSE),
   ui:()=>'',
-  panel:()=>`<h2>Sümbül yeniden saksısında</h2><p>Gece Sümbülü cam serasına döndü; kesik sapı Hüsnü'nün elinde yeniden kök saldı. Dr. Lale ile koleksiyoncu Cemil, botanik bahçesinin kapısında beklenmedik misafirlerle karşılaştı.</p><div class="row"><button class="btn pri" data-k="end">Vakayı kapat</button></div>`}
+  panel:()=>`<h2>Sümbül yeniden saksısında</h2><p>Sümbül serasına döndü, yeniden kök saldı. Dr. Lale ile Cemil kapıda <b>yakalandı</b>.</p><div class="row"><button class="btn pri" data-k="end">Vakayı kapat</button></div>`}
 };
 
 // ---------- kanıtlar ----------

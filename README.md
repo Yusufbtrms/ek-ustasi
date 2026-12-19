@@ -48,19 +48,28 @@ Menüdeki **Nasıl oynanır?** bağlantısı oyunun döngüsünü 6 resimli sayf
 
 ## Öğretici ve yardım
 Yeni oyuncuyu **Öğretmen Nazım** adım adım götürür. Ekranın geri kalanı kararır, gösterilen yer parlayan bir halkayla vurgulanır, yanında Nazım'ın balonu çıkar (`kaynak/rehber.js`).
-- **İlk giriş turu:** menü (Tekli mod, Lonca Müzesi, Puan tablosu ve Ayarlar, Nasıl oynanır), bölüm listesi (Çırak/Kalfa/Usta) ve bölüm sayfası (öğrenilecekler, puan çarpanı, vaka kodu).
-- **Çırak 1–4 adım adım öğretici:** her yeni özellik ilk kullanıldığı anda gösterilir.
-  - Çırak 1: durum çubuğu, puan, yağ, süre, Görevler, panel, harita; fenerle aramak.
-  - Çırak 2: bulmaca alanı, ipucu, ateş böcekleri, şifre parçaları.
-  - Çırak 3: Defter, mektup parçalarını birleştirmek, mavi camla görünmez mürekkep.
-  - Çırak 4: konuşmak, soru sormak, kanıt kartları, Pano'da kart iğnelemek ve cevabı göndermek.
-  - Bazı adımlar oyuncunun gerçekten yapmasını bekler ("Bir yere dokun", "Birine dokun"); "Öğreticiyi atla" ile her zaman geçilebilir. Gizli bir şey ilk bulunduğunda kısa bir açıklama çıkar.
+- **Kısa ve basit:** her balon en çok 6–8 kelime ve tek bir iş söyler. Dokunulacak yerde bir **el işareti** (dokun / sürükle) oynar.
+- **İlk giriş:** yeni oyuncu menüdeki büyük karta dokununca doğrudan Çırak 1'e girer; profil, liste ve uzun tanıtım araya girmez.
+- **Çırak 1–4 öğretici:** her yeni özellik ilk kullanıldığı anda gösterilir.
+  - Çırak 1: harita, fenerle aramak (parmağını sürükle).
+  - Çırak 2: bulmaca, ipucu. Çırak 3: Defter, mektup, gizli yazı. Çırak 4: konuşmak, kanıt kartı, Pano.
+  - Yağ azalınca bir kez "Işık azalıyor!" uyarısı çıkar. "Öğreticiyi atla" ile her zaman geçilebilir.
 - **Fenerci Adayı Belgesi:** Çırak 1–4 bitince bitiş ekranında oyuncunun adıyla bir belge ve **Fenerci Adayı** rozeti verilir.
 - **Görevler:** durum çubuğundaki "Görevler" kutusu yerleri, bulmacaları, Pano sorularını, mektubu, finali ve gizli noktaları listeler; en üstte "Şimdi" ne yapılacağını söyler.
 - **Takıldın mı?:** Çırak'ta 45, Kalfa'da 80 saniye hiçbir şey yapılmazsa Nazım sıradaki adımı gösterir (en çok 2,5 dakikada bir). Usta'da çıkmaz.
 - **Durum çubuğu:** kutulara dokununca ne oldukları anlatılır; yağ azsa ateş böcekleriyle doldurma önerilir.
 - **Ayarlar → Öğretici:** "Takıldın mı?" yardımını kapat/aç; öğreticiyi baştan göster.
 - Görünüm cilası: düğmelere basma efekti, pencere ve panel açılış geçişleri ("Hareketi azalt" açıksa kapalı).
+
+## Sade dil ve merak bağları
+Arkadaş geri bildirimi: "çok yazı var, sürükleyicilik önemli". Buna göre:
+- **Çırak 1–10:** bütün metinler kısa cümlelere indi (çoğu ≤10 kelime). Önemli kelime kalın; ek kuralları okla gösterilir (**e, i, ö, ü** → -ler). Öğreticiyi tekrar eden ipuçları kaldırıldı.
+- **Kalfa 1–10:** uzun açıklamalar yaklaşık üçte bir kısaldı; bulmaca kuralı tek cümlede.
+- **Merak bağları** (`kaynak/merak.js`): her bölümün bir merak sorusu ve bir özeti var.
+  - **Merak kartı:** bölüm bitince sıradaki bölümün karartılmış resmi ve sorusu çıkar ("Bahçeyi bir gecede kim darmadağın etti?"). Karta dokununca sıradaki bölüm açılır.
+  - **Menü:** "Sıradaki" kartında bölümün yerine merak sorusu yazar.
+  - **Önceki bölümde:** açılışın ilk sayfasında bir satırlık özet (önceki bölüm çözüldüyse).
+  - Çırak bölümlerinin sonları "— U." imzası ve Nazım'ın tuhaflıklarıyla (tebeşir tozu, kırmızı mürekkep) Kalfa'ya merak taşır.
 
 ## Puan tablosu
 Dört sekme:
@@ -340,6 +349,7 @@ Bütün vakaları tek bir kişi yönetiyordu: Usta. İzler ilk vakanın köyüne
 | `kaynak/motor.js` | Oyun motoru: fener, sahne, Defter, puan, menü, kayıt. Bütün vakalarda ortak. |
 | `kaynak/cirak_ortak.js` | Çırak bölümlerinin ortak parçaları: Öğretmen Nazım'ın öğütleri, silüetler, harita işaretleri. |
 | `kaynak/cirak1.js` … `cirak10.js` | Çırak bölümlerinin hikâyeleri, sahneleri ve bulmacaları. |
+| `kaynak/merak.js` | Merak bağları: her bölümün merak sorusu ve "Önceki bölümde" özeti. |
 | `kaynak/rehber.js` | Öğretici: gösterici tur motoru, ilk giriş ve Çırak 1–4 turları, Görevler, Takıldın mı?, Fenerci Adayı Belgesi. |
 | `kaynak/usta1.js` | Usta 1 (Lonca Arşivi): Kâtibin Son Sayfası. |
 | `kaynak/usta_ortak.js` | Usta ortak parçaları: atlas (sayfalı harita), patikalar, tuzak yaratıkları, konuşma düzeni, kuşkulu kartları, mektup. |

@@ -114,7 +114,7 @@ const scenes={
    return o},
   panel:()=>{const s=S(),n=LOC.filter(l=>s.done[l[0]]).length;
    const t=qsDone()?`Üç çıkarım tamam. Hayalî Bekir <b>${HN[P().hide].toLocaleLowerCase('tr')}</b> içinde saklanıyor. Perdenin altındaki yazıya dokun.`:
-    allDone()?"Panayırın bütün sırlarını topladın. <b>Pano</b>'yu aç: perdenin arkasında kim oynuyor, hırsız kim, Bekir nerede? Kanıtın eksikse panayırdakilerle konuş.":
+    allDone()?"<b>Pano</b>'yu aç: perdede kim oynuyor, hırsız kim, Bekir nerede?":
     'Panayırın ortasındaki dev perdede gölgeler oynuyor. Gitmek istediğin yerin gölgesine dokun; çözdüğün yerler renkli tasvire dönüşür.';
    return `<h2>Göl kıyısı panayırı</h2><p>${t}</p><p class="muted">${n}/5 yer çözüldü · Perdenin önü aydınlık; fener burada gölgeleri oynatır.</p><div class="row">${TP.map((p,i)=>`<button class="btn amb" data-k="talk:${i}">${p}</button>`).join('')}</div><div class="row" style="margin-top:8px"><button class="btn amb" data-k="board">Panoyu aç</button><button class="btn" data-k="book">Defteri aç</button>${s.oil<70?`<button class="btn" data-k="refill"${s.ff<1?' disabled':''}>Yağ doldur (1 ateş böceği)</button>`:''}</div>`}},
 
@@ -127,7 +127,7 @@ const scenes={
   onLamp:perdeLamp,
   ui:()=>`<g id="pfr">${perdeDraw()}</g>`+(S().done.perde?'':`<text x="300" y="580" text-anchor="middle" font-family="Inter" font-size="16" fill="#ffe8c0">Feneri perdenin altında gezdir · harfler netleşince bekle</text>`),
   panel:()=>{const s=S(),o=P().pd;return s.done.perde?`<h2>Perde arkası</h2><p>Kesik harfler hizalandı, perdede bir yazı belirdi: <b>${o.phrase}</b>. Gece oyununu kim oynatıyorsa seyirciye bunu söylemek istemiş.</p><div class="row">${back}</div>`:
-   `<h2>Perde arkası</h2><p>Gece oyunundan kalan kesik harfler sırıklarda asılı. Her biri perdeye farklı uzaklıkta; fenerin yerine göre gölgeleri başka yere düşüyor. Feneri gezdir: hepsi <b>tek bir noktada</b> birleşip yazıya dönüşür.</p>${o.easy?'<p class="muted">Gölgeler netleştikçe yaklaşıyorsun.</p>':''}<div class="row">${E.hintBtn('perde')}${back}</div>`}},
+   `<h2>Perde arkası</h2><p>Kesik harflerin gölgesi perdeye düşüyor. <b>Feneri gezdir</b>: tek bir noktada yazı belirir.</p>${o.easy?'<p class="muted">Gölgeler netleştikçe yaklaşıyorsun.</p>':''}<div class="row">${E.hintBtn('perde')}${back}</div>`}},
 
  falci:{dark:.25,sky:['#1e5a5a','#5aa898','#f0e0b0'],
   sound:()=>({drone:[98,146.8,196],ev:[['bell',10,18],['tick',3,6]]}),
@@ -142,7 +142,7 @@ const scenes={
    if(!peeled.length)u+=`<text x="300" y="356" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="18" fill="#6a4a2a">Sondaki ekin ilk harfine dokun</text>`;
    return u},
   panel:()=>{const s=S();return s.done.falci?`<h2>Falcı çadırı</h2><p>Gülsüm son kartın köküne bakıp fısıldıyor: <i>"${up(HROOT[P().hide])}… Aradığın kişi orada, evladım."</i></p><div class="row">${back}</div>`:
-   `<h2>Falcı çadırı</h2><p>Falcı Gülsüm'ün kartlarındaki kelimelere ekler yapışmış. Falın açılması için kelimeyi <b>köküne kadar soy</b>: en sondaki ekin başladığı harfe dokun, ek düşer. Sonra bir öncekine.</p><div class="row">${E.hintBtn('falci')}${back}</div>`}},
+   `<h2>Falcı çadırı</h2><p>Kelimeyi <b>köküne kadar soy</b>: son ekin ilk harfine dokun, ek düşer.</p><div class="row">${E.hintBtn('falci')}${back}</div>`}},
 
  karinca:{dark:.1,sky:['#f09a6a','#f8c890','#fff0d0'],
   sound:()=>({wind:[600,.02],drone:[130.8,196],ev:[['laterna',5,9],['wheel',4,8]]}),
@@ -155,8 +155,8 @@ const scenes={
    const top=cy-(72+(n-1)*44)-40;u+=`<path d="M${cx-12} ${top-18} L${cx+12} ${top-18} L${cx} ${top}Z" fill="${SH}"/><circle cx="${cx}" cy="${top-26}" r="9" fill="${GOLD}" stroke="${SH}"/>`;
    if(!ok){const bw=Math.min(130,540/n);a.lev.forEach((L,j)=>{const x=300-a.lev.length*bw/2+j*bw;u+=`<g data-k="kl:${j}" style="cursor:pointer"><rect x="${x+4}" y="650" width="${bw-8}" height="76" rx="12" fill="#fff2d0" stroke="${SH}" stroke-width="2"/><text x="${x+bw/2}" y="680" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="18" fill="${SH}">Kol ${j+1}</text>${L.map((i,q)=>`<circle cx="${x+bw/2+(q-(L.length-1)/2)*20}" cy="704" r="7" fill="${TINT[i]}" stroke="${SH}"/>`).join('')}</g>`})}
    return u},
-  panel:()=>{const s=S();return s.done.karinca?`<h2>Atlıkarınca</h2><p>Altın atlar çanın altına gelince atlıkarıncanın göbeği açıldı: içinde panayırdan çalınan saatler, kolyeler, harf kalıpları! Atlıkarınca <b>Kadri Ağa</b>'nın.</p><div class="row">${back}</div>`:
-   `<h2>Atlıkarınca</h2><p>Atlıkarıncanın göbeği kilitli. Her halkada bir <b>altın at</b> var; hepsi aynı anda tepedeki çanın altına gelince kilit açılır. Her kol birden çok halkayı bir adım döndürür: kolun üstündeki renkler hangi halkaları çevirdiğini gösterir.</p><div class="row"><button class="btn" data-k="kreset">Baştan al</button>${E.hintBtn('karinca')}${back}</div>`}},
+  panel:()=>{const s=S();return s.done.karinca?`<h2>Atlıkarınca</h2><p>Göbek açıldı: içi <b>çalınan eşya</b> dolu! Atlıkarınca <b>Kadri Ağa</b>'nın.</p><div class="row">${back}</div>`:
+   `<h2>Atlıkarınca</h2><p>Bütün <b>altın atları</b> çanın altına getir. Her kol, <b>renklerindeki</b> halkaları döndürür.</p><div class="row"><button class="btn" data-k="kreset">Baştan al</button>${E.hintBtn('karinca')}${back}</div>`}},
 
  ayna:{dark:.3,sky:['#3a4a7a','#7a90c0','#d8e4f0'],
   sound:()=>({drone:[174.6,261.6],ev:[['bell',8,14],['tick',4,7]]}),
@@ -170,7 +170,7 @@ const scenes={
    const [ex,ey]=exitXY(a,a.exit);u+=`<g transform="translate(${ex},${ey})"><circle r="${cs*.36}" fill="${ok?GOLD:'#2a3a5a'}" stroke="${GOLD}" stroke-width="3"/><path d="M-9 -4 Q0 -14 9 -4 Q0 6 -9 -4Z" fill="${ok?SH:GOLD}"/></g>`;
    const [sx,sy]=[gx-cs*.5,gy+(a.r0+.5)*cs];u+=`<circle cx="${sx}" cy="${sy}" r="22" fill="#ffcf6b" opacity=".35"/>`+OILART(sx-4,sy+6);
    return u},
-  panel:()=>{const s=S();return s.done.ayna?`<h2>Aynalı çadır</h2><p>Işık gizli aynaya değince ayna döndü; arkasında katlanmış bir kâğıt: Bekir'in el yazısı, <b>dün gece</b> tarihli. Kaybolduktan sonra yazılmış!</p><div class="row">${back}</div>`:
+  panel:()=>{const s=S();return s.done.ayna?`<h2>Aynalı çadır</h2><p>Aynanın arkasında Bekir'in notu: <b>dün gece</b> yazılmış. Bekir yaşıyor!</p><div class="row">${back}</div>`:
    `<h2>Aynalı çadır</h2><p>Kandilin ışığını çadırın öbür ucundaki <b>göz işaretli gizli aynaya</b> ulaştır. Aynalara dokununca yönleri değişir.${P().ay.blk.length?' Tahta sandıklar ışığı keser.':''}</p><div class="row">${E.hintBtn('ayna')}${back}</div>`}},
 
  sandik:{dark:.22,sky:['#5a3018','#a0602a','#e8a060'],
@@ -182,7 +182,7 @@ const scenes={
    R.c.forEach((f,i)=>{const x=82+i*145,y=470,bad=s.st.kbad.includes(i);u+=`<g data-k="kp:${i}" style="cursor:pointer" opacity="${bad?.3:1}"><rect x="${x-64}" y="${y-110}" width="128" height="250" rx="12" fill="#fff2d022" stroke="${GOLD}" stroke-width="1.5"/>${pup(f,x,y,.95,TINT[(i+s.st.kq)%5]+'cc',SH)}</g>`});
    return u},
   panel:()=>{const s=S(),o=P();return s.done.sandik?`<h2>Kukla sandığı</h2><p>Geceki oyunda perdede oynayan kuklalar, Bekir'in <b>kendi elleriyle</b> yaptığı en eski tasvirler. Sandığın anahtarı Bekir'den başkasında yok.</p><div class="row">${back}</div>`:
-   `<h2>Kukla sandığı</h2><p>Perdede geceki oyunun gölgesi duruyor. Sandıktaki kuklalardan hangisi bu gölgeyi verir? Şapkaya, buruna, sakala ve elindekine dikkat.${o.usta?' <b>Perdenin arkasındasın:</b> gölge ayna gibi ters görünür.':''}</p><div class="row">${E.hintBtn('sandik')}${back}</div>`}},
+   `<h2>Kukla sandığı</h2><p>Bu gölgeyi <b>hangi kukla</b> verir? Şapka, burun, sakal ve ele bak.${o.usta?' <b>Perdenin arkasındasın:</b> gölge ayna gibi ters görünür.':''}</p><div class="row">${E.hintBtn('sandik')}${back}</div>`}},
 
  saklanma:{dark:.3,sky:['#4a3a24','#7a5a34','#b08a54'],
   sound:()=>({drone:[73.4,110],ev:[['creak',5,10],['laterna',14,24]]}),
@@ -198,13 +198,13 @@ const scenes={
    u+=`<text x="300" y="150" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="16" fill="#8a2020">Son oyun · ${st.oq+1}/${o.ol.length}</text><foreignObject x="164" y="166" width="272" height="200"><div xmlns="http://www.w3.org/1999/xhtml" style="font:italic 25px/1.3 Georgia,serif;color:#2a1608;text-align:center">${L.p} <b style="font-style:normal">${up(L.r)}<span style="color:#b8403a">___</span></b> ${L.q}</div></foreignObject>`;
    L.b.forEach((b,i)=>u+=tile(48+i*130,560,118,70,'-'+up(b),{k:'os:'+b,fs:26}));
    return u},
-  panel:()=>{const s=S();return `<h2>${HN[P().hide]}</h2><p>Hayalî Bekir burada! "Fenerci, beni buldun. Kadri Ağa panayırdaki herkesi soyuyor; konuşursam beni susturacaktı. Ben de gerçeği her gece gölgelerle anlattım." Şimdi son oyunu birlikte oynayın: bütün panayır seyrediyor. Cümlelerdeki <b>eksik ekleri</b> doğru seç.</p><p class="muted">Kökün son ünlüsüne ve son harfine bak.</p><div class="row">${E.hintBtn('oyun')}</div>`}},
+  panel:()=>{const s=S();return `<h2>${HN[P().hide]}</h2><p>Bekir burada! "Gerçeği her gece gölgelerle anlattım." Son oyunu birlikte oynayın: <b>eksik ekleri</b> seç.</p><p class="muted">Kökün son ünlüsüne ve son harfine bak.</p><div class="row">${E.hintBtn('oyun')}</div>`}},
 
  son:{noDark:1,sky:['#ffb070','#ffd8a0','#fff4d8'],
   sound:()=>({drone:[130.8,164.8,196],ev:[['clap',2,4],['laterna',3,6]]}),
   art:()=>sky+bunting(46,1)+screen(60,120,480,330)+`<rect x="0" y="640" width="600" height="160" fill="#c8804a"/>`+person('bekir',220,800,1.05,'#ffd890')+person('mert',320,800,.95,'#ffd890')+person('gulsum',110,800,1,'#ffd890')+person('leyla',420,800,1,'#ffd890')+person('kadri',540,800,.9,'#b8403a'),
   ui:()=>[0,1,2,3].map(i=>pup({h:i%3,n:i%2,i:(i+1)%3,b:(i+1)%2,d:i%2},150+i*100,290,.8,TINT[i]+'cc',SH)).join(''),
-  panel:()=>`<h2>Alkış</h2><p>Son oyun biter bitmez panayır ayağa kalktı. Kadri Ağa göle doğru kaçmaya çalıştı ama Cambaz Leyla ipten atlayıp yolunu kesti. Çalınan eşyalar sahiplerine döndü; Bekir ile Mert perdeyi yeniden kurdu.</p><div class="row"><button class="btn pri" data-k="end">Vakayı kapat</button></div>`}
+  panel:()=>`<h2>Alkış</h2><p>Panayır ayağa kalktı! Kadri Ağa kaçarken Cambaz Leyla <b>ipten atlayıp</b> yolunu kesti. Eşyalar sahiplerine döndü.</p><div class="row"><button class="btn pri" data-k="end">Vakayı kapat</button></div>`}
 };
 
 // ---------- kanıt kartları, sorular, konuşmalar ----------
@@ -262,7 +262,7 @@ const OPC=`<rect width="300" height="170" fill="#7a4a28"/><rect y="130" width="3
 EK.add({
  id:'vaka4',title:'Vaka 4 · Gölge Tiyatrosu',start:'map',scenes,
  thumb:`<rect width="80" height="80" fill="#f9cf8c"/><rect x="10" y="12" width="60" height="50" fill="${CREAM}" stroke="${WOOD}" stroke-width="3"/>${pup({h:2,n:1,i:2,b:1,d:0},40,34,.3,SH,SH)}<path d="M8 10 Q14 40 10 64 H6 V10Z M72 10 Q66 40 70 64 H74 V10Z" fill="${RED}"/><rect y="64" width="80" height="16" fill="#c8804a"/>${[8,24,40,56,72].map(x=>`<circle cx="${x}" cy="72" r="6" fill="${SH}"/>`).join('')}`,
- blurb:'Panayırın gölge oyuncusu Hayalî Bekir kayıp, ama perdede her gece gölgeler oynuyor. Sabah olunca da bir şey çalınmış oluyor.',
+ blurb:'Gölge oyuncusu kayıp ama gölgeler her gece oynuyor! Sabah hep bir şey çalınmış.',
  region:'Göl kıyısı panayırı',color:'#ffb060',dark:.2,
  badges:[{id:'keskin',n:'Keskin Göz',d:'Kukla sandığında hiç yanlış kukla seçmeden bölümü bitir.',g:'mask',t:s=>!s.st.kmiss}],
  opening:[{art:OPA,t:"Kâtip Ferit'in defterinin son sayfasında bir çizim vardı: perdenin arkasında oynayan gölgeler. Altında bir not: <b>göl kıyısı panayırı</b>."},

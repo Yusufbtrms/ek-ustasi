@@ -17,7 +17,7 @@ function frag(k,f,msg,c){const s=S();s.done[k]=1;E.pts(100,300,300);E.gain([f],m
 // ---------- kule: saat okuma ----------
 function kTap(i){const s=S(),o=P().ok,st=s.st;if(done('kule'))return;const Q=o[st.kq];
  if(+i===Q.a){SFX.good();st.kq++;if(st.kq>=o.length)return frag('kule','z1','Saat kulesinin kapısının altından bir mektup parçası!','kadran');return E.renderUI()}
- SFX.bad();E.pts(-10,300,600);E.toast('Kısa ibre (akrep) saati, uzun kırmızı ibre (yelkovan) dakikayı gösterir.');E.renderUI()}
+ SFX.bad();E.pts(-10,300,600);E.toast('Kısa ibre saati, uzun kırmızı ibre dakikayı gösterir.');E.renderUI()}
 // ---------- fırın: olayları sırala ----------
 function fTap(i){const s=S(),o=P().sr,st=s.st;if(done('firin'))return;i=+i;if(st.fs.includes(i))return;
  const want=o.ord[st.fs.length];if(i===want){SFX.good();st.fs.push(i);if(st.fs.length>=o.ev.length)return frag('firin','z2','Sıra doğru! Fırının tezgâhında bir mektup parçası var.');return E.renderUI()}
@@ -32,7 +32,7 @@ function pTap(v){const s=S(),o=P().ek,st=s.st;if(done('postane'))return;const w=
  SFX.bad();E.pts(-10,300,600);E.toast(sert(w)&&v[0]==='D'?`${w} sert harfle bitiyor: -t gelir.`:`${w}: son ünlü ${ince(w)?'ince (-den)':'kalın (-dan)'}.`);E.renderUI()}
 // ---------- son ayar: saati kur ----------
 function aTap(v){const s=S(),st=s.st;if(done('ayar'))return;if(v==='h+')st.ah=st.ah%12+1;if(v==='h-')st.ah=(st.ah+10)%12+1;if(v==='m+')st.am=(st.am+5)%60;if(v==='m-')st.am=(st.am+55)%60;SFX.tone(600,.05,'square',.03);
- if(v==='ok'){if(st.ah===8&&st.am===0){s.done.ayar=1;E.pts(100,300,300);SFX.good();E.toast('Kule saati yeniden çalışıyor: tam 8:00!');return E.render()}SFX.bad();E.pts(-10,300,600);E.toast('Saat 8:00 olmalı: akrep 8\'de, yelkovan 12\'de.')}E.renderUI()}
+ if(v==='ok'){if(st.ah===8&&st.am===0){s.done.ayar=1;E.pts(100,300,300);SFX.good();E.toast('Kule saati çalışıyor: tam 8:00!');return E.render()}SFX.bad();E.pts(-10,300,600);E.toast('Saat 8:00 olmalı: akrep 8\'de, yelkovan 12\'de.')}E.renderUI()}
 // ---------- konuşmalar ----------
 function TT(){const o=P(),c=o.c;return {TP:VS,TPF:VN,TALK:VN.map((n,i)=>{const r=(i-c+3)%3,oth=(c+1)%3;return [
  {id:'gece',q:'Gece neredeydin?',a:r===0?`Evimde uyuyordum! Ama gece ${VA[oth]} meydanda dolaşırken gördüm.`:r===1?`Pencereden baktım: gece ${VA[c]} elinde fenerle kuleye girerken gördüm.`:['Devriyedeydim ama kule tarafına hiç geçmedim.','Bütün gece fırında hamur yoğurdum.','Amcamın evinde uyuyordum, hiçbir şey duymadım.'][i],card:r===0?'yalan':r===1?'tanik':null},
@@ -49,7 +49,7 @@ const scenes={
   panel:()=>{const s=S(),nf=Object.keys(s.fr).length,nc=Object.keys(s.cards).length;
    if(done('ayar'))return `<h2>Saat kulesi</h2><p>Kule yeniden çalışıyor.</p><div class="row"><button class="btn pri" data-k="go:son">Muhtara haber ver</button></div>`;
    if(s.done.q1&&s.done.q2)return `<h2>Saat kulesi</h2><p>Kimin, saat kaçta durdurduğunu buldun. Şimdi kuleye çık ve <b>saati kur</b>.</p>`;
-   const tip=nf<3?'Yerleri dolaş: her bulmacada bir mektup parçası var. Kuşkulularla da konuş.':!s.ltr.ok?'Üç parça tamam: <b>Defter</b>\'de mektubu birleştir.':!s.ltr.ink?'Mektubun altında görünmez yazı var. <b>Mavi camı</b> seç ve Defter\'de üstünü ov.':'Kanıtlar hazır: <b>Pano</b>\'da kim durdurdu, saat kaçta durdurdu, çıkar.';
+   const tip=nf<3?'Yerleri gez. Her bulmacada bir mektup parçası var. Şüphelilerle konuş.':!s.ltr.ok?'Parçalar tamam: <b>Defter</b>\'de birleştir.':!s.ltr.ink?'Gizli yazı var. <b>Mavi camı</b> seç, ov.':'<b>Pano</b>\'yu aç: kim durdurdu, saat kaçta?';
    return `<h2>Durmuş saat</h2><p>Meydandaki saat kulesi gece durmuş. Sabah herkes geç kaldı; muhtarın <b>tapu toplantısı</b> ertelendi. Gece kulenin yakınında üç kişi vardı.</p><p class="muted">Mektup parçası: ${nf}/3 · Kanıt kartı: ${nc}</p>${CR.tip(tip)}<div class="row">${K.talkRow(TT())}</div>`}},
  kule:{dark:.35,sky:['#5a6080','#7a809a','#9aa0b0'],
   sound:()=>({ev:[['tick',1,1]]}),
@@ -57,7 +57,7 @@ const scenes={
   ui:()=>{const s=S(),o=P().ok,st=s.st;if(done('kule'))return clock(300,320,120,P().dt[0],P().dt[1],{num:1})+`<text x="300" y="500" text-anchor="middle" font-family="Inter" font-weight="800" font-size="22" fill="${CREAM}">Kule saati ${tStr(...P().dt)}'de durmuş</text>`;
    const Q=o[st.kq];let u=clock(300,280,120,Q.h,Q.m,{num:1});Q.opt.forEach(([h,m],i)=>u+=tile(55+i*125,450,110,66,tStr(h,m),{k:'ks:'+i,fs:24,ff:'Inter'}));return u+`<text x="300" y="560" text-anchor="middle" font-family="Inter" font-weight="700" font-size="15" fill="${CREAM}">${st.kq+1}/${o.length}</text>`},
   panel:()=>done('kule')?`<h2>Saat kulesi</h2><p>Kule saati <b>${tStr(...P().dt)}</b>'de durmuş. Mektup parçası Defter'inde.</p><div class="row">${CR.back}</div>`:
-   `<h2>Saat kulesi</h2><p>Kulecinin eski saatleri duvarda. Her birinin gösterdiği saati oku.</p>${CR.tip('<b>Kısa</b> ibre saati, <b>uzun kırmızı</b> ibre dakikayı gösterir. Yelkovan 3\'te ise 15 geçe, 6\'da ise buçuk.')}<div class="row">${E.hintBtn('kule')}${CR.back}</div>`},
+   `<h2>Saat kulesi</h2><p>Duvarda saatler var. <b>Saati oku.</b></p>${CR.tip('<b>Kısa</b> ibre = saat. <b>Uzun kırmızı</b> = dakika. 3\'te: çeyrek geçe. 6\'da: buçuk.')}<div class="row">${E.hintBtn('kule')}${CR.back}</div>`},
  firin:{dark:.1,sky:['#e0a870','#f0c890','#f8e8c8'],
   sound:()=>({drone:[174.6,220],ev:[['tick',2,3]]}),
   art:()=>sky+`<rect x="0" y="600" width="600" height="200" fill="#8a5a3a"/><path d="M120 600 Q300 360 480 600Z" fill="#6a3a2a"/><path d="M220 600 Q300 500 380 600Z" fill="#ff8a3a" opacity=".8"/>`,
@@ -65,7 +65,7 @@ const scenes={
    o.ev.forEach((e,i)=>{const y=120+i*110,dn=st.fs.indexOf(i);u+=`<g data-k="fs:${i}" style="cursor:pointer"><rect x="40" y="${y}" width="520" height="92" rx="14" fill="${dn>=0?'#d8f0d8':CREAM}" stroke="${INK}" stroke-width="2"/>${clock(100,y+46,36,e.h,e.m)}<text x="160" y="${y+54}" font-family="Inter" font-weight="700" font-size="19" fill="${INK}">${e.t}</text>${dn>=0?`<text x="530" y="${y+58}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="28" fill="#2a7a4a">${dn+1}</text>`:''}</g>`});
    return u},
   panel:()=>done('firin')?`<h2>Fırın</h2><p>Nuri'nin gece defteri sıraya girdi. Mektup parçası Defter'inde.</p><div class="row">${CR.back}</div>`:
-   `<h2>Fırın</h2><p>Fırıncı Nuri'nin gece notları karışmış. Saatlere bak ve olaylara <b>en erkenden en geçe</b> sırayla dokun.</p>${CR.tip('Hepsi aynı gece oldu: önce saati oku, sonra küçükten büyüğe sırala.')}<div class="row">${E.hintBtn('firin')}${CR.back}</div>`},
+   `<h2>Fırın</h2><p>Fırıncının notları karışmış. Olaylara <b>en erkenden en geçe</b> dokun.</p>${CR.tip('Önce saati oku, sonra sırala.')}<div class="row">${E.hintBtn('firin')}${CR.back}</div>`},
  postane:{dark:.08,sky:['#b0c0d8','#d0d8e4','#f0f0ec'],
   sound:()=>({ev:[['coo',3,6]]}),
   art:()=>sky+`<rect x="0" y="580" width="600" height="220" fill="#7a6a5a"/><rect x="80" y="160" width="440" height="420" fill="#c8b8a0"/>`+rng(0,6).map(i=>`<rect x="${110+(i%3)*135}" y="${190+Math.floor(i/3)*60}" width="110" height="44" fill="#a89878" stroke="#6a5a4a"/>`).join(''),
@@ -73,7 +73,7 @@ const scenes={
    let u=`<rect x="70" y="340" width="460" height="100" rx="14" fill="${CREAM}" stroke="${INK}" stroke-width="2"/><text x="300" y="380" text-anchor="middle" font-family="Inter" font-weight="600" font-size="16" fill="${INK}">Bu mektup nereden geldi?</text><text x="300" y="422" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="32" fill="${INK}">${w} + ?</text>`;
    ['DEN','DAN','TEN','TAN'].forEach((v,i)=>u+=tile(55+i*125,480,110,70,'-'+v.toLocaleLowerCase('tr'),{k:'pe:'+v,fs:28}));return u+`<text x="300" y="590" text-anchor="middle" font-family="Inter" font-weight="700" font-size="15" fill="${CREAM}">${st.pq+1}/${o.length}</text>`},
   panel:()=>done('postane')?`<h2>Postane</h2><p>Mektuplar ayrıldı. Mektup parçası Defter'inde.</p><div class="row">${CR.back}</div>`:
-   `<h2>Postane</h2><p>Postacı mektupları geldikleri yere göre ayırıyor. "Nereden?" sorusunun cevabı <b>ayrılma eki</b> alır.</p>${CR.tip('Bulunma ekindeki kural burada da geçerli: ince ünlü <b>-den</b>, kalın ünlü <b>-dan</b>; sert harften sonra <b>-ten/-tan</b>: kitap<b>tan</b>, köy<b>den</b>.')}<div class="row">${E.hintBtn('postane')}${CR.back}</div>`},
+   `<h2>Postane</h2><p>Mektup <b>nereden</b> geldi? <b>Doğru eki</b> seç.</p>${CR.tip('<b>e, i, ö, ü</b> → <b>-den</b>. <b>a, ı, o, u</b> → <b>-dan</b>. Sert harften sonra <b>t</b>: kitap<b>tan</b>.')}<div class="row">${E.hintBtn('postane')}${CR.back}</div>`},
  ayar:{dark:.2,sky:['#5a6080','#7a809a','#9aa0b0'],
   sound:()=>({ev:[['tick',1,1]]}),
   art:()=>sky+`<rect x="80" y="100" width="440" height="600" fill="#4a4a60"/>`,
@@ -81,12 +81,12 @@ const scenes={
    u+=`<text x="300" y="480" text-anchor="middle" font-family="Inter" font-weight="800" font-size="20" fill="${CREAM}">Akrep</text><text x="300" y="580" text-anchor="middle" font-family="Inter" font-weight="800" font-size="20" fill="${CREAM}">Yelkovan</text>`;
    u+=tile(110,450,90,60,'−',{k:'ay:h-',fs:30})+tile(400,450,90,60,'+',{k:'ay:h+',fs:30})+tile(110,550,90,60,'−',{k:'ay:m-',fs:30})+tile(400,550,90,60,'+',{k:'ay:m+',fs:30})+tile(200,640,200,64,'Kur',{k:'ay:ok',fs:26,bg:'#d8f0d8'});return u},
   panel:()=>done('ayar')?`<h2>Saati kur</h2><p>Kule yeniden çalışıyor!</p><div class="row"><button class="btn pri" data-k="go:son">Muhtara haber ver</button></div>`:
-   `<h2>Saati kur</h2><p>Muhtar tapu toplantısını bugün saat <b>8:00</b>'e aldı. Kule saatini 8:00'e ayarla, sonra <b>Kur</b>'a bas.</p><div class="row">${CR.back}</div>`},
+   `<h2>Saati kur</h2><p>Toplantı saat <b>8:00</b>'de! Saati 8:00'e ayarla, <b>Kur</b>'a bas.</p><div class="row">${CR.back}</div>`},
  son:{noDark:1,sky:['#9ab8e0','#c8d8e8','#f8ecd8'],
   sound:()=>({drone:[261.6,329.6,392],ev:[['bell',2,4]]}),
   art:()=>sky+`<path d="M0 800 V620 H600 V800Z" fill="#8a8070"/>`+clock(300,200,60,8,0,{num:1})+CR.person('x',140,800,1.1,INK,GOLD)+CR.person(P().c===2?'cocuk1':'x',290,800,P().c===2?1.05:1.1,'#3a3050',GOLD)+CR.person('nazim',470,800,1,INK,GOLD),
   ui:()=>'',
-  panel:()=>{const o=P();return `<h2>Kule çalışıyor!</h2><p>Saat 8'i vuruyor; muhtar tapuları saymaya başlıyor. <b>${VN[o.c]}</b> özür diliyor: "Mektubu kapıma biri bırakmıştı. Saati durdurursam bana bir tarla tapusu verecekti…" Mektubun altında yine o iki harf: <b>— U.</b></p><p>Öğretmen Nazım mektubu katlıyor: "Tapular… Bu işi ben araştırırım, sen dersine bak." Sesi biraz aceleci geliyor.</p>${CR.tip('Saat okumak ve olayları sıralamak, Kalfa vakalarındaki zaman bulmacalarında işine yarayacak.')}<div class="row"><button class="btn pri" data-k="end">Bölümü bitir</button></div>`}}
+  panel:()=>{const o=P();return `<h2>Kule çalışıyor!</h2><p>Saat 8'i vuruyor! <b>${VN[o.c]}</b> özür diliyor: "Biri bana tarla tapusu sözü verdi…" Mektubun altında yine: <b>— U.</b></p><p>Nazım mektubu hızla cebine koyuyor: "Bu işi ben araştırırım." Neden bu kadar aceleci?</p><div class="row"><button class="btn pri" data-k="end">Bölümü bitir</button></div>`}}
 };
 
 const CARDS_={
@@ -102,11 +102,11 @@ const QUESTIONS=[
 EK.add({...CR.base,
  id:'cirak7',title:'Çırak 7 · Durmuş Saat',start:'map',scenes,requires:'cirak6',
  thumb:`<rect width="80" height="80" fill="#8aa8d0"/><rect x="28" y="20" width="24" height="60" fill="#6a6a80"/>${clock(40,36,13,3,40)}`,
- blurb:'Saat kulesi gece durdu; sabahki tapu toplantısına kimse yetişemedi. Kim, saat kaçta?',region:'Köy meydanı, sabah',color:'#7a90c0',dark:.18,
+ blurb:'Saat kulesi gece durdu! Kim durdurdu, saat kaçta?',region:'Köy meydanı, sabah',color:'#7a90c0',dark:.18,
  badges:[{id:'dakik',n:'Dakik',d:'Durmuş Saat\'i 5 dakikadan kısa sürede bitir.',g:'clock',t:s=>(s.final.ms||0)<300000}],
  opening:[{art:`<rect width="300" height="170" fill="#2a3050"/><rect x="130" y="30" width="40" height="140" fill="#4a4a60"/>${clock(150,60,16,2,15)}`,t:'Gece yarısını biraz geçe, meydandaki saat kulesi <b>sustu</b>.'},
   {art:`<rect width="300" height="170" fill="#c0d0e0"/>${CR.person('x',150,168,.7,INK,GOLD)}`,t:'Sabah herkes geç kaldı. Muhtarın sabah 8\'deki <b>tapu toplantısı</b> ertelendi.'},
-  {art:`<rect width="300" height="170" fill="#e8e0d0"/>${CR.person('nazim',110,168,.7,INK,GOLD)}${CR.person('cirak',190,168,.62,INK,GOLD)}`,t:'Öğretmen Nazım: "Bugünkü ders: <b>zaman</b>. Saatleri oku, olayları sıraya koy."'}],
+  {art:`<rect width="300" height="170" fill="#e8e0d0"/>${CR.person('nazim',110,168,.7,INK,GOLD)}${CR.person('cirak',190,168,.62,INK,GOLD)}`,t:'Nazım: "Bugün <b>zaman</b> dersi. Saatleri oku, sıraya koy."'}],
  fragments:['z1','z2','z3'],puzzles:['kule','firin','postane','q1','q2','ayar'],letterFr:['z1','z2','z3'],letterTitle:'Kapıya bırakılan mektup',
  startLenses:['mavi'],lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık görünmez mürekkebi gösterir.'}},inkLens:'mavi',
  onInk:()=>E.card('murekkep'),
@@ -114,7 +114,7 @@ EK.add({...CR.base,
  fixState:s=>{s.st.asked=s.st.asked||{};s.st.fs=s.st.fs||[]},
  secrets:{guvercin7:{name:'Güvercin',msg:'Kulenin saçağında uyuyan bir güvercin.'}},
  ranks:[[800,'Dakik Çırak'],[-1e9,'Çalışkan Çırak']],
- endText:'Saatleri okudun, olayları sıraladın ve kule saatini yeniden kurdun.',
+ endText:'Saatleri okudun, kuleyi yeniden çalıştırdın.',
  teaser:'Mektubun kâğıdında okulun damgası var: soluk bir mühür, "Köy Okulu".',
  next:'Güvercin Postası',
  generate(R){const o={};o.c=R.int(3);
@@ -132,7 +132,7 @@ EK.add({...CR.base,
  evidence:()=>'',
  hints:{kule:o=>{const Q=o.ok[Math.min(S().st.kq,2)];return `Saat ${tStr(Q.h,Q.m)}.`},firin:o=>`Sıra: ${o.sr.ord.map(i=>o.sr.ev[i].t).join(' → ')}.`,
   postane:o=>{const w=o.ek[Math.min(S().st.pq,3)];return `${w}${ekOf(w)}.`},
-  pano:'Kim için merdivendeki iz ve pencereden gören komşu. Saat için durmuş kadran ve mavi mürekkep. Parmakla gösteren seni yanıltabilir.'},
+  pano:'Kim: merdivendeki iz ve komşu. Saat: durmuş kadran ve mavi yazı. Parmakla gösteren yanıltabilir.'},
  actions:{ks:kTap,fs:fTap,pe:pTap,ay:aTap,talk:b=>K.talk(+b,TT()),ask:b=>K.ask(b,TT())}
 });
 })();

@@ -118,7 +118,7 @@ const scenes={
   ui:mapLens,
   panel:()=>{const s=S(),n=LOC.filter(l=>s.done[l[0]]).length;
    const t=qsDone()?`Üç çıkarım tamam. Çalınan mercek <b>${HN[P().hide].toLocaleLowerCase('tr')}</b> içindeki kilitli sandıkta. Teleskobun altındaki yazıya dokun.`:
-    allDone()?"Dağın bütün sırlarını topladın. <b>Pano</b>'yu aç: merceği kim, ne zaman aldı, nereye sakladı? Kanıtın eksikse konuş.":
+    allDone()?"<b>Pano</b>'yu aç: kim, ne zaman, nereye?":
     'Rasathanenin büyük teleskobunun merceği çalınmış; yerine sahtesi konmuş. Küçük teleskopla dağı tara: oklarla çevir, mercekte gördüğün yere dokun.';
    return `<h2>Rasathane dağı</h2><p>${t}</p><p class="muted">${n}/5 yer çözüldü · Şafak: kar ışığı yansıtır, fener az yağ yakar.</p><div class="row">${TP.map((p,i)=>`<button class="btn amb" data-k="talk:${i}">${p}</button>`).join('')}</div><div class="row" style="margin-top:8px"><button class="btn amb" data-k="board">Panoyu aç</button><button class="btn" data-k="book">Defteri aç</button>${s.oil<70?`<button class="btn" data-k="refill"${s.ff<1?' disabled':''}>Yağ doldur (1 ateş böceği)</button>`:''}</div>`}},
 
@@ -133,8 +133,8 @@ const scenes={
    u+=`<path d="M${sh.map(p=>(cx+(p[0]-80)*sc).toFixed(1)+' '+(cy+8+(p[1]-80)*sc).toFixed(1)).join(' L')}" stroke="#8a6a40" stroke-width="1.5" fill="none" stroke-dasharray="3 3"/>`+sh.map(p=>`<circle cx="${(cx+(p[0]-80)*sc).toFixed(1)}" cy="${(cy+8+(p[1]-80)*sc).toFixed(1)}" r="5" fill="${INK}"/>`).join('');
    if(o.rot)u+=`<text x="300" y="764" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="12" fill="#7a2a3a">kuzey ↑ (bu gece gök dönmüş)</text>`;
    return u},
-  panel:()=>{const s=S(),o=P().ky;return s.done.kubbe?`<h2>Rasathane kubbesi</h2><p>Teleskop takımyıldıza dönünce gözlem defteri açıldı: son kayıt <b>Ay tutulmasının başladığı an</b>. Sonra kubbe zifiri karanlık kalmış; defter orada bitiyor.</p><div class="row">${back}</div>`:
-   `<h2>Rasathane kubbesi</h2><p>Nüket Hanım'ın kataloğunda, hırsızın kaçarken düşürdüğü sayfa: bir takımyıldız çizimi. Gökyüzünde bu şekli oluşturan <b>${o.n} yıldızı</b> bul ve dokun.${o.rot?' Dikkat: katalog kuzeye göre çizilmiş, bu gece gökyüzü <b>dönmüş</b> görünüyor.':''}</p><div class="row"><button class="btn" data-k="yclr">Seçimi temizle</button>${E.hintBtn('kubbe')}${back}</div>`}},
+  panel:()=>{const s=S(),o=P().ky;return s.done.kubbe?`<h2>Rasathane kubbesi</h2><p>Defterin son kaydı: <b>Ay tutulmasının başladığı an</b>. Sonra… karanlık.</p><div class="row">${back}</div>`:
+   `<h2>Rasathane kubbesi</h2><p>Hırsız bir sayfa düşürmüş. Bu şekli yapan <b>${o.n} yıldızı</b> bul, dokun.${o.rot?' Dikkat: katalog kuzeye göre çizilmiş, bu gece gökyüzü <b>dönmüş</b> görünüyor.':''}</p><div class="row"><button class="btn" data-k="yclr">Seçimi temizle</button>${E.hintBtn('kubbe')}${back}</div>`}},
 
  oda:{dark:.12,sky:['#c8d4e8','#e4eaf4','#fff8ec'],
   sound:()=>({drone:[130.8,196],ev:[['tick',1,1.02],['creak',9,16]]}),
@@ -149,7 +149,7 @@ const scenes={
    s.st.tw.forEach((t,j)=>u+=`<text x="40" y="${600+j*30}" font-family="Inter" font-size="16" fill="#2a1a10">${j+1}. tartı: ${t.L.map(i=>i+1).join(',')} ⟷ ${t.R.map(i=>i+1).join(',')} → ${t.d<0?'sol ağır':t.d>0?'sağ ağır':'eşit'}</text>`);
    return u},
   panel:()=>{const s=S(),o=P().tz;if(s.done.oda)return `<h2>Nüket Hanım'ın odası</h2><p>Gerçek mercek <b>${o.real+1}. mercek</b>. Sahtelerinin altında küçük bir damga var: <b>"R. Ticaret"</b>. Gezgin tüccarın damgası!</p><div class="row">${back}</div>`;
-   const left=o.w-s.st.tw.length;return `<h2>Nüket Hanım'ın odası</h2><p>Hırsız kaçarken yedek merceklerin arasına sahtelerini karıştırmış. ${o.n} mercekten yalnız biri gerçek ve ötekilerden <b>biraz ağır</b>. Merceğe dokunarak sol ya da sağ kefeye koy. <b>${o.w} tartı</b> hakkın var.</p><p class="muted">Kalan tartı: ${left}</p>
+   const left=o.w-s.st.tw.length;return `<h2>Nüket Hanım'ın odası</h2><p>Gerçek mercek <b>biraz ağırdır</b>. Mercekleri kefelere koy. <b>${o.w} tartı</b> hakkın var.</p><p class="muted">Kalan tartı: ${left}</p>
 <div class="row"><button class="btn pri" data-k="tw"${left<1?' disabled':''}>Tart</button><button class="btn" data-k="tclr">Kefeleri boşalt</button>${E.hintBtn('oda')}</div><p class="muted" style="margin-top:8px">Gerçek mercek hangisi?</p><div class="row">${rng(0,o.n).map(i=>`<button class="btn amb" data-k="tpk:${i}">${i+1}</button>`).join('')}</div><div class="row" style="margin-top:8px">${back}</div>`}},
 
  gol:{dark:.08,sky:['#b8d8f0','#e0f0fa','#ffffff'],
@@ -164,8 +164,8 @@ const scenes={
    if(!ok){const by=Math.min(gy+N*cs+30,690);[['u',300,by,'▲'],['l',220,by+44,'◀'],['r',380,by+44,'▶'],['d',300,by+44,'▼']].forEach(([d,x,y,t])=>u+=`<g data-k="ig:${d}" style="cursor:pointer"><rect x="${x-36}" y="${y-20}" width="72" height="40" rx="10" fill="${INK}" stroke="${BRASS}" stroke-width="2"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="22" fill="#fff4d8">${t}</text></g>`)}
    u+=`<text x="${gx}" y="${gy-16}" font-family="Inter" font-weight="700" font-size="16" fill="${INK}">Hamle: ${s.st.im}</text>`;
    return u},
-  panel:()=>{const s=S(),g=P().gl;return s.done.gol?`<h2>Buzlu göl</h2><p>Karşı kıyıda, karın içinde <b>çivili çizme izleri</b>: buzda kaymamak için tüccarların giydiği türden. İzler göle inip kubbeye doğru gidiyor.</p><div class="row">${back}</div>`:
-   `<h2>Buzlu göl</h2><p>Göl donmuş; buzda bir kez kaymaya başlayınca bir kayaya çarpana kadar duramazsın. Yönü seç, <b>karlı kıyıda</b> dur. Kıyıya basınca kayma biter.</p><p class="muted">En kısa yol ${g.best} hamle.</p><div class="row"><button class="btn" data-k="ir">Baştan başla</button>${E.hintBtn('gol')}${back}</div>`}},
+  panel:()=>{const s=S(),g=P().gl;return s.done.gol?`<h2>Buzlu göl</h2><p>Karda <b>çivili çizme izleri</b>! Tüccarlar giyer. İzler kubbeye gidiyor.</p><div class="row">${back}</div>`:
+   `<h2>Buzlu göl</h2><p>Buzda kayınca kayaya çarpana kadar durmazsın. <b>Karlı kıyıya</b> ulaş.</p><p class="muted">En kısa yol ${g.best} hamle.</p><div class="row"><button class="btn" data-k="ir">Baştan başla</button>${E.hintBtn('gol')}${back}</div>`}},
 
  kulube:{dark:.12,sky:['#d8c0a0','#ecdcc4','#fff4e4'],
   sound:()=>({wind:[800,.03],drone:[110,146.8],ev:[['creak',5,9],['owl',14,24]]}),
@@ -176,7 +176,7 @@ const scenes={
    if(!ok){const L=o.fz[s.st.fq],w=Math.min(170,520/L.opts.length);L.opts.forEach((b,i)=>u+=tile(300-L.opts.length*w/2+i*w+5,600,w-10,66,b,{k:'fz:'+b,fs:22,ff:'Georgia,serif'}))}
    return u},
   panel:()=>{const s=S();return s.done.kulube?`<h2>Çoban kulübesi</h2><p>Defterin son satırı da çözüldü: <i>"Tutulma gecesi yabancı katırını ${HDIR[P().hide]} sürdü. Yükü ağırdı."</i></p><div class="row">${back}</div>`:
-   `<h2>Çoban kulübesi</h2><p>Dede Halil'in defteri ıslanıp donmuş; kelimelerin ekleri buz tutmuş. Ocağın başında her satırdaki kelimenin <b>doğru hâlini</b> seç: <i>kitap → kitabı</i>, ama <i>at → atı</i>.</p><div class="row">${E.hintBtn('kulube')}${back}</div>`}},
+   `<h2>Çoban kulübesi</h2><p>Eklerin buzu çözülsün: kelimenin <b>doğru hâlini</b> seç. <i>kitap → kitabı</i>, ama <i>at → atı</i>.</p><div class="row">${E.hintBtn('kulube')}${back}</div>`}},
 
  tepe:{dark:.2,sky:['#6a80c0','#a8b8e4','#f0d8cc'],
   sound:()=>({wind:[700,.04],drone:[98,146.8],ev:[['crow',10,18]]}),
@@ -189,7 +189,7 @@ const scenes={
    T.forEach((L,i)=>{const x=50+(i%cols)*cw,y=432+Math.floor(i/cols)*40;u+=`<text x="${x}" y="${y}" font-family="Cinzel,serif" font-weight="700" font-size="20" fill="${INK}">${L}</text>`;{let xx=x+28;[...MC[L]].forEach(c=>{u+=c==='.'?`<circle cx="${xx+3.5}" cy="${y-7}" r="3.5" fill="${INK}"/>`:`<rect x="${xx}" y="${y-10.5}" width="14" height="7" rx="2.5" fill="${INK}"/>`;xx+=c==='.'?10:18})}});
    return u},
   panel:()=>{const s=S(),o=P().tp;if(s.done.tepe)return `<h2>Işık tepesi</h2><p>Kerem şaşkın: "Her şafak karşı yamaçtan biri bu ışıkla haber veriyor. Demek <b>${o.word}</b>…" Biri saklandığı yeri birine bildiriyor.</p><div class="row">${back}</div>`;
-   return `<h2>Işık tepesi</h2><p>Karşı yamaçta yanıp sönen bir ışık. Kerem rasathanenin <b>ışık alfabesini</b> gösteriyor: kısa yanma nokta, uzun yanma çizgi. Işığı izle, harfleri çöz, kelimeyi yaz.</p><div class="row"><button class="btn pri" data-k="tplay">Işığı izle</button><button class="btn" data-k="tdel">Sil</button><button class="btn pri" data-k="tok">Gönder</button></div><div class="row" style="margin-top:8px">${o.keys.map(L=>`<button class="btn" data-k="tk:${L}" style="min-width:44px">${L}</button>`).join('')}</div><div class="row" style="margin-top:8px">${E.hintBtn('tepe')}${back}</div>`}},
+   return `<h2>Işık tepesi</h2><p>Karşıda bir ışık yanıp sönüyor! <b>Kısa = nokta, uzun = çizgi.</b> Harfleri çöz.</p><div class="row"><button class="btn pri" data-k="tplay">Işığı izle</button><button class="btn" data-k="tdel">Sil</button><button class="btn pri" data-k="tok">Gönder</button></div><div class="row" style="margin-top:8px">${o.keys.map(L=>`<button class="btn" data-k="tk:${L}" style="min-width:44px">${L}</button>`).join('')}</div><div class="row" style="margin-top:8px">${E.hintBtn('tepe')}${back}</div>`}},
 
  saklanma:{dark:.25,sky:['#4a5a7a','#7a8aaa','#b0bccc'],
   sound:()=>({wind:[600,.03],drone:[73.4,110],ev:[['drip',2,5],['creak',8,14]]}),
@@ -203,13 +203,13 @@ const scenes={
    u+=`<text x="${150+o.len*60}" y="${cy+8}" font-family="Inter" font-size="15" fill="#fff4d8">${rows.length}/${o.max}</text>`;
    const n=o.k,bw=Math.min(92,540/n);rng(0,n).forEach(i=>{const x=300-n*bw/2+i*bw+bw/2;u+=`<g data-k="mm:${i}" style="cursor:pointer"><rect x="${x-bw/2+4}" y="612" width="${bw-8}" height="74" rx="12" fill="#1e2a4a" stroke="${BRASS}" stroke-width="2"/>${sym(i,x,649,22)}</g>`});
    return u},
-  panel:()=>`<h2>${HN[P().hide]}</h2><p>Gezgin Rıfat burada, kilitli bir sandığın başında! Mercek içeride. Sandığın kilidi <b>gök sembolleriyle</b> açılıyor. Bir sıra dene: <b>altın düğme</b> doğru sembol doğru yerde, <b>gümüş düğme</b> sembol var ama yeri yanlış demek.</p><div class="row"><button class="btn" data-k="mmdel">Sil</button><button class="btn pri" data-k="mmgo">Dene</button>${E.hintBtn('sandik')}</div>`},
+  panel:()=>`<h2>${HN[P().hide]}</h2><p>Rıfat burada! Mercek sandıkta. Sembolleri dene: <b>altın</b> = doğru yer, <b>gümüş</b> = yanlış yer.</p><div class="row"><button class="btn" data-k="mmdel">Sil</button><button class="btn pri" data-k="mmgo">Dene</button>${E.hintBtn('sandik')}</div>`},
 
  son:{noDark:1,sky:['#ffd0a8','#ffe8d4','#fff8f0'],
   sound:()=>({drone:[130.8,164.8,196],ev:[['bell',3,6]]}),
   art:()=>sky+`<circle cx="300" cy="300" r="90" fill="#fff4d8"/>`+mtn(560,160,'#c8d4ec',2)+snowCap(560,160,2)+`<rect x="0" y="640" width="600" height="160" fill="#f4faff"/>`+person('nuket',230,800,1,'#ffd890')+person('kerem',340,800,.95,'#ffd890')+person('halil',120,800,1,'#ffd890')+person('rifat',520,800,.9,'#e05040'),
   ui:()=>`<rect x="240" y="420" width="120" height="110" fill="${INK}"/><path d="M226 424 A74 74 0 0 1 374 424Z" fill="#e8eef8" stroke="${INK}" stroke-width="4"/><path d="M300 380 L430 260" stroke="${BRASS}" stroke-width="14" stroke-linecap="round"/><circle cx="436" cy="254" r="14" fill="#cfeaff" stroke="${INK}" stroke-width="3"/>`,
-  panel:()=>`<h2>Şafak</h2><p>Gerçek mercek büyük teleskoba geri takıldı. Nüket Hanım ilk ışıkla birlikte kubbeyi açtı; Rıfat'ın sahte mercekleri jandarmaya teslim edildi.</p><div class="row"><button class="btn pri" data-k="end">Vakayı kapat</button></div>`}
+  panel:()=>`<h2>Şafak</h2><p>Gerçek mercek yerinde! Kubbe ilk ışıkla açıldı. Rıfat jandarmada.</p><div class="row"><button class="btn pri" data-k="end">Vakayı kapat</button></div>`}
 };
 
 // ---------- kanıt kartları, sorular, konuşmalar ----------
@@ -265,7 +265,7 @@ const OPC=`<rect width="300" height="170" fill="#14204a"/><circle cx="210" cy="6
 EK.add({
  id:'vaka5',title:'Vaka 5 · Rasathane',start:'map',scenes,
  thumb:`<rect width="80" height="80" fill="#cfe0f4"/><path d="M0 58 L20 36 L34 46 L52 26 L80 52 V80 H0Z" fill="#8aa0c8"/><path d="M48 30 L52 26 L56 30Z" fill="#fff"/><rect x="26" y="44" width="22" height="16" fill="${INK}"/><path d="M23 46 A14 14 0 0 1 51 46Z" fill="#e8eef8" stroke="${INK}" stroke-width="1.5"/><path d="M37 40 L50 28" stroke="${BRASS}" stroke-width="3"/><rect y="60" width="80" height="20" fill="#fff"/><circle cx="62" cy="14" r="6" fill="#fff4d8"/>`,
- blurb:'Dağdaki rasathanenin büyük teleskobunun merceği çalınmış, yerine sahtesi konmuş. Ay tutulması gecesi kubbede ne oldu?',
+ blurb:'Teleskobun merceği çalındı, yerine sahtesi kondu! Ay tutulması gecesi ne oldu?',
  region:'Karlı dağ ve rasathane',color:'#a8d0f0',dark:.15,
  badges:[{id:'buz',n:'Buz Patencisi',d:'Buzlu gölü en kısa yoldan geç.',g:'snow',t:s=>!!s.st.ibest}],
  opening:[{art:OPA,t:'Hayalî Bekir sana eski bir tasvir uzattı: "Bunu dağdaki <b>rasathaneden</b> aldım. Orada da gölgeler tuhaf…"'},

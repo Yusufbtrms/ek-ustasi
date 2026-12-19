@@ -116,7 +116,7 @@ const scenes={
    for(let i=0;i<N+1;i++)u+=`<path d="M${gx-16+i*(N*cs+32)/N} ${gy+N*cs+16} v14" stroke="${GOLD}" stroke-width="3"/>`;
    if(ok)u+=`<text x="300" y="${gy+N*cs+64}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="20" fill="${INK}">Desenin kalbinde Ferhat'ın mührü</text>`;
    return u},
-  panel:()=>{const s=S(),o=P().hl;return s.done.hali?`<h2>Kervansaray avlusu</h2><p>Kum saatinin durduğu sedirin halısı tamamlandı. Ortadaki desen bir ticaret mührü: <b>Tüccar Ferhat</b>'ın mührü. Halıyı birisi kaldırıp yeniden sermiş.</p><div class="row">${back}</div>`:
+  panel:()=>{const s=S(),o=P().hl;return s.done.hali?`<h2>Kervansaray avlusu</h2><p>Halının deseni bir mühür: <b>Tüccar Ferhat</b>'ın mührü! Biri halıyı kaldırmış.</p><div class="row">${back}</div>`:
    `<h2>Kervansaray avlusu</h2><p>Kum saatinin sedirindeki halının sağ yarısı sökülmüş. Dokumacı Nevin: "Desen ${o.rot?'<b>ortadan döndürülünce</b> aynı kalır: sol üstteki ilmek sağ altta tekrar eder':'<b>ayna gibi</b>: sağ yarı, sol yarının yansıması'}." Sağdaki ilmeklere dokunarak rengini değiştir.</p><div class="row">${E.hintBtn('hali')}${back}</div>`}},
 
  carsi:{dark:.1,sky:['#f4c890','#fae0b8','#fff2dc'],
@@ -142,7 +142,7 @@ const scenes={
     u+=tile(220,540,160,54,'Düşmez',{k:'ku:yok',fs:20,ff:'Inter',bg:'#e8f4f4',st:TURQ})}
    return u},
   panel:()=>{const s=S();return s.done.kuyu?`<h2>Eski kuyu</h2><p>Yazıtın sonu: <i>"Kırmızı kum yalnız ${HN[P().hide].toLocaleLowerCase('tr')} çevresinde bulunur."</i> Sahte kum saatinin kumu da kırmızı!</p><div class="row">${back}</div>`:
-   `<h2>Eski kuyu</h2><p>Kuyu taşındaki eski yazı aşınmış. Bazı kelimeler ek alınca bir ünlüsünü kaybeder (<b>ağız → ağzı</b>), bazıları kaybetmez (<b>kadın → kadını</b>). Düşen harfe dokun; düşmüyorsa "Düşmez" de.</p><div class="row">${E.hintBtn('kuyu')}${back}</div>`}},
+   `<h2>Eski kuyu</h2><p>Bazı kelimeler ek alınca harf düşürür: <b>ağız → ağzı</b>. Bazıları düşürmez: <b>kadın → kadını</b>. Düşen harfe dokun.</p><div class="row">${E.hintBtn('kuyu')}${back}</div>`}},
 
  ahir:{dark:.12,sky:['#ecc494','#f6dcb4','#fff0d8'],
   sound:()=>({drone:[110,164.8],ev:[['creak',5,10]]}),
@@ -153,7 +153,7 @@ const scenes={
    st.ao.forEach((L,i)=>{const x=40+w*(i+.5),sel=st.asel===i;u+=`<g data-k="as:${i}" style="cursor:pointer"><rect x="${x-w/2+4}" y="440" width="${w-8}" height="200" rx="10" fill="${sel?'#fff2c0':'transparent'}" stroke="${sel?TERRA:'none'}" stroke-width="3"/>${camel(x-6,600,Math.min(1.1,w/90),INK,o.col[L],1)}<text x="${x}" y="630" text-anchor="middle" font-family="Inter" font-weight="700" font-size="15" fill="${INK}">${up(o.L[L])}</text><text x="${x}" y="666" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="18" fill="${INK}">${i+1}.</text></g>`});
    return u},
   panel:()=>{const s=S();return s.done.ahir?`<h2>Deve ahırı</h2><p>Kervan defterine göre dizilim doğru, ama defterde bir deve daha var: <b>Ferhat'ın devesi</b>. Gece ahırdan çıkmış; izleri ${HDIR[P().hide]} gidiyor.</p><div class="row">${back}</div>`:
-   `<h2>Deve ahırı</h2><p>Deveci Ali, kervan defterine göre develeri sıraya dizmeye çalışıyor. İpuçlarına uyacak şekilde iki deveye sırayla dokunup yerlerini değiştir.</p><div class="row"><button class="btn pri" data-k="acheck">Kervanı dizdim</button>${E.hintBtn('ahir')}${back}</div>`}},
+   `<h2>Deve ahırı</h2><p>Develeri ipuçlarına göre diz. İki deveye dokun, <b>yer değiştirsinler</b>.</p><div class="row"><button class="btn pri" data-k="acheck">Kervanı dizdim</button>${E.hintBtn('ahir')}${back}</div>`}},
 
  cadir:{dark:.12,sky:['#f0c898','#f8dcb8','#fff2e0'],
   sound:()=>({drone:[130.8,196],ev:[['tick',4,7]]}),
@@ -164,7 +164,7 @@ const scenes={
    u+=`<text x="300" y="486" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="16" fill="${INK}">Avludaki kum saati</text><g transform="translate(300,630) scale(.9)">${hg(fake)}${FT.map(([x,y],j)=>`<circle data-k="fd:${j}" cx="${x}" cy="${y}" r="16" fill="transparent" style="cursor:pointer"/>`).join('')}${st.ff.map(j=>`<circle cx="${FT[j][0]}" cy="${FT[j][1]}" r="18" fill="none" stroke="${TURQ}" stroke-width="4" pointer-events="none"/>`).join('')}</g>`;
    return u},
   panel:()=>{const s=S(),o=P().fk;return s.done.cadir?`<h2>Tüccar çadırı</h2><p>Avludaki kum saati gerçeğin kopyası: ${o.d.length} ayrıntı tutmuyor. Biri gerçeğini <b>sahtesiyle değiştirmiş</b>.</p><div class="row">${back}</div>`:
-   `<h2>Tüccar çadırı</h2><p>Ferhat'ın çadırında kum saatinin eski bir çizimi asılı. Avludakiyle karşılaştır: alttaki resimde <b>${o.d.length}</b> fark var, farklı yere dokun. <span class="muted">${s.st.ff.length}/${o.d.length} bulundu</span></p><div class="row">${E.hintBtn('cadir')}${back}</div>`}},
+   `<h2>Tüccar çadırı</h2><p>İki resim arasında <b>${o.d.length} fark</b> var. Farklı yere dokun. <span class="muted">${s.st.ff.length}/${o.d.length} bulundu</span></p><div class="row">${E.hintBtn('cadir')}${back}</div>`}},
 
  saklanma:{dark:.2,sky:['#d8a070','#e8bc8c','#f4d4a8'],
   sound:()=>({wind:[1100,.07],drone:[73.4,110],ev:[['bell',10,18]]}),
@@ -175,13 +175,13 @@ const scenes={
    u+=`<g transform="translate(${gx+(bw-1.5)*cs},${gy+(bh-1.5)*cs})"><circle r="${cs*.45}" fill="${TURQ}"/><path d="M-${cs*.2} ${cs*.2} L0 -${cs*.25} L${cs*.2} ${cs*.2}Z" fill="${CREAM}"/></g>`;
    u+=`<circle cx="${gx+(pc+.5)*cs}" cy="${gy+(pr+.5)*cs}" r="${cs*.4}" fill="${GOLD}" stroke="${INK}" stroke-width="2"/>`;
    return u},
-  panel:()=>{return `<h2>Kum fırtınası</h2><p>Ferhat gerçek kum saatiyle ${HDIR[P().hide]} kaçıyor, ama kum fırtınası çıktı! Fenerin ışığı yalnız çevreni aydınlatıyor. Okları kullanarak sağ alttaki turkuaz işarete ulaş.</p><div class="row" style="justify-content:center"><button class="btn amb" data-k="mz:u" style="min-width:64px">▲</button></div><div class="row" style="justify-content:center;margin-top:6px"><button class="btn amb" data-k="mz:l" style="min-width:64px">◀</button><button class="btn amb" data-k="mz:d" style="min-width:64px">▼</button><button class="btn amb" data-k="mz:r" style="min-width:64px">▶</button></div><div class="row" style="margin-top:8px">${E.hintBtn('final')}</div>`}},
+  panel:()=>{return `<h2>Kum fırtınası</h2><p>Ferhat ${HDIR[P().hide]} <b>kaçıyor!</b> Kum fırtınası var. Oklarla <b>turkuaz işarete</b> ulaş.</p><div class="row" style="justify-content:center"><button class="btn amb" data-k="mz:u" style="min-width:64px">▲</button></div><div class="row" style="justify-content:center;margin-top:6px"><button class="btn amb" data-k="mz:l" style="min-width:64px">◀</button><button class="btn amb" data-k="mz:d" style="min-width:64px">▼</button><button class="btn amb" data-k="mz:r" style="min-width:64px">▶</button></div><div class="row" style="margin-top:8px">${E.hintBtn('final')}</div>`}},
 
  son:{noDark:1,sky:['#ffc890','#ffe0b8','#fff4e4'],
   sound:()=>({drone:[130.8,164.8,196],ev:[['bell',3,6]]}),
   art:()=>sky+`<circle cx="300" cy="320" r="90" fill="#fff0c0"/>`+serai(300,470,1.1)+`<rect x="0" y="470" width="600" height="330" fill="${SAND}"/>`+camel(120,640,1.2,INK,TURQ)+person('selim',260,800,1,GOLD)+person('nevin',360,800,.95,GOLD)+person('ali',450,800,.9,GOLD)+person('ferhat',550,800,.9,TERRA),
   ui:()=>'',
-  panel:()=>`<h2>Kum yeniden akıyor</h2><p>Gerçek Gümüş Kum Saati sedirine döndü; kumu, yüz yıldır olduğu gibi tam bir saatte akıyor. Ferhat'ın heybesinden Mahir'e yazılmış bir not çıktı.</p><div class="row"><button class="btn pri" data-k="end">Vakayı kapat</button></div>`}
+  panel:()=>`<h2>Kum yeniden akıyor</h2><p>Kum saati yerinde, kum yine akıyor. Ferhat'ın heybesinden <b>Mahir'e</b> yazılmış bir not çıktı…</p><div class="row"><button class="btn pri" data-k="end">Vakayı kapat</button></div>`}
 };
 
 // ---------- kanıtlar ----------

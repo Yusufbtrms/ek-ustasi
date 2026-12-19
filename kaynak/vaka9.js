@@ -100,7 +100,7 @@ const scenes={
    o.opts.forEach((H,i)=>{const x=60+i*124,y=200+4*sc+90,bad=s.st.kbad.includes(i),fin=ok&&i===o.ans;u+=`<g data-k="kp:${i}" style="cursor:pointer" opacity="${bad?.35:1}"><rect x="${x-6}" y="${y-6}" width="116" height="116" rx="8" fill="${fin?'#e0f4e8':'transparent'}" stroke="${fin?AQUA:'none'}" stroke-width="3"/>${paper(x,y,26,[0,4,0,4],H)}<text x="${x+52}" y="${y+130}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="15" fill="${INK}">${String.fromCharCode(65+i)}</text></g>`});
    return u},
   panel:()=>{const s=S(),o=P().kt;return s.done.katlama?`<h2>Kâğıt odası</h2><p>Açılan kâğıttaki delikler bir desen çiziyor: <b>Kâğıtçı Rüstem</b>'in kâğıt mührünün deseni. Biri onun kalıbıyla kâğıt delmiş.</p><div class="row">${back}</div>`:
-   `<h2>Kâğıt odası</h2><p>Masada bir delikli kâğıt kalıbı ve nasıl yapıldığını gösteren çizim var: kâğıt sırayla katlanmış, sonra delinmiş. Kâğıdı açınca delikler nerede olur?</p><p class="muted">${o.fd.map(([t])=>FN[t]).join(' → ')}</p><div class="row">${E.hintBtn('katlama')}${back}</div>`}},
+   `<h2>Kâğıt odası</h2><p>Kâğıt katlanıp delinmiş. <b>Açınca</b> delikler nerede olur?</p><p class="muted">${o.fd.map(([t])=>FN[t]).join(' → ')}</p><div class="row">${E.hintBtn('katlama')}${back}</div>`}},
 
  ebru:{dark:.06,sky:['#d4ecee','#eaf6f6','#fbfaf4'],
   sound:()=>({drone:[110,164.8],ev:[['drip',2,4]]}),
@@ -112,8 +112,8 @@ const scenes={
    u+=`<text x="300" y="600" text-anchor="middle" font-family="Inter" font-weight="700" font-size="15" fill="${INK}">Damlatma sırası: ${st.es.map(c=>ECN[c]).join(' → ')||'…'}</text>`;
    const cl=o.cols,w=Math.min(96,520/cl.length);cl.forEach((c,i)=>{const x=300-cl.length*w/2+i*w+w/2,used=st.es.includes(c)||ok;u+=`<g data-k="et:${c}" style="cursor:pointer" opacity="${used?.35:1}"><path d="M${x-22} 640 h44 l-4 56 h-36Z" fill="${EC[c]}" stroke="${INK}" stroke-width="2"/><text x="${x}" y="718" text-anchor="middle" font-family="Inter" font-weight="700" font-size="13" fill="${INK}">${ECN[c]}</text></g>`});
    return u},
-  panel:()=>{const s=S();return s.done.ebru?`<h2>Ebru teknesi</h2><p>Teknenin dibinde silinmiş bir hesap belirdi: <i>"Mahir: ödendi. Ferhat: ödendi. Lale: ödendi."</i> Defterin arka sayfalarında şebekenin hesapları varmış.</p><div class="row">${back}</div>`:
-   `<h2>Ebru teknesi</h2><p>Teknede son yapılan ebru duruyor. Ebrucu Nuri Usta: "Her yeni damla öncekileri <b>dışa iter</b>; en dıştaki halka ilk damladır." Boyaları damlatıldıkları sırayla seç.</p><div class="row"><button class="btn" data-k="eclr">Baştan</button>${E.hintBtn('ebru')}${back}</div>`}},
+  panel:()=>{const s=S();return s.done.ebru?`<h2>Ebru teknesi</h2><p>Silinmiş bir hesap belirdi: <i>"Mahir: ödendi. Ferhat: ödendi. Lale: ödendi."</i> Bir <b>şebeke</b> var!</p><div class="row">${back}</div>`:
+   `<h2>Ebru teknesi</h2><p>Yeni damla eskileri <b>dışa iter</b>: en dıştaki ilk damladır. Boyaları <b>sırayla</b> seç.</p><div class="row"><button class="btn" data-k="eclr">Baştan</button>${E.hintBtn('ebru')}${back}</div>`}},
 
  boya:{dark:.08,sky:['#f0dcd8','#f8ece8','#fffaf6'],
   sound:()=>({drone:[130.8,196],ev:[['tick',5,9]]}),
@@ -127,7 +127,7 @@ const scenes={
    if(s.done.boya)u+=`<text x="300" y="700" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="18" fill="${INK}">${o.w.map(([w,p])=>up(p+w)).join(' · ')}</text>`;
    return u},
   panel:()=>{const s=S();return s.done.boya?`<h2>Boya rafı</h2><p>Kavanozların hepsi yerinde, biri hariç: <b>masmavi çivit</b>. Rafta bıraktığı halka izi ${HDIR[P().hide]} doğru damlamış.</p><div class="row">${back}</div>`:
-   `<h2>Boya rafı</h2><p>Kalfa Melek boya kavanozlarının etiketlerini <b>pekiştirmeli</b> yazar: beyaz değil <b>bem</b>beyaz, mavi değil <b>mas</b>mavi. Soldaki kelimeye, sonra ona gelen başa dokun.</p><div class="row">${E.hintBtn('boya')}${back}</div>`}},
+   `<h2>Boya rafı</h2><p><b>bem</b>beyaz, <b>mas</b>mavi… Kelimeye, sonra <b>doğru başa</b> dokun.</p><div class="row">${E.hintBtn('boya')}${back}</div>`}},
 
  parca:{dark:.08,sky:['#e8e4f0','#f2f0f6','#fcfaf8'],
   sound:()=>({drone:[146.8,220],ev:[['tick',4,8]]}),
@@ -139,7 +139,7 @@ const scenes={
     u+=`<g data-k="pp:${i}" style="cursor:pointer" opacity="${bad?.35:1}"><rect x="${x}" y="${y}" width="120" height="130" rx="10" fill="${PAPER}" stroke="${INK}"/>${shape(x+60-pw*ss/2,y+60-ph*ss/2,ss,p,PEACH)}<text x="${x+60}" y="${y+124}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="14" fill="${INK}">${String.fromCharCode(65+i)}</text></g>`});
    return u},
   panel:()=>{const s=S(),o=P().pc;return s.done.parca?`<h2>Kesim masası</h2><p>Yırtık parça yerine oturdu. Kâğıdı ışığa tutunca filigran görünüyor: <b>Rüstem'in kâğıthanesi</b>.</p><div class="row">${back}</div>`:
-   `<h2>Kesim masası</h2><p>Ebru Defteri'nden yırtılmış bir sayfa masada. Kopan parça yere saçılan kırpıntıların arasında. Hangisi boşluğa tam oturur?${o.rot?' Parçaları <b>çevirebilirsin</b> ama ters yüz edemezsin: ebrulu yüz hep üstte.':''}</p><div class="row">${E.hintBtn('parca')}${back}</div>`}},
+   `<h2>Kesim masası</h2><p>Hangi parça boşluğa <b>tam oturur</b>?${o.rot?' Parçaları <b>çevirebilirsin</b> ama ters yüz edemezsin: ebrulu yüz hep üstte.':''}</p><div class="row">${E.hintBtn('parca')}${back}</div>`}},
 
  cilt:{dark:.1,sky:['#e0d4c8','#efe6dc','#fbf6f0'],
   sound:()=>({drone:[110,164.8],ev:[['creak',6,12]]}),
@@ -155,7 +155,7 @@ const scenes={
    u+=`<rect x="80" y="440" width="440" height="80" rx="10" fill="${PAPER}" stroke="${INK}"/><text x="300" y="474" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="17" fill="${INK}">Defterden kopan yaprakta</text><text x="300" y="502" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="17" fill="${INK}"><tspan font-weight="700">${o.p}.</tspan> sayfa var. Aynı yaprakta başka hangileri var?</text>`;
    return u},
   panel:()=>{const s=S(),o=P().ct;return s.done.cilt?`<h2>Cilt tezgâhı</h2><p>Defterin cildi sökülmüş; kopan yaprağın ${o.opts[o.ans]}. sayfalarında şebekenin hesapları yazıyor. Dikiş ipliğinde ${RES[P().hide]} var.</p><div class="row">${back}</div>`:
-   `<h2>Cilt tezgâhı</h2><p>Defter, iç içe katlanmış yapraklardan dikilmiş. Bir yaprak katlanınca dört sayfa olur: iki önde, iki arkada. Kopan yaprakta ${o.p}. sayfa var; diğer üç sayfası hangileri?</p><div class="row">${o.opts.map((t,i)=>`<button class="btn ${s.st.cbad.includes(i)?'':'amb'}" data-k="cp:${i}"${s.st.cbad.includes(i)?' disabled':''}>${t}</button>`).join('')}</div><div class="row" style="margin-top:8px">${E.hintBtn('cilt')}${back}</div>`}},
+   `<h2>Cilt tezgâhı</h2><p>Bir yaprak katlanınca <b>dört sayfa</b> olur. Kopan yaprakta ${o.p}. sayfa var. Öbür üçü hangileri?</p><div class="row">${o.opts.map((t,i)=>`<button class="btn ${s.st.cbad.includes(i)?'':'amb'}" data-k="cp:${i}"${s.st.cbad.includes(i)?' disabled':''}>${t}</button>`).join('')}</div><div class="row" style="margin-top:8px">${E.hintBtn('cilt')}${back}</div>`}},
 
  kapi:{dark:.1,sky:['#d8e4e4','#ecf2f0','#faf8f2'],art:()=>sky+`<path d="M200 700 V320 Q300 220 400 320 V700Z" fill="#6a4a3a" stroke="${INK}" stroke-width="4"/>`,ui:()=>'',
   panel:()=>`<h2>Atölye kapısı</h2><p>Kapı kilitli değil, ama ardında ne aradığını bilmiyorsun. Önce panoda üç soruyu çöz.</p><div class="row">${back}</div>`},
@@ -168,13 +168,13 @@ const scenes={
    st.sb.forEach((v,j)=>{if(!v&&!ok)return;const tv=v?v-1:N*N-1,tx=(tv%N)*cs,ty=Math.floor(tv/N)*cs,x=gx+(j%N)*cs,y=gy+Math.floor(j/N)*cs;
     u+=`<g data-k="sm:${j}" style="cursor:pointer"><svg x="${x}" y="${y}" width="${cs}" height="${cs}" viewBox="${tx} ${ty} ${cs} ${cs}">${full}</svg><rect x="${x}" y="${y}" width="${cs}" height="${cs}" fill="none" stroke="#fff" stroke-width="${ok?0:2}"/>${o.num&&!ok?`<text x="${x+10}" y="${y+22}" font-family="Inter" font-weight="700" font-size="16" fill="${INK}">${v}</text>`:''}</g>`});
    return u},
-  panel:()=>{const s=S();return `<h2>${HN[P().hide]}</h2><p>Ebru Defteri burada, ama Rüstem son anda arka sayfalarını yırtıp karıştırmış! Parçaları kaydırarak ebrulu sayfayı birleştir: boşluğun yanındaki parçaya dokun.</p><p class="muted">Hamle: ${s.st.sm}</p><div class="row">${E.hintBtn('final')}</div>`}},
+  panel:()=>{const s=S();return `<h2>${HN[P().hide]}</h2><p>Defter burada ama sayfa <b>parça parça!</b> Boşluğun yanındaki parçalara dokun, birleştir.</p><p class="muted">Hamle: ${s.st.sm}</p><div class="row">${E.hintBtn('final')}</div>`}},
 
  son:{noDark:1,sky:['#e0f4f4','#f0f8f6','#fffaf4'],
   sound:()=>({drone:[130.8,164.8,196],ev:[['drip',3,6]]}),
   art:()=>sky+marble(80,150,440,300,3)+`<rect x="80" y="150" width="440" height="300" fill="none" stroke="${INK}" stroke-width="4"/><rect x="0" y="560" width="600" height="240" fill="#c8b898"/>`+person('nuri',160,800,1,GOLD)+person('melek',260,800,.95,GOLD)+person('sinan',360,800,.95,GOLD)+person('rustem',530,800,.9,ROSE),
   ui:()=>'',
-  panel:()=>`<h2>Defter yerinde</h2><p>Ebru Defteri atölyeye döndü. Ama arka sayfalardaki hesap, bütün vakaları birbirine bağlıyor: Mahir, Ferhat, Lale, Rüstem… hepsi tek bir kişiye çalışıyormuş. Sayfanın altında yalnız bir imza var: <b>Usta</b>.</p><div class="row"><button class="btn pri" data-k="end">Vakayı kapat</button></div>`}
+  panel:()=>`<h2>Defter yerinde</h2><p>Defter döndü. Ama Mahir, Ferhat, Lale, Rüstem… hepsi <b>tek bir kişiye</b> çalışıyormuş. Sayfanın altında bir imza: <b>Usta</b>.</p><div class="row"><button class="btn pri" data-k="end">Vakayı kapat</button></div>`}
 };
 
 // ---------- kanıtlar ----------

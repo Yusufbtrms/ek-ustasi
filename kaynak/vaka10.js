@@ -93,7 +93,7 @@ const scenes={
    if(!ok){const B=o.w[st.zq].bank,bw=Math.min(110,520/B.length);B.forEach((b,i)=>u+=tile(300-B.length*bw/2+i*bw+4,640,bw-8,60,'-'+up(b),{k:'zt:'+b,fs:21}))}
    return u},
   panel:()=>{const s=S();return s.done.meydan?`<h2>Köy meydanı</h2><p>Tabelalar tamam. Silinen harfleri yeniden yazan tebeşirin eli tanıdık: Kâtip Ferit'in sahte tapularındaki el yazısıyla aynı. Ve okulun tebeşiri.</p><div class="row">${back}</div>`:
-   `<h2>Köy meydanı</h2><p>Her şeyin başladığı meydan. Tabelalardaki kelimelerin ekleri yine silinmiş. Her kökün altındaki anlamı oku ve ekleri <b>doğru sırayla</b> diz.</p><div class="row"><button class="btn" data-k="zundo">Son eki sil</button>${E.hintBtn('meydan')}${back}</div>`}},
+   `<h2>Köy meydanı</h2><p>Her şeyin başladığı meydan. Ekler yine silinmiş! Ekleri <b>doğru sırayla</b> diz.</p><div class="row"><button class="btn" data-k="zundo">Son eki sil</button>${E.hintBtn('meydan')}${back}</div>`}},
 
  kuyu:{dark:.18,sky:['#2a3a5a','#5a6a7a','#a8b0a8'],
   sound:()=>({drone:[73.4,110],ev:[['drip',2,5],['frog',6,12]]}),
@@ -104,7 +104,7 @@ const scenes={
    u+=`<text x="300" y="420" text-anchor="middle" font-family="Inter" font-weight="700" font-size="16" fill="#e8e0d0">${s.done.kuyu?'Taş yerinden oynadı':st.kplay?'Dinle…':`${st.kin.length}/${o.seq.length}`}</text>`;
    return u},
   panel:()=>{const s=S(),o=P().yk;return s.done.kuyu?`<h2>Eski kuyu</h2><p>Dipteki taşın altında bir not: <i>"Toplantı değirmende değil; ${HN[P().hide].toLocaleLowerCase('tr')}."</i> Mektuplardaki "değirmen" bir tuzakmış.</p><div class="row">${back}</div>`:
-   `<h2>Eski kuyu</h2><p>Kuyudaki Ses vakasının kuyusu. Kuyuya seslenince yankı ${o.seq.length} notalık bir ezgi döndürüyor; dört taş aynı notaları çalar. Yankıyı taşlarla aynen tekrarla.</p><div class="row"><button class="btn pri" data-k="kplay"${s.st.kplay?' disabled':''}>Kuyuya seslen</button>${E.hintBtn('kuyu')}${back}</div>`}},
+   `<h2>Eski kuyu</h2><p>Hatice'nin kuyusu. <b>${o.seq.length} notalık</b> yankıyı taşlarla tekrarla.</p><div class="row"><button class="btn pri" data-k="kplay"${s.st.kplay?' disabled':''}>Kuyuya seslen</button>${E.hintBtn('kuyu')}${back}</div>`}},
 
  panayir:{dark:.1,sky:['#4a3a6a','#b07a8a','#ffd8a8'],
   sound:()=>({drone:[146.8,220],ev:[['laterna',8,16],['clap',10,20]]}),
@@ -130,7 +130,7 @@ const scenes={
    if(!ok){const y=gy+N*cs+30,w=Math.min(80,520/N);rng(0,N).forEach(v=>u+=tile(300-N*w/2+v*w+4,y,w-8,60,GL[v],{k:'gs:'+v,fs:30,ff:'serif'}));u+=tile(250,y+72,100,44,'Sil',{k:'gs:-1',fs:16,ff:'Inter'})}
    return u},
   panel:()=>{const s=S(),o=P().sd,N=o.N;return s.done.rasat?`<h2>Rasathane</h2><p>Teleskobun kutusunda Rıfat'ın gözlem defteri: "Usta" adının yerine çizilmiş küçük bir tebeşir ve <b>okul</b> kelimesi.</p><div class="row">${back}</div>`:
-   `<h2>Rasathane</h2><p>Rasathanenin kilitli dolabı bir gök karesiyle açılıyor: her satırda, her sütunda ve her kalın çizgili bölmede ${N} gök cisminin her biri <b>bir kez</b> bulunmalı. Bir kareye, sonra bir cisme dokun.</p><div class="row">${E.hintBtn('rasat')}${back}</div>`}},
+   `<h2>Rasathane</h2><p>Her satırda, sütunda ve bölmede her cisim <b>bir kez</b> olmalı. Kareye, sonra cisme dokun.</p><div class="row">${E.hintBtn('rasat')}${back}</div>`}},
 
  fener:{dark:.15,sky:['#5a6a7a','#a8b8bc','#e8ece8'],
   sound:()=>({wind:[600,.03],drone:[98,146.8],ev:[['bell',12,24],['drip',5,9]]}),
@@ -141,7 +141,7 @@ const scenes={
    if(!ok){const ky=y0+80;rng(0,10).forEach(d=>u+=tile(70+(d%5)*94,ky+Math.floor(d/5)*58,86,50,String(d),{k:'lk:'+d,fs:24}));u+=tile(70,ky+120,180,46,'Sil',{k:'lk:del',fs:16,ff:'Inter'})+tile(350,ky+120,180,46,'Aç',{k:'lk:ok',fs:16,ff:'Inter',bg:'#fff2c0'})}
    return u},
   panel:()=>{const s=S(),o=P().kd;return s.done.fener?`<h2>Sisli fener</h2><p>Kasada Usta'nın listesi: bütün köylerin tarlaları, her birinin yanında bir sahte tapu numarası. Listenin altında işaretli bir yer: <b>${HN[P().hide]}</b>.</p><div class="row">${back}</div>`:
-   `<h2>Sisli fener</h2><p>Fener odasında ${o.n} haneli kilitli bir kasa. Kapağına kazınmış ipuçları: her satır bir deneme ve sonucu. <b>Yerinde</b>: rakam doğru ve doğru yerde. <b>Yanlış yerde</b>: rakam kodda var ama başka yerde. Rakamlar birbirinden farklı.</p><div class="row">${E.hintBtn('fener')}${back}</div>`}},
+   `<h2>Sisli fener</h2><p>${o.n} haneli kasa. <b>Yerinde</b> = doğru yer. <b>Yanlış yerde</b> = rakam var ama yeri başka.</p><div class="row">${E.hintBtn('fener')}${back}</div>`}},
 
  saklanma:{dark:.25,sky:['#1a1a3a','#3a3050','#6a5060'],
   sound:()=>({drone:[73.4,110],ev:[['creak',4,8]]}),
@@ -149,13 +149,13 @@ const scenes={
   ui:()=>{const s=S(),o=P().lo,st=s.st,N=o.N,cs=Math.min(100,460/N),gx=300-N*cs/2,gy=200;let u='';
    for(let i=0;i<N*N;i++){const x=gx+(i%N)*cs+cs/2,y=gy+Math.floor(i/N)*cs+cs/2;u+=`<g data-k="lt:${i}" style="cursor:pointer"><rect x="${x-cs/2+3}" y="${y-cs/2+3}" width="${cs-6}" height="${cs-6}" rx="10" fill="#3a3448" opacity=".6"/>${lamp(x,y,st.lv[i],cs/90)}</g>`}
    return u},
-  panel:()=>{const s=S(),o=P().lo;return `<h2>${HN[P().hide]}</h2><p>Usta buradaydı… ama içerisi karanlık ve fenerler birbirine bağlı: birini yakınca kendisi ve <b>dört komşusu</b> değişir (yanan söner, sönen yanar). Bütün fenerleri yak: Usta kaçacak gölge bulamasın!</p><p class="muted">Hamle: ${s.st.lm}</p><div class="row"><button class="btn" data-k="lreset">Baştan</button>${E.hintBtn('final')}</div>`}},
+  panel:()=>{const s=S(),o=P().lo;return `<h2>${HN[P().hide]}</h2><p>Usta burada, karanlıkta! Bir fener <b>dört komşusunu</b> da değiştirir. <b>Hepsini yak</b>, kaçamasın!</p><p class="muted">Hamle: ${s.st.lm}</p><div class="row"><button class="btn" data-k="lreset">Baştan</button>${E.hintBtn('final')}</div>`}},
 
  son:{noDark:1,sky:['#ffc890','#ffe4c8','#fff8ec'],
   sound:()=>({drone:[130.8,164.8,196,261.6],ev:[['bell',3,6]]}),
   art:()=>sky+`<circle cx="300" cy="420" r="120" fill="#fff0b0"/>${rng(0,12).map(i=>`<path transform="translate(300,420) rotate(${i*30})" d="M0 -140 V-190" stroke="#ffd890" stroke-width="6" stroke-linecap="round"/>`).join('')}<path d="M0 800 V600 Q150 560 300 590 T600 570 V800Z" fill="#c8a080"/>`+mill(90,600,.9,'#8a6a5a')+person('hayri',200,800,.95,GOLD)+person('riza',290,800,1,GOLD)+person('saadet',380,800,.95,GOLD)+person('nazim',530,800,.9,ROSE),
   ui:()=>'',
-  panel:()=>`<h2>Şafak</h2><p>Fenerlerin ışığında Öğretmen Nazım'ın kaçacak gölgesi kalmadı. Bütün sahte tapular yakıldı; Mahir'in, Ferhat'ın, Lale'nin, Rüstem'in yaptıkları ortaya çıktı. Değirmen köyünde güneş doğarken tabelalardaki son harfler de yerine yazıldı.</p><p>Sen hâlâ Fenerci'sin. Ama artık köyün anlattığı bir hikâyesin.</p><div class="row"><button class="btn pri" data-k="end">Vakayı kapat</button></div>`}
+  panel:()=>`<h2>Şafak</h2><p>Işıkta <b>Öğretmen Nazım</b>'ın kaçacak gölgesi kalmadı. Sahte tapular yakıldı. Köyde güneş doğarken son harfler de yerine yazıldı.</p><p>Sen hâlâ Fenerci'sin. Ama artık köyün anlattığı bir hikâyesin.</p><div class="row"><button class="btn pri" data-k="end">Vakayı kapat</button></div>`}
 };
 
 // ---------- kanıtlar ----------

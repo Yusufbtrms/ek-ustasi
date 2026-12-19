@@ -309,6 +309,14 @@ body.light .gl li{background:#0000000a;border-color:#00000014}
 .nextc:active{transform:scale(.98)}.nextc .th{width:58px;height:58px;border-radius:12px;flex:none;border:1px solid #ffffff33}.nextc .ni{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .nextc small{font-size:calc(11px*var(--fz));letter-spacing:.5px;text-transform:uppercase;color:#bff0e8;opacity:.9}.nextc b{font:700 calc(18px*var(--fz)) Cinzel,serif;color:#fff4dc;line-height:1.15}.nextc em{font-style:normal;font-size:calc(12px*var(--fz));color:#d6ecef;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nextc .go{flex:none;display:flex;align-items:center;gap:4px;padding:8px 12px;border-radius:12px;background:#ffcf6b;color:#2a1a08;font:800 calc(14px*var(--fz)) Inter}.nextc .go svg{width:12px;height:12px}
+.nextc em{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-style:italic;opacity:.95}
+.op .recap{margin:0 0 10px;padding:8px 12px;border-left:3px solid #ffcf6b;background:#ffcf6b14;border-radius:0 10px 10px 0;font-size:calc(14px*var(--fz));text-align:left;color:var(--dim)}.op .recap small{display:block;font-size:calc(11px*var(--fz));letter-spacing:.5px;text-transform:uppercase;color:#ffcf6b;margin-bottom:2px}
+.hook{display:flex;align-items:center;gap:12px;width:100%;margin:14px 0 4px;padding:12px;border-radius:16px;border:1px solid #ffcf6b88;background:radial-gradient(circle at 15% 50%,#ffcf6b33,transparent 45%),linear-gradient(135deg,#1a2a4a,#0c1428);color:#fff;text-align:left;cursor:pointer;font:inherit;box-shadow:0 6px 18px #0007;animation:hookIn .6s ease-out both .3s}
+.hook .hs{flex:none;width:64px;height:64px;border-radius:14px;overflow:hidden;background:radial-gradient(circle,#ffcf6b 0,#c8742a 55%,#2a1a30 100%)}.hook .hs .th{width:100%;height:100%;filter:grayscale(1) brightness(.4) contrast(1.6) sepia(.5);}
+.hook .hi{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.hook small{font-size:calc(11px*var(--fz));letter-spacing:.4px;text-transform:uppercase;color:#ffcf6b}.hook b{font:700 calc(16px*var(--fz)) Inter,sans-serif;line-height:1.25;color:#fff4dc}.hook em{font-style:normal;font-weight:700;font-size:calc(13px*var(--fz));color:#ffcf6b}
+.hook .go{flex:none;display:flex;align-items:center;gap:4px;padding:8px 12px;border-radius:12px;background:#ffcf6b;color:#2a1a08;font:800 calc(14px*var(--fz)) Inter}.hook .go svg{width:12px;height:12px}.hook.lk{opacity:.85;cursor:default}.hook:active{transform:scale(.98)}
+@keyframes hookIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}body.rm .hook{animation:none}
+body.light .hook{background:radial-gradient(circle at 15% 50%,#ffcf6b55,transparent 45%),linear-gradient(135deg,#2a3a5a,#141c34)}body.light .op .recap{background:#fff3d8;color:#5a4a30}
 .nextc.done{border-color:#9ff3d088;justify-content:center;text-align:center}
 .msheet .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .btn.tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;min-height:84px;text-align:left}.btn.tile .mi{width:28px;height:28px;margin-bottom:2px}.btn.tile .mi svg{width:100%;height:100%}.btn.tile b{font-size:calc(15px*var(--fz))}
@@ -362,6 +370,13 @@ html:has(#ov.full:not([hidden])),html:has(#ov.full:not([hidden])) body{overflow:
 #ov:not(.full) #box{max-height:94vh;max-height:94dvh}
 @supports not (overflow-x:clip){body{overflow-x:hidden}}
 #ovbg svg{display:block;width:100%;height:100%}
+
+#tour .hand{position:fixed;width:38px;height:46px;margin:-6px 0 0 -14px;pointer-events:none;z-index:3;filter:drop-shadow(0 3px 6px #0009)}
+#tour .hand svg{width:100%;height:100%}
+#tour .hand.tap{animation:hTap 1.1s ease-in-out infinite}@keyframes hTap{0%,100%{transform:translateY(10px)}45%{transform:translateY(0) scale(.9)}55%{transform:translateY(0) scale(.9)}}
+#tour .hand.drag{animation:hDrag 1.8s ease-in-out infinite}@keyframes hDrag{0%{transform:translate(0,0)}50%{transform:translate(140px,-10px)}100%{transform:translate(0,0)}}
+body.rm #tour .hand{animation:none}
+#tour .bub p{font-size:calc(16px*var(--fz))}#tour .bub h4{font-size:calc(15px*var(--fz))}
 </style>
 </head>
 <body>
@@ -421,6 +436,7 @@ html:has(#ov.full:not([hidden])),html:has(#ov.full:not([hidden])) body{overflow:
 <script src="usta8.js"></script>
 <script src="usta9.js"></script>
 <script src="usta10.js"></script>
+<script src="merak.js"></script>
 <script src="rehber.js"></script>
 <script>EK.start()</script>
 <script>if('serviceWorker' in navigator&&/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}))</script>

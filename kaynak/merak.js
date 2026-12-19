@@ -1,0 +1,35 @@
+// Merak bağları: her bölüm için bir merak sorusu (q) ve önceki bölümün kısa özeti (r).
+// q: menüdeki "Sıradaki" kartında ve bir önceki bölümün sonundaki merak kartında görünür.
+// r: bölümün açılışında "Önceki bölümde…" satırı olarak görünür (önceki bölüm çözülmüşse).
+window.MERAK={
+ cirak1:{q:'Okulun zil tokmağını karanlıkta kim sakladı?'},
+ cirak2:{q:'Bahçeyi bir gecede kim darmadağın etti?',r:'Zil tokmağını buldun. Ama tasmada tuhaf bir harf vardı: <b>N</b>.'},
+ cirak3:{q:'Yırtık mektupta kimin sırrı yazıyor?',r:'Bahçe düzeldi. Fındık\'ın çıngırağında bir <b>mektup parçası</b> vardı…'},
+ cirak4:{q:'Kavanoz yerinde duruyor. Kurabiyeler nereye gitti?',r:'Mektubu birleştirdin. Altında tuhaf bir imza vardı: <b>Usta</b>.'},
+ cirak5:{q:'Bayram gecesi Büyük Fener\'in camını kim aldı?',r:'Kurabiye hırsızı bulundu. Kavanozda bir etiket vardı: <b>Fener Bayramı</b> yaklaşıyor.'},
+ cirak6:{q:'Sisin içinde kuzuyu kim götürdü?',r:'Büyük Fener yeniden yandı. Notta bir imza vardı: <b>— U.</b> Nazım bu imzayı tanıyordu…'},
+ cirak7:{q:'Saat kulesi gece yarısı neden sustu?',r:'Kuzu bulundu. Ama Nazım\'ın kolunda <b>tebeşir tozu</b> vardı…'},
+ cirak8:{q:'Güvercinin taşıdığı mesajı yolda kim değiştirdi?',r:'Kule saati çalışıyor. Ama mektupta yine o imza: <b>— U.</b>'},
+ cirak9:{q:'Pazara sahte altını kim soktu?',r:'Doğru mesaj yola çıktı. Not <b>kırmızı mürekkeple</b> yazılmıştı… Nazım\'ınki gibi.'},
+ cirak10:{q:'Sınav günü tapu defteri nereye kayboldu?',r:'Sahte paralar ayrıldı. Nazım paraları <b>bakmadan</b> cebine attı…'},
+ vaka1:{q:'Değirmenci nereye kayboldu? Ormandaki uluma kimin?',r:'Kalfa belgeni aldın. Ama Nazım\'ın imzası notlardaki <b>U</b>\'ya çok benziyordu…'},
+ vaka2:{q:'Kuyudan gelen "Su… su…" sesi kimin?',r:'Değirmenciyi kurtardın. Günlüğünde bir isim vardı: <b>Kuyucu Hatice</b>.'},
+ vaka3:{q:'Tabelalardan harfleri kim çalıyor? Neden önce isimler?',r:'Cemil kuyudan çıktı. Bakır paralarda <b>alfabede olmayan</b> harfler vardı…'},
+ vaka4:{q:'Gölge oyuncusu kayıp. Peki perdede her gece kim oynuyor?',r:'Harf hırsızı yakalandı. Kâtibin defterinde <b>gölge çizimleri</b> vardı…'},
+ vaka5:{q:'Ay tutulması gecesi kubbede ne oldu?',r:'Bekir kurtuldu. Elindeki eski tasvir <b>dağdaki rasathaneden</b> geliyordu…'},
+ vaka6:{q:'Gemi kayalara oturdu. Peki yük nereye gitti?',r:'Mercek yerine döndü. Rıfat\'ın sandığında <b>sisli bir fenerin</b> haritası vardı…'},
+ vaka7:{q:'Kum saati yerinde. Peki kumu neden akmıyor?',r:'Kaptan Mahir yakalandı. Ama yükü <b>kimin için</b> kaçırıyordu?'},
+ vaka8:{q:'Yılda tek gece açan çiçeği kim kesti?',r:'Kum saati yine akıyor. Ferhat\'ın heybesinde <b>Mahir\'e</b> yazılmış bir not vardı…'},
+ vaka9:{q:'Kayıp defterin arka sayfalarında kimin hesapları var?',r:'Gece Sümbülü kurtuldu. Ebru desenli bir zarf seni <b>yeni bir atölyeye</b> çağırıyor…'},
+ vaka10:{q:'Usta kim? Bütün izler ilk köye çıkıyor…',r:'Mahir, Ferhat, Lale, Rüstem… hepsi tek bir kişiye çalışıyormuş: <b>Usta</b>.'},
+ usta1:{q:'Kırk yıl önce kilitli odadan bir kâtip nasıl kayboldu?',r:'Kalfa vakalarını kapattın. Lonca Arşivi\'nin <b>kapanmamış dosyaları</b> seni bekliyor.'},
+ usta2:{q:'Tokmağı olmayan çan dün gece nasıl çaldı?',r:'Kâtibin sırrı çözüldü. Sıradaki dosyada bir <b>çan çizimi</b> var…'},
+ usta3:{q:'Elli yıllık posta çantasından hangi mektup çalındı?',r:'Çan sustu. Üçüncü dosyada <b>hiç açılmamış</b> mektuplar var…'},
+ usta4:{q:'Haritanın kayıp son parçası neyi gösteriyor?',r:'Mektubun sırrı çözüldü. Dördüncü dosyada <b>yırtık bir harita</b> var…'},
+ usta5:{q:'Yüz yıldır sönük fener dün gece neden yandı?',r:'Harita tamamlandı. Son sayfada bir soru: <b>İlk fener nerede yandı?</b>'},
+ usta6:{q:'Şantaj mektuplarını imzalayan "Fenerci" kim?',r:'Kuruluş beratının izi bulundu. Arşivin dibinde boş bir dosya var: <b>Fenerci</b>.'},
+ usta7:{q:'Matbaayı kim yaktı? O haber neden basılmasın istendi?',r:'Şantajın sırrı çözüldü. Sıradaki dosya: <b>Yanan Matbaa</b>.'},
+ usta8:{q:'Dokuz kadehten hangisi zehirliydi?',r:'Matbaa yangını çözüldü. Sıradaki dosya: <b>Son Akşam Yemeği</b>.'},
+ usta9:{q:'Kurye saat 02.00\'de trenden nasıl kayboldu?',r:'Zehirleyen bulundu. Sıradaki dosya: <b>Gece Treni</b>.'},
+ usta10:{q:'Fenerci\'nin yüzü kimin?',r:'Kurye Melih\'in izi bulundu. Bütün izler <b>eski fener kulesinde</b> birleşiyor…'}
+};

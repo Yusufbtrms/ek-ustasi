@@ -50,9 +50,9 @@ const scenes={
   ui:()=>{const s=S();let u='';PL.forEach(([k,n,x,y])=>u+=CR.mark(k,n,x,y,{done:done(k),hot:!done(k),ink:INK}));if(s.done.q1&&s.done.q2)u+=CR.mark('ayir','Paraları ayır',300,170,{done:done('ayir'),hot:!done('ayir'),ink:'#6a3a2a'});return u},
   panel:()=>{const s=S(),nc=Object.keys(s.cards).length;
    if(done('ayir'))return `<h2>Pazar</h2><p>Sahte paralar ayrıldı.</p><div class="row"><button class="btn pri" data-k="go:son">Muhtara götür</button></div>`;
-   if(s.done.q1&&s.done.q2)return `<h2>Pazar</h2><p>Kim getirdi, nerede harcadı, belli. Şimdi kasalardaki <b>sahte paraları ayır</b>.</p>`;
-   const tip=!done('cizelge')?'Bugünkü yeni şey: <b>mantık çizelgesi</b>. Pazar defterinden başla.':nc>=4?'Kanıtlar hazır: <b>Pano</b>\'da kim getirdi, hangi tezgâhta harcandı, çıkar.':'Terazide sahte keseyi bul, etiketçiye uğra. Pazardakilerle konuş, yerde parlayan bir şey var mı bak.';
-   return `<h2>Cumartesi pazarı</h2><p>Pazarda <b>sahte altın paralar</b> dolaşıyor. Muhtar: "Üç müşteri, üç tezgâh. Biri sahte parayla alışveriş yaptı."</p><p class="muted">Kanıt kartı: ${nc}</p>${CR.tip(tip)}<div class="row">${K.talkRow(TT())}</div>`}},
+   if(s.done.q1&&s.done.q2)return `<h2>Pazar</h2><p>Suçlu belli! Şimdi <b>sahte paraları ayır</b>.</p>`;
+   const tip=!done('cizelge')?'Yeni: <b>mantık çizelgesi</b>. Pazar defterinden başla.':nc>=4?'<b>Pano</b>\'yu aç: kim, hangi tezgâh?':'Teraziye ve etiketçiye git. Yerde parlayan bir şey ara.';
+   return `<h2>Cumartesi pazarı</h2><p>Pazarda <b>sahte altın</b> var! Üç müşteriden biri suçlu.</p><p class="muted">Kanıt kartı: ${nc}</p>${CR.tip(tip)}<div class="row">${K.talkRow(TT())}</div>`}},
  cizelge:{dark:0,sky:['#f0d8b0','#f8e8c8','#fff8ec'],
   sound:()=>({ev:[['tick',1.5,2]]}),
   art:()=>sky+`<rect x="30" y="90" width="540" height="680" rx="10" fill="#f4e8d0" stroke="#8a6a4a" stroke-width="4"/>`,
@@ -63,7 +63,7 @@ const scenes={
     TN.forEach((t,c)=>{const i=r*3+c,v=ok?(o.perm[r]===c?1:2):st.gr[i];u+=`<g ${ok?'':`data-k="gc:${i}" style="cursor:pointer"`}><rect x="${X+c*CW+3}" y="${Y+r*RH+3}" width="${CW-6}" height="${RH-6}" rx="8" fill="${v===1?'#d8f0d8':v===2?'#f8dcd4':'#fff'}" stroke="#8a6a4a" stroke-width="2"/><text x="${X+c*CW+CW/2}" y="${Y+r*RH+RH/2+14}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="38" fill="${v===1?GREEN:RED}">${v===1?'✓':v===2?'✗':''}</text></g>`})});
    if(!ok)u+=tile(200,600,200,66,'Kontrol et',{k:'gchk',fs:22,ff:'Inter',bg:'#ffe9c8'});return u},
   panel:()=>done('cizelge')?`<h2>Pazar defteri</h2><p>Çizelge tamam. Kart Pano'na eklendi.</p><div class="row">${CR.back}</div>`:
-   `<h2>Pazar defteri</h2><p>Muhtar kimin hangi tezgâhtan alışveriş yaptığını not etmiş ama karışık. Her müşteri <b>tek bir</b> tezgâhtan aldı, her tezgâha <b>tek bir</b> müşteri geldi.</p>${CR.tip('Bir kutuya dokun: bir kez <b>✓</b> (kesin), iki kez <b>✗</b> (olamaz), üç kez boş. Önce olamayanlara ✗ koy; bir satırda tek boş kalırsa o ✓\'dir.')}<div class="row">${E.hintBtn('cizelge')}${CR.back}</div>`},
+   `<h2>Pazar defteri</h2><p>Kim hangi tezgâha gitti? Her kişi <b>tek</b> tezgâha gitti.</p>${CR.tip('1 dokunuş <b>✓</b>, 2 dokunuş <b>✗</b>. Tek boş kalırsa o ✓\'dir.')}<div class="row">${E.hintBtn('cizelge')}${CR.back}</div>`},
  terazi:{dark:.05,sky:['#e8d0a8','#f4e0c0','#fff4e0'],
   sound:()=>({ev:[['tick',2,3]]}),
   art:()=>sky+`<rect x="0" y="640" width="600" height="160" fill="#a88a6a"/>`,
@@ -74,7 +74,7 @@ const scenes={
    u+=tile(70,670,200,60,'Tart',{k:'tw',fs:22,ff:'Inter',bg:'#ffe9c8'})+`<text x="430" y="690" text-anchor="middle" font-family="Inter" font-weight="700" font-size="14" fill="${INK}">Sahte kese hangisi?</text>`+rng(0,n).map(i=>tile(330+i*(n>3?50:66),700,n>3?44:58,44,String.fromCharCode(65+i),{k:'tf:'+i,fs:20})).join('');
    return u+`<text x="300" y="770" text-anchor="middle" font-family="Inter" font-weight="700" font-size="15" fill="${INK}">${st.trq+1}/${R.length} · tartı: ${st.tw}</text>`},
   panel:()=>done('terazi')?`<h2>Terazi</h2><p>Sahte para ${TA[P().tz]} gelen kesedeymiş.</p><div class="row">${CR.back}</div>`:
-   `<h2>Terazi</h2><p>Her tezgâhın kasası bir kesede. Sahte altın, gerçeğinden <b>hafiftir</b>. Keseleri teraziye koy (dokun), <b>Tart</b>'a bas, sonra sahte keseyi seç.</p>${CR.tip('Üç kese varsa tek tartı yeter: iki keseyi tart; denge varsa sahte olan dışarıdaki kesedir, yoksa hafif olan.')}<div class="row">${E.hintBtn('terazi')}${CR.back}</div>`},
+   `<h2>Terazi</h2><p>Sahte kese <b>hafiftir</b>. İki keseye dokun, <b>Tart</b>'a bas.</p>${CR.tip('Denge varsa sahte olan dışarıdadır.')}<div class="row">${E.hintBtn('terazi')}${CR.back}</div>`},
  etiket:{dark:.05,sky:['#f0c8c8','#f8dcd8','#fff0ec'],
   sound:()=>({ev:[['tick',1.4,2]]}),
   art:()=>sky+`<rect x="0" y="620" width="600" height="180" fill="#a87a6a"/>`+rng(0,5).map(i=>`<rect x="${80+i*92}" y="${560}" width="70" height="60" fill="${TC[i%3]}" stroke="${INK}"/>`).join(''),
@@ -82,19 +82,19 @@ const scenes={
    let u=`<rect x="90" y="200" width="420" height="100" rx="14" fill="${CREAM}" stroke="${INK}" stroke-width="2"/><text x="300" y="265" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="36" fill="${INK}">${w} + ?</text>`;
    ['LI','Lİ','LU','LÜ'].forEach((v,i)=>u+=tile(55+i*125,340,110,70,'-'+v.toLocaleLowerCase('tr'),{k:'et:'+v,fs:30}));return u+`<text x="300" y="450" text-anchor="middle" font-family="Inter" font-weight="700" font-size="15" fill="${INK}">${st.eq+1}/${o.length}</text>`},
   panel:()=>done('etiket')?`<h2>Etiketçi</h2><p>Etiketler yazıldı. Kart Pano'na eklendi.</p><div class="row">${CR.back}</div>`:
-   `<h2>Etiketçi</h2><p>Etiketçi kavanozlara "peynir<b>li</b>", "bal<b>lı</b>" diye yazıyor ama yardım istiyor. Kelimeye doğru eki seç.</p>${CR.tip('Bu ekin <b>dört</b> hâli var: son ünlü <b>a, ı</b> → -lı; <b>e, i</b> → -li; <b>o, u</b> → -lu; <b>ö, ü</b> → -lü.')}<div class="row">${E.hintBtn('etiket')}${CR.back}</div>`},
+   `<h2>Etiketçi</h2><p>Peynir<b>li</b>, bal<b>lı</b>… <b>Doğru eki</b> seç.</p>${CR.tip('<b>a, ı</b> → -lı · <b>e, i</b> → -li · <b>o, u</b> → -lu · <b>ö, ü</b> → -lü')}<div class="row">${E.hintBtn('etiket')}${CR.back}</div>`},
  ayir:{dark:.05,sky:['#e8d0a8','#f4e0c0','#fff4e0'],
   sound:()=>({ev:[['tick',2,3]]}),
   art:()=>sky+`<rect x="40" y="160" width="520" height="520" rx="20" fill="#6a4a2a"/>`,
   ui:()=>{const s=S(),st=s.st,o=P().ay;let u='';o.k.forEach((f,i)=>{const x=150+(i%3)*150,y=260+Math.floor(i/3)*150,out=st.af.includes(i)||done('ayir')&&f;u+=`<g data-k="ay:${i}" style="cursor:pointer" opacity="${out?.25:1}">${coin(x,y,56,f)}</g>`;if(out)u+=`<text x="${x}" y="${y+14}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="44" fill="${RED}">✗</text>`});
    return u+`<text x="300" y="720" text-anchor="middle" font-family="Inter" font-weight="700" font-size="16" fill="${INK}">Sahte: ${st.af.length}/${o.f.length}</text>`},
   panel:()=>done('ayir')?`<h2>Paraları ayır</h2><p>Bütün sahte paralar ayrıldı!</p><div class="row"><button class="btn pri" data-k="go:son">Muhtara götür</button></div>`:
-   `<h2>Paraları ayır</h2><p>Kasadaki paraların bazıları sahte. Gerçek paralarda ortada <b>yıldız</b> ve kenarda <b>noktalı halka</b> var. Sahteleri bul ve dokun.</p><div class="row">${E.hintBtn('ayir')}${CR.back}</div>`},
+   `<h2>Paraları ayır</h2><p>Gerçek parada <b>yıldız</b> ve <b>noktalı halka</b> var. Sahtelere dokun.</p><div class="row">${E.hintBtn('ayir')}${CR.back}</div>`},
  son:{noDark:1,sky:['#f0c890','#f8dcb0','#fff4e0'],
   sound:()=>({drone:[261.6,329.6,392],ev:[['bird',2,4]]}),
   art:()=>sky+`<path d="M0 800 V620 H600 V800Z" fill="#c8a878"/>`+coin(470,180,40)+CR.person('x',130,800,1.1,INK,GOLD)+CR.person('x',290,800,1.05,'#4a3020',GOLD)+CR.person('nazim',470,800,1,INK,GOLD),
   ui:()=>'',
-  panel:()=>{const o=P();return `<h2>Pazar temizlendi</h2><p><b>${MN[o.c]}</b> kızarıyor: "Paraları bir keseyle kapıma bırakmışlar; 'pazarda harca, karşılığında tarla senin' diye. Altında yine… <b>— U.</b>"</p><p>Öğretmen Nazım paralara bakmadan cebine atıyor: "Bunları ben muhtara götürürüm." Pazar defterinin köşesinde tebeşir tozu kalıyor.</p>${CR.tip('Mantık çizelgesi Kalfa vakalarında çok çıkacak: önce olamayanlara ✗ koy, kalan tek seçenek ✓\'dir.')}<div class="row"><button class="btn pri" data-k="end">Bölümü bitir</button></div>`}}
+  panel:()=>{const o=P();return `<h2>Pazar temizlendi</h2><p><b>${MN[o.c]}</b> kızarıyor: "Bana tarla sözü verdiler. Altında yine… <b>— U.</b>"</p><p>Nazım paraları bakmadan cebine atıyor. Defterde <b>tebeşir tozu</b> kalıyor…</p><div class="row"><button class="btn pri" data-k="end">Bölümü bitir</button></div>`}}
 };
 
 const CARDS_={
@@ -106,23 +106,23 @@ const CARDS_={
  yalan:{t:'Parmakla gösterme',x:o=>`"${MA[(o.c+1)%3]} izle; cebi hep şıkır şıkır!"`,src:'Bir müşteri',sup:{q1:o=>MU[(o.c+1)%3]}}};
 const QUESTIONS=[
  {id:'q2',q:'Sahte para hangi tezgâhta harcandı?',need:2,opts:()=>TZ.map((k,i)=>[k,TN[i]]),answer:o=>TZ[o.tz],ok:'Doğru! Kanıtlar aynı tezgâhı gösteriyor.',wrong:()=>'Terazideki hafif keseye ve tezgâhtaki şikâyete bak.'},
- {id:'q1',q:'Sahte parayı kim getirdi?',need:2,opts:()=>MU.map((k,i)=>[k,MN[i]]),answer:o=>MU[o.c],ok:'Doğru! Çizelge ve yaldız boyası aynı kişiyi gösteriyor.',wrong:()=>'Sahte paranın harcandığı tezgâha kim gitti? Çizelgeye bak. Yaldız boyasını kim aldı?'}];
+ {id:'q1',q:'Sahte parayı kim getirdi?',need:2,opts:()=>MU.map((k,i)=>[k,MN[i]]),answer:o=>MU[o.c],ok:'Doğru! Çizelge ve yaldız boyası aynı kişiyi gösteriyor.',wrong:()=>'Sahte para hangi tezgâhta? Oraya kim gitti?'}];
 
 EK.add({...CR.base,
  id:'cirak9',title:'Çırak 9 · Pazar Karmaşası',start:'map',scenes,requires:'cirak8',
  thumb:`<rect width="80" height="80" fill="#f0c890"/>${coin(28,40,16)}${coin(54,46,16,'yildiz')}<path d="M10 70 H70" stroke="#8a5a3a" stroke-width="4"/>`,
- blurb:'Cumartesi pazarında sahte paralar dolaşıyor. Çizelgeyi doldur, teraziyi kullan.',region:'Köy pazarı, cumartesi',color:'#d8a060',dark:.1,
+ blurb:'Pazarda sahte altın var! Suçluyu bul.',region:'Köy pazarı, cumartesi',color:'#d8a060',dark:.1,
  badges:[{id:'cizelgeci',n:'Çizelge Ustası',d:'Pazar Karmaşası\'nın çizelgesini ilk denemede doğru kontrol et.',g:'check',t:s=>!s.st.gmiss}],
- opening:[{art:`<rect width="300" height="170" fill="#f8dcb0"/>${[0,1,2].map(i=>`<g transform="translate(${60+i*90},150)"><rect x="-36" y="-30" width="72" height="30" fill="#8a5a3a"/><path d="M-40 -30 L-30 -56 H30 L40 -30Z" fill="${TC[i]}"/></g>`).join('')}`,t:'Cumartesi pazarı. Peynirci, balıkçı, çiçekçi… herkes tezgâhında.'},
-  {art:`<rect width="300" height="170" fill="#fff4e0"/>${coin(110,85,34)}${coin(190,85,34,'yildiz')}`,t:'Akşam kasalar sayılınca ortaya çıktı: <b>sahte altın paralar</b>!'},
+ opening:[{art:`<rect width="300" height="170" fill="#f8dcb0"/>${[0,1,2].map(i=>`<g transform="translate(${60+i*90},150)"><rect x="-36" y="-30" width="72" height="30" fill="#8a5a3a"/><path d="M-40 -30 L-30 -56 H30 L40 -30Z" fill="${TC[i]}"/></g>`).join('')}`,t:'Cumartesi pazarı. Herkes tezgâhında.'},
+  {art:`<rect width="300" height="170" fill="#fff4e0"/>${coin(110,85,34)}${coin(190,85,34,'yildiz')}`,t:'Akşam kasalar sayıldı: <b>sahte altın</b>!'},
   {art:`<rect width="300" height="170" fill="#f0d8b0"/>${CR.person('nazim',110,168,.7,INK,GOLD)}${CR.person('cirak',190,168,.62,INK,GOLD)}`,t:'Öğretmen Nazım: "Bugünkü ders: <b>çizelge</b>. Olmayanı ele, kalan doğrudur."'}],
  fragments:[],puzzles:['cizelge','terazi','etiket','q2','q1','ayir'],letterFr:[],noBook:1,cardMsg:'Yeni kanıt kartı: ',
  cards:CARDS_,questions:QUESTIONS,
- onEnter:n=>{if(n==='cizelge')CR.coach('cizelge','Mantık çizelgesi','Satırlar <b>kişiler</b>, sütunlar <b>tezgâhlar</b>. Bir ipucu "almadı" diyorsa o kutuya <b>✗</b> koy. Bir satırda iki ✗ varsa, kalan kutu <b>✓</b> olur; aynı sütundaki öbür kutular ✗ olur.',`<rect width="300" height="140" fill="#f4e8d0"/>${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${80+c*50}" y="${12+r*40}" width="46" height="36" rx="5" fill="${r===0&&c===1?'#d8f0d8':'#fff'}" stroke="#8a6a4a"/><text x="${103+c*50}" y="${38+r*40}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="22" fill="${r===0&&c===1?GREEN:RED}">${r===0?(c===1?'✓':'✗'):c===1?'✗':''}</text>`).join('')).join('')}`)},
+ onEnter:n=>{if(n==='cizelge')CR.coach('cizelge','Mantık çizelgesi','Satır = <b>kişi</b>, sütun = <b>tezgâh</b>. "Gitmedi" ise <b>✗</b>. İki ✗ varsa kalan <b>✓</b>.',`<rect width="300" height="140" fill="#f4e8d0"/>${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${80+c*50}" y="${12+r*40}" width="46" height="36" rx="5" fill="${r===0&&c===1?'#d8f0d8':'#fff'}" stroke="#8a6a4a"/><text x="${103+c*50}" y="${38+r*40}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="22" fill="${r===0&&c===1?GREEN:RED}">${r===0?(c===1?'✓':'✗'):c===1?'✗':''}</text>`).join('')).join('')}`)},
  fixState:s=>{s.st.asked=s.st.asked||{};s.st.tl=s.st.tl||[];s.st.af=s.st.af||[];s.st.gr=s.st.gr||Array(9).fill(0)},
  secrets:{kedi9:{name:'Pazar kedisi',msg:'Balıkçının tezgâhının altında sinsice bekleyen bir kedi.'}},
  ranks:[[750,'Mantıklı Çırak'],[-1e9,'Çalışkan Çırak']],
- endText:'Mantık çizelgesini doldurdun, terazide sahte keseyi buldun ve sahte paraları ayırdın.',
+ endText:'Çizelgeyi doldurdun, sahte paraları buldun.',
  teaser:'Yaldız boyası şişesinin etiketinde: "Köy Okulu · resim dersi".',
  next:'Nazım\'ın Sınavı',
  generate(R){const o={};o.c=R.int(3);
@@ -143,7 +143,7 @@ EK.add({...CR.base,
   terazi:o=>{const Q=o.tr[Math.min(S().st.trq,1)];return `Sahte kese: ${String.fromCharCode(65+Q.f)}.`},
   etiket:o=>{const w=o.ek[Math.min(S().st.eq,3)];return `${w}${ekOf(w)}.`},
   ayir:'Sahte paralarda ya ortadaki yıldız ya da kenardaki noktalı halka eksik.',
-  pano:'Önce tezgâhı bul: terazi, yerdeki yaldız ve tezgâhtaki şikâyet. Sonra kişiyi: o tezgâha çizelgeye göre kim gitti, yaldız boyasını kim aldı?'},
+  pano:'Önce tezgâhı bul: terazi, yaldız, şikâyet. Sonra kişiyi: çizelge ve boya.'},
  actions:{gc:gTap,gchk:()=>{const st=S().st;const before=S().done.cizelge;gChk();if(!S().done.cizelge&&!before)st.gmiss=1},tp:tPut,tw:tWeigh,tf:tPick,et:eTap,ay:aTap,talk:b=>K.talk(+b,TT()),ask:b=>K.ask(b,TT())}
 });
 })();

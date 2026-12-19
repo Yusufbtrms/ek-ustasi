@@ -54,7 +54,7 @@ const OPENALL=true; // DENEME: bütün bölümler açık. Yayından önce false 
 const kalfaOpen=()=>{if(OPENALL)return true;const c=inTier('cirak').slice(0,5);return !!SET.skipC||c.every(isSolved)};
 const ustaOpen=()=>OPENALL||inTier('kalfa').filter(isSolved).length>=5;
 const unlocked=id=>{if(OPENALL)return true;const d=CASES[id],t=tierOf(id);if(t==='kalfa'&&!kalfaOpen())return false;if(t==='usta'&&inTier('kalfa').filter(isSolved).length<ustaNeed(id))return false;return !d.requires||isSolved(d.requires)};
-const lockMsg=id=>{const t=tierOf(id),d=CASES[id];if(t==='kalfa'&&!kalfaOpen())return "Kalfa vakaları Çırak'ın 5. bölümü bitince açılır.";if(t==='usta'&&inTier('kalfa').filter(isSolved).length<ustaNeed(id))return `Bu Usta dosyası ${ustaNeed(id)} Kalfa vakası çözünce açılır.`;return d.requires?`Bu vaka kilitli: önce ${CASES[d.requires].title.split(' · ')[0]}'i çöz.`:'Bu vaka kilitli.'};
+const lockMsg=id=>{const t=tierOf(id),d=CASES[id];if(t==='kalfa'&&!kalfaOpen())return "Kalfa vakaları Çırak'ın 5. bölümü bitince açılır.";if(t==='usta'&&inTier('kalfa').filter(isSolved).length<ustaNeed(id))return `Bu Usta dosyası ${ustaNeed(id)} Kalfa vakası çözünce açılır.`;return d.requires?`Kilitli. Önce şunu çöz: ${CASES[d.requires].title.split(' · ')[1]||CASES[d.requires].title}.`:'Bu vaka kilitli.'};
 // Puan çarpanı ve seviye adı: Usta denemesi ×1,5; yoksa bölümün seviyesi. (Eski kayıtlardaki "kolay" ×0,7 kalır.)
 // Denge: rütbe eşikleri bölümün azami puanından (bulmaca×100 + mektup 50 + gizli×150) hesaplanır.
 // Çırak: en üst = azami, orta = azami×0,75. Kalfa/Usta: en üst = azami−50, orta = azami×0,65.
@@ -312,6 +312,9 @@ function muzOne(id){const d=CASES[id];if(!d||!isSolved(id))return;SFX.page();con
  ${bd?`<h3>Rozet</h3><div class="bdgs">${bd}</div>`:''}${cho}
  <div class="row" style="margin-top:12px"><button class="btn pri" data-k="muzt:${tierOf(id)}">Vitrinlere dön</button><button class="btn" data-k="case:${id}">Yeniden oyna</button></div>`,1)}
 // ---------- son ----------
+// Merak kartı: sıradaki bölümün silueti ve merak sorusu. Bölüm bitince bir sonrakini merak ettirir.
+function hookCard(id){const d=CASES[id],ok=unlocked(id),t=tierOf(id),q=MQ(id)||d.blurb||'';
+ return `<button class="hook${ok?'':' lk'}" data-k="case:${id}"><span class="hs"><svg class="th" viewBox="0 0 80 80">${d.thumb||DEFTH}</svg></span><span class="hi"><small>Sıradaki · ${TM(t)[1]} ${inTier(t).indexOf(id)+1} · ${d.title.split(' · ')[1]||d.title}</small><b>${q}</b><em>${ok?'Öğrenmek için oyna ›':lockMsg(id)}</em></span></button>`}
 function ending(){const mins=Math.max(1,Math.round((S.pt||0)/60000)),sec=Object.keys(S.sec).length,ns=Object.keys(C.secrets).length,np=C.puzzles.filter(k=>S.done[k]).length;
  const dz=DF(S.diff);
  if(!S.final){const tb=tbAt(S.pt||0,C.id,dz[0]),raw=S.score+tb,mu=MUL(C.id,dz[0]),tot=Math.round(raw*mu);S.score=tot;S.final={tb,mins,ms:S.pt||0,raw,mult:mu,total:tot};SET.solved[C.id]=1;SET.secs=SET.secs||{};{const sv=SET.secs[C.id]=SET.secs[C.id]||[];Object.keys(S.sec).forEach(k=>{if(!sv.includes(k))sv.push(k)})}if(S.cho){SET.choices=SET.choices||{};SET.choices[C.id]=S.cho}prof().games=(prof().games||0)+1;SET.stars=SET.stars||{};const sk=C.id+':'+dz[0];SET.stars[sk]=Math.max(SET.stars[sk]||0,tot);SET.times=SET.times||{};if(S.pt&&(!SET.times[sk]||S.pt<SET.times[sk]))SET.times[sk]=S.pt;
@@ -329,7 +332,8 @@ function ending(){const mins=Math.max(1,Math.round((S.pt||0)/60000)),sec=Object.
  ${S.cho&&C.choices?`<p class="echo"><b>Kararın:</b> ${(C.choices.opts.find(x=>x.k===S.cho)||{}).n||''}</p>`:''}
  ${unl.length?`<p class="eunl">${unl.join(' ')}</p>`:''}${XA.endExtra?XA.endExtra(C,S):''}
  ${sec===ns&&ns?`<p class="esec"><b>Gizli sayfa:</b> ${C.teaser}</p>`:''}
- <div class="row ebtn">${nx&&unlocked(nx)?`<button class="btn pri" data-k="case:${nx}">Sıradaki: ${CASES[nx].title.split(' · ')[1]}</button>`:''}<button class="btn ${nx?'':'pri'}" data-k="play">Bölümler</button><button class="btn" data-k="menu">Menü</button></div>
+ ${nx?hookCard(nx):''}
+ <div class="row ebtn"><button class="btn ${nx&&unlocked(nx)?'':'pri'}" data-k="play">Bölümler</button><button class="btn" data-k="menu">Menü</button></div>
  <details class="code"><summary>Puan dökümü</summary><div class="score"><span>Çözülen bulmacalar (${np})</span><span>+${np*100}</span>${C.letterFr.length?`<span>Birleşen mektup</span><span>+${S.ltr.ok?50:0}</span>`:''}<span>Gizli noktalar (${sec}/${ns})</span><span>+${sec*150}</span><span>Hatalar (${S.miss})</span><span>−${S.pen}</span><span>İpuçları (${S.hints})</span><span>−${S.hints*TR(C.id).hint}</span><span>Süre puanı (${fmtT(F.ms!=null?F.ms:F.mins*60000)} · hedef ${fmtM(parMs(C.id,dz[0]))})</span><span>+${F.tb}</span>${F.raw?`<span>Seviye: ${DL(C.id,dz[0])}</span><span>×${String(F.mult).replace('.',',')}</span>`:''}<span class="t">Toplam</span><span class="t">${T}</span></div>${NB.length?`<p class="muted">${NB.map(b=>`<b>${b.n}:</b> ${b.d}`).join('<br>')}</p>`:''}${sec===ns?'':'<p class="muted">Bütün gizli noktaları bulursan gizli bir sayfa açılır.</p>'}<p class="muted tbst">Süre basamakları: ${tbSteps(C.id,dz[0]).map(([t,v])=>`${fmtM(t)} içinde +${v}`).join(' · ')} · sonrası 0.</p></details>
  <details class="code"><summary>Sıralama (bu cihaz)</summary><table class="lb"><tr><th>#</th><th>Kod</th><th>Tarih</th><th>Puan</th></tr>${LBC.map((e,i)=>`<tr class="${e.me?'me':''}"><td>${i+1}</td><td>${e.c||'—'}</td><td>${e.d}</td><td>${e.s}</td></tr>`).join('')}</table><p class="muted">Vaka kodun <b>${S.code}</b>. Arkadaşına ver, aynı vakayı o da çözsün; puanlarınızı karşılaştırın.</p><div class="row"><button class="btn" data-k="new">Aynı vakayı yeni kodla oyna</button></div></details></div>`)}
 
@@ -403,13 +407,15 @@ const MI={muze:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9 L12 3.
  map:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="1.5"/></svg>',
  bd:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8.5 14l-2 7 5.5-3 5.5 3-2-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="9" r="2.4" fill="currentColor"/></svg>',
  set:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>'};
+const MQ=id=>((window.MERAK||{})[id]||{}).q||'',MR=id=>((window.MERAK||{})[id]||{}).r||'';
+const prevOf=id=>{const L=inTier(tierOf(id)),i=L.indexOf(id);return i>0?L[i-1]:(tierOf(id)==='kalfa'?inTier('cirak').slice(-1)[0]:null)};
 function nextCase(){return ORDER.find(id=>!isSolved(id)&&unlocked(id))}
 function menu(){BACK='menu';MC=MC||C.id;const cur=S.started&&!S.final,L=lvl(),nb=Object.keys(SET.badges||{}).length,tp=Object.values(SET.stars||{}).reduce((a,b)=>a+b,0),ns=ORDER.filter(isSolved).length;
  const pp=prof(),nx=nextCase(),day=Math.floor(Date.now()/864e5),soz=SOZ[day%SOZ.length];
  const big=(k,d,ey,tt,sub,cta)=>`<button class="nextc" data-k="${k}"><svg class="th" viewBox="0 0 80 80">${d.thumb||DEFTH}</svg><span class="ni"><small>${ey}</small><b>${tt}</b><em>${sub}</em></span><span class="go">${cta}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></button>`;
  const tierPos=id=>{const t=tierOf(id),i=inTier(t).indexOf(id);return `${TM(t)[1]} ${i+1}`};
  const hero=cur?big('close',C,'Yarım kaldı · '+tierPos(C.id),C.title.split(' · ')[1]||C.title,`${DL(C.id,S.diff)} · ${S.score||0} puan`,'Devam')
-  :nx?big(ORDER.some(isSolved)?'next:'+nx:'play',CASES[nx],(ns?'Sıradaki · ':'İlk vakan · ')+tierPos(nx),CASES[nx].title.split(' · ')[1],CASES[nx].region||TM(tierOf(nx))[3],ns?'Başla':'Oyna')
+  :nx?big('next:'+nx,CASES[nx],(ns?'Sıradaki · ':'İlk vakan · ')+tierPos(nx),CASES[nx].title.split(' · ')[1],MQ(nx)||CASES[nx].region||TM(tierOf(nx))[3],ns?'Başla':'Oyna')
   :`<button class="nextc done" data-k="play"><span class="ni"><small>Bütün vakalar çözüldü</small><b>Usta zorluğunda yeniden dene</b><em>Daha yüksek puan, yeni kodlar</em></span></button>`;
  const rk=`<div class="rank" data-k="cmap" role="button" tabindex="0"><span class="rn">${L.name}</span><span class="bar"><i style="width:${Math.round(L.p*100)}%"></i></span><span class="rx">${L.nx?`${L.tot} / ${L.nx[0]} · ${L.nx[1]}`:L.tot+' puan · en yüksek rütbe'}</span></div>`;
  overlay(`<div class="title nt"><button class="pchip" data-k="prof">${avSvg(pp.av,34)}<span>${pp.name?escH(pp.name):'Profil'}<small>${L.name}</small></span></button><div class="logo">${LOGO}<h1>Ek Ustası</h1><p>Fenerin ışığında gizemler, kelimelerde sırlar.</p>${rk}</div>
@@ -552,8 +558,8 @@ function sets(){const fz=SET.fz||0,seg=(k,v,opts)=>`<div class="seg">${opts.map(
 <div class="menu"><button class="btn pri" data-k="${BACK}">Geri</button></div>`,1)}
 function startCase(code,dk){NEWD=dk||'normal';if(MC&&MC!==C.id){if(!unlocked(MC))return;C=CASES[MC]}stopVoice();S=fresh(code);S.started=1;S.t0=Date.now();setSub();$('ov').hidden=true;go(C.start);emit('start',C.id);if(!SET.tut&&tierOf(C.id)!=='cirak'&&!Object.keys(SET.solved||{}).length)return guide(0,'start');if(C.opening)opening(0)}
 // Bölüm girişi: her vakanın kendi resimli kısa hikâyesi.
-function opening(i){const L=C.opening,o=L[i],n=L.length,last=i+1>=n;SFX.page();
- overlay(`<div class="op"><svg viewBox="0 0 300 170" aria-hidden="true">${o.art}</svg><p>${o.t}</p><div class="dots">${L.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><div class="row">${last?'':'<button class="btn" data-k="close">Atla</button>'}<button class="btn pri" data-k="${last?'close':'op:'+(i+1)}">${last?'Başla':'İleri'}</button></div></div>`)}
+function opening(i){const L=C.opening,o=L[i],n=L.length,last=i+1>=n;SFX.page();const pv=prevOf(C.id),rc=i===0&&pv&&isSolved(pv)&&MR(C.id);
+ overlay(`<div class="op">${rc?`<p class="recap"><small>Önceki bölümde</small>${rc}</p>`:''}<svg viewBox="0 0 300 170" aria-hidden="true">${o.art}</svg><p>${o.t}</p><div class="dots">${L.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><div class="row">${last?'':'<button class="btn" data-k="close">Atla</button>'}<button class="btn pri" data-k="${last?'close':'op:'+(i+1)}">${last?'Başla':'İleri'}</button></div></div>`)}
 
 // ---------- tıklamalar ----------
 function act(k){unlock();const i=k.indexOf(':'),a=i<0?k:k.slice(0,i),b=i<0?'':k.slice(i+1);
