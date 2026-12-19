@@ -44,6 +44,13 @@ Menüdeki **Nasıl oynanır?** bağlantısı oyunun döngüsünü 6 resimli sayf
 
 Sıralama şimdilik bu cihazdaki oyunlardan yapılır (son 40 günün oyunları saklanır). Herkesle ortak çevrimiçi sıralama çok oyunculu modla gelecek.
 
+## Puanlama ve denge
+- **Puan:** her bulmaca +100, birleşen mektup +50, her gizli nokta +150; hata Çırak'ta −10, Kalfa'da −15; ipucu −25.
+- **Süre bonusu:** 300'den başlar ve düz bir çizgiyle azalır: Çırak'ta 15, Kalfa ve Usta'da 35 dakikada sıfır olur.
+- **Rütbe eşikleri** her bölümün azami puanından otomatik hesaplanır (azami = bulmaca×100 + mektup 50 + gizli×150). Çırak: en üst rütbe azami+50. Kalfa/Usta: en üst azami−50, orta azami×0,65. Yeni bölümler de bu kurala uyar.
+- **Fener yağı:** Çırak'ta sahnede yaklaşık 15 dakika, Kalfa'da yaklaşık 10 dakika yeter (yağ kandili +35, ateş böceği +50). Usta zorluğunda 1,4 kat hızlı biter.
+- **Denge testi (Aralık 2026):** 20 bölümün her biri 300 vaka koduyla (Kalfa'da üç zorlukta) üretildi; hata, takılma ya da tutarsızlık yok. Üç oyuncu tipiyle yapılan simülasyonda usta oyuncu üst, ortalama oyuncu orta, yeni başlayan alt rütbeyi alıyor.
+
 ## Seviyeler: Çırak, Kalfa, Usta
 
 > **Deneme sürümü:** Şu an bütün bölümler açık (`kaynak/motor.js` içinde `OPENALL=true`). Yayından önce `false` yapılınca kilitler geri gelir.

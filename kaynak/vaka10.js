@@ -211,10 +211,10 @@ EK.add({
  onEnter:n=>{if(n==='map')return;K.entry('dawnin',1400);const st=S().st;if(STAR.some(x=>x[0]===n)&&st.trail[st.trail.length-1]!==n&&!st.trail.includes(n))st.trail.push(n)},
  fixState:s=>{s.st.asked=s.st.asked||{};s.st.kplay=0;s.st.cmov=0;s.st.cshow=0;s.st.klit=-1},
  lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık suyun ve gecenin altını gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık tebeşir izlerini gösterir.'}},
- inkLens:'mavi',oilRate:.26,oilPanelAt:70,
+ inkLens:'mavi',oilRate:.17,oilPanelAt:70,
  soundKey:s=>s.done.final?'d':'',
  secrets:{baykus:{name:'Baykuş',msg:'Değirmenin üstünde ilk gecedeki baykuş.'},kurt:{name:'Kurt',msg:'İlk vakadaki "kurt": aslında köyün yaşlı köpeği. +1 ateş böceği.',reward:s=>s.ff+=1},kurbaga10:{name:'Kuyu kurbağası',msg:'Mavi ışıkta kuyunun kenarında bir kurbağa.'},kuyruklu10:{name:'Kuyruklu yıldız',msg:'Mavi ışıkta şafaktan önce son bir kuyruklu yıldız.'}},
- ranks:[[1650,'Efsane Fenerci'],[1150,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
+ ranks:[[1500,'Efsane Fenerci'],[1000,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
  endText:'Şafak söktü. Usta yakalandı, sahte tapular yakıldı ve Değirmen köyünün tabelalarındaki son harfler de yerine yazıldı. Bütün vakalar çözüldü.',
  teaser:'Rıza\'nın değirmeninin çarkında yeni bir harf kazınmış: başka bir dilde. Fenerci\'nin yolculuğu belki başka ülkelerde sürer…',
  generate(R,lv='normal'){const o={};o.hide=R.pick(HIDES);const li={kolay:0,normal:1,usta:2}[lv];

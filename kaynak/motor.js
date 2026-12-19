@@ -54,6 +54,12 @@ const ustaOpen=()=>OPENALL||inTier('kalfa').filter(isSolved).length>=5;
 const unlocked=id=>{if(OPENALL)return true;const d=CASES[id],t=tierOf(id);if(t==='kalfa'&&!kalfaOpen())return false;if(t==='usta'&&!ustaOpen())return false;return !d.requires||isSolved(d.requires)};
 const lockMsg=id=>{const t=tierOf(id),d=CASES[id];if(t==='kalfa'&&!kalfaOpen())return "Kalfa vakaları Çırak'ın 5. bölümü bitince açılır.";if(t==='usta'&&!ustaOpen())return 'Usta vakaları 5 Kalfa vakası çözünce açılır.';return d.requires?`Bu vaka kilitli: önce ${CASES[d.requires].title.split(' · ')[0]}'i çöz.`:'Bu vaka kilitli.'};
 // Puan çarpanı ve seviye adı: Usta denemesi ×1,5; yoksa bölümün seviyesi. (Eski kayıtlardaki "kolay" ×0,7 kalır.)
+// Denge: rütbe eşikleri bölümün azami puanından (bulmaca×100 + mektup 50 + gizli×150) hesaplanır.
+// Çırak: en üst = azami+50, orta = azami×0,75. Kalfa/Usta: en üst = azami−50, orta = azami×0,65.
+function autoRanks(d){if(!d.ranks||d.ranks.length<2)return;const mx=d.puzzles.length*100+((d.letterFr||[]).length?50:0)+Object.keys(d.secrets||{}).length*150,ci=(d.tier||'kalfa')==='cirak',r50=x=>Math.round(x/50)*50;
+ d.maxPts=mx;d.ranks=d.ranks.map((r,i,a)=>[i===a.length-1?-1e9:i===0?mx+(ci?50:-50):r50(mx*(ci?.75:.65)),r[1]])}
+// Süre bonusu: 300'den başlar, Çırak'ta 15, Kalfa ve Usta'da 35 dakikada sıfıra iner.
+const TBLIM=id=>tierOf(id)==='cirak'?15:35;
 const MUL=(id,z)=>z==='usta'?1.5:z==='kolay'?.7:TM(tierOf(id))[2];
 const DL=(id,z)=>z==='usta'&&tierOf(id)!=='usta'?'Usta denemesi':z==='kolay'?'Kolay':TM(tierOf(id))[1];
 const bestN=id=>{const st=SET.stars||{};return Math.max(st[id+':normal']||0,st[id+':kolay']||0)};
@@ -261,7 +267,7 @@ function bsub(qid){const q=C.questions.find(x=>x.id===qid),B=S.bd,ans=B.ans[qid]
 // ---------- son ----------
 function ending(){const mins=Math.max(1,Math.round((S.pt||0)/60000)),sec=Object.keys(S.sec).length,ns=Object.keys(C.secrets).length,np=C.puzzles.filter(k=>S.done[k]).length;
  const dz=DF(S.diff);
- if(!S.final){const tb=Math.max(0,300-mins*15),raw=S.score+tb,mu=MUL(C.id,dz[0]),tot=Math.round(raw*mu);S.score=tot;S.final={tb,mins,ms:S.pt||0,raw,mult:mu,total:tot};SET.solved[C.id]=1;prof().games=(prof().games||0)+1;SET.stars=SET.stars||{};const sk=C.id+':'+dz[0];SET.stars[sk]=Math.max(SET.stars[sk]||0,tot);
+ if(!S.final){const tb=Math.max(0,Math.round(300*(1-(S.pt||0)/(TBLIM(C.id)*60000))/5)*5),raw=S.score+tb,mu=MUL(C.id,dz[0]),tot=Math.round(raw*mu);S.score=tot;S.final={tb,mins,ms:S.pt||0,raw,mult:mu,total:tot};SET.solved[C.id]=1;prof().games=(prof().games||0)+1;SET.stars=SET.stars||{};const sk=C.id+':'+dz[0];SET.stars[sk]=Math.max(SET.stars[sk]||0,tot);
   LB.forEach(e=>delete e.me);LB.push({s:tot,c:S.code,k:C.id,z:dz[0],d:new Date().toLocaleDateString('tr-TR'),t:Date.now(),n:prof().name||'',me:1});LB.sort((a,b)=>b.s-a.s);const lk=e=>(e.k||'vaka1')+(e.z||'normal'),old=Date.now()-40*864e5;LB=LB.filter((e,i,a)=>a.filter(x=>lk(x)===lk(e)).indexOf(e)<8||lbT(e)>old).slice(0,400)}
  if(!S.final.badges){S.final.badges=checkBadges();if(S.final.badges.length)setTimeout(()=>{SFX.secret();toast('Yeni rozet!')},500)}
  const NB=allBadges().filter(b=>S.final.badges.includes(b.id));
@@ -545,6 +551,7 @@ const kit={up:s=>s.toLocaleUpperCase('tr'),rng:(a,b)=>Array.from({length:b-a},(_
  talkRow:T=>T.TP.map((p,i)=>`<button class="btn amb" data-k="talk:${i}">${p}</button>`).join('')};
 return{kit,Art,SFX,sleep,toast,pts,gain,hud,card,board,gainLens,setLens,ambFor,gainTool,lamp,render,renderUI,panel,go,overlay,hintBtn,
  get S(){return S},get cb(){return !!SET.cb},get L(){return [lx,ly]},get P(){return P},get busy(){return busy},set busy(v){busy=v},
- add(def){CASES[def.id]=def;ORDER.push(def.id)},
+ add(def){autoRanks(def);CASES[def.id]=def;ORDER.push(def.id)},
+ get CASES(){return CASES},RNG,DIFF, // denge testi ve araçlar için
  start(){if(hot&&hot.ready)hot.ready(boot);else boot(null)}};
 })();
