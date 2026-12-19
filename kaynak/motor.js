@@ -74,7 +74,7 @@ const CLK='<svg viewBox="-8 -8 16 16" width="11" height="11" aria-hidden="true">
 const TRULE={cirak:{ff:3,hint:25,wq:30,we:15},kalfa:{ff:3,hint:25,wq:30,we:15},usta:{ff:2,hint:50,wq:60,we:30}};
 const TR=id=>TRULE[tierOf(id)]||TRULE.kalfa;
 // Usta dosyaları Kalfa ilerlemesiyle açılır: n. dosya için en az 4+n Kalfa vakası çözülmüş olmalı (ve önceki dosya).
-const ustaNeed=id=>4+inTier('usta').indexOf(id)+1;
+const ustaNeed=id=>Math.min(10,4+inTier('usta').indexOf(id)+1);
 const MUL=(id,z)=>z==='usta'?1.5:z==='kolay'?.7:TM(tierOf(id))[2];
 const DL=(id,z)=>z==='usta'&&tierOf(id)!=='usta'?'Usta denemesi':z==='kolay'?'Kolay':TM(tierOf(id))[1];
 const bestN=id=>{const st=SET.stars||{};return Math.max(st[id+':normal']||0,st[id+':kolay']||0)};

@@ -111,7 +111,7 @@ Usta dosyaları **Kalfa hikâyesinden bağımsızdır**: her dosya kendi başın
 - **Daha az yardım:** 2 ateş böceğiyle başlanır (Kalfa'da 3); ipucu −50 (Kalfa'da −25); Öğretmen Nazım'ın öğütleri yok.
 - **Ağır hatalar:** bulmacada her yanlış −25; Pano'da yanlış çıkarım −60, yanlış kanıt −30. "Kim" sorusu **üç** kanıt ister.
 - **Her şey koda göre değişir:** suçlu, saklanma yeri ve bütün bulmacalar.
-- **Gündüzden geceye:** Usta dosyaları aydınlıktan karanlığa ilerler. Usta 1 kış günü (krem, ceviz), Usta 2 kasım ikindisi (altın, pas), Usta 3 kış alacakaranlığı (pembe, mor), Usta 4 sisli akşam (koyu petrol yeşili), Usta 5 fırtınalı gece (lacivert, altın). Gökyüzü, karanlık oranı, patika zemini ve bölüm listesindeki resim buna uyar; sonraki dosyalar zifiri karanlıkta geçecek.
+- **Gündüzden geceye:** Usta dosyaları aydınlıktan karanlığa ilerler. Usta 1 kış günü (krem, ceviz), Usta 2 kasım ikindisi (altın, pas), Usta 3 kış alacakaranlığı (pembe, mor), Usta 4 sisli akşam (koyu petrol yeşili), Usta 5 fırtınalı gece (lacivert, altın). Usta 6–10 suç dosyalarıdır ve zifiri karanlıkta geçer: Usta 6 gece yarısı (mor), Usta 7 yangın gecesi (kor turuncu), Usta 8 zümrüt konak, Usta 9 çelik mavisi tren gecesi, Usta 10 kapkara gece ve altın fener ışığı. Gökyüzü, karanlık oranı, patika zemini ve bölüm listesindeki resim buna uyar.
 - **Her dosya başka görünür:** istasyon işaretleri dosyaya özgüdür (Usta 1 açık kitap, Usta 2 çan, Usta 3 mühürlü zarf, Usta 4 pusula); Usta 5'in haritası ve giriş şekli bambaşkadır (aşağıda).
 - **Atlas (Usta 1–4):** Usta haritası tek ekran değil, çevrilen bir atlas. Her dosyada üç sayfa var (ör. Çalmayan Çan: Kasaba meydanı, Ocak ağzı, Yeraltı galerisi); her sayfada iki istasyon, kendi çizimi ve sayfa çevirme animasyonu. Üçüncü sayfa (saklanma yeri) Pano'daki üç çıkarım bitince açılır. Sayfalar sağ/sol kenardaki kıvrık köşeden çevrilir.
 - **Patikalar:** Bir istasyona ilk gidişte önce karanlık bir patikadan geçilir: her sırada üç taş, biri güvenli; bir adımda yalnız öndeki ya da çaprazdaki taşa geçilir (saklanma yerine giden patika 7 sıra). Patikanın kuralı koda göre değişir:
@@ -121,6 +121,33 @@ Usta dosyaları **Kalfa hikâyesinden bağımsızdır**: her dosya kendi başın
   - **Yazılı taşlar:** yalnız doğru yazılmış kelimeye basılır (kitaplar / kitapler / kitablar).
 - **Tuzaklar:** Yanlış taşa basınca ekranı aniden dosyanın yaratığı kaplar (Arşiv hayaleti, Maden ruhu, Kar kurdu, Sis canavarı), ses ve titreşimle; −25 puan, fener yağı −8 ve patikanın başına dönüş. Basılan tuzak taş işaretli kalır. Ayarlar'da **Ani tuzak görüntüleri** kapatılabilir (o zaman yalnız kırmızı bir parlama olur). Geçilen patika bir daha yürünmez; istasyona kapı açılma animasyonuyla girilir. Patika başına bir ipucu sıradaki güvenli taşı söyler. Patikalar için hedef süreye 3 dakika eklenir.
 - Bulmacalar Kalfa'dakilerin tekrarı değil, yeni mekaniklerdir. Usta denemesi yoktur; puan zaten ×1,5. Usta sekmesinde önce Lonca Arşivi dosyaları, altında Kalfa vakalarının Usta denemeleri listelenir.
+
+### Usta 6–10: Suç dosyaları
+Beşinci dosyadan sonra Lonca Arşivi suç dosyalarına döner. Beş dosya tek bir hikâyeyle bağlıdır: şehri kırk yıldır şantajla yöneten **Fenerci**. Her dosya Fenerci'nin bir piyonunu yakalatır ve onun hakkında yeni bir iz bırakır: yaşlı ve yorgun bir ses (6), fener oyulmuş bir mühür yüzüğü (7), Lonca'yı kuran beş kişiden biri olduğu (8), adının kuruluş defterinden kazındığı (9). Onuncu dosyada yüzü ortaya çıkar. Fenerci her oyun kodunda dört eski kurucudan başka biridir.
+
+- **Zorluk artar:** patikalar uzar (6 → 8 sıra), "kim" sorusu Usta 8'den itibaren **dört** kanıt ister, kuşkuların kendi anlattıkları yanlış cevabı destekleyen yem kartlar bırakır, bedava film izleme hakkı 2'den 1'e düşer.
+- **Yeni mekanikler** (`kaynak/usta_suc.js`, hepsi koda göre değişir):
+  - **Sinematograf kaydı (kısa film):** siyah-beyaz, titreyen, çizik ve tanecikli bir film oynar. Saat ilerler, silüetler sokaktan geçer, bazıları kapılardan girer. Sorular ancak kayıt bitince açılır: hangi kapı, saat kaçta, kaç şapkalı, ilk giren ne taşıyordu? Bedava izleme hakkı bitince her izleme −25.
+  - **El yazısı:** mektuptaki yazım hatalarını bul (de/da, ki, mı/mi, kesme işareti, herkez/yalnış), sonra aynı alışkanlığı taşıyan kuşkulunun yazısını seç. Usta 10'da iki alışkanlık birden.
+  - **Çapraz sorgu:** tanığın ifadesinde kanıtlarla çelişen tek cümleyi ve onu çürüten kanıtı eşle; her itirazla bir sonraki tanık konuşur (2–3 tur).
+  - **Şifre çarkı:** 29 harfli Türk alfabesinde kaydırma. Usta 9'da her kelime bir fazla kaydırılmıştır.
+  - **Olay sırası:** 6–8 olayı ipuçlarına göre sırala ("önce oldu", "art arda", "arasında tam bir olay var").
+  - **Mantık ızgarası:** kim nerede? Yerler soldan sağa sıralı (oda, masa, vagon); 4×4 ya da kurban da dahil 5×5.
+  - **Fotoğraf farkı:** önceki ve sonraki fotoğraf arasında 5–6 fark; biri kilit kanıt.
+  - **Dizgi kasası:** kurşun harflerle eki doğru sırayla diz.
+  - **Terazi:** dokuz kadehten zehirlisini iki tartıda bul.
+  - **Parmak izi:** olay yerindeki döndürülmüş izi kayıtlı izle eşle (aynalanmamış).
+  - **Finaller:** fener panosu (ışıkları yak), karalama (nonogram), su kilitli sandık (boru döndürme), harfli sudoku (SİNYAL), fener ışını (ayna ve kristaller).
+- **Yeni tuzak yaratıkları:** Gölge adam, Alev yüzü, Zehirli yılan, Kara tren, Fenerci maskesi; yeni istasyon işaretleri: mühür, kurşun harf, kadeh, bilet, fener.
+- **Kararlar birikir:** Usta 6'nın açılışında Fenerci önceki dosyalardaki kararlarını sana hatırlatır. Usta 10'da maskesini indirince dokuz dosyadaki kararlarından en çok neye güvendiğini söyler (kurallara mı, insanlara mı, sırlara mı); son kararın metni de buna göre değişir.
+
+| Dosya | Suç | Yenilik | Final | Rozet |
+|---|---|---|---|---|
+| Usta 6 · Fenerci | Şantaj, çalınan berat | El yazısı, çapraz sorgu, şifre çarkı, olay sırası | Fener panosu | Pano Ustası |
+| Usta 7 · Yanan Matbaa | Kundaklama | **Kısa film**, mantık ızgarası, fotoğraf farkı, dizgi kasası | Karalama | Makinist |
+| Usta 8 · Son Akşam Yemeği | Zehirleme (kurban kurtulur) | Terazi, üç tanıklı sorgu, beş kişilik masa, parmak izi | Su kilitli sandık | Terazi Ustası |
+| Usta 9 · Gece Treni | Kayıp kurye | Beş vagonlu ızgara, artan şifre, sekiz olaylı sıra, parmak izi | Harfli sudoku | Kartal Göz |
+| Usta 10 · Fenerci'nin Yüzü | Fenerci kim? | Tek bedava izlemeli film, iki alışkanlıklı el yazısı, altı fark | Fener ışını | Tek Kare |
 
 ### Usta 1: Kâtibin Son Sayfası
 Kırk yıl önce bir kış gecesi loncanın baş kâtibi Ziya, içeriden kilitli okuma salonundan kayboldu. Dün loncaya onun el yazısıyla bir katalog kartı geldi: "Dosyamı kapatmayın." Lonca kütüphanesi, kış gecesi; koyu ahşap, parşömen ve mum ışığı.
@@ -294,6 +321,8 @@ Bütün vakaları tek bir kişi yönetiyordu: Usta. İzler ilk vakanın köyüne
 | `kaynak/usta3.js` | Usta 3: Mühürlü Mektuplar. |
 | `kaynak/usta4.js` | Usta 4: Haritacının Mirası. |
 | `kaynak/usta5.js` | Usta 5: Loncanın İlk Feneri (kule haritası, rüzgârlı merdiven). |
+| `kaynak/usta_suc.js` | Suç dosyalarının ortak mekanikleri: kısa film, el yazısı, sorgu, şifre, sıra, ızgara, fark, dizgi, terazi, parmak izi ve beş final. |
+| `kaynak/usta6.js` … `usta10.js` | Usta 6–10: Fenerci, Yanan Matbaa, Son Akşam Yemeği, Gece Treni, Fenerci'nin Yüzü. |
 | `kaynak/vaka1.js` | Vaka 1'in hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka2.js` | Vaka 2'nin hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka3.js` | Vaka 3'ün hikâyesi, sahneleri ve bulmacaları. |
