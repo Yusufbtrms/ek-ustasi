@@ -352,6 +352,16 @@ body.light .btn.tile.soonb .mi svg *{fill:#7a8a9a}
 .hrow.dock{grid-template-columns:repeat(5,1fr);gap:5px}.hrow.dock .btn{padding:8px 1px 6px}
 body.light .modec{background:linear-gradient(135deg,#ffffff,#f3ead8);border-color:#2f7f8a44;color:var(--ink);box-shadow:0 3px 10px #6a4a2a1f}body.light .modec b{color:#2a3440}body.light .modec small{color:#5a6a7a}body.light .modec em{color:#34404e}body.light .modec .mi{background:#2f7f8a12;border-color:#2f7f8a33}body.light .modec .mi svg *{fill:#c07a10}body.light .modec.soon .mi svg *{fill:#7a8a9a}body.light .modec .go{background:#c07a1018;color:#a06010;border-color:#c07a1055}body.light .modec.soon b{color:#4a5a6a}
 @media (max-height:700px){.modec{padding:6px 10px 6px 8px}.modec .mi{width:40px;height:40px}.modec .mi svg{width:26px;height:26px}.modec em{display:none}}
+
+/* Ortalama: Safari/WebKit'te ızgara sütunu taşmasın diye flex ile ortala */
+#ov{display:flex;align-items:center;justify-content:center}
+#ov>.box,#ov #box{flex:0 1 auto;width:min(640px,100%);max-width:100%;margin-left:auto;margin-right:auto}
+#ov.full #box{width:100%;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;padding-left:max(16px,calc((100% - 488px)/2));padding-right:max(16px,calc((100% - 488px)/2));scrollbar-gutter:stable}
+html:has(#ov.full:not([hidden])),html:has(#ov.full:not([hidden])) body{overflow:hidden}
+#ov:not(.full) #box{scrollbar-gutter:stable}
+#ov:not(.full) #box{max-height:94vh;max-height:94dvh}
+@supports not (overflow-x:clip){body{overflow-x:hidden}}
+#ovbg svg{display:block;width:100%;height:100%}
 </style>
 </head>
 <body>
