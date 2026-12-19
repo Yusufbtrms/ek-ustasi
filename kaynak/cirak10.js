@@ -125,7 +125,7 @@ EK.add({...CR.base,
  cards:CARDS_,questions:QUESTIONS,
  fixState:s=>{s.st.asked=s.st.asked||{};s.st.gr=s.st.gr||Array(9).fill(0)},
  secrets:{baykus10:{name:'Okul baykuşu',msg:'Okulun çatısında her sınavı izleyen yaşlı baykuş.'}},
- ranks:[[950,'Kalfa Adayı'],[700,'Usta Çırak'],[-1e9,'Çalışkan Çırak']],
+ ranks:[[900,'Kalfa Adayı'],[700,'Usta Çırak'],[-1e9,'Çalışkan Çırak']],
  endText:'Çıraklığını bitirdin: yön, saat, şifre ve çizelgeyi bir arada kullandın.',
  teaser:'Nazım\'ın masasında kırmızı mürekkep, tebeşir tozu ve köşesi yırtık bir yoklama defteri… Kalfa vakaları seni bekliyor.',
  generate(R){const o={};o.c=R.int(3);o.sak=R.pick(SAK)[0];o.code=rng(0,4).map(()=>R.int(10));
