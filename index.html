@@ -1512,7 +1512,7 @@ const GX=120,GY=250,CS=90;
 const mvTxt=m=>m.map(([d,n])=>`${n} ${DN[d]}`).join(', ');
 function dTap(i){const s=S(),o=P().ta,st=s.st;if(done('dere'))return;const Q=o[st.dq];i=+i;
  if(i===Q.end){SFX.good();st.dq++;if(st.dq>=o.length)return solve('dere','iz',`Son taşın yanında ıslak toynak izleri: ${yer(P().yer)[3]} doğru gidiyor!`);return E.renderUI()}
- SFX.bad();E.pts(-10,300,600);E.toast('Kurbağadan başla; kuzey yukarı, doğu sağ.');E.renderUI()}
+ SFX.bad();E.pts(-10,300,600);E.toast('Kurbağa yerinde durur. Adımları gözünle say, sadece son taşa dokun: kuzey yukarı, doğu sağ.');E.renderUI()}
 // ---------- tepe: pusula bilmeceleri ----------
 const RID=[['Güneş doğudan doğar. Sabah gölgen hangi yöne düşer?',3],['Kuzeye bakıyorsun. Sağ elin hangi yönü gösterir?',1],['Güneye bakıyorsun. Sol elin hangi yönü gösterir?',1],['Kuzeye bakıyorsun. Arkan hangi yönde?',2],
  ['Doğuya bakıyorsun. Sağ elin hangi yönü gösterir?',2],['Akşam batan güneşe bakıyorsun. Hangi yöne bakıyorsun?',3],['Batıya bakıyorsun. Sağ elin hangi yönü gösterir?',0],['Öğlen güneş güneyde. Gölgen hangi yöne düşer?',0]];
@@ -1556,7 +1556,7 @@ const scenes={
    u+=`<rect x="70" y="620" width="460" height="56" rx="12" fill="${CREAM}" stroke="${INK}" stroke-width="2"/><text x="300" y="656" text-anchor="middle" font-family="Inter" font-weight="800" font-size="19" fill="${INK}">Kurbağadan: ${mvTxt(Q.m)}</text>`;
    return u+compass(540,150,26)+`<text x="300" y="720" text-anchor="middle" font-family="Inter" font-weight="700" font-size="15" fill="${INK}">${st.dq+1}/${o.length}</text>`},
   panel:()=>done('dere')?`<h2>Dere</h2><p>Islak izler ${yer(P().yer)[3]} gidiyor.</p><div class="row">${CR.back}</div>`:
-   `<h2>Dere</h2><p>Derenin taşlarında kuzunun izleri olabilir. Kurbağanın durduğu taştan başla, yazılan adımları say ve <b>varacağın taşa</b> dokun.</p>${CR.tip('Kuzey <b>yukarı</b>, güney <b>aşağı</b>, doğu <b>sağ</b>, batı <b>sol</b>. Sağ üstteki pusulaya bakabilirsin.')}<div class="row">${E.hintBtn('dere')}${CR.back}</div>`},
+   `<h2>Dere</h2><p>Derenin taşlarında kuzunun izleri olabilir. Kurbağa yerinden <b>kıpırdamaz</b>: onun taşından başla, yazılan adımları gözünle say ve yalnızca <b>varacağın son taşa</b> bir kez dokun.</p>${CR.tip('Kuzey <b>yukarı</b>, güney <b>aşağı</b>, doğu <b>sağ</b>, batı <b>sol</b>. Sağ üstteki pusulaya bakabilirsin.')}<div class="row">${E.hintBtn('dere')}${CR.back}</div>`},
  tepe:{dark:.1,sky:['#e0c0c8','#f0d8d0','#fcf0e0'],
   sound:()=>({drone:[261.6,329.6],ev:[['bird',2,5]]}),
   art:()=>sky+`<path d="M0 800 V560 Q300 420 600 560 V800Z" fill="#8ab08a"/>`+fog(5),
