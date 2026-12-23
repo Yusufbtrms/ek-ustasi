@@ -25,6 +25,8 @@ window.MERAK={
  vaka11:{q:'Kilitli çekmeceden yüz yıllık tarif nasıl çıktı?',r:'Köyde şafak söktü, Usta yakalandı. Yolun şimdi <b>küçük bir şekerci dükkânına</b> düşüyor.'},
  vaka12:{q:'Koca bir balon bir gecede nereye saklanır?',r:'Lokum tarifi yerine asıldı. Kutunun altından bir <b>şenlik bileti</b> çıktı.'},
  vaka13:{q:'Senfoninin son sayfasında görülmesi istenmeyen ne vardı?',r:'Turna yeniden uçtu. Sepetinde bir <b>konser davetiyesi</b> unutulmuş.'},
+ vaka14:{q:'Kimsenin çıkmadığı bir yerden balinanın şarkısı nasıl kayboldu?',r:'Senfoni gerçek adıyla çalındı. Yeni yolun aşağıya iniyor: <b>denizin dibine</b>.'},
+ vaka15:{q:'Bütün oyuncaklar neden aynı anda durdu?',r:"Mavi Nine'nin şarkısı bulundu. Postadan <b>kurmalı bir teneke kuş</b> çıktı."},
  usta1:{q:'Kırk yıl önce kilitli odadan bir kâtip nasıl kayboldu?',r:'Kalfa vakalarını kapattın. Lonca Arşivi\'nin <b>kapanmamış dosyaları</b> seni bekliyor.'},
  usta2:{q:'Tokmağı olmayan çan dün gece nasıl çaldı?',r:'Kâtibin sırrı çözüldü. Sıradaki dosyada bir <b>çan çizimi</b> var…'},
  usta3:{q:'Elli yıllık posta çantasından hangi mektup çalındı?',r:'Çan sustu. Üçüncü dosyada <b>hiç açılmamış</b> mektuplar var…'},

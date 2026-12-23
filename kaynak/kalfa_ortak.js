@@ -69,9 +69,9 @@ M.denk={gen(R,li){const v=R.shuffle(rng(li?3:2,[8,12,16][li])).slice(0,3),[a,b,c
  hint:o=>`Kâğıtlı şeker ${o.v[0]}, lokum ${o.v[1]} kuruş.`};
 
 // ---------- ek seçme (p.L: [ön, kök, ek, bütün?]) ----------
-M.ek={gen(R,li,p){const n=[4,5,6][li];return {w:R.shuffle(p.L).slice(0,n).map(([pre,r,s,full])=>({pre,r,s,full:full||r+s,bank:R.shuffle([s,...R.shuffle(p.all.filter(x=>x!==s)).slice(0,[2,3,5][li])])}))}},
+M.ek={gen(R,li,p){const n=[4,5,6][li];return {w:R.shuffle(p.L).slice(0,n).map(([pre,r,s,full,post])=>({pre,r,s,post,full:full||r+s,bank:R.shuffle([s,...R.shuffle(p.all.filter(x=>x!==s)).slice(0,[2,3,5][li])])}))}},
  init:()=>({q:0}),
- ui(o,st,ok,C){const h=o.w.length*62+20;let u=plate(60,150,480,h,C);o.w.forEach((W,i)=>{const d=ok||i<st.q,cur=!ok&&i===st.q;u+=T(300,196+i*62,(W.pre?W.pre+' ':'')+(d?`<tspan fill="#2a8a4a">${W.full}</tspan>`:W.r+(cur?`<tspan fill="${C.ACC}">-?</tspan>`:' …')),{s:cur?27:23,c:C.INK,f:'Cinzel,serif'})});
+ ui(o,st,ok,C){const h=o.w.length*62+20;let u=plate(60,150,480,h,C);o.w.forEach((W,i)=>{const d=ok||i<st.q,cur=!ok&&i===st.q;u+=T(300,196+i*62,(W.pre?W.pre+' ':'')+(d?`<tspan fill="#2a8a4a">${W.full}</tspan>`:W.r+(cur?`<tspan fill="${C.ACC}">-?</tspan>`:' …'))+(W.post?' '+W.post:''),{s:cur?27:23,c:C.INK,f:'Cinzel,serif'})});
   if(!ok){const B=o.w[st.q].bank,n=Math.min(3,B.length);B.forEach((b,i)=>{const r=Math.floor(i/n),m=Math.min(n,B.length-r*n);u+=btn(300-m*80+i%n*160+5,170+h+r*76,150,66,'-'+b,b,C,{fs:26,ff:'Cinzel,serif'})})}return u},
  tap(a,o,st){const W=o.w[st.q];if(a!==W.s){E.toast(`"${W.r+a}" olmadı. Son ünlüye bak.`);return 'bad'}SFX.good();st.q++;if(st.q>=o.w.length)return 'win'},
  hint:(o,st)=>{const W=o.w[Math.min(st.q,o.w.length-1)];return `${W.pre?W.pre+' ':''}${W.full}.`}};
@@ -250,5 +250,5 @@ const make=sp=>{const C=sp.C,HID=Object.keys(sp.HN),L=sp.stations,F={...sp.final
   freshState:o=>({z:init(o),bad:{},asked:{},...(sp.state||{})}),letter:()=>sp.letter,ink:o=>sp.ink(o),evidence:(o,s)=>`<h3>Çözülen yerler</h3><p>${L.filter(l=>s.done[l.k]).map(l=>l.n).join(' · ')||'<span class="muted">Henüz yok.</span>'}</p>`,
   hints,kx:Object.fromEntries([...L.map(l=>[l.k,l.m]),['saklanma',F.m]]),
   actions:{z,zbas:()=>{const q=at();if(!q||S().done[q.k])return;S().st.z[q.k]=M[q.m].init(P()[q.k]);E.renderUI()},hideout:()=>{if(!qs())return;E.go('saklanma');setTimeout(()=>E.toast(`${sp.HN[P().hide]}… ${F.toast}`),700)},talk:b=>K.talk(+b,sp.T),ask:b=>K.ask(b,sp.T),...(sp.actions||{})}})};
-E.kx={M,make,person,T,COL};
+E.kx={M,make,person,T,COL,H:{Z,tick,plate,btn,SHP,DR,DN,dragging:()=>!!(dg&&dg.n>1)}};
 })();

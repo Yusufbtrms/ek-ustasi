@@ -90,6 +90,8 @@ Kalfa vakalarında, Pano'daki soruları çözüp **son yere** (değirmen, kanal,
 | 11 · Şekerci Dükkânı | Şeker yağmuru | Kavanozu gezdir, 10 şeker yakala, biberden kaç. |
 | 12 · Balon Şenliği | Dar geçit | "Ateşle" ile yüksel, kayaların arasından 7 geçit geç. |
 | 13 · Suskun Orkestra | Son prova | Nota sarı çizgiye gelince altındaki tuşa bas (12 nota). |
+| 14 · Derin Mavi | Basınç yükseliyor | Kırmızıya yaklaşan vanaya dokun, 15 saniye dayan. |
+| 15 · Oyuncak Fabrikası | Kutu kulesi | Sallanan kutuyu tam üste bırak, 8 kutu diz. |
 
 - **Zorluk:** Kolay denemede oyun biraz yavaş, Usta denemesinde biraz hızlıdır.
 - **Kaybedince** ekran sarsılır, −15 puan, yeniden denenir. İki kayıptan sonra **Kolay geç** (−30 puan) çıkar.
@@ -127,7 +129,7 @@ Genel sıralama şimdilik yalnızca bu cihazdaki oyuncuyu içerir; çevrimiçi s
 > **Deneme sürümü:** Şu an bütün bölümler açık (`kaynak/motor.js` içinde `OPENALL=true`). Yayından önce `false` yapılınca kilitler geri gelir.
 Bölümler zorluğa göre üç seviyeye ayrılır; her bölüm kendi seviyesinde oynanır.
 - **Çırak** (puan ×0,7): Fenerci'nin çıraklığı. Öğretmen Nazım her bölümde bir şey öğretir; bölümler kısa, yağ yavaş biter. 10 bölüm.
-- **Kalfa** (puan ×1): Oyunun asıl vakaları (Vaka 1–13). Çırak'ın ilk 5 bölümü bitince açılır; ya da "Bu türü biliyorum, Kalfa'dan başla" ile hemen açılır. En çok bölüm bu seviyede olacak.
+- **Kalfa** (puan ×1): Oyunun asıl vakaları (Vaka 1–15). Çırak'ın ilk 5 bölümü bitince açılır; ya da "Bu türü biliyorum, Kalfa'dan başla" ile hemen açılır. En çok bölüm bu seviyede olacak.
 - **Usta** (puan ×1,5): **Lonca Arşivi**, Fenerciler Loncası'nın kapanmamış eski dosyaları. Ayrıntılar aşağıda, "Usta: Lonca Arşivi" bölümünde.
 
 **Usta denemesi:** Çözülmüş bir Kalfa vakası, bölüm sayfasından daha zor bulmacalarla yeniden oynanabilir (puan ×1,5): uzun diziler, 5×5 mantık çizelgesi, değişmeyen şifre tahtası, sahte delikli harita, 6 kavşaklı kanal, yağ hızlı biter. Aynı kod Usta denemesinde farklı bulmacalar verir.
@@ -373,8 +375,8 @@ Bütün vakaları tek bir kişi yönetiyordu: Usta. İzler ilk vakanın köyüne
 - Panoda üç soru: Usta kim, ne istiyordu, nerede?
 - Özel rozetler: **Şafak Fenercisi** (finali Usta seviyesinde çöz) ve **Kilit Ustası** (kasayı ilk denemede aç).
 
-## Vaka 11–13: Bağımsız vakalar
-"Son Fener"den sonra gelen, ana hikâyeye bağlı olmayan vakalar. Her biri kendi içinde başlar ve biter. Üçü de ortak kurucuyu kullanır (`kaynak/kalfa_ortak.js`): vaka dosyasında yalnız hikâye, çizim, kanıt ve hangi yerde hangi bulmacanın olduğu yazar. Bulmacalar koda göre değişir ve çözümü olduğu üretilirken denetlenir.
+## Vaka 11–15: Bağımsız vakalar
+"Son Fener"den sonra gelen, ana hikâyeye bağlı olmayan vakalar. Her biri kendi içinde başlar ve biter. Hepsi ortak kurucuyu kullanır (`kaynak/kalfa_ortak.js`): vaka dosyasında yalnız hikâye, çizim, kanıt ve hangi yerde hangi bulmacanın olduğu yazar. Bulmacalar koda göre değişir ve çözümü olduğu üretilirken denetlenir.
 
 ### Vaka 11: Şekerci Dükkânı
 Gül pembesi, nane ve karamel. Yüz yıllık gül lokumu tarifi bayramdan bir gece önce kilitli çekmeceden kayboldu.
@@ -394,6 +396,19 @@ Bordo kadife ve altın. Gece Senfonisi'nin son sayfası kayıp.
 - **Bulmacalar:** ölçüleri dört vuruşa tamamlama, dalgaları üst üste getirerek akort, siyah-beyaz tuşlar, delikli müzik kutusu kartları, **kelime merdiveni** (SAZ → KAZ → KAR); finalde solistleri satır, sütun ve renge göre yerleştirme.
 - Rozetler: **Keskin Kulak**, **Maestro**.
 
+### Vaka 14: Derin Mavi
+Gece laciverti ve turkuaz ışıltı. Denizin altındaki istasyondan yaşlı balina Mavi Nine'nin şarkı kaydı kayboldu.
+- **Farklı giriş:** Harita istasyonun kendisi; çözülen odanın ışığı yanar ve dışarıya yeni bir deniz canlısı gelir.
+- **Bulmacalar:** sonarla uzaklıktan yer bulma, **-an / -en / -yan / -yen ekleri** (yüz-en balık, parla-yan inci), denizi ağlara bölme, kenar sayılarından batık bulma, havası sınırlı inci dalışı (parmakla sürüklenir); finalde kubbeleri tünellerle bağlama.
+- Rozetler: **Derin Kulak**, **Derin Kaptan**.
+
+### Vaka 15: Oyuncak Fabrikası
+Oyuncak kırmızısı ve tereyağı sarısı. Oyuncakları çalıştıran altın anahtar, müze açılışından önce kayboldu.
+- **Farklı giriş:** Yürüyen bant ◀ ▶ ile kayar, yerler sırayla önünden geçer.
+- **Bulmacalar:** robota komut dizme, domino zinciri, halka kulesini ters çevirerek sıralama, küp açılımı, **küçültme ekleri** (ayı-cık, top-çuk); finalde sıkışan treni kutuların arasından çıkarma.
+- Tren düzenleri hazır bankadan gelir (her zorlukta 30): kolay 5–6, normal 9–11, Usta 14 ve üstü hamle.
+- Rozetler: **Programcı**, **Oyuncak Ustası**.
+
 ## Telefona kurmak
 - **iPhone (Safari):** Paylaş → Ana Ekrana Ekle
 - **Android (Chrome):** Menü → Uygulamayı yükle / Ana ekrana ekle
@@ -409,8 +424,9 @@ Bordo kadife ve altın. Gece Senfonisi'nin son sayfası kayıp.
 | `kaynak/merak.js` | Merak bağları: her bölümün merak sorusu ve "Önceki bölümde" özeti. |
 | `kaynak/rehber.js` | Öğretici: gösterici tur motoru, ilk giriş ve Çırak 1–4 turları, Görevler, Takıldın mı?, Fenerci Adayı Belgesi. |
 | `kaynak/usta1.js` | Usta 1 (Lonca Arşivi): Kâtibin Son Sayfası. |
-| `kaynak/aksiyon.js` | Aksiyon anları motoru: Kalfa vakalarının ve Usta kapılarının 22 kısa oyunu; dokunma, zorluk, kayıp ve "Kolay geç". |
+| `kaynak/aksiyon.js` | Aksiyon anları motoru: Kalfa vakalarının ve Usta kapılarının 24 kısa oyunu; dokunma, zorluk, kayıp ve "Kolay geç". |
 | `kaynak/kalfa_ortak.js` | Kalfa 11 ve sonrası: 17 bulmaca mekaniği ve vaka kurucu. |
+| `kaynak/kalfa_ortak2.js` | Kalfa 14–15 için 10 mekanik daha. |
 | `kaynak/kalfa_aksiyon.js` | Hangi Kalfa vakasında hangi aksiyon anının, hangi yerden önce oynanacağı. |
 | `kaynak/usta_ortak.js` | Usta ortak parçaları: atlas (sayfalı harita), kapı sahnesi, tuzak yaratıkları, konuşma düzeni, kuşkulu kartları, mektup. |
 | `kaynak/usta2.js` | Usta 2: Çalmayan Çan. |
@@ -429,6 +445,7 @@ Bordo kadife ve altın. Gece Senfonisi'nin son sayfası kayıp.
 | `kaynak/vaka8.js` | Vaka 8'in hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka9.js` | Vaka 9'un hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka10.js` | Vaka 10'un (final) hikâyesi, sahneleri ve bulmacaları. |
+| `kaynak/vaka11.js` – `vaka15.js` | Bağımsız vakalar: hikâye, çizim, kanıtlar ve hangi yerde hangi bulmaca. |
 | `kaynak/sayfa.html` | Sayfa iskeleti ve görünüm (CSS). |
 | `build.py` | Kaynak dosyaları tek dosyalık `index.html` içinde birleştirir. |
 | `index.html` | Oynanan dosya (üretilir, elle düzenlenmez). |

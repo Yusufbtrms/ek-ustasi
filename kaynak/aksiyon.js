@@ -228,6 +228,21 @@ Object.assign(GATES,{
   tap(g,a){a=+a;const i=g.f.findIndex(f=>f.l===a&&Math.abs(f.y-630)<58);if(i>=0){g.f.splice(i,1);g.n++;g.hl=[a,g.t];E.SFX.tone([330,392,494][a],.3,'sine',.09);if(g.n>=12)return 'win'}else{g.miss++;E.SFX.bad();if(g.miss>=3)return 'lose'}},
   draw(g){let u=BAR(g.n/12,'#9ff3c0')+T(300,252,`Nota ${g.n}/12 · Hata ${g.miss}/3`,{s:17});u+=[0,1,2].map(i=>`<rect x="${48+i*172}" y="268" width="160" height="424" rx="8" fill="${g.hl&&g.hl[0]===i&&g.t-g.hl[1]<.2?'#ffe08a55':'#ffffff14'}"/>`).join('')+`<rect x="44" y="624" width="512" height="12" rx="6" fill="${U.GOLD}"/>`;
    u+=g.f.map(f=>`<g transform="translate(${128+f.l*172},${f.y.toFixed(0)})"><ellipse rx="22" ry="16" transform="rotate(-18)" fill="${['#ff9ab0','#9ad8ff','#b8f0b0'][f.l]}" stroke="#fff" stroke-width="3"/><path d="M20 -6 V-56 Q38 -44 32 -26" stroke="#fff" stroke-width="4" fill="none"/></g>`).join('');return u+['●','▲','■'].map((c,i)=>BTN(48+i*172,704,160,82,c,''+i,['#7a2a3a','#2a4a6a','#2a5a34'][i])).join('')}}});
+
+// ---------- Kalfa 14–15 ----------
+Object.assign(GATES,{
+ // Kalfa 14: yükselen basıncı düşür, hiçbir vana patlamasın.
+ basinc:{n:'Basınç yükseliyor',r:'Vanalar ısınıyor! Göstergesi <b>kırmızıya yaklaşan vanaya</b> dokun, basıncı düşsün. 15 saniye dayan.',
+  init:z=>({t:0,lim:15,p:[20,38,10,30],v:[13,16,11,14],c:0,z}),
+  tick(g,dt){g.t+=dt;if(g.t>=g.lim)return 'win';g.c-=dt;if(g.c<=0){g.c=2;g.v=g.v.map(()=>10+rnd()*13)}for(let i=0;i<4;i++){g.p[i]+=g.v[i]*(1+g.t*.055)*g.z*dt;if(g.p[i]>=100)return 'lose'}},
+  tap(g,a){a=+a;if(g.p[a]<25){g.p[a]+=12;E.SFX.bad();return}g.p[a]=Math.max(0,g.p[a]-48);E.SFX.tone(240,.25,'sawtooth',.03,90)},
+  draw(g){let u=BAR(g.t/g.lim,'#9ff3c0')+T(300,252,`Dayan: ${Math.max(0,g.lim-g.t).toFixed(1)} sn`,{s:17});g.p.forEach((p,i)=>{const x=165+i%2*270,y=385+Math.floor(i/2)*235,a=(-130+p*2.6)*Math.PI/180,hot=p>72;u+=`<g data-gt="${i}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="104" fill="${hot&&Math.sin(g.t*18)>0?'#7a1a1a':'#16303e'}" stroke="${hot?'#ff6a4a':'#7ad8e8'}" stroke-width="6"/><path d="M${x-59} ${y+50} A77 77 0 1 1 ${x+59} ${y+50}" fill="none" stroke="#4ac08a" stroke-width="13"/><path d="M${x+64} ${y-43} A77 77 0 0 1 ${x+59} ${y+50}" fill="none" stroke="#ff4a3a" stroke-width="13"/><path d="M${x} ${y} L${x+Math.sin(a)*62} ${y-Math.cos(a)*62}" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="11" fill="#fff"/>${T(x,y+70,p<25?'Bekle':'Boşalt',{s:18,c:p<25?'#8aa0ac':'#fff'})}</g>`});return u}},
+ // Kalfa 15: sallanan kutuyu tam üstüne bırak.
+ istif:{n:'Kutu kulesi',r:'Anahtara uzanmak için kutuları üst üste diz! Kutu <b>tam üste gelince</b> Bırak\'a bas. Taşan kısım kesilir. 8 kutu.',
+  init:z=>({t:0,s:[{x:300,w:210}],x:110,d:1,n:0,z}),
+  tick(g,dt){g.t+=dt;if(g.t>45)return 'lose';const w=g.s[g.s.length-1].w;g.x+=g.d*(215+g.n*20)*g.z*dt;if(g.x>560-w/2){g.x=560-w/2;g.d=-1}if(g.x<40+w/2){g.x=40+w/2;g.d=1}},
+  tap(g){const l=g.s[g.s.length-1],d=g.x-l.x;if(Math.abs(d)>=l.w-14){E.SFX.bad();return 'lose'}if(Math.abs(d)<9){g.s.push({x:l.x,w:l.w});E.SFX.tone(700,.2,'sine',.07)}else{g.s.push({x:l.x+d/2,w:l.w-Math.abs(d)});E.SFX.tone(300+g.n*40,.1,'triangle',.06)}g.n++;g.d=g.n%2?-1:1;const w=g.s[g.s.length-1].w;g.x=g.n%2?560-w/2:40+w/2;if(g.n>=8)return 'win'},
+  draw(g){const h=43,b=686,col=['#d83a3a','#f0a030','#5ab46a','#4a8ad8','#9a62c8'],bx=(x,w,y,c)=>`<rect x="${(x-w/2).toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${h-3}" rx="6" fill="${c}" stroke="#fff" stroke-width="2.5"/>`;let u=BAR(g.n/8,'#9ff3c0')+T(300,252,`Kutu ${g.n}/8`,{s:17});g.s.forEach((s,i)=>u+=bx(s.x,s.w,b-(i+1)*h,i?col[(i-1)%5]:'#8a5a3a'));if(g.n<8)u+=bx(g.x,g.s[g.s.length-1].w,b-(g.s.length+1)*h,col[g.n%5]);return u+BTN(150,704,300,82,'Bırak','b')}}});
 AK.GATES=GATES;AK.T=T;AK.BTN=BTN;
 // Dokunmalar: data-gt taşıyan öğeye pointerdown. "start" sahnedeki oyunu başlatır, ötekiler oyuna gider.
 document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('[data-gt]');if(!t)return;const sv=document.getElementById('svg');let x=0,y=0;try{const p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(sv.getScreenCTM().inverse());x=q.x;y=q.y}catch(_){}
