@@ -86,13 +86,17 @@ function step(g,o){g.n++;const v=V*o.v*(1+Math.min(.18,g.D/2600)),d=v*DT;
   else if(w.t==='f'){if(k===1)die('w');else if(k!==w.s)die('f');else if(!g.got['f'+g.i]){g.got['f'+g.i]=1;g.cp=w.z+LEN.f;g.ok=1.2;good()}}}
  if(g.ok>0)g.ok-=DT;o.ty.forEach(([z,l],i)=>{if(!g.got[i]&&Math.abs(z-g.D)<.5&&at(l)){g.got[i]=1;g.ty++;SFX.tone(880+(g.ty%5)*70,.06,'sine',.035)}});
  if(g.dead)SFX.bad();return g.D>=o.end?'win':undefined}
-B.fresh=fresh;B.step=step;B.act=(a)=>B.on&&act(B.g,a);
+B.fresh=fresh;B.step=step;B.act=(...a)=>B.on&&B.mod.act(B.g,...a);
 // Hayalet/tekrar: kayıtlı hamlelerle koşuyu görüntüsüz oynatır.
 B.replay=(o,log,cp=0)=>{const g=fresh(cp,0);let i=0,r;while(!r&&g.n<20000){while(i<log.length&&log[i][0]===g.n){const a=log[i++][1];act(g,a)}r=step(g,o)}return {r,D:g.D,n:g.n,ty:g.ty}};
-function start(o,st){const sc=E.S.scene,cs=E.S.case,z=a=>E.CASES[cs].actions.z(a);B.on=1;B.g=fresh(st.cp,st.ty);const g=B.g;let last=performance.now(),acc=0;SFX.tone(520,.2,'sine',.06,780);
- const C=E.CASES[cs].kc,fin=r=>{B.on=0;st.ty=g.ty;if(r==='win')return z('_ok');st.cp=g.cp||st.cp;st.k++;E.toast(MSG[g.why]);z('_bad')};
+// Ortak döngü. mod: {step(g,o), draw(g,o,C), msg, kayip(st,g)}. g: mod'un taze durumu.
+B.baslat=(mod,o,st,g)=>{const sc=E.S.scene,cs=E.S.case,z=a=>E.CASES[cs].actions.z(a);B.on=1;B.g=g;B.mod=mod;let last=performance.now(),acc=0;SFX.tone(520,.2,'sine',.06,780);
+ const C=E.CASES[cs].kc,fin=r=>{B.on=0;if(r==='win'){mod.kazan&&mod.kazan(st,g);return z('_ok')}mod.kayip(st,g);st.k++;E.toast(mod.msg[g.why]);z('_bad')};
  const f=now=>{if(!B.on||B.g!==g)return;if(E.S.scene!==sc||E.S.case!==cs){B.on=0;return}const dt=Math.min(.1,(now-last)/1000);last=now;
-  if(document.getElementById('ov').hidden&&!document.body.classList.contains('touring')){acc+=dt;while(acc>=DT){acc-=DT;const r=step(g,o);if(r)return fin(r)}const el=document.getElementById('gatel');if(el)el.innerHTML=draw(g,o,C)}requestAnimationFrame(f)};requestAnimationFrame(f)}
+  if(document.getElementById('ov').hidden&&!document.body.classList.contains('touring')){acc+=dt;while(acc>=DT){acc-=DT;const r=mod.step(g,o);if(r)return fin(r)}const el=document.getElementById('gatel');if(el)el.innerHTML=mod.draw(g,o,C)}requestAnimationFrame(f)};requestAnimationFrame(f)};
+const KOS={step,draw,msg:MSG,kaydir:1,act,kazan:(st,g)=>st.ty=g.ty,kayip:(st,g)=>{st.ty=g.ty;st.cp=g.cp||st.cp}};
+const start=(o,st)=>B.baslat(KOS,o,st,fresh(st.cp,st.ty));
+B.DT=DT;
 
 // ---- çizim ----
 const leg=(t,p)=>Math.sin(t*16+p)*13;
@@ -130,11 +134,11 @@ function draw(g,o,C){const D=g.D,t=g.n/60,L=[],vis=(z)=>z-D>-2.2&&z-D<34;let u='
  return u}
 // ---- kontroller: kaydırma, dokunma ya da ok tuşları ----
 let sw=null;const stg=()=>document.getElementById('stage');
-document.addEventListener('pointerdown',e=>{if(!B.on||!stg().contains(e.target))return;if(e.cancelable)e.preventDefault();sw={x:e.clientX,y:e.clientY,d:0}});
+document.addEventListener('pointerdown',e=>{if(!B.on||!B.mod.kaydir||!stg().contains(e.target))return;if(e.cancelable)e.preventDefault();sw={x:e.clientX,y:e.clientY,d:0}});
 document.addEventListener('pointermove',e=>{if(!B.on||!sw)return;const x=e.clientX-sw.x,y=e.clientY-sw.y;if(Math.hypot(x,y)<22)return;if(sw.d&&Math.hypot(x,y)<46)return;B.act(Math.abs(x)>Math.abs(y)?(x<0?'l':'r'):(y<0?'u':'d'));sw={x:e.clientX,y:e.clientY,d:1}});
 document.addEventListener('pointerup',e=>{if(!B.on||!sw){sw=null;return}if(!sw.d){const r=stg().getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;B.act(x<.33?'l':x>.67?'r':y<.62?'u':'d')}sw=null});
 document.addEventListener('pointercancel',()=>sw=null);
-addEventListener('keydown',e=>{const a={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',a:'l',d:'r',w:'u',s:'d',' ':'u'}[e.key];if(!B.on||!a||!document.getElementById('ov').hidden)return;e.preventDefault();e.repeat||B.act(a)});
+addEventListener('keydown',e=>{const a={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',a:'l',d:'r',w:'u',s:'d',' ':'u'}[e.key];if(!B.on||!B.mod.kaydir||!a||!document.getElementById('ov').hidden)return;e.preventDefault();e.repeat||B.act(a)});
 
 // ---------- yırtık plan: parçaları yer değiştir, döndür ----------
 const PLAN=`<rect width="480" height="480" fill="#fff4d8"/><circle cx="392" cy="86" r="52" fill="#ffd87a" stroke="#c89a3a" stroke-width="5"/><circle cx="378" cy="74" r="9" fill="#e8b850"/><circle cx="404" cy="104" r="12" fill="#e8b850"/><path d="M20 60 q18 -26 40 -6 q24 -20 40 8 q20 2 14 20 H20 q-14 -10 0 -22Z" fill="#c8e0f4" stroke="#7a98b8" stroke-width="4"/><path d="M196 40 l16 10 l16 -14 M246 76 l14 9 l14 -12" stroke="#3a3050" stroke-width="5" fill="none"/>

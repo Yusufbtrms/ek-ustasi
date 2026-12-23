@@ -38,6 +38,7 @@ window.MERAK={
  vaka24:{q:'Erimeyen tek şey neydi?',r:'Altınlar paylaşıldı. Rüzgâr kuzeyden <b>buz gibi bir şişe</b> getirdi.'},
  vaka25:{q:'Kilitli evden plan nasıl çıktı?',r:'Kraliçe tacını taktı. Posta kutundan <b>bir vida, iki yay ve bir not</b> döküldü.'},
  vaka26:{q:'Gölge neden yalnız rüzgâr horozlarını topluyor?',r:'Makine kahve yaptı. Altından çıkan fotoğrafta <b>çatıda koşan bir gölge</b> var.'},
+ vaka27:{q:'Birisi suya neden üç bohça attı?',r:'Defne’nin leyleği pencereye <b>ıslak bir anahtar</b> bıraktı. Üstü yosun doluydu.'},
  usta1:{q:'Kırk yıl önce kilitli odadan bir kâtip nasıl kayboldu?',r:'Kalfa vakalarını kapattın. Lonca Arşivi\'nin <b>kapanmamış dosyaları</b> seni bekliyor.'},
  usta2:{q:'Tokmağı olmayan çan dün gece nasıl çaldı?',r:'Kâtibin sırrı çözüldü. Sıradaki dosyada bir <b>çan çizimi</b> var…'},
  usta3:{q:'Elli yıllık posta çantasından hangi mektup çalındı?',r:'Çan sustu. Üçüncü dosyada <b>hiç açılmamış</b> mektuplar var…'},

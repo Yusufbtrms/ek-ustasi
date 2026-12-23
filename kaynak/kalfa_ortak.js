@@ -163,12 +163,12 @@ M.olcu={gen(R,li){const nb=[2,3,4][li],vs=li===2?[6,4,3,2,1]:[4,2,1];for(let q=0
  hint(o){const b=o.fx.length-1;return `${b+1}. ölçüye şunları koy: ${o.bank.filter(x=>x[1]===b).map(x=>VT[x[0]]+' vuruş').join(', ')}.`}};
 
 // ---------- dalga akordu ----------
-M.dalga={gen(R,li){const n=[2,3,3][li];const L=rng(0,n).map(()=>({f:1+R.int(7),a:1+R.int(5),h:li===2?R.int(4):0}));return {L,ph:li===2,s0:L.map(t=>({f:1+(t.f+2+R.int(3))%7,a:1+(t.a+1+R.int(3))%5,h:0}))}},
+M.dalga={gen(R,li,p){const n=[2,3,3][li];const L=rng(0,n).map(()=>({f:1+R.int(7),a:1+R.int(5),h:li===2?R.int(4):0}));return {ad:p&&p.ad||'',L,ph:li===2,s0:L.map(t=>({f:1+(t.f+2+R.int(3))%7,a:1+(t.a+1+R.int(3))%5,h:0}))}},
  init:o=>({k:0,s:o.s0.map(x=>({...x}))}),
  ui(o,st,ok,C){const wv=(w,c,sw,d)=>`<path d="M${rng(0,121).map(i=>`${60+i*4} ${(330-w.a*17*Math.sin(i/120*Math.PI*2*(.5+w.f*.5)+w.h*Math.PI/2)).toFixed(1)}`).join(' L')}" fill="none" stroke="${c}" stroke-width="${sw}" ${d?`stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`,k=Math.min(st.k,o.L.length-1);
-  let u=plate(40,200,520,260,C)+`<path d="M60 330 H540" stroke="${C.INK}" opacity=".25"/>`+wv(o.L[k],C.ACC2,13)+wv(ok?o.L[k]:st.s[k],C.INK,4);u+=T(300,186,`Tel ${k+1}/${o.L.length}`,{s:20,c:'#fff'});
+  let u=plate(40,200,520,260,C)+`<path d="M60 330 H540" stroke="${C.INK}" opacity=".25"/>`+wv(o.L[k],C.ACC2,13)+wv(ok?o.L[k]:st.s[k],C.INK,4);u+=T(300,186,`${o.ad||'Tel'} ${k+1}/${o.L.length}`,{s:20,c:'#fff'});
   if(!ok)[['f','Sıklık'],['a','Yükseklik'],...(o.ph?[['h','Kayma']]:[])].forEach(([q,n],i)=>{const y=484+i*82;u+=btn(60,y,100,68,'◀',q+'-',C,{fs:26})+btn(440,y,100,68,'▶',q+'+',C,{fs:26})+T(300,y+42,n,{s:22,c:'#fff'})});return u},
- tap(a,o,st){const w=st.s[st.k],t=o.L[st.k],q=a[0],d=a[1]==='+'?1:-1;if(q==='h')w.h=(w.h+d+4)%4;else w[q]=Math.max(1,Math.min(q==='f'?7:5,w[q]+d));SFX.tone(180+w.f*70,.3,'sine',.02+w.a*.012);if(w.f===t.f&&w.a===t.a&&w.h===t.h){st.k++;if(st.k>=o.L.length)return 'win';SFX.good();E.toast('Tel akort oldu. Sıradaki tel.')}},
+ tap(a,o,st){const w=st.s[st.k],t=o.L[st.k],q=a[0],d=a[1]==='+'?1:-1;if(q==='h')w.h=(w.h+d+4)%4;else w[q]=Math.max(1,Math.min(q==='f'?7:5,w[q]+d));SFX.tone(180+w.f*70,.3,'sine',.02+w.a*.012);if(w.f===t.f&&w.a===t.a&&w.h===t.h){st.k++;if(st.k>=o.L.length)return 'win';SFX.good();E.toast(o.ad?'Oturdu! Sıradaki dalga.':'Tel akort oldu. Sıradaki tel.')}},
  hint(o,st){const w=st.s[st.k],t=o.L[st.k],s=[];if(w.f!==t.f)s.push(`sıklığı ${Math.abs(w.f-t.f)} kez ${w.f<t.f?'artır':'azalt'}`);if(w.a!==t.a)s.push(`yüksekliği ${Math.abs(w.a-t.a)} kez ${w.a<t.a?'artır':'azalt'}`);if(w.h!==t.h)s.push(`kaymayı ${(t.h-w.h+4)%4} kez artır`);return up(s[0][0])+s.join(', ').slice(1)+'.'}};
 
 // ---------- siyah beyaz tuşlar ----------

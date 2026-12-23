@@ -52,5 +52,5 @@ X.make({id:'vaka26',title:'Vaka 26 · Çatıların Hırsızı',C,HN,back:'Çatı
  lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık görünmez mürekkebi gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık kiremit tozunu gösterir.'}},
  secrets:{kedi26:{name:'Çatı kedisi',msg:'Bütün kestirmeleri biliyor. Söylemiyor.'},dugme26:{name:'Kopuk düğme',msg:'Mualla’nın kaybettiği üç yüzüncü düğme.'},fanus:{name:'Işıklı fanus',msg:'Mavi ışıkta içi doldu! +1 ateş böceği.',reward:s=>s.ff+=1},corap26:{name:'Tek çorap',msg:'Öbür teki başka bir vakanın konusu.'}},
  badges:[{id:'nefes',n:'Kesintisiz Koşu',d:'Kovalamacayı hiç düşmeden bitir.',g:'eye',t:s=>!s.st.bad.kosu},{id:'tuyavi',n:'Tüy Avcısı',d:'Kovalamacada en az 30 tüy topla.',g:'eye',t:s=>s.st.z.kosu.ty>=30},{id:'catikrali',n:'Çatıların Efendisi',d:'Çatıların Hırsızı’nı Usta denemesinde çöz.',g:'star',t:s=>s.diff==='usta'}],
- endText:'Kasabanın yeni kuralı: "Leylek varken horoz susar."',teaser:'Bir leylek pencerene ıslak bir anahtar bıraktı. Üstünde yosun, ucunda bir etiket vardı: "Sisli Göl, iskele üç." Yolun devamı yakında…'});
+ endText:'Kasabanın yeni kuralı: "Leylek varken horoz susar."',teaser:'Bir leylek pencerene ıslak bir anahtar bıraktı. Üstünde yosun, ucunda bir etiket vardı: "Sisli Göl, iskele üç."'});
 })();
