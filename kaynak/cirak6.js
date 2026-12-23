@@ -45,7 +45,7 @@ function TT(){return {TP:['Çoban Ali','Küçük Hasan'],TPF:['Çoban Ali','Kü�
 
 const scenes={
  map:{dark:.3,sky:['#c8a8c8','#e8c8c0','#f4e4d0'],
-  sound:()=>({drone:[220,277.2,329.6],ev:[['bird',3,7]]}),
+  sound:()=>({ev:[['bird',3,7]]}),
   hid:()=>{const [x,y]=P().yp;return [{id:'yun',card:'yun',x,y,kind:'card',art:`<g transform="translate(${x},${y})"><path d="M-14 6 L0 -10 L14 6" stroke="#5a4a3a" stroke-width="2" fill="none"/><circle cx="-2" cy="-2" r="7" fill="#fff"/><circle cx="5" cy="0" r="5" fill="#fff"/></g>`},
    {id:'kelebek6',x:520,y:430,kind:'secret',art:`<g transform="translate(520,430)" fill="${PINK}"><path d="M0 0 Q-14 -14 -16 0 Q-14 10 0 0Z M0 0 Q14 -14 16 0 Q14 10 0 0Z"/></g>`},
    {id:'yag6',x:560,y:770,kind:'oil',art:K.oil(560,770)}]},
@@ -74,7 +74,7 @@ const scenes={
   panel:()=>done('dere')?`<h2>Dere</h2><p>Islak izler ${yer(P().yer)[3]} gidiyor.</p><div class="row">${CR.back}</div>`:
    `<h2>Dere</h2><p>Kurbağanın taşından başla. Adımları <b>gözünle say</b>. Sadece <b>son taşa</b> dokun.</p>${CR.tip('Kuzey <b>yukarı</b>, güney <b>aşağı</b>, doğu <b>sağ</b>, batı <b>sol</b>.')}<div class="row">${E.hintBtn('dere')}${CR.back}</div>`},
  tepe:{dark:.1,sky:['#e0c0c8','#f0d8d0','#fcf0e0'],
-  sound:()=>({drone:[261.6,329.6],ev:[['bird',2,5]]}),
+  sound:()=>({ev:[['bird',2,5]]}),
   art:()=>sky+`<path d="M0 800 V560 Q300 420 600 560 V800Z" fill="#8ab08a"/>`+fog(5),
   ui:()=>{const s=S(),o=P().rd,st=s.st;if(done('tepe'))return compass(300,330,90);const Q=RID[o[st.tq]];
    let u=compass(300,250,60)+`<foreignObject x="60" y="350" width="480" height="110"><div xmlns="http://www.w3.org/1999/xhtml" style="background:${CREAM};border:2px solid ${INK};border-radius:14px;padding:12px 14px;font:700 19px/1.35 Inter,sans-serif;color:${INK};text-align:center">${Q[0]}</div></foreignObject>`;
@@ -82,14 +82,14 @@ const scenes={
   panel:()=>done('tepe')?`<h2>Tepe</h2><p>Sis açıldı; ${yer(P().yer)[1]} tarafında bir şey kıpırdıyor.</p><div class="row">${CR.back}</div>`:
    `<h2>Tepe</h2><p>Sis var! <b>Pusula bilmecelerini</b> çöz, sis dağılsın.</p><div class="row">${E.hintBtn('tepe')}${CR.back}</div>`},
  arama:{dark:.82,sky:['#4a3a4a','#6a5a5a','#8a7a6a'],
-  sound:()=>({drone:[196,246.9],ev:[['drip',3,6]]}),
+  sound:()=>({ev:[['drip',3,6]]}),
   hid:()=>{const [x,y]=P().kp;return [{id:'pamuk',x,y,kind:'find',on:()=>{S().done.arama=1;E.pts(100,x,y);E.toast('Pamuk burada! Bir taşın arkasına sinmiş, titriyor.')},art:`<g transform="translate(${x},${y})"><ellipse rx="26" ry="18" fill="#fff"/><circle cx="22" cy="-10" r="10" fill="#fff"/><circle cx="25" cy="-12" r="2" fill="#2a2a2a"/><rect x="-16" y="12" width="5" height="12" fill="#3a3a3a"/><rect x="10" y="12" width="5" height="12" fill="#3a3a3a"/></g>`}]},
   art:()=>{const k=P().yer;return sky+(k==='magara'?`<path d="M0 800 V200 Q300 60 600 200 V800Z" fill="#5a5048"/><path d="M80 800 Q300 240 520 800Z" fill="#2a2420"/>`:k==='degirmen'?`<rect x="0" y="560" width="600" height="240" fill="#6a7a5a"/><path d="M180 560 V260 H420 V560Z" fill="#4a3a30"/><g transform="translate(300,250)" stroke="#3a2a20" stroke-width="12"><path d="M-150 -150 L150 150 M150 -150 L-150 150"/></g>`:`<rect x="0" y="560" width="600" height="240" fill="#5a7a4a"/>`+CR.tree(300,580,2.2,'#3a4a30'))+`<g fill="#7a7a6a">${rng(0,5).map(i=>`<ellipse cx="${80+i*110}" cy="${640+(i%2)*60}" rx="44" ry="26"/>`).join('')}</g>`},
   ui:()=>'',
   panel:()=>done('arama')?`<h2>${yer(P().yer)[1]}</h2><p>Pamuk bulundu!</p><div class="row"><button class="btn pri" data-k="go:son">Ali'ye götür</button></div>`:
    `<h2>${yer(P().yer)[1]}</h2><p>Burası kuytu. Pamuk saklanmayı sever. <b>Işık tut!</b></p><div class="row">${CR.back}</div>`},
  son:{noDark:1,sky:['#f0c8b0','#f8dcc0','#fff4e0'],
-  sound:()=>({drone:[261.6,329.6,392],ev:[['bird',1,3]]}),
+  sound:()=>({ev:[['bird',1,3]]}),
   art:()=>sky+`<circle cx="470" cy="160" r="60" fill="#fff4d0"/><path d="M0 800 V520 Q300 480 600 520 V800Z" fill="#8ab08a"/>`+CR.person('x',220,800,1.1,INK,GOLD)+CR.person('cocuk2',320,800,1,INK,GOLD)+`<g transform="translate(420,770)"><ellipse rx="30" ry="20" fill="#fff"/><circle cx="26" cy="-12" r="11" fill="#fff"/></g>`+CR.person('nazim',530,800,1,INK,GOLD),
   ui:()=>'',
   panel:()=>`<h2>Pamuk evinde!</h2><p>Ali kuzusuna sarılıyor! Nazım: "Korku kanıt değildir. Sen izlere baktın."</p><p class="muted">Nazım'ın kolunda <b>tebeşir tozu</b> var. Sabah erkenden okulda ne yazıyordu?</p><div class="row"><button class="btn pri" data-k="end">Bölümü bitir</button></div>`}

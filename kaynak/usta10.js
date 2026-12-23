@@ -47,10 +47,10 @@ const ZONES=[
  {t:'Lonca mezarlığı',art:()=>`<rect width="600" height="800" fill="#020204"/>${rng(0,5).map(i=>`<path d="M${60+i*110} 800 V${640-(i%2)*30} Q${100+i*110} ${600-(i%2)*30} ${140+i*110} ${640-(i%2)*30} V800Z" fill="#0c0a10" stroke="#2a2418"/>`).join('')}<circle cx="300" cy="520" r="7" fill="#ffd27a" opacity=".7"/>`}];
 
 const scenes={
- map:{dark:.58,sky:['#000000','#05040a','#0c0a14'],sound:()=>({drone:[49,73.4],ev:[['howl',8,14],['creak',5,9],['bell',20,30]]}),
+ map:{dark:.58,sky:['#000000','#05040a','#0c0a14'],sound:()=>({ev:[['howl',8,14],['creak',5,9],['bell',20,30]]}),
   hid:()=>[U.iz(),{id:'yagu10',x:560,y:760,kind:'oil',art:K.oil(560,760)}],ui:()=>'',
   panel:U.mapPanel('Fener burnu',PL,T,'Fenerci seni <b>eski fener kulesine</b> çağırdı. Kırk yıl önce Lonca\'yı beş kişi kurdu: biri Behice Hanım. Kalan dördü bu gece burnun etrafında. Biri, adı defterden kazınan beşinci kurucu: <b>Fenerci</b>. Bu son dosyada film yalnız bir kez bedava ve her kanıt başka bir kanıtla sınanmalı.',HL)},
- raf:{},son:{noDark:1,sky:['#000000','#120e06','#3a2a0c'],sound:()=>({drone:[73.4,98,123.5],ev:[['bell',3,5]]}),
+ raf:{},son:{noDark:1,sky:['#000000','#120e06','#3a2a0c'],sound:()=>({ev:[['bell',3,5]]}),
   art:()=>sky+kule+U.person(150,800,1,GOLD,head[P().c])+rng(0,4).filter(i=>i!==P().c).map((i,j)=>U.person(330+j*90,800,.78,'#5a5040',head[i])).join(''),ui:()=>'',
   panel:()=>{const o=P(),L=memo(),d=dom();return `<h2>Fenerci'nin yüzü</h2><p>Kapı ışıkla açıldı. Kırk yılın şantaj dosyaları raf raf dizili. Lambanın önünde biri duruyor; yavaşça maskesini indiriyor: <b>${VN[o.c]}</b>. Parmağında fener oyulmuş mühür yüzüğü.</p><p>Yaşlı, yorgun bir sesle: "Adım defterden kazındı ama yüzüm kazınmadı; kırk yıl aranızda yaşadım. ${CONF[o.c]}."</p>${L.length?`<p>"Seni izledim. Hepsini biliyorum:"</p><div class="echo">${L.slice(-4).map(x=>`<p>"${x[1]}"</p>`).join('')}</div><p>"${DOMT[d]}"</p>`:'<p>"Seni izledim, ama sen beni hiç görmedin. Şimdi gördün."</p>'}<div class="row"><button class="btn pri" data-k="end">Son kararı ver</button></div>`}}};
 
@@ -117,7 +117,7 @@ const def={ground:'#000000',rows:8,...U.base,PL,HN,zones:ZONES,gate:'ritim',mark
  evidence:(o,s)=>`<h3>Eski izler</h3><p>Yaşlı ve yorgun bir ses (Fenerci dosyası) · fener oyulmuş mühür yüzüğü (Yanan Matbaa) · beş kurucudan biri (Son Akşam Yemeği) · defterden kazınmış ad (Gece Treni).</p><h3>Film kaydı</h3><p>${s.done.film?`Fenerle giren: ${Z.ATTD(ATT[o.c])}.`:'<span class="muted">Henüz izlenmedi.</span>'}</p><h3>Kuşkular</h3><p>${VS.map((n,i)=>`${n}: ${Z.ATTD(ATT[i])}`).join('<br/>')}</p>`,
  hints:{pano:'Kim için dört kanıt gerek: film, el yazısı, kule kapısındaki iz ve tanığın duyduğu konuşma. Kuşkuların görünüşü defterde. Ne istiyor için Lonca odası farkı ve davet. Nerede için bekçinin sözü ve görünmez satır. Kazınan ad ve servet sözleri yanıltabilir.'},
  actions:{hideout:()=>{if(!U.qs())return;E.go('raf');setTimeout(()=>E.toast(`${HN[P().hide]}… Demir bir kapı. Kilidin yerinde bir mercek.`),700)},talk:b=>K.talk(+b,T),ask:b=>K.ask(b,T)}};
-scenes.raf={dark:.3,sky:['#000000','#05040a','#0a0810'],sound:()=>({drone:[49,73.4],ev:[['drip',2,4],['creak',6,10]]}),art:()=>sky,ui:F.ui,
+scenes.raf={dark:.3,sky:['#000000','#05040a','#0a0810'],sound:()=>({ev:[['drip',2,4],['creak',6,10]]}),art:()=>sky,ui:F.ui,
  panel:()=>`<h2>${HN[P().hide]}</h2><p>Fenerci'nin arşivi demir bir kapının ardında. Kapı yalnız <b>fener ışığıyla</b> açılır: ışın soldaki fenerden çıkar, <b>iki kristalden</b> geçip yıldızlı çıkışa ulaşmalı. Kayalar ışığı keser. Boş kareye dokun: / → \\ → boş.</p><div class="row">${E.hintBtn('final')}</div>`};
 Object.assign(def.actions,F.acts);def.hints.final=F.hint;
 {const g=def.generate;def.generate=R=>{const o=g(R);F.gen(R,o);return o};const f=def.freshState;def.freshState=o=>({...f(o),...F.fresh(o)})}

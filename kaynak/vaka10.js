@@ -43,7 +43,7 @@ function zTap(b){const s=S(),o=P().zn,st=s.st;if(s.done.meydan)return;const W=o.
 const KN=[262,330,392,494],KC=['#e07a8a','#f4c050','#6ab0a0','#7a8ad8'];
 let echoT=[];
 function kPlay(){const s=S(),o=P().yk;if(s.done.kuyu||s.st.kplay)return;s.st.kplay=1;s.st.kin=[];E.renderUI();const sp=o.sp;echoT.forEach(clearTimeout);echoT=[];
- o.seq.forEach((c,i)=>{echoT.push(setTimeout(()=>{SFX.tone(KN[c],sp*.0008,'sine',.08);const st=S().st;st.klit=c;E.renderUI();echoT.push(setTimeout(()=>{S().st.klit=-1;E.renderUI()},sp*.7))},i*sp))});
+ E.quiet(o.seq.length*sp/1000+1.5);o.seq.forEach((c,i)=>{echoT.push(setTimeout(()=>{SFX.tone(KN[c],sp*.0008,'sine',.08);const st=S().st;st.klit=c;E.renderUI();echoT.push(setTimeout(()=>{S().st.klit=-1;E.renderUI()},sp*.7))},i*sp))});
  echoT.push(setTimeout(()=>{const st=S().st;st.kplay=0;st.kheard=1;E.renderUI();E.panel()},o.seq.length*sp+100))}
 function kTap(c){const s=S(),o=P().yk,st=s.st;if(s.done.kuyu||st.kplay)return;if(!st.kheard)return E.toast('Önce kuyuya seslen.');c=+c;SFX.tone(KN[c],.25,'sine',.08);
  if(o.seq[st.kin.length]!==c){SFX.bad();E.pts(-15,300,500);st.kin=[];E.toast('Yankı başka türlüydü. Yeniden dinle.');return E.renderUI()}
@@ -75,7 +75,7 @@ const scenes={
  map:{dark:.1,sky:['#2a3060','#8a6a8a','#ffc890'],
   hid:()=>[{id:'tebesir',card:'tebesir',x:300,y:470,kind:'card',lens:'kirmizi',art:`<g transform="translate(300,470)"><path d="M-24 6 L24 -6" stroke="#ff5a4a" stroke-width="6" stroke-linecap="round"/><path d="M-16 14 Q0 4 16 14" stroke="#ff5a4a" stroke-width="2" fill="none"/></g>`},
    {id:'baykus',x:560,y:140,kind:'secret',art:`<g transform="translate(560,140)" fill="${INK}"><ellipse rx="14" ry="18"/><path d="M-12 -14 L-8 -24 L-4 -16 M12 -14 L8 -24 L4 -16"/><circle cx="-5" cy="-6" r="4" fill="${GOLD}"/><circle cx="5" cy="-6" r="4" fill="${GOLD}"/></g>`},{id:'yag1',x:40,y:770,kind:'oil',art:K.oil(40,770)}],
-  sound:()=>({drone:[110,164.8],ev:[['owl',12,22],['cricket',4,8]]}),
+  sound:()=>({ev:[['owl',12,22],['cricket',4,8]]}),
   art:()=>sky+rng(0,40).map(i=>`<circle cx="${(i*137)%600}" cy="${(i*71)%420}" r="${1+i%3*.6}" fill="#fff" opacity="${.3+i%4*.12}"/>`).join('')+`<path d="M0 800 V680 Q150 640 300 670 T600 650 V800Z" fill="${INK}"/>`+mill(90,690,.7)+`<path d="M480 690 L486 620 H500 L506 690Z" fill="${INK}"/>`,
   ui:mapUI,
   panel:()=>{const s=S(),n=STAR.filter(l=>s.done[l[0]]).length;
@@ -85,7 +85,7 @@ const scenes={
    return `<h2>Son gece</h2><p>${t}</p><p class="muted">${n}/5 yıldız yandı · Son gece fenerin yağını hızlı yakar.</p><div class="row">${K.talkRow(T)}</div><div class="row" style="margin-top:8px"><button class="btn amb" data-k="board">Panoyu aç</button><button class="btn" data-k="book">Defteri aç</button>${s.oil<70?`<button class="btn" data-k="refill"${s.ff<1?' disabled':''}>Yağ doldur (1 ateş böceği)</button>`:''}</div>`}},
 
  meydan:{dark:.12,sky:['#3a3a6a','#9a7a8a','#ffd0a0'],
-  sound:()=>({drone:[110,164.8],ev:[['owl',8,14],['creak',6,12]]}),
+  sound:()=>({ev:[['owl',8,14],['creak',6,12]]}),
   hid:()=>[{id:'kurt',x:550,y:720,kind:'secret',art:`<g transform="translate(550,720)" fill="${INK}"><path d="M-30 10 Q-28 -10 -6 -12 L4 -26 L8 -12 L16 -26 L18 -8 Q30 0 22 10Z"/><circle cx="12" cy="-8" r="2" fill="${GOLD}"/></g>`}],
   art:()=>sky+`<path d="M0 800 V600 H600 V800Z" fill="${INK}"/>`+mill(480,600,1)+`<rect x="40" y="150" width="520" height="${'0'}" />`,
   ui:()=>{const s=S(),o=P().zn,st=s.st,ok=s.done.meydan;let u=`<rect x="50" y="150" width="500" height="${60+o.w.length*56}" rx="8" fill="#8a6a4a" stroke="${INK}" stroke-width="3"/><text x="300" y="182" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="17" fill="${CREAM}">Köy tabelaları</text>`;
@@ -96,7 +96,7 @@ const scenes={
    `<h2>Köy meydanı</h2><p>Her şeyin başladığı meydan. Ekler yine silinmiş! Ekleri <b>doğru sırayla</b> diz.</p><div class="row"><button class="btn" data-k="zundo">Son eki sil</button>${E.hintBtn('meydan')}${back}</div>`}},
 
  kuyu:{dark:.18,sky:['#2a3a5a','#5a6a7a','#a8b0a8'],
-  sound:()=>({drone:[73.4,110],ev:[['drip',2,5],['frog',6,12]]}),
+  sound:()=>({ev:[['drip',2,5],['frog',6,12]]}),
   hid:()=>[{id:'kurbaga10',x:80,y:720,kind:'secret',lens:'mavi',art:`<g transform="translate(80,720)"><ellipse rx="18" ry="11" fill="#3aa0ff"/><circle cx="-8" cy="-10" r="5" fill="#3aa0ff"/><circle cx="8" cy="-10" r="5" fill="#3aa0ff"/></g>`}],
   art:()=>sky+`<ellipse cx="300" cy="420" rx="220" ry="70" fill="${INK}"/><path d="M80 420 V600 Q300 680 520 600 V420" fill="#5a5a6a" stroke="${INK}" stroke-width="3"/><ellipse cx="300" cy="420" rx="190" ry="55" fill="#0a0a1a"/>`,
   ui:()=>{const s=S(),o=P().yk,st=s.st;let u='';
@@ -107,7 +107,7 @@ const scenes={
    `<h2>Eski kuyu</h2><p>Hatice'nin kuyusu. <b>${o.seq.length} notalık</b> yankıyı taşlarla tekrarla.</p><div class="row"><button class="btn pri" data-k="kplay"${s.st.kplay?' disabled':''}>Kuyuya seslen</button>${E.hintBtn('kuyu')}${back}</div>`}},
 
  panayir:{dark:.1,sky:['#4a3a6a','#b07a8a','#ffd8a8'],
-  sound:()=>({drone:[146.8,220],ev:[['laterna',8,16],['clap',10,20]]}),
+  sound:()=>({ev:[['laterna',8,16],['clap',10,20]]}),
   art:()=>sky+`<path d="M0 260 Q150 200 300 230 T600 210 V800 H0Z" fill="#c8a088" opacity=".4"/><rect x="60" y="430" width="480" height="40" rx="8" fill="#8a4a3a"/><path d="M60 300 L300 200 L540 300Z" fill="${ROSE}" opacity=".7"/>`,
   ui:()=>{const s=S(),o=P().bg,st=s.st,ok=s.done.panayir;let u='';const X=[170,300,430];
    [0,1,2].forEach(cup=>{const j=st.cpos.indexOf(cup),x=X[j],lift=st.cshow&&cup===o.ball||ok&&cup===o.ball||(st.cpick===j&&!st.cready&&!st.cmov&&st.cbad);
@@ -119,7 +119,7 @@ const scenes={
    `<h2>Göl panayırı</h2><p>Gölge Tiyatrosu'nun panayırında bir bardak oyuncusu: "Bilyeyi bulursan sana bir sır veririm." Bilye ${o.sw.length} kez yer değiştirecek.</p><div class="row"><button class="btn pri" data-k="cstart"${s.st.cmov?' disabled':''}>${s.st.cbad?'Yeniden oyna':'Oyunu başlat'}</button>${E.hintBtn('panayir')}${back}</div>`}},
 
  rasat:{dark:.12,sky:['#3a4a7a','#8a9ac0','#e8e8f0'],
-  sound:()=>({wind:[600,.03],drone:[98,146.8],ev:[['bell',10,18]]}),
+  sound:()=>({wind:[600,.03],ev:[['bell',10,18]]}),
   hid:()=>[{id:'kuyruklu10',x:540,y:160,kind:'secret',lens:'mavi',art:`<g transform="translate(540,160)"><circle r="6" fill="#3aa0ff"/><path d="M-4 4 L-40 30" stroke="#3aa0ff" stroke-width="3"/></g>`},{id:'yag2',x:560,y:770,kind:'oil',art:K.oil(560,770)}],
   art:()=>sky+`<path d="M0 800 V680 L200 600 L400 640 L600 590 V800Z" fill="#e8eef4"/>`,
   ui:()=>{const s=S(),o=P().sd,st=s.st,N=o.N,cs=Math.min(70,440/N),gx=300-N*cs/2,gy=190,ok=s.done.rasat;let u=`<rect x="${gx-8}" y="${gy-8}" width="${N*cs+16}" height="${N*cs+16}" rx="8" fill="${INK}"/>`;
@@ -133,7 +133,7 @@ const scenes={
    `<h2>Rasathane</h2><p>Her satırda, sütunda ve bölmede her cisim <b>bir kez</b> olmalı. Kareye, sonra cisme dokun.</p><div class="row">${E.hintBtn('rasat')}${back}</div>`}},
 
  fener:{dark:.15,sky:['#5a6a7a','#a8b8bc','#e8ece8'],
-  sound:()=>({wind:[600,.03],drone:[98,146.8],ev:[['bell',12,24],['drip',5,9]]}),
+  sound:()=>({wind:[600,.03],ev:[['bell',12,24],['drip',5,9]]}),
   art:()=>sky+`<rect x="80" y="160" width="440" height="460" rx="12" fill="#5a5a68" stroke="${INK}" stroke-width="4"/><circle cx="460" cy="390" r="24" fill="#8a8a98" stroke="${INK}" stroke-width="3"/>`,
   ui:()=>{const s=S(),o=P().kd,st=s.st,ok=s.done.fener;let u='';
    o.cl.forEach(([g,t],i)=>{const y=200+i*48;u+=`<g>${g.map((d,j)=>`<rect x="${110+j*44}" y="${y}" width="38" height="38" rx="6" fill="${CREAM}" stroke="${INK}"/><text x="${129+j*44}" y="${y+27}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="22" fill="${INK}">${d}</text>`).join('')}<text x="${120+o.n*44}" y="${y+25}" font-family="Inter" font-weight="700" font-size="16" fill="${CREAM}">${t}</text></g>`});
@@ -144,7 +144,7 @@ const scenes={
    `<h2>Sisli fener</h2><p>${o.n} haneli kasa. <b>Yerinde</b> = doğru yer. <b>Yanlış yerde</b> = rakam var ama yeri başka.</p><div class="row">${E.hintBtn('fener')}${back}</div>`}},
 
  saklanma:{dark:.25,sky:['#1a1a3a','#3a3050','#6a5060'],
-  sound:()=>({drone:[73.4,110],ev:[['creak',4,8]]}),
+  sound:()=>({ev:[['creak',4,8]]}),
   art:()=>sky+`<rect x="0" y="660" width="600" height="140" fill="#2a2430"/>`+person('nazim',540,660,.6,ROSE),
   ui:()=>{const s=S(),o=P().lo,st=s.st,N=o.N,cs=Math.min(100,460/N),gx=300-N*cs/2,gy=200;let u='';
    for(let i=0;i<N*N;i++){const x=gx+(i%N)*cs+cs/2,y=gy+Math.floor(i/N)*cs+cs/2;u+=`<g data-k="lt:${i}" style="cursor:pointer"><rect x="${x-cs/2+3}" y="${y-cs/2+3}" width="${cs-6}" height="${cs-6}" rx="10" fill="#3a3448" opacity=".6"/>${lamp(x,y,st.lv[i],cs/90)}</g>`}
@@ -152,7 +152,7 @@ const scenes={
   panel:()=>{const s=S(),o=P().lo;return `<h2>${HN[P().hide]}</h2><p>Usta burada, karanlıkta! Bir fener <b>dört komşusunu</b> da değiştirir. <b>Hepsini yak</b>, kaçamasın!</p><p class="muted">Hamle: ${s.st.lm}</p><div class="row"><button class="btn" data-k="lreset">Baştan</button>${E.hintBtn('final')}</div>`}},
 
  son:{noDark:1,sky:['#ffc890','#ffe4c8','#fff8ec'],
-  sound:()=>({drone:[130.8,164.8,196,261.6],ev:[['bell',3,6]]}),
+  sound:()=>({ev:[['bell',3,6]]}),
   art:()=>sky+`<circle cx="300" cy="420" r="120" fill="#fff0b0"/>${rng(0,12).map(i=>`<path transform="translate(300,420) rotate(${i*30})" d="M0 -140 V-190" stroke="#ffd890" stroke-width="6" stroke-linecap="round"/>`).join('')}<path d="M0 800 V600 Q150 560 300 590 T600 570 V800Z" fill="#c8a080"/>`+mill(90,600,.9,'#8a6a5a')+person('hayri',200,800,.95,GOLD)+person('riza',290,800,1,GOLD)+person('saadet',380,800,.95,GOLD)+person('nazim',530,800,.9,ROSE),
   ui:()=>'',
   panel:()=>`<h2>Şafak</h2><p>Işıkta <b>Öğretmen Nazım</b>'ın kaçacak gölgesi kalmadı. Sahte tapular yakıldı. Köyde güneş doğarken son harfler de yerine yazıldı.</p><p>Sen hâlâ Fenerci'sin. Ama artık köyün anlattığı bir hikâyesin.</p><div class="row"><button class="btn pri" data-k="end">Vakayı kapat</button></div>`}

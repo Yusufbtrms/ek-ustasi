@@ -66,7 +66,7 @@ const ZONES=[
  {t:'Yeraltı galerisi',art:()=>`<rect width="600" height="800" fill="#0c0a08"/>${rng(0,5).map(i=>{const s=1-i*.17,w=520*s,h=560*s;return `<path d="M${300-w/2} ${800-(800-300)*(1-s)} V${800-h} H${300+w/2} V${800-(800-300)*(1-s)}" fill="none" stroke="#6a4a2a" stroke-width="${18*s}"/>`}).join('')}<circle cx="300" cy="480" r="10" fill="#ffe08a" opacity=".5"/>`}];
 const scenes={
  map:{dark:.14,sky:['#d89060','#ecb888','#f8dcb0'],
-  sound:()=>({drone:[82.4,123.5],ev:[['drip',3,7],['creak',6,11],['bell',12,20]]}),
+  sound:()=>({ev:[['drip',3,7],['creak',6,11],['bell',12,20]]}),
   hid:()=>[U.iz(),{id:'kanarya',x:540,y:150,kind:'secret',art:`<g transform="translate(540,150)"><rect x="-16" y="-20" width="32" height="34" rx="4" fill="none" stroke="${GOLD}" stroke-width="2"/><ellipse cx="0" cy="2" rx="8" ry="6" fill="#ffd84a"/></g>`},{id:'yagu3',x:60,y:760,kind:'oil',art:K.oil(60,760)}],
   art:()=>sky+`<path d="M0 260 L120 150 L240 230 L380 120 L520 210 L600 170 V640 H0Z" fill="${COAL}"/><g transform="translate(520,250)"><path d="M-30 0 V-90 H30 V0" fill="#3a3030"/><path d="M-20 -90 Q0 -120 20 -90" fill="${RUST}"/></g><rect x="0" y="640" width="600" height="160" fill="#1c1a1c"/>`,
   ui:U.mapUI(PL,HN),
@@ -81,7 +81,7 @@ const scenes={
    Q.opt.forEach((t,i)=>u+=tile(40+(i%2)*270,580+Math.floor(i/2)*80,250,66,t,{k:'dt:'+i,fs:18,ff:'Inter'}));return u+`<text x="300" y="770" text-anchor="middle" font-family="Inter" font-weight="700" font-size="15" fill="${PARCH}">${st.dq+1}/${o.length}</text>`},
   panel:()=>S().done.disli?`<h2>Çan kulesi</h2><p>Çarklar sağlam; biri yalnızca tokmağı sökmüş. Saat çarkı ise gece vardiyasının bittiği saate kurulu: o gece ocakta çalışan vardı.</p><div class="row">${back}</div>`:
    `<h2>Çan kulesi</h2><p>Çanın saat düzeneği. Soldaki altın çark verilen yönde döner. Birbirine geçen çarklar <b>ters yöne</b> döner; çarkın üstündeki sayı diş sayısıdır. Son çark kaç tur, hangi yöne döner?</p><div class="row">${E.hintBtn('disli')}${back}</div>`},
- ses:{dark:.1,sky:['#a88468','#c4a080','#e0c4a0'],sound:()=>({drone:[110,164.8],ev:[['tick',5,9]]}),
+ ses:{dark:.1,sky:['#a88468','#c4a080','#e0c4a0'],sound:()=>({ev:[['tick',5,9]]}),
   hid:()=>[{id:'kask',x:520,y:200,kind:'secret',lens:'mavi',art:`<g transform="translate(520,200)"><path d="M-18 6 Q-18 -16 0 -16 Q18 -16 18 6Z" fill="#7ab0ff"/><circle cx="0" cy="-8" r="4" fill="#fff"/></g>`}],
   art:()=>sky+`<rect x="40" y="140" width="520" height="300" rx="8" fill="${PARCH}" stroke="#8a6a4a" stroke-width="3"/>`,
   ui:()=>{const s=S(),o=P().so,st=s.st;if(s.done.ses)return `<text x="300" y="260" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="19" fill="${INK}">"14 Kasım gecesi: 12 kişi, ikinci vardiya."</text><text x="300" y="300" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="16" fill="${OX}">(silinmiş, deftere yazılmamış)</text>`;
@@ -89,7 +89,7 @@ const scenes={
    SO.forEach(([k,n],i)=>u+=tile(40+(i%2)*270,470+Math.floor(i/2)*84,250,68,n,{k:'so:'+k,fs:19,ff:'Inter'}));return u},
   panel:()=>S().done.ses?`<h2>Maden defteri</h2><p>Islanıp bozulan kayıtlar düzeldi. Satır aralarında silinmiş bir kayıt: <i>"14 Kasım gecesi: 12 kişi, ikinci vardiya."</i> Resmî defterde o gece ocak kapalı görünüyor.</p><div class="row">${back}</div>`:
    `<h2>Maden defteri</h2><p>Kâtip kelimeleri hep eksik yazmış. Her satırda bir kelimeye ek gelince ne oluyor? <b>Ses olayını</b> seç. Usta dosyası: yanlış −${U.PEN}.</p><div class="row">${E.hintBtn('ses')}${back}</div>`},
- yalan:{dark:.18,sky:['#7a5a44','#9a7656','#b8946c'],sound:()=>({drone:[98,146.8],ev:[['drip',2,5]]}),
+ yalan:{dark:.18,sky:['#7a5a44','#9a7656','#b8946c'],sound:()=>({ev:[['drip',2,5]]}),
   hid:()=>[{id:'yagu4',x:540,y:760,kind:'oil',art:K.oil(540,760)}],
   art:()=>sky+`<rect x="0" y="600" width="600" height="200" fill="#1c1814"/>`,
   ui:()=>{const s=S(),o=P().yl,st=s.st,ok=s.done.yalan;let u='';
@@ -105,14 +105,14 @@ const scenes={
    GUN.forEach((g,i)=>u+=tile(30+(i%4)*137,470+Math.floor(i/4)*84,127,66,g,{k:'tg:'+i,fs:17,ff:'Inter'}));return u+`<text x="300" y="660" text-anchor="middle" font-family="Inter" font-weight="700" font-size="15" fill="${PARCH}">${st.tq+1}/${o.q.length}</text>`},
   panel:()=>S().done.takvim?`<h2>Muhasebe odası</h2><p>Defterler gün gün tutmuyor; ama kulenin anahtar defteri tutuyor: kaza gecesi çan kulesine son giren <b>${VN[P().c]}</b>.</p><div class="row">${back}</div>`:
    `<h2>Muhasebe odası</h2><p>Duvardaki takvim kaza gününde açık kalmış. Defterlerdeki kayıtların hangi güne düştüğünü bul; anahtar defterinin doğru sayfası ancak öyle açılır.</p><div class="row">${E.hintBtn('takvim')}${back}</div>`},
- raf:{dark:.28,sky:['#4a3a2e','#64503e','#806450'],sound:()=>({drone:[82.4,110],ev:[['drip',3,6]]}),
+ raf:{dark:.28,sky:['#4a3a2e','#64503e','#806450'],sound:()=>({ev:[['drip',3,6]]}),
   art:()=>sky+`<rect x="40" y="200" width="520" height="16" fill="#5a4a3a"/>${HX.map(x=>`<rect x="${x-6}" y="210" width="12" height="40" fill="#5a4a3a"/>`).join('')}<rect x="0" y="640" width="600" height="160" fill="#1c1814"/>`,
   ui:()=>{const s=S(),st=s.st;let u='';HX.forEach((x,h)=>{const sel=st.hs===h,ds=rng(0,NB).filter(d=>st.hb[d]===h).sort((a,b)=>b-a);
    u+=`<g data-k="hn:${h}" style="cursor:pointer"><rect x="${x-80}" y="230" width="160" height="380" fill="${sel?'#ffffff14':'transparent'}" rx="10"/><path d="M${x} 250 V${600}" stroke="#8a7a6a" stroke-width="5"/>`;
    ds.forEach((d,j)=>{const w=44+d*18,y=580-j*58;u+=`<path d="M${x-w/2} ${y} Q${x-w/2} ${y-46} ${x} ${y-50} Q${x+w/2} ${y-46} ${x+w/2} ${y}Z" fill="${['#e8c060','#d8a840','#c08a30','#a06a2a','#80502a'][d]}" stroke="${INK}" stroke-width="2"/><circle cx="${x}" cy="${y+4}" r="5" fill="${INK}"/>`});
    u+=`<text x="${x}" y="640" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="18" fill="${PARCH}">${['A','B','C'][h]}</text></g>`});return u},
   panel:()=>{const s=S();return `<h2>${HN[P().hide]}</h2><p>Tokmak burada, ama kulenin beş çanı yere indirilip kancalara karışık asılmış. Hepsini <b>C kancasına</b> taşı: bir kancaya, sonra ötekine dokun. Büyük çan küçüğün üstüne asılamaz.</p><p class="muted">Hamle: ${s.st.hm}</p><div class="row">${E.hintBtn('final')}</div>`}},
- son:{noDark:1,sky:['#3a3434','#8a6a5a','#e0a878'],sound:()=>({drone:[130.8,164.8,196],ev:[['bell',2,4]]}),
+ son:{noDark:1,sky:['#3a3434','#8a6a5a','#e0a878'],sound:()=>({ev:[['bell',2,4]]}),
   art:()=>sky+`<path d="M0 420 L140 300 L300 380 L460 280 L600 360 V800 H0Z" fill="${COAL}"/>`+U.person(140,800,.95,OX,head[P().c])+rng(0,4).filter(i=>i!==P().c).map((i,j)=>U.person(300+j*90,800,.8,'#8a7a6a',head[i])).join(''),ui:()=>'',
   panel:()=>{const o=P();return `<h2>Çan yeniden çaldı</h2><p>Tokmak yerine takıldı. <b>${VN[o.c]}</b> otuz yıl sonra konuşuyor: "${CONF[o.c]}. O gece ikinci vardiya yasaktı; çan çalsaydı herkes öğrenecekti."</p><p>Çanın içinde katlanmış bir kâğıt: <i>"Otuz yıl sustu, artık konuşsun."</i> Dün gece çanı çalan, o gece ocaktan son çıkan madencinin torunuymuş.</p><div class="row"><button class="btn pri" data-k="end">Dosyayı kapat</button></div>`}}
 };

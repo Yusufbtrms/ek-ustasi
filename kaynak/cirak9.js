@@ -42,7 +42,7 @@ function TT(){const o=P(),c=o.c;return {TP:['Kemal','Leyla','Osman'],TPF:MN,TALK
 
 const scenes={
  map:{dark:.1,sky:['#f0c890','#f8dcb0','#fff4e0'],
-  sound:()=>({drone:[196,246.9,293.7],ev:[['bird',3,6],['clap',6,10]]}),
+  sound:()=>({ev:[['bird',3,6],['clap',6,10]]}),
   hid:()=>{const [x,y]=P().izp;return [{id:'iz',card:'iz',x,y,kind:'card',art:`<g transform="translate(${x},${y})">${rng(0,4).map(i=>`<circle cx="${i*10-15}" cy="${(i%2)*6}" r="3" fill="#f0c040"/>`).join('')}</g>`},
    {id:'kedi9',x:540,y:740,kind:'secret',art:`<g transform="translate(540,740)" fill="#6a4a2a"><ellipse rx="16" ry="10"/><circle cx="14" cy="-8" r="7"/><path d="M10 -14 L12 -20 L15 -14Z M16 -14 L19 -20 L20 -13Z"/></g>`},
    {id:'yag9',x:60,y:760,kind:'oil',art:K.oil(60,760)}]},
@@ -91,7 +91,7 @@ const scenes={
   panel:()=>done('ayir')?`<h2>Paraları ayır</h2><p>Bütün sahte paralar ayrıldı!</p><div class="row"><button class="btn pri" data-k="go:son">Muhtara götür</button></div>`:
    `<h2>Paraları ayır</h2><p>Gerçek parada <b>yıldız</b> ve <b>noktalı halka</b> var. Sahtelere dokun.</p><div class="row">${E.hintBtn('ayir')}${CR.back}</div>`},
  son:{noDark:1,sky:['#f0c890','#f8dcb0','#fff4e0'],
-  sound:()=>({drone:[261.6,329.6,392],ev:[['bird',2,4]]}),
+  sound:()=>({ev:[['bird',2,4]]}),
   art:()=>sky+`<path d="M0 800 V620 H600 V800Z" fill="#c8a878"/>`+coin(470,180,40)+CR.person('x',130,800,1.1,INK,GOLD)+CR.person('x',290,800,1.05,'#4a3020',GOLD)+CR.person('nazim',470,800,1,INK,GOLD),
   ui:()=>'',
   panel:()=>{const o=P();return `<h2>Pazar temizlendi</h2><p><b>${MN[o.c]}</b> kızarıyor: "Bana tarla sözü verdiler. Altında yine… <b>— U.</b>"</p><p>Nazım paraları bakmadan cebine atıyor. Defterde <b>tebeşir tozu</b> kalıyor…</p><div class="row"><button class="btn pri" data-k="end">Bölümü bitir</button></div>`}}

@@ -37,13 +37,13 @@ function kTap(d){const s=S(),o=P(),st=s.st;if(s.done.kilit)return;if(d==='del'){
 
 const scenes={
  map:{dark:.06,sky:['#9ad0e8','#d8f0d0','#fff8d8'],
-  sound:()=>({drone:[196,261.6],ev:[['bird',3,7]]}),
+  sound:()=>({ev:[['bird',3,7]]}),
   hid:()=>[{id:'salyangoz2',x:70,y:720,kind:'secret',art:`<g transform="translate(70,720)" fill="${INK}"><path d="M-20 6 H14 Q22 6 20 -2"/><circle cx="-4" cy="-6" r="11" fill="none" stroke="${INK}" stroke-width="4"/><path d="M16 -2 L20 -14 M20 -2 L26 -12" stroke="${INK}" stroke-width="2"/></g>`,base:.25}],
   art:()=>sky+`<circle cx="500" cy="110" r="44" fill="${SUN}"/>`+ground(420,'#a8d898')+CR.school(120,400,.55,'#6a8a6a','#fff8d8')+CR.fence(560,'#7a9a6a')+ground(560,'#8ac080'),
   ui:()=>{let u='';PL.forEach(([k,n,x,y])=>u+=CR.mark(k,n,x,y,{done:done(k),hot:!done(k),ink:INK}));if(n3()===3)u+=CR.mark('kulube','Bahçe kulübesi',470,640,{done:S().done.kilit,hot:!S().done.kilit,ink:INK});return u},
   panel:()=>{const n=n3();return `<h2>Okul bahçesi</h2><p>${n===3?'Üç parça da sende. Bahçe kulübesinin kilidi sesler çıkarıyor: içeride biri var! <b>Bahçe kulübesine</b> dokun.':'Sabah okul bahçesi darmadağın: çiçek etiketleri karışmış, saksılar devrilmiş, hayvan levhaları yer değiştirmiş. Öğretmen Nazım: "Her şeyi yerine koy; bakalım bunu kim yapmış."'}</p><p class="muted">Bulunan parça: ${n}/3</p>${CR.tip(n?'Her bulmaca farklı düşünmeyi ister. Takılırsan <b>İpucu</b> düğmesi var: bir ateş böceğine mal olur ve puanından biraz düşer.':'Her yerde bir <b>bulmaca</b> var. Hangisinden başladığın fark etmez.')}`}},
  etiket:{dark:.05,sky:['#a8d8e8','#e0f4d0','#fffae0'],
-  sound:()=>({drone:[196],ev:[['bird',3,6]]}),
+  sound:()=>({ev:[['bird',3,6]]}),
   art:()=>sky+ground(640,'#8ac080')+rng(0,7).map(i=>plant(50+i*84,650,60+(i*37)%50)).join(''),
   ui:()=>{const s=S(),o=P().ek,st=s.st,ok=done('etiket');let u=`<rect x="60" y="130" width="480" height="${70+o.length*58}" rx="12" fill="${CREAM}" stroke="${INK}" stroke-width="2"/><text x="300" y="164" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="18" fill="${INK}">Bahçe etiketleri</text>`;
    o.forEach((W,i)=>{const y=210+i*58,d=ok||i<st.eq,cur=!ok&&i===st.eq;u+=`<text x="84" y="${y}" font-family="Cinzel,serif" font-weight="700" font-size="22" fill="${d?'#3a8a4a':INK}">${up(W.r)}${d?up(W.p):cur?'___':'···'}</text><text x="84" y="${y+20}" font-family="Inter" font-size="13" fill="#5a6a5a">${d||cur?W.m:''}</text>`});
@@ -52,7 +52,7 @@ const scenes={
   panel:()=>done('etiket')?`<h2>Çiçek tarhı</h2><p>Etiketler yerinde. Birinde <b>diş izi</b> var!</p><div class="row">${CR.back}</div>`:
    `<h2>Çiçek tarhı</h2><p>Etiketlerin ekleri silinmiş. Anlamı oku, <b>doğru eki</b> seç.</p>${CR.tip('<i>çiçek<b>çi</b></i> = çiçek satan. <i>çiçek<b>lik</b></i> = çiçek konan yer.')}<div class="row">${E.hintBtn('etiket')}${CR.back}</div>`},
  saksi:{dark:.05,sky:['#b0d8e8','#e8f4d8','#fffae8'],
-  sound:()=>({drone:[220],ev:[['bird',4,7]]}),
+  sound:()=>({ev:[['bird',4,7]]}),
   art:()=>sky+ground(660,'#8ac080')+`<rect x="40" y="520" width="520" height="16" rx="4" fill="#8a6a4a"/><rect x="60" y="536" width="12" height="130" fill="#8a6a4a"/><rect x="528" y="536" width="12" height="130" fill="#8a6a4a"/>`,
   ui:()=>{const s=S(),o=P().sk,st=s.st,ok=done('saksi'),n=o.h.length,w=480/n;let u='';
    o.h.forEach((h,i)=>{const x=60+w*(i+.5),j=st.sq.indexOf(i);u+=`<g data-k="sk:${i}" style="cursor:pointer"><rect x="${x-w/2+4}" y="200" width="${w-8}" height="330" fill="transparent"/>${plant(x,480,h)}${pot(x,480)}${j>=0||ok?`<circle cx="${x}" cy="550" r="15" fill="${SUN}" stroke="${INK}"/><text x="${x}" y="556" text-anchor="middle" font-family="Inter" font-weight="800" font-size="15" fill="${INK}">${ok?[...o.h.keys()].sort((a,b)=>o.h[a]-o.h[b]).indexOf(i)+1:j+1}</text>`:''}</g>`});
@@ -60,7 +60,7 @@ const scenes={
   panel:()=>done('saksi')?`<h2>Saksı rafı</h2><p>Saksılar kısadan uzuna dizildi. Rafın altında saman parçaları ve keçi kılı var.</p><div class="row">${CR.back}</div>`:
    `<h2>Saksı rafı</h2><p>Saksılar karışmış. <b>En kısa çiçekten en uzuna</b> dokun.</p>${CR.tip('Önce hepsine bir bak.')}<div class="row">${E.hintBtn('saksi')}${CR.back}</div>`},
  yuva:{dark:.05,sky:['#a8d0e0','#e0f0d0','#fff8e0'],
-  sound:()=>({drone:[174.6],ev:[['bird',3,6],['frog',8,14]]}),
+  sound:()=>({ev:[['bird',3,6],['frog',8,14]]}),
   art:()=>sky+ground(700,'#8ac080'),
   ui:()=>{const s=S(),o=P().yv,st=s.st,ok=done('yuva');let u='';
    o.a.forEach((A,i)=>{const y=200+i*110,m=st.ym.includes(i)||ok;u+=tile(60,y,200,70,up(A[0]),{k:m?null:'ya:'+i,fs:22,bg:st.ya===i?'#fff2b0':m?'#d8f0d0':CREAM})});
@@ -70,7 +70,7 @@ const scenes={
   panel:()=>done('yuva')?`<h2>Hayvan levhaları</h2><p>Levhalar yerinde. Yerde <b>boynuz izi</b> ve kıl var!</p><div class="row">${CR.back}</div>`:
    `<h2>Hayvan levhaları</h2><p>Önce bir hayvana, sonra <b>evine</b> dokun.</p><div class="row">${E.hintBtn('yuva')}${CR.back}</div>`},
  kulube:{dark:.08,sky:['#a8d0e0','#d8ecc8','#f8f0d8'],
-  sound:()=>({drone:[146.8],ev:[['creak',3,6]]}),
+  sound:()=>({ev:[['creak',3,6]]}),
   art:()=>sky+ground(700,'#8ac080')+`<path d="M120 700 V300 L300 200 L480 300 V700Z" fill="#8a6a4a" stroke="${INK}" stroke-width="3"/><rect x="220" y="420" width="160" height="280" fill="#6a4a3a" stroke="${INK}" stroke-width="3"/>`,
   ui:()=>{const s=S(),o=P(),st=s.st,ok=s.done.kilit;let u=`<rect x="190" y="300" width="220" height="80" rx="10" fill="#3a3a3a" stroke="${SUN}" stroke-width="2"/>`;
    rng(0,3).forEach(j=>u+=`<text x="${240+j*60}" y="352" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="34" fill="${ok?'#9ff3c0':SUN}">${ok?o.code[j]:st.kw[j]??'·'}</text>`);
@@ -78,7 +78,7 @@ const scenes={
    return u},
   panel:()=>{const s=S();return s.done.kilit?`<h2>Bahçe kulübesi</h2><p>Kilit açıldı!</p>`:`<h2>Bahçe kulübesi</h2><p>Kapıda üç rakamlı bir kilit. İçeriden <b>kemirme sesi</b> geliyor…</p><p>Parçaların üstündeki rakamlar: <b>${P().code.join(' · ')}</b></p>${CR.tip('Rakamları bulduğun sırayla gir.')}<div class="row">${CR.back}</div>`}},
  son:{noDark:1,sky:['#a8d8e8','#e8f8d8','#fffaf0'],
-  sound:()=>({drone:[196,246.9,293.7],ev:[['bird',2,4]]}),
+  sound:()=>({ev:[['bird',2,4]]}),
   art:()=>sky+ground(640,'#8ac080')+`<path d="M60 640 V380 L180 320 L300 380 V640Z" fill="#8a6a4a"/>`+CR.person('keci',260,700,1.4,'#5a4a3a')+`<path d="M330 640 l14 -20 l10 16" stroke="${CREAM}" stroke-width="4" fill="none"/>`+CR.person('nazim',430,800,1,'#4a5a4a',SUN)+CR.person('cirak',530,800,.95,'#4a5a4a',SUN),
   ui:()=>'',
   panel:()=>`<h2>Suçlu: Keçi Fındık</h2><p>İçeride ağzında etiketle <b>keçi Fındık</b>! Bütün karışıklık onun işi. Nazım gülüyor: "Her izi topladın!"</p><div class="row"><button class="btn pri" data-k="end">Bölümü bitir</button></div>`}

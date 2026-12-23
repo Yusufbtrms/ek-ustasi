@@ -45,7 +45,7 @@ function trTap(i){const s=S(),o=P().tr,st=s.st;if(s.done.tarife)return;const Q=o
 // ---------- ışık şifresi ----------
 let playing=0;
 function isPlay(){const s=S(),st=s.st,o=P().is;if(s.done.isik||playing)return;const w=o.w[st.ir],seq=[];w.split('').forEach((ch,ci)=>{o.code[ch].split('').forEach((d,di)=>seq.push([d,ci,di]));seq.push(['_',ci])});
- playing=1;let t=400;const tr=[];seq.forEach(([d,ci])=>{if(d==='_'){t+=500;return}const on=d==='·'?260:760;setTimeout(()=>{const L=document.getElementById('lamp5');if(L)L.setAttribute('opacity','1');SFX.tone(d==='·'?880:660,on/1000,'sine',.05)},t);
+ E.quiet(seq.length*.7+1.5);playing=1;let t=400;const tr=[];seq.forEach(([d,ci])=>{if(d==='_'){t+=500;return}const on=d==='·'?260:760;setTimeout(()=>{const L=document.getElementById('lamp5');if(L)L.setAttribute('opacity','1');SFX.tone(d==='·'?880:660,on/1000,'sine',.05)},t);
   setTimeout(()=>{const L=document.getElementById('lamp5');if(L)L.setAttribute('opacity','.12');tr[ci]=(tr[ci]||'')+d;const T=document.getElementById('trs');if(T)T.textContent=tr.join('  ')},t+on);t+=on+280});
  setTimeout(()=>{playing=0;st.iseen[st.ir]=1;if(S().scene==='isik')E.renderUI()},t+200)}
 function isTap(ch){const s=S(),st=s.st,o=P().is;if(s.done.isik)return;const w=o.w[st.ir];if(ch!==w[st.ib.length]){st.im++;return bad('Işığın yazdığı işaretleri anahtardaki harflerle karşılaştır: kısa ·, uzun —.'),E.renderUI()}
@@ -101,7 +101,7 @@ const QUESTIONS=[
 const tower=()=>`<path d="M210 720 L232 260 H368 L390 720Z" fill="#d8d0c0" opacity=".14"/><path d="M210 720 L232 260 H368 L390 720Z" fill="none" stroke="#c8c0b0" stroke-width="3"/>${[0,1,2,3,4,5].map(i=>`<path d="M${212+i*0} ${720-i*80} H388" stroke="#c8c0b0" stroke-width="1" opacity=".18"/>`).join('')}<path d="M226 260 H374 L360 200 H240Z" fill="#1c2430" stroke="#c8c0b0" stroke-width="3"/><path d="M262 200 Q300 150 338 200" fill="#1c2430" stroke="#c8c0b0" stroke-width="3"/>`;
 const scenes={
  map:{dark:.45,sky:['#0c1220','#1a2638','#2a3a50'],
-  sound:()=>({drone:[73.4,110],ev:[['creak',4,8],['crow',10,18],['bell',16,26]]}),
+  sound:()=>({ev:[['creak',4,8],['crow',10,18],['bell',16,26]]}),
   hid:()=>[U.iz(),{id:'fok',x:110,y:640,kind:'secret',art:`<g transform="translate(110,640)"><ellipse rx="26" ry="11" fill="#3a3a44"/><circle cx="22" cy="-8" r="9" fill="#3a3a44"/><circle cx="26" cy="-10" r="2" fill="#fff"/></g>`},{id:'yagu9',x:540,y:250,kind:'oil',art:K.oil(540,250)}],
   art:()=>`<rect width="600" height="800" fill="url(#sky)"/>${rng(0,40).map(i=>`<circle cx="${(i*151)%600}" cy="${(i*67)%320}" r="${1+i%2}" fill="#fff" opacity=".45"/>`).join('')}<path d="M300 230 L0 150 L0 200Z M300 230 L600 170 L600 220Z" fill="#ffe8a0" opacity="${qs()?.18:.05}"/><rect x="0" y="660" width="600" height="140" fill="${SEA}"/><path d="M150 800 L170 700 L210 690 L230 720 L380 720 L400 690 L440 700 L470 800Z" fill="${ROCK}"/><path d="M0 720 Q60 650 130 690 L160 800 H0Z" fill="${ROCK}"/><path d="M460 800 L480 690 Q540 660 600 690 V800Z" fill="${ROCK}"/>${tower()}`,
   ui:()=>{const s=S();let u='';
@@ -111,7 +111,7 @@ const scenes={
    return u},
   panel:()=>{const s=S(),n=FL.filter(l=>s.done[l[0]]).length;const t=qs()?`Üç çıkarım tamam. Berat <b>${HL[P().hide]}</b>. Kulenin dibinde yanan ışığa dokun.`:n===4?"Dört katı da çözdün. <b>Pano</b>'yu aç: kim, neden, nerede?":'Yüz yıldır sönük olan <b>ilk fener</b> dün gece bir kez yandı. Lonca heyeti adaya çıktığında kulenin sandığındaki <b>kuruluş beratı</b> yoktu.';
    return `<h2>İlk fener</h2><p>${t}</p><p class="muted">Kulenin katlarına dokun. En tepeye çıkarken rüzgâra karşı tırmanacaksın.</p><p class="muted">${n}/4 kat · Kanıt kartı: ${Object.keys(s.cards).length}</p><div class="row">${K.talkRow(T)}</div><div class="row" style="margin-top:8px"><button class="btn amb" data-k="board">Panoyu aç</button><button class="btn" data-k="book">Defteri aç</button>${s.oil<70?`<button class="btn" data-k="refill"${s.ff<1?' disabled':''}>Yağ doldur (1 ateş böceği)</button>`:''}</div>`}},
- tirman:{dark:.55,sky:['#080c14','#121a28','#1c2838'],sound:()=>({drone:[65.4,98],ev:[['creak',2,4],['owl',6,10]]}),
+ tirman:{dark:.55,sky:['#080c14','#121a28','#1c2838'],sound:()=>({ev:[['creak',2,4],['owl',6,10]]}),
   art:()=>`<rect width="600" height="800" fill="url(#sky)"/><path d="M120 800 L160 200 H440 L480 800Z" fill="#141820" stroke="#2a3040" stroke-width="4"/>${rng(0,8).map(i=>`<path d="M${170+((i%2)?0:120)} ${700-i*62} l${(i%2)?140:-0} 0" stroke="#2a3040" stroke-width="2"/>`).join('')}<rect x="250" y="210" width="100" height="70" rx="4" fill="#ffd27a" opacity=".2"/>`,
   ui:()=>{const st=S().st,k=st.ck,n=STEPS(k),[a,b]=zone(k,Math.min(st.cs,n-1));let u='';
    for(let i=0;i<n;i++){const y=640-i*(380/(n-1||1)),x=i%2?370:230;const here=st.cs===i,past=i<st.cs;u+=`<rect x="${x-70}" y="${y-12}" width="140" height="24" rx="5" fill="${past?'#4a5a3a':'#3a3226'}" stroke="${here?GOLD:'#6a5a44'}" stroke-width="${here?3:1.5}"/>`;if(i<n-1){const y2=640-(i+1)*(380/(n-1||1)),x2=(i+1)%2?370:230;u+=`<path d="M${x} ${y-12} L${x2} ${y2+12}" stroke="#2a2418" stroke-width="3" stroke-dasharray="4 4"/>`}}
@@ -138,7 +138,7 @@ const scenes={
    Q.opt.forEach((w,i)=>u+=tile(40+(i%2)*270,460+Math.floor(i/2)*84,250,68,w,{k:'es:'+i,fs:22,ff:'Georgia'}));return u},
   panel:()=>S().done.esanlam?`<h2>Kitaplık katı</h2><p>Kitapların arasından beratın el kopyası çıktı: <i>"Bu loncayı kuran, fener bekçisi …… Hatun'dur."</i> Ad yırtılmış.</p><div class="row">${back}</div>`:
    `<h2>Kitaplık katı</h2><p>Kitaplığın kilidi kelime çiftleriyle açılıyor. Üstte ne istendiğine dikkat: <b>eş anlamlı</b> mı, <b>zıt anlamlı</b> mı?</p><div class="row">${E.hintBtn('esanlam')}${back}</div>`},
- tarife:{dark:.15,sky:['#1c2830','#2a3a44','#3a4c58'],sound:()=>({drone:[98,146.8],ev:[['tick',1,2]]}),
+ tarife:{dark:.15,sky:['#1c2830','#2a3a44','#3a4c58'],sound:()=>({ev:[['tick',1,2]]}),
   hid:()=>[{id:'capa',x:540,y:770,kind:'secret',art:`<g transform="translate(540,770)" stroke="#8a8a90" stroke-width="4" fill="none"><path d="M0 -24 V14 M-14 0 Q0 26 14 0 M-8 -16 H8"/></g>`}],
   art:()=>`<rect width="600" height="800" fill="url(#sky)"/><rect x="30" y="222" width="540" height="300" rx="8" fill="#f0e8d4" stroke="#6a5a44" stroke-width="3"/>`,
   ui:()=>{const s=S(),o=P().tr,st=s.st;if(s.done.tarife)return `<foreignObject x="60" y="250" width="480" height="200"><div xmlns="http://www.w3.org/1999/xhtml" style="font:600 20px/1.4 Inter,sans-serif;color:${INK};text-align:center">Telsizcinin defteri: dün gece son seferle Fener Adası'na geçen tek yolcu <b>${VN[P().c]}</b>.</div></foreignObject>`;
@@ -147,7 +147,7 @@ const scenes={
    Q.opt.forEach((t,i)=>u+=tile(40+(i%2)*270,560+Math.floor(i/2)*84,250,68,hm(t),{k:'tr:'+i,fs:26,ff:'Georgia'}));return u},
   panel:()=>S().done.tarife?`<h2>Telsiz odası</h2><p>Telsizcinin defteri: dün gece son seferle adaya geçen tek yolcu <b>${VN[P().c]}</b>.</p><div class="row">${back}</div>`:
    `<h2>Telsiz odası</h2><p>Duvarda vapur tarifesi asılı. İskele'den Fener Adası'na <b>doğrudan</b> da gidilir, <b>Ada aktarmasıyla</b> da. Aktarmada, vardığın saatten sonraki ilk vapuru beklersin. En erken varış saatini bul.</p><div class="row">${E.hintBtn('tarife')}${back}</div>`},
- isik:{dark:.3,sky:['#0c1018','#141c28','#1c2838'],sound:()=>({drone:[110,164.8]}),
+ isik:{dark:.3,sky:['#0c1018','#141c28','#1c2838'],sound:()=>({}),
   hid:()=>[{id:'yagu10',x:60,y:770,kind:'oil',art:K.oil(60,770)}],
   art:()=>`<rect width="600" height="800" fill="url(#sky)"/><path d="M200 330 L230 210 H370 L400 330Z" fill="#1c2430" stroke="#c8c0b0" stroke-width="3"/>`,
   ui:()=>{const s=S(),st=s.st,o=P().is;let u=`<circle id="lamp5" cx="300" cy="270" r="48" fill="#ffe8a0" opacity=".12"/><circle cx="300" cy="270" r="22" fill="#ffe8a0" opacity=".5"/>`;
@@ -158,14 +158,14 @@ const scenes={
    return u+`<text x="300" y="${470+Math.ceil(o.keys.length/6)*74}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="14" fill="${PARCH}">Kelime ${st.ir+1}/${o.w.length}</text>`},
   panel:()=>S().done.isik?`<h2>Işık odası</h2><p>Fener yanıp sönerek yazdı: <b>"BERAT SAKLI ${HW[P().hide]}"</b>.</p><div class="row">${back}</div>`:
    `<h2>Işık odası</h2><p>Yüz yıllık fener kendiliğinden yanıp sönüyor: kısa ışık <b>·</b>, uzun ışık <b>—</b>. Her harfin işareti aşağıdaki anahtarda. Işık yanarken işaretler yazılır; harflere sırayla dokun.</p><div class="row"><button class="btn amb" data-k="irep">Işığı yeniden yak</button>${E.hintBtn('isik')}${back}</div>`},
- raf:{dark:.3,sky:['#0c1018','#18202c','#26303c'],sound:()=>({drone:[82.4,110],ev:[['drip',2,4]]}),
+ raf:{dark:.3,sky:['#0c1018','#18202c','#26303c'],sound:()=>({ev:[['drip',2,4]]}),
   art:()=>`<rect width="600" height="800" fill="url(#sky)"/><rect x="40" y="200" width="520" height="520" rx="14" fill="#3a2a1c" stroke="#1a1008" stroke-width="6"/>`,
   ui:()=>{const s=S(),st=s.st,o=P().sy,C=96,X0=60,Y0=220,done=s.done.final;let u='';const pos=new Map(st.sp.map((c,i)=>[c,i+1]));
    for(let i=0;i<st.sp.length-1;i++){const a=st.sp[i],b=st.sp[i+1];u+=`<path d="M${X0+(a%G)*C+C/2} ${Y0+Math.floor(a/G)*C+C/2} L${X0+(b%G)*C+C/2} ${Y0+Math.floor(b/G)*C+C/2}" stroke="${done?'#8ac09a':GOLD}" stroke-width="10" stroke-linecap="round" opacity=".7"/>`}
    for(let c=0;c<NN;c++){const x=X0+(c%G)*C,y=Y0+Math.floor(c/G)*C,g=o.gv[c],n=pos.get(c),last=st.sp[st.sp.length-1]===c;u+=`<g ${done?'':`data-k="sy:${c}" style="cursor:pointer"`}><rect x="${x+5}" y="${y+5}" width="${C-10}" height="${C-10}" rx="10" fill="${g!=null?'#e8d8a8':n?'#fff4d8':PARCH}" fill-opacity="${n||g!=null?1:.85}" stroke="${last?GOLD:'#6a5a44'}" stroke-width="${last?5:2}"/>${g!=null||n?`<text x="${x+C/2}" y="${y+C/2+12}" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="${g!=null?34:28}" fill="${g!=null?INK:TEAL}">${g!=null?g:n}</text>`:''}</g>`}
    return u+`<text x="300" y="${Y0+G*C+40}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="15" fill="${PARCH}">${st.sp.length}/${NN}</text>`},
   panel:()=>`<h2>${HN[P().hide]}</h2><p>Berat burada, sandığın içinde. Kilit bir <b>sayı yolu</b>: 1'den ${NN}'e kadar her kutudan bir kez geçen tek bir çizgi çiz. Yol yalnız yan yana kutulardan geçer; yazılı sayılar o adımın yeridir. Geri almak için yoldaki bir kutuya dokun.</p><div class="row">${E.hintBtn('final')}</div>`},
- son:{noDark:1,sky:['#1c2838','#6a7a90','#f0d8a0'],sound:()=>({drone:[130.8,164.8,196],ev:[['bell',2,4]]}),
+ son:{noDark:1,sky:['#1c2838','#6a7a90','#f0d8a0'],sound:()=>({ev:[['bell',2,4]]}),
   art:()=>`<rect width="600" height="800" fill="url(#sky)"/><path d="M0 230 L600 170 V260 L300 240Z" fill="#fff4c0" opacity=".35"/><rect x="0" y="600" width="600" height="200" fill="${SEA}"/><path d="M220 620 L240 200 H360 L380 620Z" fill="#2a2a30"/><rect x="250" y="200" width="100" height="50" fill="#ffe8a0"/>`+U.person(120,800,.95,OX,head[P().c])+U.person(470,800,.85,GOLD)+rng(0,4).filter(i=>i!==P().c).map((i,j)=>U.person(210+j*80,800,.75,'#8a7a6a',head[i])).join(''),ui:()=>'',
   panel:()=>{const o=P();return `<h2>Loncanın ilk feneri</h2><p>Berat açıldı. Kazınmış satır mavi ışıkta okunuyor: <i>"Bu loncayı kuran, fener bekçisi <b>Nevra Hatun</b>'dur."</i> <b>${VN[o.c]}</b> konuşuyor: "${CONF[o.c]}."</p><p>Kulenin kapısında yaşlı bir adam bekliyor; feneri dün gece yakan oymuş. İlk dosyadan tanıyorsun: kırk yıl önce kaybolan kâtip <b>Ziya</b>. "Beş dosyayı da kapattın, Fenerci. Artık arşiv senin."</p><div class="row"><button class="btn pri" data-k="end">Dosyayı kapat</button></div>`}}
 };

@@ -291,7 +291,7 @@ AK.mount=(def,o)=>{const GD=GATES[o.gate];if(!GD)throw new Error('Aksiyon yok: '
   if(r==='win'){o.done();E.SFX.good();E.toast('Başardın!');setTimeout(()=>S().scene===sn&&o.win(),700);return}
   const st=S().st;st[o.fk]=(st[o.fk]||0)+1;o.lose();G=null;setTimeout(()=>{E.toast('Olmadı! Yeniden dene.');E.render()},800)};
  const start=()=>{if(S().scene!==sn)return;AK.pend=null;G=GD.init(ez());G.lx=300;G.ly=450;AK.cur={get g(){return G},tap:(a,x,y)=>{if(!G||G.over)return;const r=GD.tap(G,a,x,y);if(r)end(r);else redraw()}};E.renderUI();E.panel();loop()};
- sc[sn]={dark:GD.lamp?.5:0,sky:(o.sky||['#0a1020','#14203a','#24304a']).map(c=>c),sound:()=>({drone:[73.4,110],ev:[['creak',4,8]]}),
+ sc[sn]={dark:GD.lamp?.5:0,sky:(o.sky||['#0a1020','#14203a','#24304a']).map(c=>c),sound:()=>({ev:[['creak',4,8]]}),
   art:()=>`<rect width="600" height="800" fill="url(#sky)"/><rect width="600" height="800" fill="#0a0c14" opacity=".55"/><path d="M0 300 Q120 250 220 290 T420 280 T600 300 V800 H0Z" fill="${o.ground||'#0a0c10'}" opacity=".85"/>`,
   ui:()=>{const pl=o.place&&o.place();let u=`<rect x="120" y="150" width="360" height="40" rx="20" fill="#1a1410d0" stroke="${U.GOLD}"/>${T(300,177,GD.n+(pl?' · '+pl:''),{s:16,f:'Cinzel,serif',w:700})}`;
    if(!G){AK.pend=start;return u+`<foreignObject x="70" y="300" width="460" height="160"><div xmlns="http://www.w3.org/1999/xhtml" style="font:600 20px/1.45 Inter,sans-serif;color:${U.PARCH};text-align:center">${GD.r}</div></foreignObject>`+BTN(170,520,260,84,'Başla','start','#3a2a10')}

@@ -32,10 +32,10 @@ const ZONES=[
  {t:'Arşiv mahzeni',art:()=>`<rect width="600" height="800" fill="#060508"/>${rng(0,5).map(i=>{const s=1-i*.16,w=540*s,h=600*s;return `<path d="M${300-w/2} 800 V${800-h+w/3} Q300 ${800-h-w/5} ${300+w/2} ${800-h+w/3} V800" fill="none" stroke="#2a1a24" stroke-width="${16*s}"/>`}).join('')}<circle cx="300" cy="470" r="9" fill="${RED}" opacity=".7"/>`}];
 
 const scenes={
- map:{dark:.5,sky:['#06060e','#0e0c1c','#1c1428'],sound:()=>({drone:[73.4,110],ev:[['creak',4,8],['bell',14,22],['drip',3,6]]}),
+ map:{dark:.5,sky:['#06060e','#0e0c1c','#1c1428'],sound:()=>({ev:[['creak',4,8],['bell',14,22],['drip',3,6]]}),
   hid:()=>[U.iz(),{id:'yagu6',x:560,y:760,kind:'oil',art:K.oil(560,760)}],
   ui:()=>'',panel:U.mapPanel('Lonca konağı',PL,T,'Arşiv artık senin. Dün gece dört lonca üyesinin kapısının altına <b>"Fenerci"</b> imzalı mektuplar atıldı; hemen ardından arşivin kilidi açıldı ve <b>kuruluş beratı</b> çalındı. Fenerci kimseye görünmüyor: işi biri onun yerine yaptı.',HL)},
- raf:{}, son:{noDark:1,sky:['#08060e','#1a1024','#3a1a2a'],sound:()=>({drone:[98,123.5,146.8],ev:[['bell',3,5]]}),
+ raf:{}, son:{noDark:1,sky:['#08060e','#1a1024','#3a1a2a'],sound:()=>({ev:[['bell',3,5]]}),
   art:()=>sky+mansion+U.person(130,800,.95,OX,head[P().c])+rng(0,4).filter(i=>i!==P().c).map((i,j)=>U.person(300+j*90,800,.8,'#6a5a6a',head[i])).join(''),ui:()=>'',
   panel:()=>{const o=P();return `<h2>Piyon konuştu</h2><p>Berat sandıktan çıktı. <b>${VN[o.c]}</b> yere bakıyor: "${CONF[o.c]}."</p><p>"Fenerci'yi hiç görmedim. Talimatlar hep aynı biçimde gelirdi: kapının altından, mumla mühürlenmiş. Bir kez sesini duydum; yaşlı, yorgun bir sesti. Ve elinde hep <b>eski bir gemi feneri</b> vardı."</p><div class="row"><button class="btn pri" data-k="end">Dosyayı kapat</button></div>`}}};
 
@@ -100,7 +100,7 @@ const def={ground:'#08060c',rows:6,...U.base,PL,HN,zones:ZONES,gate:'mektup',mar
  evidence:(o,s)=>`<h3>Şifreli not</h3><p>${s.done.sifre?`Berat ${HL[o.hide]} saklı.`:'<span class="muted">Henüz çözülmedi.</span>'}</p>`,
  hints:{pano:'Kim için: eşikteki iz (kırmızı cam), mektubun yazım alışkanlığı, kapıcı karısının ifadesi ve tanığın duyduğu fısıltı. Neden için olay sırası ve Fenerci\'nin notu. Nerede için çözülen şifre ve görünmez satır. Unutulan anahtar ve çantadaki zarf yanıltabilir.'},
  actions:{hideout:()=>{if(!U.qs())return;E.go('raf');setTimeout(()=>E.toast(`${HN[P().hide]}… Berat bir sandıkta!`),700)},talk:b=>K.talk(+b,T),ask:b=>K.ask(b,T)}};
-scenes.raf={dark:.32,sky:['#0a0810','#140e18','#1e1422'],sound:()=>({drone:[65.4,98],ev:[['drip',2,4]]}),art:()=>sky+`<rect x="70" y="150" width="460" height="460" rx="20" fill="#1a1218" stroke="${RED}" stroke-width="3"/>`,ui:F.ui,
+scenes.raf={dark:.32,sky:['#0a0810','#140e18','#1e1422'],sound:()=>({ev:[['drip',2,4]]}),art:()=>sky+`<rect x="70" y="150" width="460" height="460" rx="20" fill="#1a1218" stroke="${RED}" stroke-width="3"/>`,ui:F.ui,
  panel:()=>`<h2>${HN[P().hide]}</h2><p>Berat demir bir sandıkta. Kilidi 25 lambalı bir <b>fener panosu</b>: bir lambaya dokununca kendisi ve dört komşusu değişir (yanan söner, sönen yanar). Hepsini yak.</p><p class="muted">Dokunuş: ${S().st.fm}</p><div class="row">${E.hintBtn('final')}</div>`};
 Object.assign(def.actions,F.acts);def.hints.final=F.hint;
 {const g=def.generate;def.generate=R=>{const o=g(R);F.gen(R,o);return o};const f=def.freshState;def.freshState=o=>({...f(o),...F.fresh(o)})}

@@ -82,7 +82,7 @@ const scenes={
  map:{sky:['#020f0c','#0b3a34','#2f7a6a'],
   hid:()=>{const [x,y]=WMAP[P().well];return [{id:'ses',card:'ses',x,y:y-24,kind:'card',tool:'boru',art:WAVES(x,y-24)},{id:'yag1',x:566,y:560,kind:'oil',art:OILART(566,560)}]},
   voice:()=>{const [x,y]=WMAP[P().well];return{x,y:y-24,r:330}},
-  sound:()=>({wind:[380,.03],water:[1100,.018],drone:[98,146.8],ev:[['frog',.8,2.6],['cricket',.6,2],['owl',12,22]]}),
+  sound:()=>({wind:[380,.03],water:[1100,.018],ev:[['frog',.8,2.6],['cricket',.6,2],['owl',12,22]]}),
   art:()=>A.sky(7,110,96)+A.hills(330,60,'#0f332e',4)+A.fog(250,90,.9)+A.pines(380,14,'#0a2622',6,40,90)+A.fog(330,80,.7)+A.ground(392,'#04110e')+
    `<path d="M0 720 Q150 690 300 716 T600 700 V800 H0Z" fill="#06231f"/><path d="M0 730 q30 -6 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke="#4aa08a" stroke-width="1.2" fill="none" opacity=".45" class="drift"/>`+
    `<path d="M300 800 C140 760 470 700 360 640 S130 560 300 500 S470 430 390 360" stroke="#0a1f1b" stroke-width="24" fill="none"/>`+
@@ -103,7 +103,7 @@ const scenes={
 
  hkuyu:{sky:['#03120f','#0f4038','#3a8a72'],
   voice:()=>({x:300,y:470,r:520}),
-  sound:()=>({wind:[300,.02],drone:[98,146.8],ev:[['drip',1.2,3.4],['frog',2,5]]}),
+  sound:()=>({wind:[300,.02],ev:[['drip',1.2,3.4],['frog',2,5]]}),
   hid:()=>[{id:'kedi',x:528,y:258,kind:'secret',art:`<g transform="translate(528,258)"><path d="M-16 14 Q-18 -6 -10 -12 L-12 -24 L-3 -14 H3 L12 -24 L10 -12 Q18 -6 16 14Z" fill="#0a1a16"/><ellipse cx="-6" cy="-4" rx="3.4" ry="2.4" fill="#d8ff6a"/><ellipse cx="6" cy="-4" rx="3.4" ry="2.4" fill="#d8ff6a"/><path d="M14 12 Q30 8 26 -6" stroke="#0a1a16" stroke-width="4" fill="none"/></g>`}],
   art:()=>A.sky(17,480,90)+A.hills(380,50,'#0f332e',8)+A.fog(300,80)+A.ground(560,'#04110e')+
    `${A.house(400,560,170,150)}<path d="M380 290 H600" stroke="${G}" stroke-width="5"/>`+
@@ -121,7 +121,7 @@ const scenes={
    return `<h2>Hatice'nin kuyusu</h2><p>Hatice: "Ses ancak <b>aynı derinlikteki</b> kuyudan gelir." Dört boru dört kuyuya iniyor.</p><p class="muted">Kuyuya ya da boruya dokun: <b>taş düşme süresini</b> ölç${P().hide?' (ölçüm yazılmaz, sesi dinle)':''}. Aynı süreyi veren kuyuyu seç.</p><div class="row">${WELLS.map(k=>`<button class="btn amb" data-k="pickwell:${k}">${WN[k]}</button>`).join('')}</div><div class="row" style="margin-top:8px">${E.hintBtn('hkuyu')}${back}</div>`}},
 
  eski:{sky:['#05100c','#1a3328','#4a6a50'],
-  sound:()=>({wind:[170,.06],drone:[73.4,110],ev:[['owl',8,16],['creak',6,12]]}),
+  sound:()=>({wind:[170,.06],ev:[['owl',8,16],['creak',6,12]]}),
   hid:()=>[{id:'para',x:96,y:752,kind:'secret',lens:'kirmizi',art:`<g transform="translate(96,752)" fill="#ff8a5a" stroke="#ffd0a0" stroke-width="1"><ellipse cx="-8" cy="0" rx="11" ry="5"/><ellipse cx="6" cy="-4" rx="11" ry="5"/><ellipse cx="2" cy="6" rx="11" ry="5"/></g>`}],
   art:()=>A.sky(27,500,80)+A.hills(300,50,'#152a22',12)+A.fog(230,70)+A.ground(330,'#050d0a')+
    `<rect x="60" y="128" width="480" height="200" rx="10" fill="#2a1e10" stroke="#6a5430" stroke-width="2"/><rect x="72" y="140" width="456" height="176" rx="6" fill="#1e150a"/>`+
@@ -137,7 +137,7 @@ const scenes={
    `<h2>Eski kuru kuyu</h2><p>Tahtaya şifreli harfler kazınmış. Harfi <b>iç halkada</b> bul, <b>dışındaki</b> harfi oku.</p>${P().fixed?`<p class="muted">Usta: halkayı ◀ ▶ ile çevir, harf harf çöz.</p><div class="row"><button class="btn" data-k="rot:-1">◀</button><button class="btn" data-k="rot:1">▶</button></div><div class="row" style="margin-top:8px">${WELLS.map(k=>`<button class="btn amb" data-k="readw:${k}">${WN[k]}</button>`).join('')}</div>`:`<p class="muted">Halkayı ◀ ▶ ile çevir; tahtadaki yazı da değişir.${P().easy?' İlk satırı Hatice çözdü.':''} Okunur hâle gelince "Okudum"a bas. (Kaydırma: ${S().st.sh})</p><div class="row"><button class="btn" data-k="rot:-1">◀</button><button class="btn" data-k="rot:1">▶</button><button class="btn pri" data-k="read">Okudum</button></div>`}<div class="row" style="margin-top:8px">${E.hintBtn('eski')}${back}</div>`},
 
  konak:{sky:['#0a0a14','#2a2440','#5a5070'],
-  sound:()=>S().fr.anahtar?{drone:[87.3,130.8],ev:[['tick',1,1.02],['creak',5,11]]}:{wind:[260,.03],drone:[87.3,130.8],ev:[['frog',2,5],['owl',9,18]]},
+  sound:()=>S().fr.anahtar?{ev:[['tick',1,1.02],['creak',5,11]]}:{wind:[260,.03],ev:[['frog',2,5],['owl',9,18]]},
   hid:()=>[{id:'leylek',x:470,y:112,kind:'secret',art:`<g transform="translate(470,112)"><ellipse cx="0" cy="10" rx="30" ry="9" fill="#3a2a14" stroke="#8a6a3a"/><path d="M-6 6 Q-10 -14 0 -20 Q10 -24 12 -16 L30 -12 L12 -12 Q8 -2 8 6Z" fill="#e8eef0"/><circle cx="6" cy="-18" r="1.4" fill="#000"/></g>`}],
   art:()=>{if(!S().fr.anahtar)return A.sky(37,110,90)+A.hills(380,40,'#1a1a30',2)+A.fog(320,80)+A.ground(640,'#06060c')+
     `<path d="M120 640 V330 L300 210 L480 330 V640Z" fill="${G}" stroke="${RIM}" stroke-width="1.2"/><rect x="440" y="120" width="40" height="110" fill="${G}"/><rect x="250" y="470" width="100" height="170" rx="6" fill="#140e08" stroke="#6a5430" stroke-width="2"/><circle cx="330" cy="560" r="9" fill="#c9a46a"/><rect x="160" y="380" width="60" height="70" fill="#ffcf6b" opacity=".12"/><rect x="380" y="380" width="60" height="70" fill="#ffcf6b" opacity=".22" class="flick"/>`+A.grass(640,40,6);
@@ -161,7 +161,7 @@ const scenes={
    return `<h2>Muhtarın çalışma odası</h2><p>Şeffaf kâğıt yamuk duruyor. <b>Delikleri kuyulara</b> oturt.</p><p class="muted">↻ kâğıdı 90° döndürür${P().easy?'':', ⇋ ters çevirir'}.${P().decoy?' Dikkat: kâğıtta kuyu olmayan delikler de var.':''} Delikler kuyulara oturunca kanallar okunur.</p><div class="row"><button class="btn" data-k="kr">↻ Döndür</button>${P().easy?'':'<button class="btn" data-k="km">⇋ Ters çevir</button>'}${E.hintBtn('konak')}${back}</div>`}},
 
  cesme:{sky:['#02100f','#0d3a3a','#3a8a80'],
-  sound:()=>({water:[1500,.035],drone:[110,164.8],ev:[['cricket',.6,2],['frog',2,5]]}),
+  sound:()=>({water:[1500,.035],ev:[['cricket',.6,2],['frog',2,5]]}),
   art:()=>A.sky(41,480,70)+A.hills(200,40,'#0d2f2c',3)+A.ground(220,'#041010')+
    `<g transform="translate(300,200)"><rect x="-70" y="-90" width="140" height="90" fill="#142a26" stroke="${RIM}"/><path d="M-80 -90 Q0 -130 80 -90" fill="${G}" stroke="${RIM}"/><path d="M0 -40 v18" stroke="#9fd8e6" stroke-width="3" class="flick"/><ellipse cx="0" cy="0" rx="90" ry="10" fill="#0a1a1a" stroke="${RIM}"/></g>`+
    `<rect x="18" y="236" width="564" height="420" rx="14" fill="#06120f" opacity=".85" stroke="#1f3a34"/>`,
@@ -177,7 +177,7 @@ const scenes={
     `<p class="muted" style="margin-top:10px">Köylülerle konuş: elindeki kanıtlara göre yeni sorular açılır.</p><div class="row">${TP.map((n,i)=>`<button class="btn amb" data-k="talk:${i}">${n}</button>`).join('')}</div><div class="row" style="margin-top:8px">${back}</div>`}},
 
  sazlik:{sky:['#020c0a','#0a3a2a','#4a8a5a'],
-  sound:()=>({water:[700,.03],wind:[500,.03],drone:[98,130.8],ev:[['frog',.5,1.6],['cricket',1,3]]}),
+  sound:()=>({water:[700,.03],wind:[500,.03],ev:[['frog',.5,1.6],['cricket',1,3]]}),
   hid:()=>[{id:'kayik',x:470,y:712,kind:'secret',lens:'mavi',art:`<g transform="translate(470,712)"><path d="M-60 0 Q0 26 60 0 L50 -8 H-50Z" fill="#3aa0ff" opacity=".5" stroke="#bfe8ff"/><path d="M-20 -8 V-40 M-20 -40 L10 -14" stroke="#bfe8ff" stroke-width="2" fill="none"/></g>`},
    {id:'yag2',x:70,y:500,kind:'oil',art:OILART(70,500)},
    {id:'suyazi',x:215,y:640,kind:'clue',lens:'mavi',art:`<ellipse cx="215" cy="640" rx="110" ry="26" fill="#3aa0ff" opacity=".22"/>`}],
@@ -196,7 +196,7 @@ const scenes={
  kanal:{
   voice:()=>{const s=S();if(s.done.kanal)return null;return{x:[120,300,480][P().route[s.st.j]],y:330,r:P().vr||300}},
   hid:()=>[{id:'yag3',x:60,y:170,kind:'oil',art:OILART(60,170)},{id:'yag4',x:545,y:610,kind:'oil',art:OILART(545,610)}],
-  sound:()=>({water:[900,.03+S().st.water*.006],drone:[65.4,98],ev:[['drip',.8,2.4]],heart:()=>{const w=S().st.water;return S().done.kanal?0:w>=8?.5:w>=6?.8:0}}),
+  sound:()=>({water:[900,.03+S().st.water*.006],ev:[['drip',.8,2.4]],heart:()=>{const w=S().st.water;return S().done.kanal?0:w>=8?.5:w>=6?.8:0}}),
   art:()=>{let s=`<rect width="600" height="800" fill="#060a0a"/>`;for(let y=0;y<800;y+=34)for(let x=(y/34%2)*30-30;x<600;x+=60)s+=`<rect x="${x+2}" y="${y+2}" width="56" height="30" rx="3" fill="#0e1614" stroke="#16221f"/>`;
    [120,300,480].forEach(x=>s+=`<path d="M${x-66} 470 V280 Q${x} 190 ${x+66} 280 V470Z" fill="#010202" stroke="#2a3a36" stroke-width="5"/>`);
    const w=S().st.water;s+=`<rect x="0" y="${800-w*34-70}" width="600" height="${w*34+70}" fill="#0f3a34" opacity=".85"/><path d="M0 ${800-w*34-70} q30 -6 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke="#7fd8c0" stroke-width="1.5" fill="none" class="drift"/>`;return s},
@@ -206,7 +206,7 @@ const scenes={
   panel:()=>{const s=S();return `<h2>Kanallar</h2><p>Su <b>yükseliyor!</b> Üç yoldan ikisi çıkmaz. Uzaktan bir ses: "Hatço abla…"</p><p class="muted">Su: ${s.st.water}/10 · Fenerini ağızların önünde gezdir; ses göstergesi doğru ağızda dolar. Sonra ağza dokun.</p><div class="row">${E.hintBtn('kanal')}</div>`}},
 
  son:{noDark:1,sky:['#1a1030','#6a4a5a','#e0a070'],
-  sound:()=>({drone:[130.8,164.8,196],ev:[['frog',2,5],['cricket',1,3]]}),
+  sound:()=>({ev:[['frog',2,5],['cricket',1,3]]}),
   art:()=>A.sky(61,470,640)+A.hills(560,40,'#2a2030',9)+A.ground(640,'#0a0810')+wellIcon(300,640,1.6)+
    person('hatice',150,780,1.1,'#ffcf6b')+person('cemil',270,790,1.1,'#ffcf6b')+person('muhtar',470,780,1,'#ff7a5a'),
   ui:()=>`<text x="300" y="270" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="30" fill="#fff3cf" filter="url(#gl)">Cemil kurtuldu</text>`,

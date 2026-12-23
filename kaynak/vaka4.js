@@ -105,7 +105,7 @@ const scenes={
  map:{dark:.12,sky:['#f2a560','#f9cf8c','#fff0c8'],
   hid:()=>[{id:'iz',card:'iz',x:300,y:700,kind:'card',lens:'kirmizi',art:`<g transform="translate(300,700)" fill="#ff8a5a">${[[-30,6],[-10,-4],[10,6],[30,-4]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="5" ry="9" transform="rotate(70 ${x} ${y})"/>`).join('')}</g>`},
    {id:'balon',x:572,y:300,kind:'secret',art:`<g transform="translate(572,300)"><ellipse rx="14" ry="17" fill="#e0503a"/><path d="M0 17 Q-4 30 2 44" stroke="${SH}" fill="none"/></g>`},{id:'yag1',x:40,y:756,kind:'oil',art:OILART(40,756)}],
-  sound:()=>({wind:[700,.015],drone:[146.8,220],ev:[['laterna',9,16],['clap',14,26]]}),
+  sound:()=>({wind:[700,.015],ev:[['laterna',9,16],['clap',14,26]]}),
   art:()=>{let s=sky+`<circle cx="300" cy="100" r="120" fill="#fff" opacity=".18"/>`+bunting(50)+screen(40,110,520,540)+`<path d="M30 100 H570" stroke="${RED}" stroke-width="14"/><path d="M30 100 Q60 200 36 660 H30Z M570 100 Q540 200 564 660 H570Z" fill="${RED}"/>`;
    s+=`<rect x="0" y="660" width="600" height="140" fill="#c8804a"/>`;for(let i=0;i<14;i++){const x=10+i*45,h=26+(i*37%14);s+=`<circle cx="${x}" cy="${712-h/3}" r="${15+i%3*2}" fill="${SH}"/><path d="M${x-24} 800 Q${x-22} ${740-h/3} ${x} ${730-h/3} Q${x+22} ${740-h/3} ${x+24} 800Z" fill="${SH}"/>`}
    return s},
@@ -119,7 +119,7 @@ const scenes={
    return `<h2>Göl kıyısı panayırı</h2><p>${t}</p><p class="muted">${n}/5 yer çözüldü · Perdenin önü aydınlık; fener burada gölgeleri oynatır.</p><div class="row">${TP.map((p,i)=>`<button class="btn amb" data-k="talk:${i}">${p}</button>`).join('')}</div><div class="row" style="margin-top:8px"><button class="btn amb" data-k="board">Panoyu aç</button><button class="btn" data-k="book">Defteri aç</button>${s.oil<70?`<button class="btn" data-k="refill"${s.ff<1?' disabled':''}>Yağ doldur (1 ateş böceği)</button>`:''}</div>`}},
 
  perde:{dark:.3,sky:['#3a2414','#5a3820','#7a4a28'],
-  sound:()=>({drone:[110,164.8],ev:[['creak',6,12],['laterna',18,30]]}),
+  sound:()=>({ev:[['creak',6,12],['laterna',18,30]]}),
   hid:()=>[{id:'yag2',x:540,y:740,kind:'oil',art:OILART(540,740)}],
   art:()=>{let s=sky+screen(40,110,520,320);for(let i=0;i<7;i++)s+=`<path d="M${80+i*72} 470 V560" stroke="${WOOD}" stroke-width="3"/>`;
    s+=`<rect x="40" y="462" width="520" height="12" fill="${WOOD}"/><rect x="0" y="600" width="600" height="200" fill="#4a2c18"/>`;
@@ -130,7 +130,7 @@ const scenes={
    `<h2>Perde arkası</h2><p>Kesik harflerin gölgesi perdeye düşüyor. <b>Feneri gezdir</b>: tek bir noktada yazı belirir.</p>${o.easy?'<p class="muted">Gölgeler netleştikçe yaklaşıyorsun.</p>':''}<div class="row">${E.hintBtn('perde')}${back}</div>`}},
 
  falci:{dark:.25,sky:['#1e5a5a','#5aa898','#f0e0b0'],
-  sound:()=>({drone:[98,146.8,196],ev:[['bell',10,18],['tick',3,6]]}),
+  sound:()=>({ev:[['bell',10,18],['tick',3,6]]}),
   art:()=>{let s=sky+`<path d="M0 0 L300 -40 L600 0 V800 H0Z" fill="#0e3a3a" opacity=".35"/>`;for(let i=0;i<9;i++)s+=`<path d="M${i*75} 0 Q${i*75+37} 120 ${i*75+75} 0" fill="none" stroke="${GOLD}" stroke-width="1" opacity=".35"/>`;
    s+=`<ellipse cx="300" cy="700" rx="300" ry="90" fill="#0e3a3a"/><circle cx="300" cy="640" r="38" fill="#c8f0ff" opacity=".35" stroke="${GOLD}"/>`+person('gulsum',90,800,1.1,'#9ff3d0');return s},
   ui:()=>{const s=S(),o=P(),st=s.st,ok=s.done.falci;let u='';const W=o.fw[Math.min(st.fq,o.fw.length-1)];
@@ -145,7 +145,7 @@ const scenes={
    `<h2>Falcı çadırı</h2><p>Kelimeyi <b>köküne kadar soy</b>: son ekin ilk harfine dokun, ek düşer.</p><div class="row">${E.hintBtn('falci')}${back}</div>`}},
 
  karinca:{dark:.1,sky:['#f09a6a','#f8c890','#fff0d0'],
-  sound:()=>({wind:[600,.02],drone:[130.8,196],ev:[['laterna',5,9],['wheel',4,8]]}),
+  sound:()=>({wind:[600,.02],ev:[['laterna',5,9],['wheel',4,8]]}),
   hid:()=>[{id:'at',x:540,y:110,kind:'secret',lens:'mavi',art:horse(540,110,1.6,'#3aa0ff')}],
   art:()=>sky+bunting(40,2)+`<rect x="0" y="640" width="600" height="160" fill="#c8804a"/><path d="M0 640 H600" stroke="${SH}" stroke-width="3"/>`,
   ui:()=>{const s=S(),a=P().kr,n=a.n,ok=s.done.karinca;let u='';const cx=300,cy=360;
@@ -159,7 +159,7 @@ const scenes={
    `<h2>Atlıkarınca</h2><p>Bütün <b>altın atları</b> çanın altına getir. Her kol, <b>renklerindeki</b> halkaları döndürür.</p><div class="row"><button class="btn" data-k="kreset">Baştan al</button>${E.hintBtn('karinca')}${back}</div>`}},
 
  ayna:{dark:.3,sky:['#3a4a7a','#7a90c0','#d8e4f0'],
-  sound:()=>({drone:[174.6,261.6],ev:[['bell',8,14],['tick',4,7]]}),
+  sound:()=>({ev:[['bell',8,14],['tick',4,7]]}),
   hid:()=>[{id:'yansima',x:540,y:720,kind:'secret',lens:'kirmizi',art:`<g transform="translate(540,720)"><ellipse rx="22" ry="28" fill="#c8d8f0" stroke="#ff8a6a" stroke-width="2"/><circle cx="-6" cy="-4" r="2.5" fill="#ff3a2a"/><circle cx="6" cy="-4" r="2.5" fill="#ff3a2a"/><path d="M-6 8 Q0 13 6 8" stroke="#ff3a2a" fill="none"/></g>`}],
   art:()=>{let s=sky;for(let i=0;i<8;i++)s+=`<path d="M${i*80} 0 L${i*80+40} 800" stroke="#fff" stroke-width="1" opacity=".15"/>`;return s+`<rect x="0" y="690" width="600" height="110" fill="#2a3a5a"/>`},
   ui:()=>{const s=S(),a=P().ay,ok=s.done.ayna,{cs,gx,gy}=aGeo(a),N=a.N,cfg=s.st.ac,tr=trace(a,cfg);let u=`<rect x="${gx}" y="${gy}" width="${N*cs}" height="${N*cs}" fill="#1a2440" stroke="#c8d8f0" stroke-width="2"/>`;
@@ -174,7 +174,7 @@ const scenes={
    `<h2>Aynalı çadır</h2><p>Kandilin ışığını çadırın öbür ucundaki <b>göz işaretli gizli aynaya</b> ulaştır. Aynalara dokununca yönleri değişir.${P().ay.blk.length?' Tahta sandıklar ışığı keser.':''}</p><div class="row">${E.hintBtn('ayna')}${back}</div>`}},
 
  sandik:{dark:.22,sky:['#5a3018','#a0602a','#e8a060'],
-  sound:()=>({drone:[87.3,130.8],ev:[['creak',4,9],['clap',20,34]]}),
+  sound:()=>({ev:[['creak',4,9],['clap',20,34]]}),
   hid:()=>[{id:'fare',x:560,y:680,kind:'secret',art:`<g transform="translate(560,680)"><ellipse rx="14" ry="8" fill="${SH}"/><circle cx="12" cy="-4" r="5" fill="${SH}"/><path d="M-14 0 Q-28 -6 -30 6" stroke="${SH}" fill="none" stroke-width="2"/></g>`}],
   art:()=>sky+screen(150,104,300,230)+`<rect x="0" y="640" width="600" height="160" fill="#4a2a14"/>`,
   ui:()=>{const s=S(),o=P(),ok=s.done.sandik;if(ok)return `<text x="300" y="230" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="24" fill="${SH}">Bütün tasvirler bulundu</text>`+[0,1,2].map(i=>pup(o.kk[Math.min(i,o.kk.length-1)].t,200+i*100,470,.9,TINT[i],SH)).join('');
@@ -185,7 +185,7 @@ const scenes={
    `<h2>Kukla sandığı</h2><p>Bu gölgeyi <b>hangi kukla</b> verir? Şapka, burun, sakal ve ele bak.${o.usta?' <b>Perdenin arkasındasın:</b> gölge ayna gibi ters görünür.':''}</p><div class="row">${E.hintBtn('sandik')}${back}</div>`}},
 
  saklanma:{dark:.3,sky:['#4a3a24','#7a5a34','#b08a54'],
-  sound:()=>({drone:[73.4,110],ev:[['creak',5,10],['laterna',14,24]]}),
+  sound:()=>({ev:[['creak',5,10],['laterna',14,24]]}),
   art:()=>{const h=P().hide;let s=sky;
    s+=h==='vagon'?`<path d="M0 120 Q300 40 600 120 V700 H0Z" fill="#5a3a20"/>${[0,1,2,3].map(i=>`<rect x="${40+i*140}" y="140" width="100" height="70" rx="8" fill="#f8d090" opacity=".4"/>`).join('')}`:
      h==='ambar'?`<path d="M0 140 L300 40 L600 140 V700 H0Z" fill="#6a4a24"/>${[0,1,2,3,4].map(i=>`<ellipse cx="${60+i*120}" cy="640" rx="80" ry="50" fill="#d8b060"/>`).join('')}`:
@@ -201,7 +201,7 @@ const scenes={
   panel:()=>{const s=S();return `<h2>${HN[P().hide]}</h2><p>Bekir burada! "Gerçeği her gece gölgelerle anlattım." Son oyunu birlikte oynayın: <b>eksik ekleri</b> seç.</p><p class="muted">Kökün son ünlüsüne ve son harfine bak.</p><div class="row">${E.hintBtn('oyun')}</div>`}},
 
  son:{noDark:1,sky:['#ffb070','#ffd8a0','#fff4d8'],
-  sound:()=>({drone:[130.8,164.8,196],ev:[['clap',2,4],['laterna',3,6]]}),
+  sound:()=>({ev:[['clap',2,4],['laterna',3,6]]}),
   art:()=>sky+bunting(46,1)+screen(60,120,480,330)+`<rect x="0" y="640" width="600" height="160" fill="#c8804a"/>`+person('bekir',220,800,1.05,'#ffd890')+person('mert',320,800,.95,'#ffd890')+person('gulsum',110,800,1,'#ffd890')+person('leyla',420,800,1,'#ffd890')+person('kadri',540,800,.9,'#b8403a'),
   ui:()=>[0,1,2,3].map(i=>pup({h:i%3,n:i%2,i:(i+1)%3,b:(i+1)%2,d:i%2},150+i*100,290,.8,TINT[i]+'cc',SH)).join(''),
   panel:()=>`<h2>Alkış</h2><p>Panayır ayağa kalktı! Kadri Ağa kaçarken Cambaz Leyla <b>ipten atlayıp</b> yolunu kesti. Eşyalar sahiplerine döndü.</p><div class="row"><button class="btn pri" data-k="end">Vakayı kapat</button></div>`}

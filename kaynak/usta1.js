@@ -85,7 +85,7 @@ const ZONES=[
  {t:'Gizli dehliz',art:()=>`${rng(0,6).map(i=>{const w=560-i*80,h=620-i*80;return `<path d="M${300-w/2} 800 V${800-h+w/2} Q300 ${800-h-w/4} ${300+w/2} ${800-h+w/2} V800" fill="none" stroke="#4a3a2a" stroke-width="${14-i*2}" opacity="${1-i*.13}"/>`}).join('')}<ellipse cx="300" cy="420" rx="40" ry="60" fill="#000"/>`}];
 const scenes={
  map:{dark:.1,sky:['#d8c8b0','#ece0c8','#f8f0e0'],
-  sound:()=>({drone:[98,146.8],ev:[['tick',3,6],['creak',7,12]]}),
+  sound:()=>({ev:[['tick',3,6],['creak',7,12]]}),
   hid:()=>{const [x,y]=P().izp;return [{id:'iz',card:'iz',x,y,kind:'card',lens:'kirmizi',art:`<g transform="translate(${x},${y})"><ellipse rx="18" ry="7" fill="#ff7060" opacity=".85"/><path d="M-10 -2 Q0 -8 10 -2" stroke="#ffd0c0" stroke-width="2" fill="none"/></g>`},
    {id:'kedi',x:540,y:740,kind:'secret',art:`<g transform="translate(540,740)" fill="${INK}"><ellipse rx="20" ry="11"/><circle cx="-18" cy="-10" r="8"/><path d="M-24 -16 L-22 -24 L-17 -17 M-14 -17 L-11 -24 L-10 -15" /><path d="M18 0 Q34 -4 30 -20" stroke="${INK}" stroke-width="3" fill="none"/></g>`},
    {id:'yagu1',x:60,y:760,kind:'oil',art:K.oil(60,760)}]},
@@ -99,7 +99,7 @@ const scenes={
    return `<h2>Lonca kütüphanesi</h2><p>${t}</p><p class="muted">Sayfayı kenarlardan çevir. Gizli yere girerken seni zorlu bir an bekliyor.</p><p class="muted">${n}/4 köşe · Kanıt kartı: ${Object.keys(s.cards).length}</p><div class="row">${K.talkRow(T)}</div><div class="row" style="margin-top:8px"><button class="btn amb" data-k="board">Panoyu aç</button><button class="btn" data-k="book">Defteri aç</button>${s.oil<70?`<button class="btn" data-k="refill"${s.ff<1?' disabled':''}>Yağ doldur (1 ateş böceği)</button>`:''}</div>`}},
 
  katalog:{dark:.08,sky:['#c8a880','#dcc0a0','#f0dcc0'],
-  sound:()=>({drone:[130.8,196],ev:[['tick',4,8]]}),
+  sound:()=>({ev:[['tick',4,8]]}),
   art:()=>sky+`<rect x="60" y="130" width="480" height="560" rx="10" fill="${WOOD}" stroke="#2a1c14" stroke-width="6"/>${rng(0,6).map(i=>`<rect x="${80+(i%3)*150}" y="${150+Math.floor(i/3)*60}" width="140" height="48" rx="4" fill="#6a4a30"/><circle cx="${150+(i%3)*150}" cy="${174+Math.floor(i/3)*60}" r="5" fill="${GOLD}"/>`).join('')}`,
   ui:()=>{const s=S(),o=P().kt,st=s.st,ok=s.done.katalog;let u='';
    o.w.forEach((w,i)=>{const x=90+(i%2)*220,y=300+Math.floor(i/2)*100,k=st.kseq.indexOf(i);u+=`<g data-k="kt:${i}" style="cursor:pointer"><rect x="${x}" y="${y}" width="200" height="80" rx="6" fill="${k>=0?'#e8f0e0':PARCH}" stroke="${k>=0?GREEN:'#8a6a4a'}" stroke-width="2.5"/><path d="M${x+12} ${y+22} H${x+188}" stroke="#c8503a" stroke-width="1.5"/><text x="${x+100}" y="${y+58}" text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="${INK}">${w}</text>${k>=0?`<circle cx="${x+182}" cy="${y+12}" r="13" fill="${GREEN}"/><text x="${x+182}" y="${y+17}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="14" fill="#fff">${k+1}</text>`:''}</g>`});
@@ -109,7 +109,7 @@ const scenes={
    `<h2>Katalog dolabı</h2><p>Çekmece yere dökülmüş. Kartları <b>Türk alfabesi</b> sırasıyla diz: ilk karttan başlayarak sırayla dokun. Usta dosyasında her yanlış −${PEN}.</p><div class="row">${E.hintBtn('katalog')}${back}</div>`}},
 
  ek:{dark:.08,sky:['#c8bc98','#ddd2b4','#f0e8d0'],
-  sound:()=>({drone:[110,164.8],ev:[['tick',5,9]]}),
+  sound:()=>({ev:[['tick',5,9]]}),
   hid:()=>[{id:'mum',x:520,y:230,kind:'secret',lens:'mavi',art:`<g transform="translate(520,230)"><rect x="-6" y="-4" width="12" height="30" fill="#7ab0ff"/><path d="M0 -4 Q-6 -14 0 -22 Q6 -14 0 -4Z" fill="#aad0ff"/></g>`}],
   art:()=>sky+`<rect x="30" y="560" width="540" height="240" fill="${WOOD}"/><rect x="40" y="150" width="520" height="380" rx="8" fill="${PARCH}" stroke="#8a6a4a" stroke-width="3"/>`,
   ui:()=>{const s=S(),o=P().ek,st=s.st,ok=s.done.ek;if(ok)return `<text x="300" y="260" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="20" fill="${INK}">${o.map(p=>p.join('-')).join('</text><text x="300" y="300" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="20" fill="'+INK+'">')}</text><text x="300" y="380" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="17" fill="${OX}">"…sahtecilikten korkuyorum; kanıtı defterime yazdım."</text>`;
@@ -122,7 +122,7 @@ const scenes={
    `<h2>Kâtip masası</h2><p>Ziya'nın defterindeki uzun kelimeleri <b>kök ve eklerine</b> ayır: kitap + lık + lar… Her ek ayrı. Bitince "Kontrol et".</p><div class="row">${E.hintBtn('ek')}${back}</div>`}},
 
  nobet:{dark:.1,sky:['#b8c0cc','#d4dae2','#eef0f2'],
-  sound:()=>({drone:[98,130.8],ev:[['tick',1,1]]}),
+  sound:()=>({ev:[['tick',1,1]]}),
   hid:()=>[{id:'fareu',x:540,y:750,kind:'secret',art:`<g transform="translate(540,750)" fill="${INK}"><ellipse rx="14" ry="8"/><circle cx="-12" cy="-6" r="5"/><path d="M14 2 Q26 6 30 -4" stroke="${INK}" stroke-width="2" fill="none"/></g>`},{id:'yagu2',x:60,y:760,kind:'oil',art:K.oil(60,760)}],
   art:()=>sky+`<rect x="40" y="136" width="520" height="610" rx="8" fill="#e8dcc0" stroke="#6a5a44" stroke-width="4"/>`,
   ui:()=>{const s=S(),o=P().nb,st=s.st,ok=s.done.nobet;let u=o.cl.map((c,i)=>`<foreignObject x="60" y="${150+i*42}" width="480" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="font:600 16px/1.25 Inter,sans-serif;color:${INK}">${i+1}. ${clueTxt(c)}</div></foreignObject>`).join('');
@@ -133,7 +133,7 @@ const scenes={
    `<h2>Bekçi kulübesi</h2><p>Nöbet defterinin saat sütunu yanmış; yalnız kayıtlar kalmış. O gece salona dört kişi girdi. Kayıtlara uyan sırayı bul: iki isme sırayla dokunursan yer değiştirirler.</p><div class="row">${E.hintBtn('nobet')}${back}</div>`}},
 
  sifre:{dark:.1,sky:['#b0bcb4','#cad4cc','#e4ece4'],
-  sound:()=>({drone:[110,146.8],ev:[['tick',6,10]]}),
+  sound:()=>({ev:[['tick',6,10]]}),
   hid:()=>[{id:'baykusu',x:540,y:120,kind:'secret',art:`<g transform="translate(540,120)" fill="#8a7a6a"><ellipse rx="14" ry="18"/><circle cx="-5" cy="-6" r="4" fill="#ffe08a"/><circle cx="5" cy="-6" r="4" fill="#ffe08a"/></g>`}],
   art:()=>sky+`<rect x="30" y="150" width="540" height="420" rx="6" fill="${PARCH}" stroke="#8a6a4a" stroke-width="3"/>`,
   ui:()=>{const s=S(),o=P().sf,st=s.st,ok=s.done.sifre;let u='';
@@ -145,7 +145,7 @@ const scenes={
    `<h2>Okuma salonu</h2><p>Kürsüde açık bir kitap; altında Ziya'nın sayıları. Her çift <b>satır·kelime</b> demek. Kelimelere sırayla dokun.</p><div class="row">${E.hintBtn('sifre')}${back}</div>`}},
 
  raf:{dark:.25,sky:['#6a5848','#8a7460','#a89078'],
-  sound:()=>({drone:[82.4,123.5],ev:[['creak',3,6],['drip',5,9]]}),
+  sound:()=>({ev:[['creak',3,6],['drip',5,9]]}),
   art:()=>sky,
   ui:()=>{const s=S(),o=P().rh,st=s.st;const W=RN*RC;let u=`<rect x="${RX-12}" y="${RY-12}" width="${W+24}" height="${W+24}" rx="8" fill="#2a1c14" stroke="#6a4a2a" stroke-width="4"/><rect x="${RX}" y="${RY}" width="${W}" height="${W}" fill="#3a2a1c"/><rect x="${RX+W}" y="${RY+2*RC+6}" width="24" height="${RC-12}" fill="${GOLD}" opacity=".5"/><text x="${RX+W+14}" y="${RY+2*RC+RC/2+5}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="16" fill="${INK}">➜</text>`;
    for(let r=0;r<RN;r++)for(let c=0;c<RN;c++)u+=`<rect x="${RX+c*RC+2}" y="${RY+r*RC+2}" width="${RC-4}" height="${RC-4}" rx="4" fill="none" stroke="#4a3a2a"/>`;
@@ -157,7 +157,7 @@ const scenes={
   panel:()=>{const s=S();return `<h2>${HN[P().hide]}</h2><p>Ziya'nın defteri burada, ama raflar kayarak üstüne kapanmış. Rafların ucuna dokunarak o yöne kaydır; altın defteri sağdaki aralıktan çıkar.</p><p class="muted">Hamle: ${s.st.rm}</p><div class="row">${E.hintBtn('final')}</div>`}},
 
  son:{noDark:1,sky:['#3a3040','#7a5a5a','#d8a878'],
-  sound:()=>({drone:[130.8,164.8,196],ev:[['bell',3,6]]}),
+  sound:()=>({ev:[['bell',3,6]]}),
   art:()=>sky+shelves(120,150)+`<rect x="0" y="560" width="600" height="240" fill="#2a1c14"/>`+person(V[P().c],120,800,.95,OX)+person('ziya',300,800,1,GOLD)+V.filter((_,i)=>i!==P().c).map((k,j)=>person(k,420+j*60,800,.75,'#8a7a6a')).join(''),
   ui:()=>'',
   panel:()=>{const o=P();return `<h2>Son sayfa</h2><p>Defterin son sayfasında Ziya her şeyi yazmış: vitrindeki <b>Fener Nüshası</b> sahte. <b>${VN[o.c]}</b> başını eğiyor: "Kırk yıl önce ${FORGE[o.c]}. Ziya anladı. Onu korkuttum, o da gitti."</p><p>Defterin arasından küçük bir kâğıt düşüyor; mürekkebi taze: <i>"Hâlâ yaşıyorum. Dosyamı kapatan Fenerci'ye selam olsun. — Z."</i></p><div class="row"><button class="btn pri" data-k="end">Dosyayı kapat</button></div>`}}

@@ -90,7 +90,7 @@ const scenes={
  map:{dark:.1,sky:['#c4d4d8','#e2eaea','#f6f2ea'],
   hid:()=>[{id:'belge',card:'belge',x:520,y:330,kind:'card',lens:'kirmizi',art:`<g transform="translate(520,330) rotate(-12)"><rect x="-18" y="-24" width="36" height="46" fill="#ffb0a0" stroke="#ff5a4a"/><path d="M-10 -12 H10 M-10 -4 H10 M-10 4 H6" stroke="#ff5a4a"/></g>`},
    {id:'fok',x:560,y:690,kind:'secret',art:`<g transform="translate(560,690)"><path d="M-26 6 Q-20 -10 4 -10 Q20 -18 24 -6 Q20 2 10 2 L16 10 H-26Z" fill="${INK}"/><circle cx="18" cy="-10" r="1.5" fill="#fff"/></g>`},{id:'yag1',x:40,y:760,kind:'oil',art:K.oil(40,760)}],
-  sound:()=>({wind:[600,.03],drone:[98,146.8],ev:[['bell',16,28],['drip',6,12]]}),
+  sound:()=>({wind:[600,.03],ev:[['bell',16,28],['drip',6,12]]}),
   art:()=>sky+sea(360,'#a8c8cc')+`<path d="M0 800 V560 Q150 520 300 560 Q450 600 600 540 V800Z" fill="${SAND}"/>`+mist(10,1),
   ui:mapUI,
   panel:()=>{const s=S(),n=LOC.filter(l=>s.done[l[0]]).length;
@@ -100,7 +100,7 @@ const scenes={
    return `<h2>Sisli kıyı</h2><p>${t}</p><p class="muted">${n}/5 yer çözüldü · Sis fenerin yağını hızlı yakar.</p><div class="row">${K.talkRow(T)}</div><div class="row" style="margin-top:8px"><button class="btn amb" data-k="board">Panoyu aç</button><button class="btn" data-k="book">Defteri aç</button>${s.oil<70?`<button class="btn" data-k="refill"${s.ff<1?' disabled':''}>Yağ doldur (1 ateş böceği)</button>`:''}</div>`}},
 
  yag:{dark:.2,sky:['#9ab0b8','#c8d8dc','#eef2ee'],
-  sound:()=>({wind:[500,.03],drone:[110,164.8],ev:[['creak',5,9],['drip',3,6]]}),
+  sound:()=>({wind:[500,.03],ev:[['creak',5,9],['drip',3,6]]}),
   hid:()=>[{id:'yag2',x:540,y:740,kind:'oil',art:K.oil(540,740)}],
   art:()=>sky+`<rect x="0" y="0" width="600" height="800" fill="#e8e4dc" opacity=".5"/>${rng(0,7).map(i=>`<path d="M${i*100} 0 V800" stroke="#c8c0b0" stroke-width="2"/>`).join('')}<rect x="0" y="640" width="600" height="160" fill="#b8a890"/><path d="M0 640 H600" stroke="${INK}" stroke-width="3"/>`,
   ui:()=>{const s=S(),o=P().jg,st=s.st,n=o.cap.length,w=Math.min(150,480/(n+1));let u='';
@@ -114,7 +114,7 @@ const scenes={
    `<h2>Fener odası</h2><p>Fenerin lambası tam <b>${o.t} litre</b> yağla yanar, ne eksik ne fazla. Elinde yalnız ${o.cap.join(' ve ')} litrelik kaplar var.${o.src?' Depodan istediğin kadar yağ alabilirsin; fazlasını depoya geri dökebilirsin.':' Depo yok: kaplardaki yağı birbirine aktararak ölç.'}</p><p class="muted">Bir kapta tam ${o.t} litre olunca lamba dolar.</p><div class="row"><button class="btn" data-k="jr">Baştan</button>${E.hintBtn('yag')}${back}</div>`}},
 
  iskele:{dark:.12,sky:['#b0c8d0','#d8e6e8','#f4f0e8'],
-  sound:()=>({wind:[700,.03],drone:[130.8,196],ev:[['drip',2,5],['bell',14,24]]}),
+  sound:()=>({wind:[700,.03],ev:[['drip',2,5],['bell',14,24]]}),
   hid:()=>[{id:'yengec',x:560,y:160,kind:'secret',lens:'mavi',art:`<g transform="translate(560,160)" fill="#3aa0ff"><ellipse rx="14" ry="9"/><path d="M-12 -4 L-22 -14 M12 -4 L22 -14 M-10 6 L-18 12 M10 6 L18 12" stroke="#3aa0ff" stroke-width="3"/></g>`}],
   art:()=>sky+sea(200,'#8ab8c0')+`<rect x="0" y="120" width="600" height="40" fill="${WOOD}"/>${rng(0,10).map(i=>`<path d="M${i*64} 120 V200" stroke="${WOOD}" stroke-width="8"/>`).join('')}`,
   ui:()=>{const s=S(),o=P().ip,ok=s.done.iskele,q=ok?-1:o.q[s.st.iq];let u='';
@@ -126,7 +126,7 @@ const scenes={
    `<h2>İskele</h2><p>İpler dolanmış. <b>Kırmızı şamandıradan</b> başlayan ipi izle, kayığa dokun.</p><p class="muted">İp ${s.st.iq+1}/${P().ip.q.length}</p><div class="row">${E.hintBtn('iskele')}${back}</div>`}},
 
  kulube:{dark:.15,sky:['#d8ccb8','#ece4d4','#f8f4ec'],
-  sound:()=>({wind:[600,.025],drone:[110,146.8],ev:[['creak',6,12],['drip',4,8]]}),
+  sound:()=>({wind:[600,.025],ev:[['creak',6,12],['drip',4,8]]}),
   hid:()=>[{id:'kedi',x:540,y:150,kind:'secret',art:`<g transform="translate(540,150)"><path d="M-16 14 Q-18 -6 -10 -12 L-12 -24 L-3 -14 H3 L12 -24 L10 -12 Q18 -6 16 14Z" fill="${INK}"/><ellipse cx="-6" cy="-4" rx="3" ry="2.2" fill="#d8ff6a"/><ellipse cx="6" cy="-4" rx="3" ry="2.2" fill="#d8ff6a"/></g>`}],
   art:()=>sky+`<rect x="0" y="0" width="600" height="800" fill="${WOOD}" opacity=".18"/>${rng(0,6).map(i=>`<path d="M${i*110} 0 Q${i*110+40} 400 ${i*110} 800" stroke="#c8b8a0" stroke-width="2" fill="none" opacity=".6"/>`).join('')}`+person('zehra',520,800,1),
   ui:()=>{const s=S(),o=P(),st=s.st,ok=s.done.kulube;let u=`<rect x="50" y="130" width="500" height="${70+o.vb.length*58}" rx="6" fill="#fffaf0" stroke="#8a7a60" stroke-width="2"/><text x="300" y="164" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="16" fill="#5a4a30">Zehra'nın defteri: silinmiş fiiller</text>`;
@@ -137,7 +137,7 @@ const scenes={
    `<h2>Balıkçı kulübesi</h2><p>Zehra'nın notunda ekler silinmiş. Kökün arkasına ekleri <b>doğru sırayla</b> diz.</p><p class="muted">Sıra: kök → olumsuzluk → zaman → kişi</p><div class="row"><button class="btn" data-k="vundo">Son eki sil</button>${E.hintBtn('kulube')}${back}</div>`}},
 
  gelgit:{dark:.1,sky:['#a8c0cc','#d0e0e4','#f4f0e6'],
-  sound:()=>({wind:[800,.04],drone:[98,146.8],ev:[['drip',2,4]]}),
+  sound:()=>({wind:[800,.04],ev:[['drip',2,4]]}),
   art:()=>sky+sea(620,'#8ab8c0')+`<path d="M0 640 L80 560 L160 620 L240 540 L330 610 L420 530 L520 600 L600 560 V800 H0Z" fill="#6a7a84"/>`,
   ui:()=>{const o=P().gt,s=S(),gx=60,gy=150,gw=480,gh=300,y=h=>gy+gh-(h/o.hmax)*gh;let u=`<rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" fill="#fbfaf6" stroke="${INK}" stroke-width="2"/>`;
    for(let t=0;t<=24;t+=2){const x=gx+t/24*gw;u+=`<path d="M${x} ${gy} V${gy+gh}" stroke="#c8d4d8" stroke-width="1"/><text x="${x}" y="${gy+gh+20}" text-anchor="middle" font-family="Inter" font-size="12" fill="${INK}">${String(t).padStart(2,'0')}</text>`}
@@ -151,7 +151,7 @@ const scenes={
    `<h2>Kayalık geçit</h2><p>Geçit, deniz <b>çizginin altındayken</b> açık.${o.storm?' Ama Yaşar Reis uyarıyor: "O gece fırtına denizi <b>yarım metre</b> yükseltti."':''} Geçit hangi saatler arasında açıktı?</p><div class="row">${o.opts.map((t,i)=>`<button class="btn ${s.st.gbad.includes(i)?'':'amb'}" data-k="gp:${i}"${s.st.gbad.includes(i)?' disabled':''}>${t}</button>`).join('')}</div><div class="row" style="margin-top:8px">${E.hintBtn('gelgit')}${back}</div>`}},
 
  harita:{dark:.12,sky:['#d8d0c0','#ece6d8','#f8f4ec'],
-  sound:()=>({drone:[130.8,196],ev:[['tick',1,1.02],['creak',8,14]]}),
+  sound:()=>({ev:[['tick',1,1.02],['creak',8,14]]}),
   art:()=>sky+`<rect x="0" y="0" width="600" height="800" fill="${WOOD}" opacity=".2"/>`,
   ui:()=>{const s=S(),o=P().hr,N=o.N,cs=Math.min(64,460/N),gx=300-N*cs/2,gy=170,ok=s.done.harita;let u=`<rect x="${gx-10}" y="${gy-10}" width="${N*cs+20}" height="${N*cs+20}" fill="#f4ecd8" stroke="#8a6a40" stroke-width="3"/>`;
    for(let r=0;r<N;r++)for(let c=0;c<N;c++){const id=r*N+c,x=gx+c*cs,y=gy+r*cs,isl=o.isl.includes(id),bad=s.st.hbad.includes(id),fin=ok&&id===o.end;
@@ -165,7 +165,7 @@ const scenes={
    `<h2>Kaptan köşkü</h2><p>Yönergeleri fenerden başlayarak izle. <b>Bittiği kareye</b> dokun.${o.rel?' Yönergeler gemiye göre: başta burun <b>kuzeye</b> bakıyor; "sağa dön" dersen burun da döner.':''}</p><div class="row">${E.hintBtn('harita')}${back}</div>`}},
 
  saklanma:{dark:.18,sky:['#8aa0a8','#b8c8cc','#dce4e0'],
-  sound:()=>({wind:[600,.04],drone:[73.4,110],ev:[['drip',2,4],['bell',10,18]]}),
+  sound:()=>({wind:[600,.04],ev:[['drip',2,4],['bell',10,18]]}),
   art:()=>sky+sea(160,'#7aa0a8')+mist(8,3)+person('mahir',540,190,.6,CORAL),
   ui:()=>{const s=S(),o=P().fn,st=s.st,W=o.W,H=o.H,cs=Math.min(74,520/W),gx=300-W*cs/2,gy=230,ok=s.done.final;let u='';
    for(let r=0;r<H;r++)for(let c=0;c<W;c++){const id=r*W+c,x=gx+c*cs,y=gy+r*cs,rock=o.rock.includes(id),vis=st.fshow||ok||st.fcrash===id,inP=st.fp.includes(id);
@@ -177,7 +177,7 @@ const scenes={
   panel:()=>{const s=S(),o=P().fn;return `<h2>${HN[P().hide]}</h2><p>Kaptan Mahir <b>kaçıyor!</b> Kayalar <b>${(o.ms/1000).toFixed(1)} saniye</b> görünür, sonra sis kapanır. Kayalara çarpmadan karşıya geç!</p><div class="row"><button class="btn pri" data-k="fshow"${s.st.fshow?' disabled':''}>Feneri çevir</button>${E.hintBtn('final')}</div>`}},
 
  son:{noDark:1,sky:['#ffd8c0','#ffeede','#fff8f0'],
-  sound:()=>({drone:[130.8,164.8,196],ev:[['bell',3,6]]}),
+  sound:()=>({ev:[['bell',3,6]]}),
   art:()=>sky+`<circle cx="420" cy="240" r="70" fill="#fff4d8"/>`+sea(500,'#a8d0d8')+lighthouse(150,520,1.2,1)+`<path d="M0 800 V640 Q300 600 600 640 V800Z" fill="${SAND}"/>`+person('yasar',260,800,1,GOLD)+person('zehra',360,800,.95,GOLD)+person('deniz',450,800,.85,GOLD)+person('mahir',550,800,.9,CORAL),
   ui:()=>'',
   panel:()=>`<h2>Sis kalktı</h2><p>Yük iskeleye döndü. Mahir'in sigorta belgeleri yırtıldı. Fener bir daha hiç sönmeyecek.</p><div class="row"><button class="btn pri" data-k="end">Vakayı kapat</button></div>`}

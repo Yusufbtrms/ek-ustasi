@@ -27,10 +27,10 @@ const ZONES=[
  {t:'Yanık depo',art:()=>`<rect width="600" height="800" fill="#0a0604"/>${rng(0,7).map(i=>`<path d="M${40+i*80} 800 V${520+(i%3)*50} L${80+i*80} ${490+(i%3)*50} L${120+i*80} ${520+(i%3)*50} V800" fill="#1a0e0a" stroke="#3a1a0a"/>`).join('')}<circle cx="300" cy="460" r="8" fill="${EMB}" opacity=".7"/>`}];
 
 const scenes={
- map:{dark:.5,sky:['#100604','#22100a','#3a1a10'],sound:()=>({drone:[73.4,98],ev:[['creak',3,7],['drip',4,8],['bell',16,26]]}),
+ map:{dark:.5,sky:['#100604','#22100a','#3a1a10'],sound:()=>({ev:[['creak',3,7],['drip',4,8],['bell',16,26]]}),
   hid:()=>[U.iz(),{id:'yagu7',x:560,y:760,kind:'oil',art:K.oil(560,760)}],ui:()=>'',
   panel:U.mapPanel('Matbaa sokağı',PL,T,'Gece Postası, <b>"Fenerci Kim?"</b> başlıklı haberi sabah basacaktı. Gece yarısı matbaa yandı. Muhabir Selma son anda kurtuldu; haberin <b>fotoğraf negatifleri</b> kayıp. Karşıdaki sinemanın makinisti o gece kabinden sokağı film çekiyormuş.',HL)},
- raf:{},son:{noDark:1,sky:['#0c0604','#2a120a','#5a2a14'],sound:()=>({drone:[98,123.5,146.8],ev:[['bell',3,5]]}),
+ raf:{},son:{noDark:1,sky:['#0c0604','#2a120a','#5a2a14'],sound:()=>({ev:[['bell',3,5]]}),
   art:()=>sky+burnt+U.person(130,800,.95,OX,head[P().c])+rng(0,4).filter(i=>i!==P().c).map((i,j)=>U.person(300+j*90,800,.8,'#6a5a5a',head[i])).join(''),ui:()=>'',
   panel:()=>{const o=P();return `<h2>Negatif kurtuldu</h2><p>Negatifler ıslak bir bez içinde, sağlam. <b>${VN[o.c]}</b> dumanlı sokağa bakıyor: "${CONF[o.c]}."</p><p>Selma negatifleri ışığa tutuyor. Biri yarı yanmış ama bir yüz değil, bir el seçiliyor: Fenerci'nin eli. Parmağında üstüne <b>fener oyulmuş bir mühür yüzüğü</b> var.</p><div class="row"><button class="btn pri" data-k="end">Dosyayı kapat</button></div>`}}};
 
@@ -94,7 +94,7 @@ const def={ground:'#0c0604',rows:6,...U.base,PL,HN,zones:ZONES,gate:'yangin',mar
  evidence:(o,s)=>`<h3>Film kaydı</h3><p>${s.done.film?`Bidonla giren: ${Z.ATTD(ATT[o.c])}.`:'<span class="muted">Henüz izlenmedi.</span>'}</p><h3>Kuşkular</h3><p>${VS.map((n,i)=>`${n}: ${Z.ATTD(ATT[i])}`).join('<br/>')}</p>`,
  hints:{pano:'Kim için: film kaydı, yangın saati, kapıdaki iz ve tanığın duyduğu tartışma. Kuşkuların görünüşü defterde yazılı. Neden için fotoğraf farkı ve not. Nerede için dizgi kasası ve görünmez satır. Sigorta ve koşan kadın yanıltabilir.'},
  actions:{hideout:()=>{if(!U.qs())return;E.go('raf');setTimeout(()=>E.toast(`${HN[P().hide]}… Islak bir bez içinde negatifler!`),700)},talk:b=>K.talk(+b,T),ask:b=>K.ask(b,T)}};
-scenes.raf={dark:.3,sky:['#0c0604','#1a0c08','#26140c'],sound:()=>({drone:[65.4,98],ev:[['drip',2,4]]}),art:()=>sky,ui:F.ui,
+scenes.raf={dark:.3,sky:['#0c0604','#1a0c08','#26140c'],sound:()=>({ev:[['drip',2,4]]}),art:()=>sky,ui:F.ui,
  panel:()=>`<h2>${HN[P().hide]}</h2><p>Negatiflerin biri yarı yanmış. Kurtarmak için resmi yeniden kur: kenardaki sayılar o satırda ya da sütunda <b>art arda dolu kare gruplarını</b> sırayla gösterir. Kareye dokun: dolu → ✗ → boş.</p><div class="row">${E.hintBtn('final')}</div>`};
 Object.assign(def.actions,F.acts);def.hints.final=F.hint;
 {const g=def.generate;def.generate=R=>{const o=g(R);F.gen(R,o);return o};const f=def.freshState;def.freshState=o=>({...f(o),...F.fresh(o)})}

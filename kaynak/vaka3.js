@@ -56,7 +56,7 @@ function signBoard(k,n,x,y,done){return `<g data-k="go:${k}" style="cursor:point
 const scenes={
  map:{dark:.18,sky:['#4a3a7a','#c07aa0','#f6c8a0'],
   hid:()=>[{id:'para',card:'para',x:500,y:520,kind:'card',lens:'kirmizi',art:`<g transform="translate(500,520)" fill="#ff8a5a" stroke="#ffd0a0" stroke-width="1"><ellipse cx="-8" cy="0" rx="11" ry="5"/><ellipse cx="7" cy="-4" rx="11" ry="5"/><text x="0" y="22" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="12" fill="#ffb0a0" stroke="none">ᚠ ᛉ ᚱ</text></g>`},{id:'yag1',x:40,y:760,kind:'oil',art:OILART(40,760)}],
-  sound:()=>({wind:[600,.02],drone:[130.8,196],ev:[['bell',14,26],['coo',4,9],['cricket',2,5]]}),
+  sound:()=>({wind:[600,.02],ev:[['bell',14,26],['coo',4,9],['cricket',2,5]]}),
   art:()=>{let s=A.sky(71,470,230)+`<circle cx="300" cy="330" r="160" fill="#ffd8a0" opacity=".25"/>`+A.hills(340,30,'#7a5a8a',71);
    s+=`<g transform="translate(300,330)"><path d="M-34 0 V-200 L0 -236 L34 -200 V0Z" fill="${PS}" stroke="${PR}" stroke-width="1"/><circle cy="-150" r="24" fill="#f4e6cc" stroke="${PR}"/><path d="M0 -150 V-166 M0 -150 L10 -146" stroke="${PS}" stroke-width="2.5"/></g>`;
    s+=`<path d="M40 800 L262 330 H338 L560 800Z" fill="#6a4a6a"/>`;for(let i=0;i<9;i++){const y=340+i*i*6+i*12;const w=40+ (y-330)*.95;s+=`<path d="M${300-w/2} ${y} H${300+w/2}" stroke="#8a6a8a" stroke-width="1" opacity=".6"/>`}
@@ -73,7 +73,7 @@ const scenes={
    return `<h2>Yazıcılar Çarşısı</h2><p>${t}</p><p class="muted">${n}/5 yer çözüldü · Alacakaranlık: fenerin ışığı zayıf ama gizli şeyleri hâlâ gösterir.</p><div class="row"><button class="btn amb" data-k="board">Panoyu aç</button><button class="btn" data-k="book">Defteri aç</button>${s.oil<70?`<button class="btn" data-k="refill"${s.ff<1?' disabled':''}>Yağ doldur (1 ateş böceği)</button>`:''}</div>`}},
 
  tabela:{sky:['#5a4a8a','#d08aa0','#f8d0a8'],
-  sound:()=>({wind:[500,.02],drone:[146.8,220],ev:[['coo',3,7],['bell',18,30]]}),
+  sound:()=>({wind:[500,.02],ev:[['coo',3,7],['bell',18,30]]}),
   hid:()=>[{id:'kedi',x:560,y:128,kind:'secret',art:`<g transform="translate(560,128)"><path d="M-16 14 Q-18 -6 -10 -12 L-12 -24 L-3 -14 H3 L12 -24 L10 -12 Q18 -6 16 14Z" fill="${PS}"/><ellipse cx="-6" cy="-4" rx="3.4" ry="2.4" fill="#d8ff6a"/><ellipse cx="6" cy="-4" rx="3.4" ry="2.4" fill="#d8ff6a"/></g>`}],
   art:()=>{let s=A.sky(81,520,70);SPOS.forEach(([x,y])=>{s+=`<rect x="${x}" y="${y}" width="${SW}" height="${SH}" rx="6" fill="#4a3050" stroke="${PR}" stroke-width="1"/><path d="M${x-6} ${y+78} H${x+SW+6} L${x+SW-10} ${y+100} H${x+10}Z" fill="#c0607a"/><path d="M${x+30} ${y+SH} V${y+120} H${x+100} V${y+SH}" fill="#2a1a2a" stroke="${PR}" stroke-width=".8"/><rect x="${x+130}" y="${y+120}" width="110" height="70" fill="#ffd890" opacity=".5"/>`});
    return s+`<rect x="0" y="640" width="600" height="160" fill="#3a2a40"/>`},
@@ -91,7 +91,7 @@ ${s.done.tabela?'':`<div class="row"><button class="btn" data-k="tclear">Harfler
 <p class="muted" style="margin-top:10px">Meydandakilerle konuş: elindeki kanıta göre yeni sorular açılır.</p><div class="row">${TP.map((n,i)=>`<button class="btn amb" data-k="talk:${i}">${n}</button>`).join('')}</div><div class="row" style="margin-top:8px">${back}</div>`}},
 
  matbaa:{sky:['#5a4038','#7a5048','#a07060'],dark:.35,
-  sound:()=>({drone:[110,164.8],ev:[['clack',2,5],['creak',6,12]]}),
+  sound:()=>({ev:[['clack',2,5],['creak',6,12]]}),
   hid:()=>[{id:'leke',x:520,y:110,kind:'secret',lens:'mavi',art:`<g transform="translate(520,110)"><path d="M-18 -6 Q-10 -20 4 -14 Q20 -16 16 2 Q22 16 4 14 Q-12 20 -16 8Z" fill="#3aa0ff" opacity=".6"/><text x="0" y="5" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="10" fill="#e8f4ff">F.</text></g>`}],
   art:()=>{let s=`<rect width="600" height="800" fill="#4a3230"/>`;for(let x=0;x<600;x+=60)s+=`<rect x="${x}" y="0" width="58" height="800" fill="#56403a"/>`;
    for(let c=0;c<4;c++)for(let r=0;r<3;r++)s+=`<rect x="${40+c*135}" y="${680+r*36}" width="125" height="30" fill="#3a2420" stroke="#8a6a4a"/><path d="M${100+c*135} ${688+r*36} h6" stroke="${GOLD}" stroke-width="2"/>`;
@@ -107,7 +107,7 @@ ${s.done.tabela?'':`<div class="row"><button class="btn" data-k="tclear">Harfler
    return `<h2>Matbaa</h2><p>Kökün arkasına <b>doğru ekleri sırayla</b> ekle. Dikkat: <i>-lık, -lik, -luk, -lük</i> farklı!</p><div class="row"><button class="btn" data-k="mundo">Son eki çıkar</button><button class="btn pri" data-k="mprint">Bas</button>${E.hintBtn('matbaa')}${back}</div>`}},
 
  kule:{sky:['#3a3a7a','#9a7ab0','#e8b8c0'],
-  sound:()=>({wind:[400,.03],drone:[98,146.8],ev:[['tick',1,1.02],['bell',20,34]]}),
+  sound:()=>({wind:[400,.03],ev:[['tick',1,1.02],['bell',20,34]]}),
   hid:()=>[{id:'yag2',x:540,y:720,kind:'oil',art:OILART(540,720)}],
   art:()=>A.sky(91,520,110)+`<path d="M140 800 V170 L300 80 L460 170 V800Z" fill="${PS}" stroke="${PR}" stroke-width="1.2"/>`,
   ui:()=>{const s=S(),[h,m]=s.st.clk,ha=((h%12)+m/60)*30,ma=m*6;let u=`<circle cx="300" cy="320" r="150" fill="#f4e6cc" stroke="${GOLD}" stroke-width="4"/>`;
@@ -120,7 +120,7 @@ ${s.done.tabela?'':`<div class="row"><button class="btn" data-k="tclear">Harfler
    `<p>Bekçi: "Pelerinli gölge kulenin önünden geçerken kule saati tam <b>${fmt(o.t1)}</b> gösteriyordu. Gölge ${HDIR[o.hide]} doğru gitti."</p><p>${o.clkTxt}</p><p class="muted">Kulenin saatini gölgenin geçtiği <b>gerçek</b> saate ayarla.</p><div class="row"><button class="btn pri" data-k="cset">Ayarla</button>${E.hintBtn('kule')}${back}</div>`}`}},
 
  kushane:{sky:['#4a5a9a','#a0a0d0','#f0d8c0'],
-  sound:()=>({wind:[700,.03],drone:[130.8,174.6],ev:[['coo',1.5,4]]}),
+  sound:()=>({wind:[700,.03],ev:[['coo',1.5,4]]}),
   hid:()=>[{id:'tuy',x:80,y:600,kind:'secret',art:`<g transform="translate(80,600) rotate(-30)"><path d="M0 -24 Q12 -8 2 22 Q-10 -6 0 -24Z" fill="#f4f0ff" stroke="#a0a0d0"/><path d="M0 -20 V22" stroke="#a0a0d0"/></g>`}],
   art:()=>A.sky(101,500,80)+`<path d="M60 240 L300 150 L540 240Z" fill="${PS}"/><rect x="80" y="240" width="440" height="330" fill="#3a2a4a" stroke="${PR}"/>`+rng(0,5).map(i=>`<rect x="${100+i*84}" y="530" width="60" height="30" rx="14" fill="#1a1020"/>`).join('')+pigeon(140,150,1.6)+pigeon(450,130,1.4,-1)+pigeon(330,110,1.2)+`<rect x="0" y="600" width="600" height="200" fill="#5a4a6a"/>`,
   ui:()=>{const s=S(),o=P(),g=s.st.vw,ok=s.done.kushane;let u='';const tw=40,th=48;
@@ -131,7 +131,7 @@ ${s.done.tabela?'':`<div class="row"><button class="btn" data-k="tclear">Harfler
    return `<h2>Güvercinlik</h2><p>Mesajın <b>ünlü harfleri</b> silinmiş. Boşluklara dokun, doğru ünlüyü bul.</p><div class="row"><button class="btn pri" data-k="vcheck">Oku</button>${E.hintBtn('kushane')}${back}</div>`}},
 
  katip:{sky:['#4a3a4a','#6a4a5a','#9a6a7a'],dark:.4,
-  sound:()=>({drone:[87.3,130.8],ev:[['tick',1,1.02],['creak',5,10]]}),
+  sound:()=>({ev:[['tick',1,1.02],['creak',5,10]]}),
   hid:()=>[{id:'muhur',x:90,y:140,kind:'secret',lens:'kirmizi',art:`<g transform="translate(90,140)"><circle r="18" fill="#c0303a" opacity=".8" stroke="#ffb0a0"/><text y="6" text-anchor="middle" font-family="Cinzel,serif" font-size="16" fill="#ffe0d0">F</text></g>`}],
   art:()=>{let s=`<rect width="600" height="800" fill="#3a2a3a"/>`;for(let y=0;y<800;y+=40)s+=`<path d="M0 ${y} H600" stroke="#4a3a4a"/>`;
    s+=`<rect x="380" y="60" width="180" height="200" fill="#c07aa0" opacity=".4" stroke="${WOOD}" stroke-width="8"/><path d="M470 60 V260 M380 160 H560" stroke="${WOOD}" stroke-width="5"/>`;
@@ -145,7 +145,7 @@ ${s.done.tabela?'':`<div class="row"><button class="btn" data-k="tclear">Harfler
    return `<h2>Kâtiplik</h2><p>Kâtip Ferit dışarıda. Masanın altında harf çarklı bir sandık. Çekmecedeki kâğıtta kâtibin el yazısı: <i>"${o.usta?'Şifre: meydandaki dört tabelanın ilk harfleri, sağ alttan başlayıp geriye doğru.':'Şifre: meydandaki dört tabelanın ilk harfleri; soldan sağa, yukarıdan aşağıya.'}"</i></p><p class="muted">Çarkları ▲ ▼ ile çevir.${s.done.tabela?'':' Önce meydandaki tabelaları tamamlarsan işin kolaylaşır.'}</p><div class="row"><button class="btn pri" data-k="lopen">Aç</button>${E.hintBtn('katip')}${back}</div>`}},
 
  saklama:{sky:['#2a2a40','#4a3a5a','#6a5a7a'],dark:.45,
-  sound:()=>({drone:[73.4,110],ev:[['drip',1.5,4],['coo',6,12]]}),
+  sound:()=>({ev:[['drip',1.5,4],['coo',6,12]]}),
   art:()=>{let s=`<rect width="600" height="800" fill="#2a2234"/>`;for(let y=0;y<800;y+=36)for(let x=(y/36%2)*30-30;x<600;x+=60)s+=`<rect x="${x+2}" y="${y+2}" width="56" height="32" rx="3" fill="#342a40" stroke="#3e324a"/>`;
    s+=`<rect x="40" y="140" width="520" height="420" rx="10" fill="#f4e6cc" stroke="${WOOD}" stroke-width="6"/><path d="M300 140 V560" stroke="#d8c8a8" stroke-width="2"/><rect x="200" y="620" width="200" height="40" fill="${WOOD}"/>`;return s},
   ui:()=>{const s=S(),o=P(),st=s.st;let u=`<text x="300" y="186" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="22" fill="#7a2a4a">TAPU DEFTERİ</text>`;
@@ -157,7 +157,7 @@ ${s.done.tabela?'':`<div class="row"><button class="btn" data-k="tclear">Harfler
   panel:()=>{const s=S();return `<h2>${HN[P().hide]}</h2><p>Kalıplar burada! Defterde <b>sahte ekler</b> var. Satıra dokun, <b>Silgi</b> ile sil, doğru eki bas.</p><p class="muted">Ünlü uyumu: kökteki son ünlüye bak.</p><div class="row">${E.hintBtn('defter')}</div>`}},
 
  son:{noDark:1,sky:['#f0b0a0','#f8d8b0','#fff0d0'],
-  sound:()=>({drone:[130.8,164.8,196],ev:[['bell',3,6],['coo',2,5]]}),
+  sound:()=>({ev:[['bell',3,6],['coo',2,5]]}),
   art:()=>A.sky(111,470,620)+fac(20,800,180,320,1,'#6a4a6a')+fac(400,800,180,300,1,'#6a4a6a')+`<rect x="0" y="760" width="600" height="40" fill="#6a4a6a"/>`+person('nergis',260,780,1.1,'#ffd890')+person('selim',380,790,1.05,'#ffd890')+person('ali',170,795,1)+person('ferit',520,790,.95,'#c0303a'),
   ui:()=>`<g class="swing"><rect x="180" y="250" width="240" height="70" rx="8" fill="${WOOD}" stroke="${GOLD}" stroke-width="2"/><text x="300" y="296" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="26" fill="#fff0c8">NERGİS · TABELA</text></g>`,
   panel:()=>`<h2>Şafak</h2><p>Kalıplar matbaada. Kâtip Ferit başını eğiyor: "Çarşıyı kendi adıma yazacaktım… Ama harfler sahiplerini tanıyor."</p><div class="row"><button class="btn pri" data-k="end">Vakayı kapat</button></div>`}

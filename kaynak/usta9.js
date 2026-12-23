@@ -26,10 +26,10 @@ const ZONES=[
  {t:'Eski tünel',art:()=>`<rect width="600" height="800" fill="#030408"/><path d="M80 800 V420 Q300 180 520 420 V800Z" fill="#0c1018" stroke="#2a3446" stroke-width="8"/><path d="M180 800 V480 Q300 330 420 480 V800Z" fill="#000"/><circle cx="300" cy="560" r="6" fill="#ffd27a" opacity=".8"/>`}];
 
 const scenes={
- map:{dark:.54,sky:['#04060a','#0a1018','#141c28'],sound:()=>({drone:[55,82.4],ev:[['clack',1.2,1.6],['wheel',4,7],['howl',14,24]]}),
+ map:{dark:.54,sky:['#04060a','#0a1018','#141c28'],sound:()=>({ev:[['clack',1.2,1.6],['wheel',4,7],['howl',14,24]]}),
   hid:()=>[U.iz(),{id:'yagu9',x:560,y:760,kind:'oil',art:K.oil(560,760)}],ui:()=>'',
   panel:U.mapPanel('Gece treni',PL,T,'Lonca\'nın kuryesi <b>Melih</b>, mühürlü bir zarfla gece trenine bindi. Sabah tren istasyona girdiğinde kompartımanı boştu; <b>çantası balkonda, zarf yok.</b> Tren gece bir yerde, sinyalde bir dakika durmuş. Bu dosyada "kim" sorusu için <b>dört kanıt</b> gerekecek.',HL)},
- raf:{},son:{noDark:1,sky:['#04060a','#101a2a','#2a3a56'],sound:()=>({drone:[98,123.5,146.8],ev:[['bell',3,5]]}),
+ raf:{},son:{noDark:1,sky:['#04060a','#101a2a','#2a3a56'],sound:()=>({ev:[['bell',3,5]]}),
   art:()=>sky+tren+U.person(130,800,.95,OX)+rng(0,4).filter(i=>i!==P().c).map((i,j)=>U.person(300+j*90,800,.8,'#5a6272')).join(''),ui:()=>'',
   panel:()=>{const o=P();return `<h2>Melih kurtuldu</h2><p>Kilit açıldı. Melih bağlı ama sağ; zarf koynunda, mührü bozulmamış. <b>${VN[o.c]}</b> başını kaldırmadan konuşuyor: "${CONF[o.c]}."</p><p>Melih zarfı sana uzatıyor: "Bu, Lonca'nın kırk yıl önceki <b>kuruluş defteri</b>. İçinde beş ad var. Fenerci beşinci adı istiyordu. O sayfa kazınmış; kazıntının kenarında yalnız <b>küçük bir fener çizimi</b> kalmış."</p><div class="row"><button class="btn pri" data-k="end">Dosyayı kapat</button></div>`}}};
 
@@ -95,7 +95,7 @@ const def={ground:'#04060a',rows:7,...U.base,PL,HN,zones:ZONES,gate:'tren',mark:
  evidence:(o,s)=>`<h3>Tren</h3><p>Soldan sağa: ${CARS.map(x=>x.n).join(' · ')}.</p><h3>Melih'in çantası</h3><p>Balkonda bulundu. Para içinde; zarf yok.</p><h3>Telgraf</h3><p>${s.done.sifre?'Çözüldü.':'<span class="muted">Henüz çözülmedi.</span>'}</p>`,
  hints:{pano:'Kim için dört kanıt gerek: saat 02.00\'de bagaj vagonunda kim vardı, korkuluktaki iz, balkon eşiğindeki iz ve tanığın duyduğu tartışma. Uyku tozu yanıltabilir. Neden için yolcu defteri ve kompartımandaki not. Nerede için telgraf ve görünmez satır.'},
  actions:{hideout:()=>{if(!U.qs())return;E.go('raf');setTimeout(()=>E.toast(`${HN[P().hide]}… İçeriden boğuk bir ses geliyor. Kapıda harfli bir kilit.`),700)},talk:b=>K.talk(+b,T),ask:b=>K.ask(b,T)}};
-scenes.raf={dark:.3,sky:['#04060a','#080c14','#0e141e'],sound:()=>({drone:[55,82.4],ev:[['drip',2,4],['clack',6,10]]}),art:()=>sky,ui:F.ui,
+scenes.raf={dark:.3,sky:['#04060a','#080c14','#0e141e'],sound:()=>({ev:[['drip',2,4],['clack',6,10]]}),art:()=>sky,ui:F.ui,
  panel:()=>`<h2>${HN[P().hide]}</h2><p>Kapıda eski demiryolu usulü bir <b>sinyal kilidi</b> var. Her satıra, her sütuna ve her kalın çizgili 2×3 kutuya <b>S, İ, N, Y, A, L</b> harflerinin her biri tam bir kez gelmeli. Boş kareye dokun, sonra harfi seç.</p><div class="row">${E.hintBtn('final')}</div>`};
 Object.assign(def.actions,F.acts);def.hints.final=F.hint;
 {const g=def.generate;def.generate=R=>{const o=g(R);F.gen(R,o);return o};const f=def.freshState;def.freshState=o=>({...f(o),...F.fresh(o)})}

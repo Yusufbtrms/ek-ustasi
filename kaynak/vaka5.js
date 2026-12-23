@@ -98,7 +98,7 @@ function fzPick(b){const s=S(),o=P();if(s.done.kulube)return;const L=o.fz[s.st.f
 // ---------- tepe: ışık alfabesi ----------
 let playing=0;
 function tPlay(){if(playing)return;const o=P().tp,seq=[];[...o.word].forEach((ch,li)=>{[...MC[ch]].forEach((m,j)=>{seq.push([1,m==='.'?170:450]);seq.push([0,j===MC[ch].length-1?(li===o.word.length-1?0:560):170])})});
- playing=1;let t=400;const sig=()=>document.getElementById('sig');seq.forEach(([on,d])=>{setTimeout(()=>{const e=sig();if(e)e.setAttribute('opacity',on?1:.15);if(on)SFX.tone(880,d/1000,'sine',.06)},t);t+=d});
+ E.quiet(seq.reduce((a,q)=>a+q[1],0)/1000+1.5);playing=1;let t=400;const sig=()=>document.getElementById('sig');seq.forEach(([on,d])=>{setTimeout(()=>{const e=sig();if(e)e.setAttribute('opacity',on?1:.15);if(on)SFX.tone(880,d/1000,'sine',.06)},t);t+=d});
  setTimeout(()=>{playing=0;const e=sig();if(e)e.setAttribute('opacity',.15);S().st.tseen=1;if(S().scene==='tepe')E.renderUI()},t+200)}
 function tKey(L){const s=S(),o=P().tp;if(s.done.tepe)return;if(s.st.ta.length>=8)return;s.st.ta+=L;SFX.click();E.renderUI();E.panel()}
 function tOk(){const s=S(),o=P().tp;if(s.done.tepe)return;if(s.st.ta===o.word){s.done.tepe=1;E.pts(100,300,440);E.gain(['isik'],`Işık "${o.word}" diyor!`);E.card('isik',1);E.render();return}
@@ -113,7 +113,7 @@ const scenes={
  map:{dark:.1,sky:['#a8c4e8','#d8e4f4','#fff0dc'],
   hid:()=>[{id:'cizme',card:'cizme',x:80,y:720,kind:'card',lens:'kirmizi',art:`<g transform="translate(80,720)" fill="#ff8a5a">${[[-14,0],[12,-8]].map(([x,y])=>`<path d="M${x-6} ${y-12} h12 v20 h-12Z"/>${[0,1,2].map(i=>`<circle cx="${x-3+i*3}" cy="${y+11}" r="1.4" fill="#fff"/>`).join('')}`).join('')}</g>`},
    {id:'kartal',x:540,y:770,kind:'secret',art:`<g transform="translate(540,770)"><path d="M-30 0 Q-14 -14 0 -4 Q14 -14 30 0 Q14 -6 0 4 Q-14 -6 -30 0Z" fill="${INK}"/></g>`},{id:'yag1',x:40,y:160,kind:'oil',art:OILART(40,160)}],
-  sound:()=>({wind:[900,.03],drone:[110,164.8],ev:[['bell',14,26],['crow',9,18]]}),
+  sound:()=>({wind:[900,.03],ev:[['bell',14,26],['crow',9,18]]}),
   art:()=>sky+`<circle cx="470" cy="150" r="60" fill="#fff4d8" opacity=".6"/>`+mtn(560,200,'#b8c8e4',1)+snowCap(560,200,1)+mtn(700,150,'#8aa0c8',3)+snowCap(700,150,3)+`<rect x="0" y="700" width="600" height="100" fill="#eef6ff"/>`+flakes(26,1),
   ui:mapLens,
   panel:()=>{const s=S(),n=LOC.filter(l=>s.done[l[0]]).length;
@@ -123,7 +123,7 @@ const scenes={
    return `<h2>Rasathane dağı</h2><p>${t}</p><p class="muted">${n}/5 yer çözüldü · Şafak: kar ışığı yansıtır, fener az yağ yakar.</p><div class="row">${TP.map((p,i)=>`<button class="btn amb" data-k="talk:${i}">${p}</button>`).join('')}</div><div class="row" style="margin-top:8px"><button class="btn amb" data-k="board">Panoyu aç</button><button class="btn" data-k="book">Defteri aç</button>${s.oil<70?`<button class="btn" data-k="refill"${s.ff<1?' disabled':''}>Yağ doldur (1 ateş böceği)</button>`:''}</div>`}},
 
  kubbe:{dark:.18,sky:['#14204a','#2a4078','#6a88c0'],
-  sound:()=>({drone:[98,146.8,196],ev:[['tick',2,4],['creak',8,14]]}),
+  sound:()=>({ev:[['tick',2,4],['creak',8,14]]}),
   hid:()=>[{id:'kuyruklu',x:520,y:200,kind:'secret',lens:'mavi',art:sym(5,520,200,26)}],
   art:()=>sky+`<path d="M0 0 H600 V800 H0Z M90 120 H510 V570 H90Z" fill="#2a3450" fill-rule="evenodd"/><path d="M0 0 Q300 -60 600 0 V120 H0Z" fill="#3a4a70"/><rect x="0" y="570" width="600" height="230" fill="#3a4a70"/>`,
   ui:()=>{const s=S(),o=P().ky,ok=s.done.kubbe;let u='';
@@ -137,7 +137,7 @@ const scenes={
    `<h2>Rasathane kubbesi</h2><p>Hırsız bir sayfa düşürmüş. Bu şekli yapan <b>${o.n} yıldızı</b> bul, dokun.${o.rot?' Dikkat: katalog kuzeye göre çizilmiş, bu gece gökyüzü <b>dönmüş</b> görünüyor.':''}</p><div class="row"><button class="btn" data-k="yclr">Seçimi temizle</button>${E.hintBtn('kubbe')}${back}</div>`}},
 
  oda:{dark:.12,sky:['#c8d4e8','#e4eaf4','#fff8ec'],
-  sound:()=>({drone:[130.8,196],ev:[['tick',1,1.02],['creak',9,16]]}),
+  sound:()=>({ev:[['tick',1,1.02],['creak',9,16]]}),
   hid:()=>[{id:'yag2',x:550,y:760,kind:'oil',art:OILART(550,760)}],
   art:()=>sky+`<rect x="0" y="0" width="600" height="800" fill="#e8dcc8" opacity=".35"/>${rng(0,6).map(i=>`<rect x="${20+i*96}" y="60" width="80" height="60" fill="${['#7a2a3a','#2a5a7a','#5a7a2a'][i%3]}" opacity=".5"/>`).join('')}<rect x="0" y="560" width="600" height="240" fill="#a88a68"/>`,
   ui:()=>{const s=S(),o=P().tz,p=s.st.tp,d=s.st.tres??0,ang=d*-8,ok=s.done.oda;let u='';
@@ -153,7 +153,7 @@ const scenes={
 <div class="row"><button class="btn pri" data-k="tw"${left<1?' disabled':''}>Tart</button><button class="btn" data-k="tclr">Kefeleri boşalt</button>${E.hintBtn('oda')}</div><p class="muted" style="margin-top:8px">Gerçek mercek hangisi?</p><div class="row">${rng(0,o.n).map(i=>`<button class="btn amb" data-k="tpk:${i}">${i+1}</button>`).join('')}</div><div class="row" style="margin-top:8px">${back}</div>`}},
 
  gol:{dark:.08,sky:['#b8d8f0','#e0f0fa','#ffffff'],
-  sound:()=>({wind:[1100,.035],drone:[146.8,220],ev:[['creak',6,11],['crow',12,20]]}),
+  sound:()=>({wind:[1100,.035],ev:[['creak',6,11],['crow',12,20]]}),
   hid:()=>[{id:'balik',x:540,y:740,kind:'secret',lens:'mavi',art:`<g transform="translate(540,740)"><path d="M-18 0 Q0 -12 14 0 Q0 12 -18 0Z M14 0 L24 -8 V8Z" fill="#3aa0ff"/></g>`}],
   art:()=>sky+mtn(170,90,'#c8d8ec',5)+snowCap(170,90,5)+`<rect x="0" y="170" width="600" height="630" fill="#f4faff"/>`+flakes(18,4),
   ui:()=>{const s=S(),g=P().gl,N=g.N,cs=Math.min(76,500/N),gx=300-N*cs/2,gy=200,ok=s.done.gol;let u=`<rect x="${gx-6}" y="${gy-6}" width="${N*cs+12}" height="${N*cs+12}" rx="14" fill="#bfe4f8" stroke="#fff" stroke-width="4"/>`;
@@ -168,7 +168,7 @@ const scenes={
    `<h2>Buzlu göl</h2><p>Buzda kayınca kayaya çarpana kadar durmazsın. <b>Karlı kıyıya</b> ulaş.</p><p class="muted">En kısa yol ${g.best} hamle.</p><div class="row"><button class="btn" data-k="ir">Baştan başla</button>${E.hintBtn('gol')}${back}</div>`}},
 
  kulube:{dark:.12,sky:['#d8c0a0','#ecdcc4','#fff4e4'],
-  sound:()=>({wind:[800,.03],drone:[110,146.8],ev:[['creak',5,9],['owl',14,24]]}),
+  sound:()=>({wind:[800,.03],ev:[['creak',5,9],['owl',14,24]]}),
   hid:()=>[{id:'keci',x:540,y:150,kind:'secret',art:`<g transform="translate(540,150)" fill="${INK}"><path d="M-20 6 Q-18 -8 0 -8 H14 L20 -18 L24 -14 L20 -4 L16 6Z"/><path d="M-16 6 V18 M-8 6 V18 M6 6 V18 M12 6 V18" stroke="${INK}" stroke-width="3"/><path d="M18 -18 Q24 -28 30 -24" stroke="${INK}" stroke-width="2" fill="none"/></g>`}],
   art:()=>sky+`<rect x="0" y="0" width="600" height="800" fill="#6a4a30" opacity=".25"/>${rng(0,8).map(i=>`<path d="M0 ${i*100+40} H600" stroke="#5a3a20" stroke-width="3" opacity=".4"/>`).join('')}<rect x="420" y="560" width="160" height="200" fill="#3a2a1a"/><path d="M450 700 Q500 620 550 700Z" fill="#ff9a40"/><circle cx="500" cy="680" r="50" fill="#ffb060" opacity=".25"/>`+person('halil',90,800,1,'#ffd8a0'),
   ui:()=>{const s=S(),o=P(),ok=s.done.kulube;let u=`<rect x="60" y="140" width="480" height="${80+o.fz.length*70}" rx="6" fill="#fffaf0" stroke="#8a6a40" stroke-width="2"/><text x="300" y="176" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="16" fill="#5a4a30">Dede Halil'in defteri</text>`;
@@ -179,7 +179,7 @@ const scenes={
    `<h2>Çoban kulübesi</h2><p>Eklerin buzu çözülsün: kelimenin <b>doğru hâlini</b> seç. <i>kitap → kitabı</i>, ama <i>at → atı</i>.</p><div class="row">${E.hintBtn('kulube')}${back}</div>`}},
 
  tepe:{dark:.2,sky:['#6a80c0','#a8b8e4','#f0d8cc'],
-  sound:()=>({wind:[700,.04],drone:[98,146.8],ev:[['crow',10,18]]}),
+  sound:()=>({wind:[700,.04],ev:[['crow',10,18]]}),
   art:()=>sky+mtn(330,110,'#5a6aa0',7)+snowCap(330,110,7)+`<path d="M0 800 V600 Q300 520 600 600 V800Z" fill="#eef4ff"/>`+person('kerem',90,800,.95),
   ui:()=>{const s=S(),o=P().tp,ok=s.done.tepe,show=o.show===2||(o.show===1&&s.st.tseen);let u=`<circle cx="300" cy="200" r="60" fill="${GOLD}" opacity=".12"/><circle id="sig" cx="300" cy="200" r="22" fill="${GOLD}" opacity=".15" filter="url(#gl)"/>`;
    u+=`<rect x="120" y="270" width="360" height="56" rx="10" fill="#fff8ec" stroke="${INK}" stroke-width="2"/><text x="300" y="308" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="28" fill="${INK}" letter-spacing="6">${ok?o.word:(s.st.ta||'…')}</text>`;
@@ -192,7 +192,7 @@ const scenes={
    return `<h2>Işık tepesi</h2><p>Karşıda bir ışık yanıp sönüyor! <b>Kısa = nokta, uzun = çizgi.</b> Harfleri çöz.</p><div class="row"><button class="btn pri" data-k="tplay">Işığı izle</button><button class="btn" data-k="tdel">Sil</button><button class="btn pri" data-k="tok">Gönder</button></div><div class="row" style="margin-top:8px">${o.keys.map(L=>`<button class="btn" data-k="tk:${L}" style="min-width:44px">${L}</button>`).join('')}</div><div class="row" style="margin-top:8px">${E.hintBtn('tepe')}${back}</div>`}},
 
  saklanma:{dark:.25,sky:['#4a5a7a','#7a8aaa','#b0bccc'],
-  sound:()=>({wind:[600,.03],drone:[73.4,110],ev:[['drip',2,5],['creak',8,14]]}),
+  sound:()=>({wind:[600,.03],ev:[['drip',2,5],['creak',8,14]]}),
   art:()=>{const h=P().hide;let s=sky;s+=h==='magara'?`<path d="M0 0 H600 V800 H0Z M60 800 Q40 200 300 140 Q560 200 540 800Z" fill="#2a3450" fill-rule="evenodd"/>`:h==='agil'?`<path d="M0 160 L300 60 L600 160 V800 H0Z" fill="#5a4a3a"/>${rng(0,10).map(i=>`<path d="M${i*64} 160 V800" stroke="#3a2a1a" stroke-width="6"/>`).join('')}`:
     h==='siginak'?`<path d="M0 800 V300 Q300 60 600 300 V800Z" fill="#dfeaf6"/><path d="M60 800 V340 Q300 130 540 340 V800" fill="#b8c8dc"/>`:`<path d="M0 800 L80 200 L260 120 L420 180 L600 140 V800Z" fill="#5a6a8a"/><path d="M240 120 Q270 100 300 118 Q330 100 360 120" stroke="${INK}" stroke-width="4" fill="none"/>`;
    return s+`<rect x="0" y="700" width="600" height="100" fill="#3a3a4a"/><rect x="150" y="590" width="300" height="110" rx="6" fill="${WOOD}" stroke="${BRASS}" stroke-width="3"/>`+person('rifat',530,800,.9,'#e05040')},
@@ -206,7 +206,7 @@ const scenes={
   panel:()=>`<h2>${HN[P().hide]}</h2><p>Rıfat burada! Mercek sandıkta. Sembolleri dene: <b>altın</b> = doğru yer, <b>gümüş</b> = yanlış yer.</p><div class="row"><button class="btn" data-k="mmdel">Sil</button><button class="btn pri" data-k="mmgo">Dene</button>${E.hintBtn('sandik')}</div>`},
 
  son:{noDark:1,sky:['#ffd0a8','#ffe8d4','#fff8f0'],
-  sound:()=>({drone:[130.8,164.8,196],ev:[['bell',3,6]]}),
+  sound:()=>({ev:[['bell',3,6]]}),
   art:()=>sky+`<circle cx="300" cy="300" r="90" fill="#fff4d8"/>`+mtn(560,160,'#c8d4ec',2)+snowCap(560,160,2)+`<rect x="0" y="640" width="600" height="160" fill="#f4faff"/>`+person('nuket',230,800,1,'#ffd890')+person('kerem',340,800,.95,'#ffd890')+person('halil',120,800,1,'#ffd890')+person('rifat',520,800,.9,'#e05040'),
   ui:()=>`<rect x="240" y="420" width="120" height="110" fill="${INK}"/><path d="M226 424 A74 74 0 0 1 374 424Z" fill="#e8eef8" stroke="${INK}" stroke-width="4"/><path d="M300 380 L430 260" stroke="${BRASS}" stroke-width="14" stroke-linecap="round"/><circle cx="436" cy="254" r="14" fill="#cfeaff" stroke="${INK}" stroke-width="3"/>`,
   panel:()=>`<h2>Şafak</h2><p>Gerçek mercek yerinde! Kubbe ilk ışıkla açıldı. Rıfat jandarmada.</p><div class="row"><button class="btn pri" data-k="end">Vakayı kapat</button></div>`}

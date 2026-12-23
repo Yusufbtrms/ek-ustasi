@@ -17,7 +17,7 @@ Oyun tam ekran bir giriş ekranıyla açılır: gece (ya da gündüz) köyü man
 **Oyun ekranı:** durum çubuğu tek satırdır ve ikonludur: yıldız (puan), ateş böceği, parça, göz (gizli noktalar), alev (yağ), saat (süre). Değer değişince kutu kısaca parlar. Kutulara dokununca ne oldukları anlatılır. **Görevler** düğmesi üst çubukta, Defter ve Pano'nun yanındadır. Kutular her temada koyu cam zemin üzerinde açık yazılıdır; dar ekranlarda süre puanı yalnızca duraklatma menüsünde görünür.
 **Tekli mod** bölüm listesini üç sekmede açar: **Çırak**, **Kalfa**, **Usta**. Her bölümün resmi, durumu (Yeni / Devam ediyor / Çözüldü / Kilitli), fenerleri ve en iyi puanı görünür. Bölüme dokununca o bölümün sayfası açılır: kısa tanıtım, en iyi puan ve Başla. Vaka kodu isteğe bağlı. Hiç vaka çözmemiş oyuncuya ilk açılışta "Oyuna yeni misin?" diye sorulur: Çırak'tan başlayabilir ya da "Bu türü biliyorum" deyip doğrudan Kalfa'ya geçebilir. Her bölüm resimli kısa bir giriş hikâyesiyle başlar ve kendi renk tonuna sahiptir.
 
-Oyun sırasında sağ üstteki **☰** düğmesi oyunu duraklatır: Devam et, Defter, Pano, ses, Ayarlar, Nasıl oynanır, Bölümler ve Ana menü. Bölüm bitince sade bir sonuç ekranı çıkar: rütbe, toplam puan, kısa özet, yeni rozetler ve Sıradaki bölüm; puan dökümü ve sıralama katlanır bölümlerdedir.
+Oyun sırasında sağ üstteki **☰** düğmesi oyunu duraklatır: Devam et, Defter, Pano, müzik, ses, Ayarlar, Nasıl oynanır, Bölümler ve Ana menü. Bölüm bitince sade bir sonuç ekranı çıkar: rütbe, toplam puan, kısa özet, yeni rozetler ve Sıradaki bölüm; puan dökümü ve sıralama katlanır bölümlerdedir.
 
 ## Oyuncu profili
 Giriş ekranının sağ üstündeki profil çipi profil sayfasını açar.
@@ -92,6 +92,11 @@ Kalfa vakalarında, Pano'daki soruları çözüp **son yere** (değirmen, kanal,
 | 13 · Suskun Orkestra | Son prova | Nota sarı çizgiye gelince altındaki tuşa bas (12 nota). |
 | 14 · Derin Mavi | Basınç yükseliyor | Kırmızıya yaklaşan vanaya dokun, 15 saniye dayan. |
 | 15 · Oyuncak Fabrikası | Kutu kulesi | Sallanan kutuyu tam üste bırak, 8 kutu diz. |
+| 16 · Lunapark Gecesi | Ördek avı | Geçen sarı ördeklere dokun, bombalara dokunma. |
+| 17 · Gece Radyosu | Frekans kaçıyor | ◀ ▶ ile ibreyi kayan yeşil alanda tut. |
+| 18 · Orman Kampı | Ateşi koru | Damlalara ateşe düşmeden dokun. |
+| 19 · Büyük Maç | Kaleci sensin | Topun gittiği yere atla, 8 kurtarış yap. |
+| 20 · Sabah Baskısı | Son baskı | Boş sayfa kalıbın altına gelince "Bas". |
 
 - **Zorluk:** Kolay denemede oyun biraz yavaş, Usta denemesinde biraz hızlıdır.
 - **Kaybedince** ekran sarsılır, −15 puan, yeniden denenir. İki kayıptan sonra **Kolay geç** (−30 puan) çıkar.
@@ -436,6 +441,14 @@ Gazete kâğıdı ve mürekkep. İlk sayfa bomboş çıktı.
 - **Farklı giriş:** Harita boş bir gazete sayfası; çözdükçe dolar.
 - **Bulmacalar:** yazım yanlışı avı, iki ipucu tek kelime, yırtık manşet şeritleri, sayfa bölme, kâğıt ruloları; finalde çapraz bulmaca. Aksiyon: **Son baskı**.
 
+## Müzik
+Her bölümün ve ana menünün kendi parçası var (41 parça). Ses dosyası yok; hepsi oyun sırasında üretilir (`kaynak/muzik.js`), bu yüzden çevrimdışı da çalar.
+- **Bölümün havası:** Lunapark'ta panayır valsi, Gece Radyosu'nda funk, Büyük Maç'ta samba, Orman Kampı'nda ukulele, Kum Saati'nde ud, Gece Treni'nde tren ritmi, Fener Bayramı'nda dokuz sekizlik.
+- **Ana göre değişir:** haritada tam çalar, bulmacada kısılıp yumuşar, aksiyon anında hızlanır, dinleme bulmacalarında susar.
+- **Suskun Orkestra:** çözülen her çalgı müziğe bir katman ekler.
+- **Ayar:** Müzik açık / kısık / kapalı (☰ menüsünde ve Ayarlar'da). Ortam sesi ayrı kapanır.
+- Yeni parça eklemek: `SONG` tablosuna bir satır (hız, dizi, ritim, çalgılar, akorlar, iki ezgi).
+
 ## Telefona kurmak
 - **iPhone (Safari):** Paylaş → Ana Ekrana Ekle
 - **Android (Chrome):** Menü → Uygulamayı yükle / Ana ekrana ekle
@@ -474,6 +487,7 @@ Gazete kâğıdı ve mürekkep. İlk sayfa bomboş çıktı.
 | `kaynak/vaka9.js` | Vaka 9'un hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka10.js` | Vaka 10'un (final) hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka11.js` – `vaka20.js` | Bağımsız vakalar: hikâye, çizim, kanıtlar ve hangi yerde hangi bulmaca. |
+| `kaynak/muzik.js` | Müzik: 41 parça, 21 çalgı, 22 ritim ve çalma motoru. |
 | `kaynak/sayfa.html` | Sayfa iskeleti ve görünüm (CSS). |
 | `build.py` | Kaynak dosyaları tek dosyalık `index.html` içinde birleştirir. |
 | `index.html` | Oynanan dosya (üretilir, elle düzenlenmez). |

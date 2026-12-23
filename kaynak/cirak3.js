@@ -60,7 +60,7 @@ const scenes={
   panel:()=>{const s=S();return done('cesme')?`<h2>Çeşme</h2><p>Parça Defter'inde.${s.lenses.mavi?'':' Dipte bir şey parlıyordu. Baktın mı?'}</p>${s.lenses.mavi?'':CR.tip('Köşelere ışık tut: burada <b>renkli bir cam</b> var.')}<div class="row">${CR.back}</div>`:
    `<h2>Çeşme</h2><p>Taşta sayılar var. <b>Sıradaki sayı</b> hangisi?</p>${CR.tip('Sonra etrafa ışık tut. Bir şey parlıyor.')}<div class="row">${E.hintBtn('cesme')}${CR.back}</div>`}},
  pazar:{dark:.1,sky:['#e89060','#f8c080','#ffecc8'],
-  sound:()=>({drone:[146.8],ev:[['bird',5,9],['clap',12,20]]}),
+  sound:()=>({ev:[['bird',5,9],['clap',12,20]]}),
   art:()=>sky+leaves(8)+ground(700,'#c8803a')+`<path d="M60 360 L300 260 L540 360Z" fill="${RUST}"/><rect x="80" y="360" width="440" height="20" fill="${INK}"/>`,
   ui:()=>{const s=S(),o=P().tz,st=s.st,ok=done('pazar'),sum=WT.reduce((a,w,j)=>a+(st.tw[j]?w:0),0),tilt=ok?0:Math.max(-14,Math.min(14,(o.t-sum)*2));let u='';
    u+=`<path d="M300 620 V440" stroke="${INK}" stroke-width="8"/><g transform="rotate(${tilt} 300 440)"><path d="M140 440 H460" stroke="${INK}" stroke-width="6"/><path d="M140 440 L110 500 H170Z M460 440 L430 500 H490Z" fill="none" stroke="${INK}" stroke-width="2"/><rect x="104" y="500" width="72" height="10" fill="${INK}"/><rect x="424" y="500" width="72" height="10" fill="${INK}"/>
@@ -71,7 +71,7 @@ ${WT.map((w,j)=>st.tw[j]?`<rect x="${430+j*16}" y="${492-w*1.5}" width="14" heig
   panel:()=>done('pazar')?`<h2>Pazar yeri</h2><p>Terazi dengede; parça Defter'inde.</p><div class="row">${CR.back}</div>`:
    `<h2>Pazar yeri</h2><p>Terazi dengesiz. Sağa <b>ağırlık</b> koy, iki yanı eşitle. Dokun: konur. Yine dokun: kalkar.</p><div class="row">${E.hintBtn('pazar')}${CR.back}</div>`},
  son:{noDark:1,sky:['#f0a070','#f8d0a8','#fff4e0'],
-  sound:()=>({drone:[146.8,196,246.9],ev:[['bird',3,6]]}),
+  sound:()=>({ev:[['bird',3,6]]}),
   art:()=>sky+leaves(10)+ground(640,'#c8803a')+CR.tree(300,640,1.3,'#7a4030')+CR.person('nazim',170,800,1,'#5a3a2a',GOLD)+CR.person('cirak',280,800,.95,'#5a3a2a',GOLD)+`<g transform="translate(450,800) scale(1)"><path d="M-26 0 Q-32 -60 -14 -84 Q0 -94 14 -84 Q32 -60 26 0Z" fill="#5a3a2a"/><circle cx="0" cy="-100" r="15" fill="#5a3a2a"/><path d="M-20 -110 H20 L12 -126 H-12Z" fill="#5a3a2a"/><rect x="18" y="-60" width="26" height="34" fill="#8a6a4a"/></g>`,
   ui:()=>'',
   panel:()=>`<h2>${MEET.find(m=>m[0]===P().meet)[1]}</h2><p>Biri bekliyor: <b>Gezgin Selim</b>, Nazım'ın eski öğrencisi. Fısıldıyor: "Biri köylerin tapularını soruyor. Adı <b>'Usta'</b>…"</p><div class="row"><button class="btn pri" data-k="end">Bölümü bitir</button></div>`}

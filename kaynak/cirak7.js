@@ -40,7 +40,7 @@ function TT(){const o=P(),c=o.c;return {TP:VS,TPF:VN,TALK:VN.map((n,i)=>{const r
 
 const scenes={
  map:{dark:.18,sky:['#8aa8d0','#c0d0e0','#f0e8d8'],
-  sound:()=>({drone:[196,246.9,293.7],ev:[['bird',3,6],['bell',8,12]]}),
+  sound:()=>({ev:[['bird',3,6],['bell',8,12]]}),
   hid:()=>{const [x,y]=P().izp;return [{id:'iz',card:'iz',x,y,kind:'card',art:`<g transform="translate(${x},${y})" fill="${['#5a4030','#f4ecd8','#4a7ac8'][P().c]}">${rng(0,3).map(i=>`<ellipse cx="${i*16-16}" cy="${(i%2)*8}" rx="6" ry="9"/>`).join('')}</g>`},
    {id:'guvercin7',x:110,y:300,kind:'secret',art:`<g transform="translate(110,300)" fill="#8a8a9a"><ellipse rx="14" ry="9"/><circle cx="12" cy="-6" r="6"/></g>`},
    {id:'yag7',x:560,y:770,kind:'oil',art:K.oil(560,770)}]},
@@ -59,7 +59,7 @@ const scenes={
   panel:()=>done('kule')?`<h2>Saat kulesi</h2><p>Kule saati <b>${tStr(...P().dt)}</b>'de durmuş. Mektup parçası Defter'inde.</p><div class="row">${CR.back}</div>`:
    `<h2>Saat kulesi</h2><p>Duvarda saatler var. <b>Saati oku.</b></p>${CR.tip('<b>Kısa</b> ibre = saat. <b>Uzun kırmızı</b> = dakika. 3\'te: çeyrek geçe. 6\'da: buçuk.')}<div class="row">${E.hintBtn('kule')}${CR.back}</div>`},
  firin:{dark:.1,sky:['#e0a870','#f0c890','#f8e8c8'],
-  sound:()=>({drone:[174.6,220],ev:[['tick',2,3]]}),
+  sound:()=>({ev:[['tick',2,3]]}),
   art:()=>sky+`<rect x="0" y="600" width="600" height="200" fill="#8a5a3a"/><path d="M120 600 Q300 360 480 600Z" fill="#6a3a2a"/><path d="M220 600 Q300 500 380 600Z" fill="#ff8a3a" opacity=".8"/>`,
   ui:()=>{const s=S(),o=P().sr,st=s.st;if(done('firin'))return '';let u='';
    o.ev.forEach((e,i)=>{const y=120+i*110,dn=st.fs.indexOf(i);u+=`<g data-k="fs:${i}" style="cursor:pointer"><rect x="40" y="${y}" width="520" height="92" rx="14" fill="${dn>=0?'#d8f0d8':CREAM}" stroke="${INK}" stroke-width="2"/>${clock(100,y+46,36,e.h,e.m)}<text x="160" y="${y+54}" font-family="Inter" font-weight="700" font-size="19" fill="${INK}">${e.t}</text>${dn>=0?`<text x="530" y="${y+58}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="28" fill="#2a7a4a">${dn+1}</text>`:''}</g>`});
@@ -83,7 +83,7 @@ const scenes={
   panel:()=>done('ayar')?`<h2>Saati kur</h2><p>Kule yeniden çalışıyor!</p><div class="row"><button class="btn pri" data-k="go:son">Muhtara haber ver</button></div>`:
    `<h2>Saati kur</h2><p>Toplantı saat <b>8:00</b>'de! Saati 8:00'e ayarla, <b>Kur</b>'a bas.</p><div class="row">${CR.back}</div>`},
  son:{noDark:1,sky:['#9ab8e0','#c8d8e8','#f8ecd8'],
-  sound:()=>({drone:[261.6,329.6,392],ev:[['bell',2,4]]}),
+  sound:()=>({ev:[['bell',2,4]]}),
   art:()=>sky+`<path d="M0 800 V620 H600 V800Z" fill="#8a8070"/>`+clock(300,200,60,8,0,{num:1})+CR.person('x',140,800,1.1,INK,GOLD)+CR.person(P().c===2?'cocuk1':'x',290,800,P().c===2?1.05:1.1,'#3a3050',GOLD)+CR.person('nazim',470,800,1,INK,GOLD),
   ui:()=>'',
   panel:()=>{const o=P();return `<h2>Kule çalışıyor!</h2><p>Saat 8'i vuruyor! <b>${VN[o.c]}</b> özür diliyor: "Biri bana tarla tapusu sözü verdi…" Mektubun altında yine: <b>— U.</b></p><p>Nazım mektubu hızla cebine koyuyor: "Bu işi ben araştırırım." Neden bu kadar aceleci?</p><div class="row"><button class="btn pri" data-k="end">Bölümü bitir</button></div>`}}

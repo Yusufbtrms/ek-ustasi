@@ -46,7 +46,7 @@ function TT(){const o=P(),c=o.c;return {TP:VS,TPF:VN,TALK:VN.map((n,i)=>{const r
 
 const scenes={
  map:{dark:.42,sky:['#1a1040','#3a2060','#6a3a6a'],
-  sound:()=>({drone:[130.8,196,261.6],ev:[['bell',5,9]]}),
+  sound:()=>({ev:[['bell',5,9]]}),
   hid:()=>{const [x,y]=P().izp;return [{id:'iz',card:'iz',x,y,kind:'card',art:`<g transform="translate(${x},${y})" fill="${['#ffe8a0','#ff7ad0','#a8784a'][P().c]}">${rng(0,5).map(i=>`<circle cx="${i*9-18}" cy="${(i%2)*7}" r="${3+i%2}"/>`).join('')}</g>`},
    {id:'baykus5',x:540,y:330,kind:'secret',art:`<g transform="translate(540,330)" fill="#8a7a6a"><ellipse rx="14" ry="18"/><circle cx="-5" cy="-6" r="4" fill="#ffe08a"/><circle cx="5" cy="-6" r="4" fill="#ffe08a"/></g>`},
    {id:'yag5',x:60,y:760,kind:'oil',art:K.oil(60,760)}]},
@@ -59,7 +59,7 @@ const scenes={
    const tip=!s.cards.iz?'Büyük Fener\'in camı sökülmüş! Direğin çevresine <b>ışık tut</b>.':nf<3?'Tezgâhları gez, bulmacaları çöz. Her birinde not parçası var.':!s.ltr.ok?'Parçalar tamam: <b>Defter</b>\'de birleştir.':!s.ltr.ink?(s.lenses.kirmizi?'Gizli yazı var. <b>Kırmızı camı</b> seç, ov.':'Gizli yazı <b>kırmızı</b>. Önce kırmızı camı bul: karanlık köşelere bak.'):'<b>Pano</b>\'ya geç: kim aldı, nereye sakladı?';
    return `<h2>Bayram gecesi</h2><p>Köyün Fener Bayramı! Ama <b>Büyük Fener</b> yanmıyor: camı sökülmüş. Öğretmen Nazım: "Çıraklığının son sınavı bu. Bildiğin her şeyi kullan."</p><p class="muted">Not parçası: ${nf}/3 · Kanıt kartı: ${nc}</p>${CR.tip(tip)}<div class="row">${K.talkRow(TT())}</div>`}},
  helva:{dark:.15,sky:['#3a1a4a','#6a3a5a','#a8605a'],
-  sound:()=>({drone:[196,246.9],ev:[['tick',1,1.4]]}),
+  sound:()=>({ev:[['tick',1,1.4]]}),
   art:()=>sky+stars(20)+garland(120)+`<rect x="60" y="560" width="480" height="40" fill="#8a5a3a"/><path d="M40 560 L300 480 L560 560Z" fill="${RED}" opacity=".85"/>`+rng(0,6).map(i=>`<rect x="${90+i*72}" y="530" width="50" height="30" rx="4" fill="#e8c888"/>`).join('')+CR.person('x',480,800,1.1,INK,GOLD),
   ui:()=>{const s=S(),o=P().ek,st=s.st;if(done('helva'))return `<text x="300" y="300" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="30" fill="${GOLD}">${o.map(w=>w+(ince(w)?'LER':'LAR')).slice(0,2).join(' · ')}</text>`;
    const w=o[st.hq];let u=`<rect x="90" y="220" width="420" height="100" rx="14" fill="${CREAM}" stroke="${INK}" stroke-width="2"/><text x="300" y="285" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="36" fill="${INK}">${w} + ?</text>`;
@@ -67,7 +67,7 @@ const scenes={
   panel:()=>done('helva')?`<h2>Helva tezgâhı</h2><p>Hüsnü'nün kutuları sayıldı. Not parçası Defter'inde.</p><div class="row">${CR.back}</div>`:
    `<h2>Helva tezgâhı</h2><p>Helvacı ekleri karıştırmış. <b>Doğru eki</b> seç.</p>${CR.tip('<b>e, i, ö, ü</b> → <b>-ler</b>. <b>a, ı, o, u</b> → <b>-lar</b>.')}<div class="row">${E.hintBtn('helva')}${CR.back}</div>`},
  kukla:{dark:.72,sky:['#1a0a2a','#2a1440','#3a2050'],
-  sound:()=>({drone:[110,164.8],ev:[['drip',3,6]]}),
+  sound:()=>({ev:[['drip',3,6]]}),
   hid:()=>{const [x,y]=P().cam;return [{id:'kcam5',x,y,kind:'lens',give:'kirmizi',art:`<g transform="translate(${x},${y}) rotate(-20)"><path d="M-14 -8 L14 -10 L10 10 L-12 8Z" fill="#ff3a2a" opacity=".85" stroke="#fff" stroke-width="1.5"/></g>`}]},
   art:()=>sky+`<path d="M0 120 L300 40 L600 120 V800 H0Z" fill="#4a1a3a"/><rect x="150" y="160" width="300" height="160" fill="#2a0a1a" stroke="${GOLD}" stroke-width="4"/>`+[0,1].map(i=>`<g transform="translate(${240+i*120},320)"><path d="M0 -150 V-110" stroke="${GOLD}" stroke-width="1"/><circle cy="-96" r="14" fill="${INK}"/><path d="M-16 -80 H16 L20 -20 H-20Z" fill="${INK}"/></g>`).join(''),
   ui:()=>{const s=S(),o=P().ks,st=s.st;if(done('kukla'))return '';const Q=o[Math.min(st.kq,o.length-1)];let u=Q.l.map(([x,y,c])=>lantern(x,y,LC[c],.9)).join('');
@@ -85,14 +85,14 @@ const scenes={
   panel:()=>done('davul')?`<h2>Davul meydanı</h2><p>Rıza'nın davulları akort edildi. Not parçası Defter'inde.</p><div class="row">${CR.back}</div>`:
    `<h2>Davul meydanı</h2><p>İki davula dokun. <b>Toplamları</b> istenen sayı olsun.</p><div class="row">${E.hintBtn('davul')}${CR.back}</div>`},
  sandik:{dark:.5,sky:['#140a2a','#2a1a40','#3a2a50'],
-  sound:()=>({drone:[98,146.8],ev:[['drip',3,7]]}),
+  sound:()=>({ev:[['drip',3,7]]}),
   art:()=>sky+stars(30)+`<path d="M0 800 V600 H600 V800Z" fill="#2a1a2a"/><rect x="120" y="260" width="360" height="380" rx="12" fill="#6a4a2a" stroke="${INK}" stroke-width="5"/>`,
   ui:()=>{const s=S(),st=s.st;if(!st.lo)st.lo=[...P().lo.start];if(done('sandik'))return `<g transform="translate(300,440)"><path d="M-40 -50 H40 L50 50 H-50Z" fill="#d8f0ff" opacity=".9" stroke="${GOLD}" stroke-width="4"/><circle r="70" fill="${GOLD}" opacity=".2"/></g>`;
    let u='';st.lo.forEach((v,i)=>{const x=200+(i%3)*100,y=330+Math.floor(i/3)*100;u+=`<g data-k="lo:${i}" style="cursor:pointer"><rect x="${x-40}" y="${y-40}" width="80" height="80" rx="10" fill="#3a2a1a" stroke="${INK}" stroke-width="2"/>${lantern(x,y+8,v?GOLD:'#5a4a3a',1.3,v)}</g>`});return u},
   panel:()=>done('sandik')?`<h2>${sakN(P().sak)}</h2><p>Sandığın içinde Büyük Fener'in <b>camı</b>! Yanında katlanmış bir kâğıt da var.</p><div class="row"><button class="btn pri" data-k="go:map">Meydana dön</button></div>`:
    `<h2>${sakN(P().sak)}</h2><p>Eski bir sandık! <b>Dokuz fenerin hepsini yak.</b> Bir fenere dokun: o ve komşuları değişir.</p>${CR.tip('Önce dene, gör. Hamle: '+S().st.lmv)}<div class="row">${E.hintBtn('sandik')}<button class="btn" data-k="lo5r">Sıfırla</button>${CR.back}</div>`},
  son:{noDark:1,sky:['#2a1450','#6a3a7a','#d0805a'],
-  sound:()=>({drone:[261.6,329.6,392],ev:[['bell',2,4]]}),
+  sound:()=>({ev:[['bell',2,4]]}),
   art:()=>sky+stars(50)+garland(200)+`<path d="M0 800 V600 Q300 570 600 600 V800Z" fill="#3a2a4a"/><g transform="translate(300,560)"><rect x="-5" y="-200" width="10" height="200" fill="${INK}"/><g transform="translate(0,-160)"><circle r="130" fill="${GOLD}" opacity=".18"/><circle r="80" fill="${GOLD}" opacity=".3"/><path d="M-30 -40 H30 L38 40 H-38Z" fill="${GOLD}" stroke="${INK}" stroke-width="4"/><circle r="12" fill="#fff"/></g></g>`+CR.person('x',120,800,1,INK,GOLD)+CR.person('nazim',470,800,1,INK,GOLD)+CR.person('cirak',380,800,.9,INK,GOLD),
   ui:()=>'',
   panel:()=>{const o=P();return `<h2>Büyük Fener yandı!</h2><p>Bütün köy alkışlıyor. <b>${VN[o.c]}</b> utanarak yanına geliyor: "Bir yabancı altın verdi… Özür dilerim." Notun altında iki harf: <b>— U.</b></p><p>Nazım notu cebine koyuyor. Yüzü bembeyaz. "U. mu… Bu imzayı tanıyorum."</p><div class="row"><button class="btn pri" data-k="end">Bölümü bitir</button></div>`}}

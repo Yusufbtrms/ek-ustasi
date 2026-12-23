@@ -81,7 +81,7 @@ const scenes={
  map:{dark:.06,sky:['#dcf0d4','#eef8ea','#fff6f4'],
   hid:()=>[{id:'kartvizit',card:'kartvizit',x:540,y:650,kind:'card',lens:'kirmizi',art:`<g transform="translate(540,650) rotate(8)"><rect x="-22" y="-14" width="44" height="28" fill="#ffb0a0" stroke="#ff5a4a"/><path d="M-14 -4 H14 M-14 4 H6" stroke="#ff5a4a"/></g>`},
    {id:'kelebek',x:60,y:120,kind:'secret',art:`<g transform="translate(60,120)" fill="${ROSE}"><ellipse cx="-8" cy="-4" rx="8" ry="11" transform="rotate(-20 -8 -4)"/><ellipse cx="8" cy="-4" rx="8" ry="11" transform="rotate(20 8 -4)"/><path d="M0 -10 V8" stroke="${INK}" stroke-width="2"/></g>`},{id:'yag1',x:40,y:760,kind:'oil',art:K.oil(40,760)}],
-  sound:()=>({wind:[1200,.015],drone:[130.8,196],ev:[['bird',5,10],['drip',4,8]]}),
+  sound:()=>({wind:[1200,.015],ev:[['bird',5,10],['drip',4,8]]}),
   art:()=>sky+`<path d="M30 650 V170 Q300 60 570 170 V650Z" fill="${GLASS}" opacity=".5" stroke="${INK}" stroke-width="5"/><rect x="0" y="650" width="600" height="150" fill="#a8c890"/>${rng(0,14).map(i=>leaf(20+i*42,660,(i%2?20:-20),.7,GREEN)).join('')}${flower(560,700,.9)}${flower(30,690,.8,GOLD)}`,
   ui:mapUI,onLamp:fogLamp,
   panel:()=>{const s=S(),n=PANE.filter(l=>s.done[l[0]]).length;
@@ -91,7 +91,7 @@ const scenes={
    return `<h2>Cam Sera</h2><p>${t}</p><p class="muted">${n}/5 köşe çözüldü · Nemli hava fenerin yağını yavaş yakar.</p><div class="row">${K.talkRow(T)}</div><div class="row" style="margin-top:8px"><button class="btn amb" data-k="board">Panoyu aç</button><button class="btn" data-k="book">Defteri aç</button>${s.oil<70?`<button class="btn" data-k="refill"${s.ff<1?' disabled':''}>Yağ doldur (1 ateş böceği)</button>`:''}</div>`}},
 
  tohum:{dark:.08,sky:['#d4ecc8','#e8f4e0','#f8fcf4'],
-  sound:()=>({drone:[146.8,220],ev:[['drip',3,6]]}),
+  sound:()=>({ev:[['drip',3,6]]}),
   hid:()=>[{id:'ugur',x:550,y:740,kind:'secret',lens:'mavi',art:`<g transform="translate(550,740)"><circle r="11" fill="#3aa0ff"/><path d="M0 -11 V11" stroke="#fff" stroke-width="1.5"/><circle cx="-4" cy="-3" r="2" fill="#fff"/><circle cx="5" cy="4" r="2" fill="#fff"/></g>`}],
   art:()=>sky+`<rect x="0" y="690" width="600" height="110" fill="#8a6a40"/>${rng(0,8).map(i=>leaf(30+i*76,700,i%2?15:-15,.8,GREEN)).join('')}`,
   ui:()=>{const s=S(),o=P().nn,st=s.st,N=o.N,ml=Math.max(...o.rc.map(r=>r.length)),mc=Math.max(...o.cc.map(c=>c.length)),cs=Math.min(52,Math.floor(470/(N+ml*.6))),gx=Math.round(300-(N*cs-ml*cs*.6)/2),gy=200+mc*20,ok=s.done.tohum;let u='';
@@ -106,7 +106,7 @@ const scenes={
    `<h2>Tohum tablası</h2><p>Sayılar, <b>art arda kaç saksı</b> ekili olduğunu söyler. Ekili saksılara dokun (2. dokunuş = boş).</p><div class="row">${E.hintBtn('tohum')}${back}</div>`}},
 
  sulama:{dark:.12,sky:['#c8e0e0','#e0f0ee','#f4faf8'],
-  sound:()=>({drone:[110,164.8],ev:[['drip',1,3]]}),
+  sound:()=>({ev:[['drip',1,3]]}),
   hid:()=>[{id:'salyangoz',x:540,y:170,kind:'secret',art:`<g transform="translate(540,170)"><path d="M-20 10 H14 Q22 10 20 2" stroke="${INK}" stroke-width="5" fill="none"/><circle cx="-2" cy="-2" r="12" fill="#a8805a" stroke="${INK}" stroke-width="2"/><path d="M-2 -2 m-6 0 a6 6 0 1 0 6 -6" stroke="${INK}" fill="none"/></g>`},{id:'yag2',x:40,y:770,kind:'oil',art:K.oil(40,770)}],
   art:()=>sky+`<rect x="0" y="0" width="600" height="800" fill="#b8d0d0" opacity=".3"/>`,
   ui:()=>{const s=S(),o=P().pp,st=s.st,W=o.W,H=o.H,cs=Math.min(88,500/W),gx=300-W*cs/2,gy=200,ok=s.done.sulama,con=pConn(o,ok?o.sol:st.pr);let u=`<rect x="${gx-8}" y="${gy-8}" width="${W*cs+16}" height="${H*cs+16}" rx="10" fill="#e8f0ec" stroke="${INK}" stroke-width="2"/>`;
@@ -117,7 +117,7 @@ const scenes={
    `<h2>Sulama odası</h2><p>Borular ters takılmış! Dokunup çevir, su <b>bütün saksılara</b> ulaşsın.</p><p class="muted">Dönüş: ${s.st.pm}</p><div class="row">${E.hintBtn('sulama')}${back}</div>`}},
 
  arilik:{dark:.06,sky:['#f4ecc0','#faf4dc','#fffcf0'],
-  sound:()=>({drone:[220,330],ev:[['bird',6,12]]}),
+  sound:()=>({ev:[['bird',6,12]]}),
   art:()=>sky+`<rect x="0" y="0" width="600" height="800" fill="#fff8d8" opacity=".3"/>`,
   ui:()=>{const s=S(),o=P().bd,ok=s.done.arilik;let u='';
    // petek ve dans
@@ -139,7 +139,7 @@ const scenes={
    `<h2>Arılık</h2><p>Arılar gece bir yere gitti. <b>Dansı çöz</b>, gittikleri çiçeğe dokun.</p><div class="row">${E.hintBtn('arilik')}${back}</div>`}},
 
  etiket:{dark:.1,sky:['#ecdcd0','#f6ece4','#fffaf6'],
-  sound:()=>({drone:[130.8,196],ev:[['tick',3,6]]}),
+  sound:()=>({ev:[['tick',3,6]]}),
   hid:()=>[{id:'kurbaga',x:540,y:760,kind:'secret',art:`<g transform="translate(540,760)"><ellipse rx="18" ry="11" fill="${GREEN}"/><circle cx="-8" cy="-10" r="5" fill="${GREEN}"/><circle cx="8" cy="-10" r="5" fill="${GREEN}"/><circle cx="-8" cy="-11" r="2" fill="${INK}"/><circle cx="8" cy="-11" r="2" fill="${INK}"/></g>`}],
   art:()=>sky+`<rect x="20" y="520" width="560" height="280" fill="#a8805a"/><path d="M20 520 H580" stroke="${INK}" stroke-width="4"/>${[80,180,420,520].map((x,i)=>`<rect x="${x-22}" y="470" width="44" height="50" fill="#c87850"/>${flower(x,450,.6,[PINK,GOLD,'#8a6ad0',ROSE][i])}`).join('')}`,
   ui:()=>{const s=S(),o=P().ek,st=s.st,ok=s.done.etiket;let u='';
@@ -151,7 +151,7 @@ const scenes={
    `<h2>Etiket masası</h2><p>Etiketler yırtık. <b>Fiil köküne</b> hangi ek gelirse açıklamadaki isim olur?</p><div class="row">${E.hintBtn('etiket')}${back}</div>`}},
 
  saat:{dark:.06,sky:['#e4f0d8','#f0f8e8','#fffcf4'],
-  sound:()=>({drone:[146.8,220],ev:[['bird',4,9],['tick',1,1.02]]}),
+  sound:()=>({ev:[['bird',4,9],['tick',1,1.02]]}),
   art:()=>sky+`<rect x="0" y="0" width="600" height="800" fill="#c8e0b0" opacity=".25"/>`,
   ui:()=>{const s=S(),o=P().fs,ok=s.done.saat,x0=170,x1=560,hx=h=>x0+(h-4)/20*(x1-x0);let u=`<rect x="30" y="180" width="540" height="${o.fl.length*44+56}" rx="10" fill="${CREAM}" stroke="${GREEN}" stroke-width="2"/>`;
    for(let h=4;h<=24;h+=2)u+=`<path d="M${hx(h)} 196 V${200+o.fl.length*44}" stroke="#e0e8d8"/><text x="${hx(h)}" y="${222+o.fl.length*44}" text-anchor="middle" font-family="Inter" font-size="12" fill="${INK}">${h}</text>`;
@@ -163,7 +163,7 @@ const scenes={
    `<h2>Çiçek saati</h2><p>Her çiçek belli saatte açar. Bekçi çiçekleri not etmiş. Hırsız <b>saat kaçta</b> geçti?</p><div class="row">${o.opts.map((h,i)=>`<button class="btn ${s.st.sbad.includes(i)?'':'amb'}" data-k="sp:${i}"${s.st.sbad.includes(i)?' disabled':''}>${h}:00</button>`).join('')}</div><div class="row" style="margin-top:8px">${E.hintBtn('saat')}${back}</div>`}},
 
  saklanma:{dark:.12,sky:['#c8d8c0','#dce8d4','#f0f4ec'],
-  sound:()=>({drone:[98,146.8],ev:[['drip',3,6]]}),
+  sound:()=>({ev:[['drip',3,6]]}),
   art:()=>sky+`<rect x="0" y="560" width="600" height="240" fill="#8a7a5a"/>`+person('lale',540,560,.6,ROSE),
   ui:()=>{const s=S(),o=P().bm,st=s.st,ok=s.done.final,cur=mix(st.dc),tg=mix(o.t),n=o.p;let u='';
    u+=`<g transform="translate(180,290)"><circle r="78" fill="${rgb(tg)}" stroke="${INK}" stroke-width="3"/><text y="112" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="16" fill="${INK}">Kilit rengi</text></g>`;
@@ -175,7 +175,7 @@ const scenes={
   panel:()=>`<h2>${HN[P().hide]}</h2><p>Sümbül kilitli kutuda! Boyaları damlat, <b>aynı rengi</b> tuttur. Önemli olan <b>oran</b>.</p><div class="row"><button class="btn" data-k="dclr">Kabı boşalt</button>${E.hintBtn('final')}</div>`},
 
  son:{noDark:1,sky:['#ffe4ec','#fff0f4','#fffaf8'],
-  sound:()=>({drone:[130.8,164.8,196],ev:[['bird',2,5]]}),
+  sound:()=>({ev:[['bird',2,5]]}),
   art:()=>sky+`<path d="M30 560 V200 Q300 90 570 200 V560Z" fill="${GLASS}" opacity=".6" stroke="${INK}" stroke-width="4"/>`+hyacinth(300,420,1.6)+`<rect x="0" y="560" width="600" height="240" fill="#a8c890"/>`+person('husnu',150,800,1,GOLD)+person('sevgi',260,800,.95,GOLD)+person('lale',450,800,.9,ROSE)+person('cemil',550,800,.9,ROSE),
   ui:()=>'',
   panel:()=>`<h2>Sümbül yeniden saksısında</h2><p>Sümbül serasına döndü, yeniden kök saldı. Dr. Lale ile Cemil kapıda <b>yakalandı</b>.</p><div class="row"><button class="btn pri" data-k="end">Vakayı kapat</button></div>`}

@@ -45,7 +45,7 @@ function TT(){const o=P(),c=o.c;return {TP:VS,TPF:VN,TALK:VN.map((n,i)=>{const r
 
 const scenes={
  map:{dark:.25,sky:['#4a3a6a','#7a5a8a','#c88a7a'],
-  sound:()=>({drone:[196,246.9,293.7],ev:[['bell',6,10],['owl',5,9]]}),
+  sound:()=>({ev:[['bell',6,10],['owl',5,9]]}),
   hid:()=>{const [x,y]=P().izp;return [{id:'iz',card:'iz',x,y,kind:'card',art:`<g transform="translate(${x},${y})" fill="${['#d8c070','#7a3aa0','#2a2a2a'][P().c]}">${rng(0,4).map(i=>`<ellipse cx="${i*11-16}" cy="${(i%2)*6}" rx="4" ry="6"/>`).join('')}</g>`},
    {id:'baykus10',x:540,y:330,kind:'secret',art:`<g transform="translate(540,330)" fill="#8a7a6a"><ellipse rx="14" ry="18"/><circle cx="-5" cy="-6" r="4" fill="#ffe08a"/><circle cx="5" cy="-6" r="4" fill="#ffe08a"/></g>`},
    {id:'yag10',x:300,y:770,kind:'oil',art:K.oil(300,770)}]},
@@ -87,7 +87,7 @@ const scenes={
   panel:()=>done('cizelge')?`<h2>Çizelge istasyonu</h2><p>Tamam. Rakam: <b>${P().code[3]}</b>. Kart Pano'na eklendi.</p><div class="row">${CR.back}</div>`:
    `<h2>Çizelge istasyonu</h2><p>Gece kim neredeydi? <b>Çizelgeyi</b> doldur.</p><div class="row">${E.hintBtn('cizelge')}${CR.back}</div>`},
  kilit:{dark:.55,sky:['#2a2040','#3a2a50','#4a3a60'],
-  sound:()=>({drone:[98,146.8],ev:[['drip',3,7]]}),
+  sound:()=>({ev:[['drip',3,7]]}),
   art:()=>sky+`<path d="M0 800 V600 H600 V800Z" fill="#2a2030"/><rect x="140" y="200" width="320" height="400" rx="14" fill="#6a4a2a" stroke="${INK}" stroke-width="5"/>`,
   ui:()=>{const s=S(),st=s.st;if(st.kc==null)st.kc='';if(done('kilit'))return `<g transform="translate(300,420)"><rect x="-70" y="-50" width="140" height="100" fill="#8a2a2a" stroke="${GOLD}" stroke-width="3"/><text y="8" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="16" fill="${GOLD}">TAPU DEFTERİ</text></g>`;
    let u=`<rect x="190" y="230" width="220" height="70" rx="10" fill="#1a1020" stroke="${GOLD}" stroke-width="2"/><text x="300" y="278" text-anchor="middle" font-family="Inter" font-weight="800" font-size="34" fill="${GOLD}" letter-spacing="10">${(st.kc+'____').slice(0,4)}</text>`;
@@ -95,7 +95,7 @@ const scenes={
   panel:()=>done('kilit')?`<h2>${sakN(P().sak)}</h2><p>Tapu defteri bulundu!</p><div class="row"><button class="btn pri" data-k="go:son">Nazım'a götür</button></div>`:
    `<h2>${sakN(P().sak)}</h2><p>Kilitli bir sandık! Rakamları <b>sırayla</b> gir: yön, saat, şifre, çizelge.</p><div class="row">${E.hintBtn('kilit')}${CR.back}</div>`},
  son:{noDark:1,sky:['#4a3a7a','#9a6a8a','#f0b080'],
-  sound:()=>({drone:[261.6,329.6,392],ev:[['bell',2,4]]}),
+  sound:()=>({ev:[['bell',2,4]]}),
   art:()=>sky+`<path d="M0 800 V600 H600 V800Z" fill="#5a4a5a"/>`+CR.school(300,600,1,INK,'#ffe08a')+CR.person('x',110,800,1.05,'#3a3050',GOLD)+CR.person('cirak',260,800,1,INK,GOLD)+CR.person('nazim',420,800,1,INK,GOLD)+`<g transform="translate(520,700)"><rect x="-34" y="-24" width="68" height="48" fill="${CREAM}" stroke="${GOLD}" stroke-width="3"/><circle cx="20" cy="12" r="8" fill="${RED}"/></g>`,
   ui:()=>'',
   panel:()=>{const o=P();return `<h2>Çıraklık bitti!</h2><p><b>${VN[o.c]}</b> itiraf ediyor: "Bana tarla sözü verdiler. Not yine aynı imzalı… <b>— U.</b>"</p><p>Nazım sana <b>Kalfa belgesi</b> veriyor. Altındaki imzaya bakıyorsun…</p><p>Nazım'ın <b>N</b>'si, notlardaki <b>U</b> gibi kıvrılıyor. Yoksa…?</p><div class="row"><button class="btn pri" data-k="end">Çıraklığı bitir</button></div>`}}

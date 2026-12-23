@@ -11,7 +11,7 @@ const T_=(s,f=17,c=PARCH,w=600)=>`font:${w} ${f}px/1.35 Inter,sans-serif;color:$
 const ST=k=>S().st[k];
 const bad=(t,x,y)=>{U.bad(t,x,y);E.renderUI();E.panel()};
 function fin(c){const s=S();if(s.done[c.key])return;s.done[c.key]=1;E.pts(100,300,300);const m=c.msg(P());if(c.frag)E.gain([c.frag],m);else{E.SFX.good();setTimeout(()=>E.toast(m),300)}if(c.card)E.card(c.card,1);E.render()}
-const scene=(c,ui,panel)=>({dark:c.dark??.3,sky:c.sky,sound:c.sound||(()=>({drone:[98,146.8],ev:[['tick',3,6]]})),hid:c.hid||(()=>[]),art:c.art||(()=>SKY+`<rect x="24" y="132" width="552" height="610" rx="14" fill="#00000055" stroke="#ffffff22"/>`),ui:()=>S().done[c.key]?(c.doneUI?c.doneUI(P()):fo(70,300,460,200,c.done(P()),T_(0,20))):ui(),
+const scene=(c,ui,panel)=>({dark:c.dark??.3,sky:c.sky,sound:c.sound||(()=>({ev:[['tick',3,6]]})),hid:c.hid||(()=>[]),art:c.art||(()=>SKY+`<rect x="24" y="132" width="552" height="610" rx="14" fill="#00000055" stroke="#ffffff22"/>`),ui:()=>S().done[c.key]?(c.doneUI?c.doneUI(P()):fo(70,300,460,200,c.done(P()),T_(0,20))):ui(),
  panel:()=>S().done[c.key]?`<h2>${c.title}</h2><p>${c.done(P())}</p><div class="row">${back}</div>`:panel()});
 const hb=k=>E.hintBtn(k);
 Z.wire=(def,list)=>{def.scenes=def.scenes||{};def.actions=def.actions||{};def.hints=def.hints||{};

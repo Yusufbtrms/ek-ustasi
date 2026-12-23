@@ -55,7 +55,7 @@ const scenes={
   panel:()=>done('dolap')?`<h2>Öğretmen dolabı</h2><p>Not: <i>"${KN[P().c]}: ${WHY[P().why][1]}."</i> Birinin defterinden düşmüş.</p><div class="row">${CR.back}</div>`:
    `<h2>Öğretmen dolabı</h2><p>Kilitte şekiller var. <b>Sıradaki şekil</b> hangisi?</p><div class="row">${E.hintBtn('dolap')}${CR.back}</div>`},
  yuz:{noDark:1,sky:['#a8b8c8','#d0dce6','#f0f4f8'],
-  sound:()=>({drone:[174.6,220,261.6],ev:[['bell',4,8]]}),
+  sound:()=>({ev:[['bell',4,8]]}),
   art:()=>sky+`<rect x="0" y="620" width="600" height="180" fill="#6a5a4a"/>`+KN.map((n,i)=>CR.person(SH[i],150+i*150,800,1.05,i===P().c?'#6a4a5a':'#4a5a6a',i===P().c?GOLD:'#ffe8d0')).join('')+CR.person('nazim',540,800,1,'#4a5a6a',GOLD),
   ui:()=>'',
   panel:()=>{const o=P();return `<h2>Yüzleşme</h2><p><b>${KN[o.c]}</b> başını eğiyor: "Evet, ben aldım… ${WHY[o.why][1]}." Nazım gülümsüyor: "Kanıtla buldun. Buna <b>çıkarım</b> denir!"</p><div class="row"><button class="btn pri" data-k="end">Bölümü bitir</button></div>`}}

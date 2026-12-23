@@ -80,7 +80,7 @@ const scenes={
  map:{dark:.06,sky:['#d4ecec','#ecf6f4','#fcf8f0'],
   hid:()=>[{id:'imza',card:'imza',x:560,y:740,kind:'card',lens:'kirmizi',art:`<g transform="translate(560,740) rotate(-10)"><rect x="-20" y="-14" width="40" height="28" fill="#ffb0a0" stroke="#ff5a4a"/><path d="M-12 -2 Q-4 -10 4 -2 T14 -2" stroke="#ff5a4a" fill="none"/></g>`},
    {id:'guvercin',x:540,y:150,kind:'secret',art:`<g transform="translate(540,150)" fill="${INK}"><ellipse rx="14" ry="9"/><circle cx="12" cy="-6" r="6"/><path d="M-12 0 L-24 -6 L-18 4Z"/><path d="M16 -6 L22 -4 L16 -3Z" fill="${GOLD}"/></g>`},{id:'yag1',x:40,y:770,kind:'oil',art:K.oil(40,770)}],
-  sound:()=>({drone:[130.8,196],ev:[['drip',4,8],['tick',6,10]]}),
+  sound:()=>({ev:[['drip',4,8],['tick',6,10]]}),
   art:()=>sky+`<rect x="0" y="720" width="600" height="80" fill="#c8b898"/>${marble(0,0,600,170,9)}<rect x="0" y="0" width="600" height="170" fill="${PAPER}" opacity=".45"/>`,
   ui:mapUI,
   panel:()=>{const s=S(),n=CELL.slice(0,5).filter(l=>s.done[l[0]]).length;
@@ -90,7 +90,7 @@ const scenes={
    return `<h2>Katlanmış harita</h2><p>${t}</p><p class="muted">${n}/5 köşe çözüldü · Kâğıt tozu fenerin yağını yavaşça yakar.</p><div class="row">${K.talkRow(T)}</div><div class="row" style="margin-top:8px"><button class="btn amb" data-k="board">Panoyu aç</button><button class="btn" data-k="book">Defteri aç</button>${s.oil<70?`<button class="btn" data-k="refill"${s.ff<1?' disabled':''}>Yağ doldur (1 ateş böceği)</button>`:''}</div>`}},
 
  katlama:{dark:.08,sky:['#f0e4d4','#f8f0e4','#fffaf4'],
-  sound:()=>({drone:[146.8,220],ev:[['tick',4,8]]}),
+  sound:()=>({ev:[['tick',4,8]]}),
   hid:()=>[{id:'yag2',x:560,y:760,kind:'oil',art:K.oil(560,760)}],
   art:()=>sky+`<rect x="0" y="660" width="600" height="140" fill="#b89870"/>`,
   ui:()=>{const s=S(),o=P().kt,ok=s.done.katlama;let u='';const n=o.fd.length,w=Math.min(150,520/(n+1)),sc=w/4.6;
@@ -103,7 +103,7 @@ const scenes={
    `<h2>Kâğıt odası</h2><p>Kâğıt katlanıp delinmiş. <b>Açınca</b> delikler nerede olur?</p><p class="muted">${o.fd.map(([t])=>FN[t]).join(' → ')}</p><div class="row">${E.hintBtn('katlama')}${back}</div>`}},
 
  ebru:{dark:.06,sky:['#d4ecee','#eaf6f6','#fbfaf4'],
-  sound:()=>({drone:[110,164.8],ev:[['drip',2,4]]}),
+  sound:()=>({ev:[['drip',2,4]]}),
   hid:()=>[{id:'balik9',x:520,y:640,kind:'secret',lens:'mavi',art:`<g transform="translate(520,640)" fill="#3aa0ff"><ellipse rx="16" ry="8"/><path d="M14 0 L26 -8 L26 8Z"/></g>`}],
   art:()=>sky+`<rect x="40" y="170" width="520" height="400" rx="16" fill="#7a5a3a"/><rect x="56" y="186" width="488" height="368" rx="10" fill="#d8eef0"/>`,
   ui:()=>{const s=S(),o=P().eb,st=s.st,ok=s.done.ebru;let u='';
@@ -116,7 +116,7 @@ const scenes={
    `<h2>Ebru teknesi</h2><p>Yeni damla eskileri <b>dışa iter</b>: en dıştaki ilk damladır. Boyaları <b>sırayla</b> seç.</p><div class="row"><button class="btn" data-k="eclr">Baştan</button>${E.hintBtn('ebru')}${back}</div>`}},
 
  boya:{dark:.08,sky:['#f0dcd8','#f8ece8','#fffaf6'],
-  sound:()=>({drone:[130.8,196],ev:[['tick',5,9]]}),
+  sound:()=>({ev:[['tick',5,9]]}),
   hid:()=>[{id:'fare',x:540,y:760,kind:'secret',art:`<g transform="translate(540,760)" fill="${INK}"><ellipse rx="14" ry="8"/><circle cx="-12" cy="-6" r="5"/><path d="M14 2 Q26 6 30 -4" stroke="${INK}" stroke-width="2" fill="none"/></g>`}],
   art:()=>sky+`${[250,480].map(y=>`<path d="M20 ${y} H580" stroke="#8a6a4a" stroke-width="8"/>`).join('')}`,
   ui:()=>{const s=S(),o=P().pk,st=s.st,n=o.w.length,m=o.pre.length;let u='';
@@ -130,7 +130,7 @@ const scenes={
    `<h2>Boya rafı</h2><p><b>bem</b>beyaz, <b>mas</b>mavi… Kelimeye, sonra <b>doğru başa</b> dokun.</p><div class="row">${E.hintBtn('boya')}${back}</div>`}},
 
  parca:{dark:.08,sky:['#e8e4f0','#f2f0f6','#fcfaf8'],
-  sound:()=>({drone:[146.8,220],ev:[['tick',4,8]]}),
+  sound:()=>({ev:[['tick',4,8]]}),
   art:()=>sky+`<rect x="0" y="640" width="600" height="160" fill="#a88a6a"/>`,
   ui:()=>{const s=S(),o=P().pc,ok=s.done.parca,cs=46;let u='';
    const gx=300-o.W*cs/2,gy=190;u+=`<rect x="${gx-12}" y="${gy-12}" width="${o.W*cs+24}" height="${o.H*cs+24}" fill="#fff" stroke="${INK}" stroke-width="2"/>${marble(gx,gy,o.W*cs,o.H*cs,4)}`;
@@ -142,7 +142,7 @@ const scenes={
    `<h2>Kesim masası</h2><p>Hangi parça boşluğa <b>tam oturur</b>?${o.rot?' Parçaları <b>çevirebilirsin</b> ama ters yüz edemezsin: ebrulu yüz hep üstte.':''}</p><div class="row">${E.hintBtn('parca')}${back}</div>`}},
 
  cilt:{dark:.1,sky:['#e0d4c8','#efe6dc','#fbf6f0'],
-  sound:()=>({drone:[110,164.8],ev:[['creak',6,12]]}),
+  sound:()=>({ev:[['creak',6,12]]}),
   hid:()=>[{id:'orumcek',x:60,y:180,kind:'secret',lens:'mavi',art:`<g transform="translate(60,180)"><circle r="7" fill="#3aa0ff"/><path d="M-6 -2 L-16 -10 M-6 2 L-16 8 M6 -2 L16 -10 M6 2 L16 8 M0 -7 V-30" stroke="#3aa0ff" stroke-width="2"/></g>`}],
   art:()=>sky+`<rect x="0" y="600" width="600" height="200" fill="#8a5a3a"/>`,
   ui:()=>{const s=S(),o=P().ct;let u='';const n=o.n;
@@ -161,7 +161,7 @@ const scenes={
   panel:()=>`<h2>Atölye kapısı</h2><p>Kapı kilitli değil, ama ardında ne aradığını bilmiyorsun. Önce panoda üç soruyu çöz.</p><div class="row">${back}</div>`},
 
  saklanma:{dark:.12,sky:['#c8d8dc','#dce8e8','#f0f4f0'],
-  sound:()=>({drone:[98,146.8],ev:[['creak',5,9]]}),
+  sound:()=>({ev:[['creak',5,9]]}),
   art:()=>sky+`<rect x="0" y="640" width="600" height="160" fill="#8a7a6a"/>`+person('rustem',540,640,.55,ROSE),
   ui:()=>{const s=S(),o=P().sl,st=s.st,N=o.N,cs=Math.min(130,420/N),gx=300-N*cs/2,gy=200,ok=s.done.final;let u=`<rect x="${gx-10}" y="${gy-10}" width="${N*cs+20}" height="${N*cs+20}" rx="8" fill="#5a4a3a"/><defs><clipPath id="slc"><rect width="${N*cs}" height="${N*cs}"/></clipPath></defs>`;
    const full=`<g clip-path="url(#slc)">${marble(0,0,N*cs,N*cs,7)}<path d="M${N*cs*.15} ${N*cs*.8} Q${N*cs*.4} ${N*cs*.3} ${N*cs*.85} ${N*cs*.2}" stroke="${INK}" stroke-width="5" fill="none" stroke-dasharray="10 8"/><path d="M${N*cs*.85-14} ${N*cs*.2-14} l28 28 M${N*cs*.85+14} ${N*cs*.2-14} l-28 28" stroke="${ROSE}" stroke-width="6"/><text x="${N*cs/2}" y="${N*cs*.55}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="${N*cs*.08}" fill="${INK}">USTA</text></g>`;
@@ -171,7 +171,7 @@ const scenes={
   panel:()=>{const s=S();return `<h2>${HN[P().hide]}</h2><p>Defter burada ama sayfa <b>parça parça!</b> Boşluğun yanındaki parçalara dokun, birleştir.</p><p class="muted">Hamle: ${s.st.sm}</p><div class="row">${E.hintBtn('final')}</div>`}},
 
  son:{noDark:1,sky:['#e0f4f4','#f0f8f6','#fffaf4'],
-  sound:()=>({drone:[130.8,164.8,196],ev:[['drip',3,6]]}),
+  sound:()=>({ev:[['drip',3,6]]}),
   art:()=>sky+marble(80,150,440,300,3)+`<rect x="80" y="150" width="440" height="300" fill="none" stroke="${INK}" stroke-width="4"/><rect x="0" y="560" width="600" height="240" fill="#c8b898"/>`+person('nuri',160,800,1,GOLD)+person('melek',260,800,.95,GOLD)+person('sinan',360,800,.95,GOLD)+person('rustem',530,800,.9,ROSE),
   ui:()=>'',
   panel:()=>`<h2>Defter yerinde</h2><p>Defter döndü. Ama Mahir, Ferhat, Lale, Rüstem… hepsi <b>tek bir kişiye</b> çalışıyormuş. Sayfanın altında bir imza: <b>Usta</b>.</p><div class="row"><button class="btn pri" data-k="end">Vakayı kapat</button></div>`}

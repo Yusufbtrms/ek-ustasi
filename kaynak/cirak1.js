@@ -17,7 +17,7 @@ const spots={bahce:[[120,560],[300,520],[480,600]],kumes:[[140,600],[310,640],[4
 
 const scenes={
  map:{dark:.15,sky:[LAV,'#c88aa0',PEACH],
-  sound:()=>({drone:[130.8,196],ev:[['cricket',4,8],['owl',14,24]]}),
+  sound:()=>({ev:[['cricket',4,8],['owl',14,24]]}),
   hid:()=>[{id:'kedi1',x:540,y:300,kind:'secret',art:`<g transform="translate(540,300)" fill="${INK}"><ellipse rx="16" ry="11"/><circle cx="12" cy="-10" r="8"/><path d="M7 -16 L9 -24 L13 -17 M15 -17 L19 -24 L19 -15"/><path d="M-16 0 Q-28 -16 -20 -22" stroke="${INK}" stroke-width="4" fill="none"/><circle cx="10" cy="-11" r="1.6" fill="${GOLD}"/><circle cx="15" cy="-11" r="1.6" fill="${GOLD}"/></g>`},
    {id:'yag1',x:60,y:740,kind:'oil',art:K.oil(60,740)}],
   art:()=>sky+rng(0,14).map(i=>`<circle cx="${(i*137)%600}" cy="${(i*53)%200}" r="1.4" fill="#fff" opacity=".6"/>`).join('')+ground(470,'#4a3a6a')+CR.school(300,330,.8,INK)+CR.tree(60,470,.8,INK)+CR.house(500,520,.8,INK)+ground(700,'#3a3058'),
@@ -34,14 +34,14 @@ const scenes={
   panel:()=>{award('bahce');return found('bahce')?`<h2>Okul bahçesi</h2><p>Yerde parlak bir <b>çizgi</b> var. Biri tokmağı ambara doğru sürüklemiş!</p><div class="row">${CR.back}</div>`:
    `<h2>Okul bahçesi</h2><p>Bahçe karanlık. Zil buradaydı.</p>${CR.tip('Feneri <b>sürükle</b>. Parlayan şeye <b>dokun</b>.')}<div class="row">${CR.back}</div>`}},
  kumes:{dark:.55,sky:['#4a4a7a','#9a7a9a','#e0b0a0'],
-  sound:()=>({drone:[110],ev:[['cricket',3,7]]}),
+  sound:()=>({ev:[['cricket',3,7]]}),
   hid:()=>{const [x,y]=spots.kumes[P().pos.kumes];return [{id:'tuy',card:'tuy',x,y,kind:'card',art:`<g transform="translate(${x},${y})"><path d="M-14 10 Q0 -20 16 -14 Q6 0 -14 10Z" fill="#e05a4a"/><path d="M-14 10 L14 -12" stroke="#fff6d6" stroke-width="1.2"/><circle cx="20" cy="4" r="3" fill="#e8c070"/><circle cx="-20" cy="-6" r="2" fill="#e8c070"/></g>`}]},
   art:()=>sky+ground(520,'#4a3a5a')+`<path d="M120 520 V380 L260 320 L400 380 V520Z" fill="${INK}"/><rect x="230" y="440" width="60" height="80" fill="#000" opacity=".5"/>`+CR.person('tavuk',450,620,1.2,INK)+CR.person('tavuk',520,640,1,INK)+CR.person('horoz',90,660,1.3,INK),
   ui:()=>'',
   panel:()=>{award('kumes');return found('kumes')?`<h2>Kümes</h2><p>Kırmızı bir <b>horoz tüyü</b>! Üstünde pirinç tozu var. Horoz Paşa nerede?</p><div class="row">${CR.back}</div>`:
    `<h2>Kümes</h2><p>Tavuklar huysuz. Biri onları korkutmuş.</p>${CR.tip('Köşelere de ışık tut.')}<div class="row">${CR.back}</div>`}},
  ambar:{dark:.6,sky:['#3a3a6a','#7a6a8a','#c8a0a0'],
-  sound:()=>({drone:[98],ev:[['creak',5,10],['owl',10,18]]}),
+  sound:()=>({ev:[['creak',5,10],['owl',10,18]]}),
   hid:()=>{const [x,y]=spots.ambar[P().pos.ambar];return [{id:'iz',card:'iz',x,y,kind:'card',art:`<g transform="translate(${x},${y})" fill="#fff6d6">${[0,1,2].map(i=>`<path transform="translate(${i*18-18},${-i*16}) rotate(-40)" d="M0 0 L-6 -10 M0 0 L0 -12 M0 0 L6 -10" stroke="#fff6d6" stroke-width="2.4" fill="none"/>`).join('')}</g>`},{id:'yag2',x:540,y:740,kind:'oil',art:K.oil(540,740)}]},
   art:()=>sky+ground(560,'#3a3050')+`<path d="M90 560 V300 L300 180 L510 300 V560Z" fill="${INK}"/><path d="M220 560 V400 H380 V560" fill="#000" opacity=".45"/><path d="M110 300 H490" stroke="#4a3a5a" stroke-width="6"/>`,
   ui:()=>'',
@@ -56,7 +56,7 @@ const scenes={
    return s.cards.tokmak?`<h2>Ambarın çatısı</h2><p>Tokmak burada! Hırsız <b>horoz Paşa</b>! Parlak şeylere bayılıyor. Yuvada bir kaşık ve bir yüksük de var.</p><div class="row"><button class="btn pri" data-k="go:son">Tokmağı zile götür</button></div>`:
    `<h2>Ambarın çatısı</h2><p>Horoz Paşa kabarmış oturuyor. Yuvada bir şey parlıyor mu?</p>${CR.tip('Yuvaya ışık tut.')}<div class="row">${CR.back}</div>`}},
  son:{noDark:1,sky:['#ffb890','#ffe0c8','#fff4e8'],
-  sound:()=>({drone:[130.8,164.8,196],ev:[['bell',2,4]]}),
+  sound:()=>({ev:[['bell',2,4]]}),
   art:()=>sky+`<path d="M0 800 V560 Q300 520 600 560 V800Z" fill="#c8a0a0"/>`+CR.school(300,560,1,'#7a5a7a','#fff0c0')+`<g transform="translate(300,330)" class="swing"><path d="M-26 0 Q-26 -40 0 -40 Q26 -40 26 0 L32 12 H-32Z" fill="#e8c070" stroke="${INK}" stroke-width="2"/></g>`+CR.person('nazim',150,800,1,'#5a4a6a',GOLD)+CR.person('cirak',450,800,.95,'#5a4a6a',GOLD),
   ui:()=>'',
   panel:()=>`<h2>Zil çalıyor</h2><p>Zil çın çın çalıyor! Nazım gülümsüyor: "İlk dersi geçtin, çırak."</p><div class="row"><button class="btn pri" data-k="end">Bölümü bitir</button></div>`}

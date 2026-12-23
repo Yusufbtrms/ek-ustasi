@@ -28,10 +28,10 @@ const ZONES=[
  {t:'Mahzen merdiveni',art:()=>`<rect width="600" height="800" fill="#030806"/>${rng(0,8).map(i=>`<rect x="${120+i*20}" y="${420+i*46}" width="${360-i*40}" height="12" fill="#12261e"/>`).join('')}<circle cx="300" cy="380" r="10" fill="#ffd27a" opacity=".7"/>`}];
 
 const scenes={
- map:{dark:.52,sky:['#04100c','#0a1c16','#143026'],sound:()=>({drone:[65.4,98],ev:[['tick',2,3],['owl',10,18],['drip',5,9]]}),
+ map:{dark:.52,sky:['#04100c','#0a1c16','#143026'],sound:()=>({ev:[['tick',2,3],['owl',10,18],['drip',5,9]]}),
   hid:()=>[U.iz(),{id:'yagu8',x:560,y:760,kind:'oil',art:K.oil(560,760)}],ui:()=>'',
   panel:U.mapPanel('Konak bahçesi',PL,T,'Lonca\'nın hamisi <b>Behice Hanım</b>, konağını Lonca\'ya bırakan vasiyetini bu akşam imzalayacaktı. Kadeh kaldırıldı, Behice Hanım yere yığıldı. Kurtuldu ama konuşamıyor. <b>Vasiyet de masadan kayboldu.</b> Bu dosyada ipuçları birbirini yalanlıyor: kanıtı söze tercih et.',HL)},
- raf:{},son:{noDark:1,sky:['#04100c','#0e2a20','#2a5a44'],sound:()=>({drone:[98,123.5,146.8],ev:[['bell',3,5]]}),
+ raf:{},son:{noDark:1,sky:['#04100c','#0e2a20','#2a5a44'],sound:()=>({ev:[['bell',3,5]]}),
   art:()=>sky+konak+U.person(130,800,.95,OX)+rng(0,4).filter(i=>i!==P().c).map((i,j)=>U.person(300+j*90,800,.8,'#5a6a62')).join(''),ui:()=>'',
   panel:()=>{const o=P();return `<h2>Vasiyet bulundu</h2><p>Sandığın kilidi su dolunca tık diye açıldı. Vasiyet sağlam. <b>${VN[o.c]}</b> başını eğiyor: "${CONF[o.c]}."</p><p>Behice Hanım yatağından doğruldu; sesi zayıf: "Bu zehri ben tanırım. Kırk yıl önce Lonca'nın eski laboratuvarında yapılırdı. O masada beş kişiydik. <b>Fenerci o beş kişiden biri.</b>"</p><div class="row"><button class="btn pri" data-k="end">Dosyayı kapat</button></div>`}}};
 
@@ -96,7 +96,7 @@ const def={ground:'#040a08',rows:7,...U.base,PL,HN,zones:ZONES,gate:'refleks',ma
  evidence:(o,s)=>`<h3>Masa</h3><p>Soldan sağa: ${SEATS.map(x=>x.n).join(' · ')}. Şarap tepsisi servis kapısının yanında.</p><h3>Zehirli kadeh</h3><p>${s.done.tarti?'Bulundu: dibinde kırmızı mühür mumu.':'<span class="muted">Henüz bulunmadı.</span>'}</p><h3>Hizmetliler</h3><p>Hizmetçi Gülsüm, Bahçıvan Kâmil, Şoför İhsan.</p>`,
  hints:{pano:'Kim için dört kanıt gerek: kapı kolundaki iz, kadeh anındaki masa düzeni, kadehteki parmak izi ve tanığın duyduğu fısıltı. Neden için ağır kadeh ve yırtık mektup. Nerede için şoförün sözü ve görünmez satır. Kuşkuların kendi anlattıkları (kıskançlık, borç, karışan kadehler) yanıltabilir.'},
  actions:{hideout:()=>{if(!U.qs())return;E.go('raf');setTimeout(()=>E.toast(`${HN[P().hide]}… Kilitli bir sandık; kilidin yanında su haznesi.`),700)},talk:b=>K.talk(+b,T),ask:b=>K.ask(b,T)}};
-scenes.raf={dark:.3,sky:['#04100c','#081812','#0e2018'],sound:()=>({drone:[65.4,98],ev:[['drip',2,4]]}),art:()=>sky,ui:F.ui,
+scenes.raf={dark:.3,sky:['#04100c','#081812','#0e2018'],sound:()=>({ev:[['drip',2,4]]}),art:()=>sky,ui:F.ui,
  panel:()=>`<h2>${HN[P().hide]}</h2><p>Vasiyet, Lonca'nın eski usulüyle <b>su kilitli</b> bir sandıkta. Kilit, hazneden gelen su <b>bütün borulardan</b> geçince açılır; hiçbir boru boşa açık kalmamalı. Boruya dokun: çeyrek tur döner.</p><div class="row">${E.hintBtn('final')}</div>`};
 Object.assign(def.actions,F.acts);def.hints.final=F.hint;
 {const g=def.generate;def.generate=R=>{const o=g(R);F.gen(R,o);return o};const f=def.freshState;def.freshState=o=>({...f(o),...F.fresh(o)})}

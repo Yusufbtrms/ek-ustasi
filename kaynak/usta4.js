@@ -78,7 +78,7 @@ const ZONES=[
  {t:'Sisli kıyı',art:()=>`<rect x="0" y="420" width="600" height="380" fill="${SEA}"/>${rng(0,6).map(i=>`<path d="M${i*110-30} 800 Q${i*110+20} ${560+(i%3)*40} ${i*110+70} 800Z" fill="#0e1418"/>`).join('')}${rng(0,8).map(i=>`<rect x="-20" y="${300+i*58}" width="640" height="30" rx="15" fill="#c8d8d8" opacity="${.14+.04*(i%3)}"/>`).join('')}`}];
 const scenes={
  map:{dark:.34,sky:['#1c3038','#34505a','#5a7678'],
-  sound:()=>({drone:[87.3,130.8],ev:[['crow',6,12],['creak',5,9],['bell',15,25]]}),
+  sound:()=>({ev:[['crow',6,12],['creak',5,9],['bell',15,25]]}),
   hid:()=>[U.iz(),{id:'marti',x:520,y:140,kind:'secret',art:`<g transform="translate(520,140)"><path d="M-18 0 Q-9 -10 0 0 Q9 -10 18 0" stroke="#eef" stroke-width="3" fill="none"/></g>`},{id:'yagu7',x:60,y:770,kind:'oil',art:K.oil(60,770)}],
   art:()=>sky+`<rect x="0" y="560" width="600" height="240" fill="${SEA}"/>${rng(0,6).map(i=>`<path d="M${i*110} ${600+i%2*30} q20 -8 40 0" stroke="#4a6a7a" stroke-width="2" fill="none"/>`).join('')}<path d="M0 560 L80 520 L160 540 L240 500 L330 530 L420 490 L520 520 L600 500 V560Z" fill="#1a2228"/><g transform="translate(300,150)"><rect x="-60" y="-36" width="120" height="60" fill="#2a2a30"/><path d="M-72 -36 L0 -80 L72 -36Z" fill="#1a1a20"/><rect x="-10" y="-6" width="20" height="30" fill="#ffd27a" opacity=".6"/></g>`,
   ui:U.mapUI(PL,HN),
@@ -109,7 +109,7 @@ const scenes={
    Q.opt.forEach((t,i)=>u+=tile(40+(i%2)*270,480+Math.floor(i/2)*84,250,68,t,{k:'ol:'+i,fs:21,ff:'Inter'}));return u},
   panel:()=>S().done.olcek?`<h2>Çizim masası</h2><p>Ölçekler doğru. Pergelin altındaki ziyaretçi defterine göre haritayı dün en son <b>${VN[P().c]}</b> incelemiş.</p><div class="row">${back}</div>`:
    `<h2>Çizim masası</h2><p>Haritacının çizim masasında ölçek cetvelleri. Haritadaki uzaklıkla gerçek uzaklığı hesapla. Unutma: <b>1 km = 100.000 cm</b>.</p><div class="row">${E.hintBtn('olcek')}${back}</div>`},
- kip:{dark:.15,sky:['#24363e','#344a54','#486068'],sound:()=>({drone:[98,146.8],ev:[['creak',3,6]]}),
+ kip:{dark:.15,sky:['#24363e','#344a54','#486068'],sound:()=>({ev:[['creak',3,6]]}),
   hid:()=>[{id:'yildiz',x:70,y:760,kind:'secret',art:`<g transform="translate(70,760)"><path d="M0 -16 L4 -5 L16 -5 L6 2 L10 14 L0 6 L-10 14 L-6 2 L-16 -5 L-4 -5Z" fill="#e08a5a"/></g>`}],
   art:()=>sky+`<rect x="60" y="190" width="480" height="190" rx="8" fill="${PARCH}" stroke="#8a6a4a" stroke-width="3"/>`,
   ui:()=>{const s=S(),o=P().kp,st=s.st;if(s.done.kip)return `<foreignObject x="80" y="210" width="440" height="160"><div xmlns="http://www.w3.org/1999/xhtml" style="font:italic 20px/1.4 Georgia,serif;color:${INK};text-align:center">Son sayfa: <b>"Parçayı ${HL[P().hide]} sakladım. Sis kalkınca gidip mirası bulacağım."</b></div></foreignObject>`;
@@ -117,7 +117,7 @@ const scenes={
    KIP.forEach(([k,n],i)=>u+=tile(40+(i%2)*270,410+Math.floor(i/2)*72,250,60,n,{k:'kp:'+k,fs:17,ff:'Inter'}));return u},
   panel:()=>S().done.kip?`<h2>Seyir defteri</h2><p>Teknede bulunan seyir defterinin son sayfası: <i>"Parçayı ${HL[P().hide]} sakladım."</i></p><div class="row">${back}</div>`:
    `<h2>Seyir defteri</h2><p>Teknede bırakılmış bir seyir defteri; her satır tek bir fiille yazılmış. Fiilin hangi <b>kip ya da zamanda</b> çekimlendiğini seç.</p><div class="row">${E.hintBtn('kip')}${back}</div>`},
- raf:{dark:.3,sky:['#101820','#1a2830','#2a3a44'],sound:()=>({drone:[82.4,110],ev:[['creak',2,4],['drip',3,6]]}),
+ raf:{dark:.3,sky:['#101820','#1a2830','#2a3a44'],sound:()=>({ev:[['creak',2,4],['drip',3,6]]}),
   art:()=>sky+`<rect x="0" y="180" width="600" height="220" fill="#2a2a24"/><rect x="0" y="400" width="600" height="180" fill="${SEA}"/><rect x="0" y="580" width="600" height="220" fill="#2a2a24"/><g stroke="#8a6a4a" stroke-width="5">${rng(0,11).map(i=>`<path d="M90 ${404+i*17} H170"/>`).join('')}</g><path d="M90 400 V580 M170 400 V580" stroke="#5a4a3a" stroke-width="4"/>`,
   ui:()=>{const s=S(),st=s.st,o=P().kb;let u='';const side=i=>(st.km>>i)&1;
    o.t.forEach((t,i)=>{const sd=side(i),x=250+i*68,y=sd?392:770,sel=st.kx.includes(i),can=!s.done.final&&sd===st.kl;u+=`<g ${can?`data-k="kb:${i}" style="cursor:pointer"`:''}>${sel?`<ellipse cx="${x}" cy="${y-4}" rx="30" ry="8" fill="${GOLD}" opacity=".8"/>`:''}${i===4?`<path d="M${x-22} ${y} Q${x-24} ${y-30} ${x} ${y-36} Q${x+24} ${y-40} ${x+24} ${y-56} L${x+30} ${y-44} Q${x+26} ${y-20} ${x+18} ${y}Z" fill="${INK}" stroke="${sel?GOLD:'#e8dcc0'}"/>`:U.person(x,y,.62,sel?GOLD:'#e8dcc0')}<rect x="${x-26}" y="${y-110}" width="52" height="24" rx="12" fill="${PARCH}" stroke="${INK}"/><text x="${x}" y="${y-92}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="15" fill="${INK}">${t} dk</text><text x="${x}" y="${y+2-(sd?0:0)}" dy="${sd?-122:-122}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="13" fill="${PARCH}">${KN[i]}</text></g>`});
@@ -126,7 +126,7 @@ const scenes={
     u+=tile(250,462,260,56,st.kl?'Geri getir ↓':'Karşıya geç ↑',{k:'kbgo',fs:20,ff:'Inter'})+tile(320,526,120,40,'Baştan',{k:'kbr',fs:16,ff:'Inter'})}
    return u},
   panel:()=>{const s=S(),o=P().kb;return `<h2>${HN[P().hide]}</h2><p>Parça karşı kıyıda; aradaki çürük köprüden aynı anda <b>en fazla iki kişi</b> geçebilir ve sisin içinde <b>fener</b> olmadan yürünmez. İki kişi birlikte yavaş olanın hızında yürür. Fenerin yağı <b>${o.lim} dakika</b> yeter. Geçeceklere dokun, sonra düğmeye bas.</p><p class="muted">Hamle: ${s.st.kmv.length} · Fener söndü: ${s.st.krs}</p><div class="row">${E.hintBtn('final')}</div>`}},
- son:{noDark:1,sky:['#2a3a44','#7a8a8a','#e0c898'],sound:()=>({drone:[130.8,164.8,196],ev:[['crow',3,6]]}),
+ son:{noDark:1,sky:['#2a3a44','#7a8a8a','#e0c898'],sound:()=>({ev:[['crow',3,6]]}),
   art:()=>sky+`<rect x="0" y="520" width="600" height="280" fill="${SEA}"/><path d="M0 560 L600 560 V800 H0Z" fill="#2a2a24"/>`+U.person(140,800,.95,OX,head[P().c])+rng(0,4).filter(i=>i!==P().c).map((i,j)=>U.person(300+j*90,800,.8,'#8a7a6a',head[i])).join(''),ui:()=>'',
   panel:()=>{const o=P();return `<h2>Haritanın son parçası</h2><p>Parça haritaya oturunca çizgiler birleşiyor. <b>${VN[o.c]}</b> sisin içinden çıkıyor: "${CONF[o.c]}."</p><p>Haritanın gösterdiği yerde hazine yok; yalnız bir taş işaret ve altında bir yazı: <i>"Mirasım loncanındır. İlk fenerin yandığı yeri bulan, loncanın sırrını da bulur."</i></p><div class="row"><button class="btn pri" data-k="end">Dosyayı kapat</button></div>`}}
 };

@@ -45,7 +45,7 @@ function TT(){const o=P(),c=o.c;return {TP:['Yaşar Dede',...VS],TPF:['Yaşar De
 
 const scenes={
  map:{dark:.2,sky:['#a898c8','#d0c0d8','#f4e8e0'],
-  sound:()=>({drone:[220,261.6,329.6],ev:[['coo',3,6],['bird',4,8]]}),
+  sound:()=>({ev:[['coo',3,6],['bird',4,8]]}),
   hid:()=>{const [x,y]=P().izp;return [{id:'iz',card:'iz',x,y,kind:'card',art:`<g transform="translate(${x},${y})" stroke="${['#c8c8d8','#e04a8a','#d8b860'][P().c]}" stroke-width="3" fill="none">${rng(0,3).map(i=>`<path d="M${i*12-14} 6 q6 -14 12 0"/>`).join('')}</g>`},
    {id:'serce8',x:520,y:330,kind:'secret',art:`<g transform="translate(520,330)" fill="#8a6a4a"><ellipse rx="10" ry="7"/><circle cx="8" cy="-5" r="5"/></g>`},
    {id:'yag8',x:50,y:770,kind:'oil',art:K.oil(50,770)}]},
@@ -90,7 +90,7 @@ const scenes={
   panel:()=>done('cevap')?`<h2>Cevap yolda</h2><p>Sağlam bir güvercin doğru mesajı kasabaya götürüyor.</p><div class="row"><button class="btn pri" data-k="go:son">Muhtara anlat</button></div>`:
    `<h2>Cevabı yolla</h2><p>Şimdi şifreyi <b>sen</b> yap! Her harfi <b>alt sıradaki</b> harfle değiştir.</p><div class="row">${E.hintBtn('cevap')}${CR.back}</div>`},
  son:{noDark:1,sky:['#a8c0e0','#d0dcec','#fff0e0'],
-  sound:()=>({drone:[261.6,329.6,392],ev:[['coo',2,4]]}),
+  sound:()=>({ev:[['coo',2,4]]}),
   art:()=>sky+`<path d="M0 800 V620 H600 V800Z" fill="#8a7a6a"/>`+pigeon(420,160,GC[0],.9)+CR.person('x',130,800,1.1,INK,GOLD)+CR.person('x',290,800,1.05,'#3a3050',GOLD)+CR.person('nazim',470,800,1,INK,GOLD),
   ui:()=>'',
   panel:()=>{const o=P();return `<h2>Mesaj yerine ulaştı</h2><p><b>${VN[o.c]}</b> başını eğiyor: "Bana bir not bıraktılar. Altında yine o imza vardı…" <b>— U.</b></p><p>Not <b>kırmızı</b> mürekkeple yazılmış. Nazım'ın masasında da kırmızı mürekkep vardı…</p><div class="row"><button class="btn pri" data-k="end">Bölümü bitir</button></div>`}}

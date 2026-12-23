@@ -119,7 +119,7 @@ const SFX={tone,note:i=>{tone(NOTES[i],1.1,'sine',.2);tone(NOTES[i]*2,.8,'sine',
  splash:()=>{if(!AC||!SET.snd)return;const n=AC.currentTime,b=AC.createBufferSource();b.buffer=noise();const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(2400,n);f.frequency.exponentialRampToValueAtTime(300,n+.5);const v=AC.createGain();v.gain.setValueAtTime(.35,n);v.gain.exponentialRampToValueAtTime(.001,n+.6);b.connect(f).connect(v).connect(AC.destination);b.start(n);b.stop(n+.7);tone(140,.35,'sine',.18,60)}};
 
 // ---------- ortam sesi ----------
-// Her sahne kendi sesini tanımlar: rüzgâr, su, alçak bir akor ve ara ara gelen olaylar (cırcır, baykuş, damla...).
+// Her sahne kendi sesini tanımlar: rüzgâr, su ve ara ara gelen olaylar (cırcır, baykuş, damla...). Müzik ayrı dosyada: muzik.js.
 let AMB=null,ambKey=null,NB=null;
 const rnd=(a,b)=>a+Math.random()*(b-a);
 function noise(){if(NB)return NB;NB=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return NB}
@@ -146,7 +146,6 @@ function ambStart(sp){ambStop();if(!AC||!SET.snd||!SET.amb||!sp)return;const g=A
  const nz=(type,f,v,q,lfo)=>{const n=AC.createBufferSource();n.buffer=noise();n.loop=true;const fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;if(q)fl.Q.value=q;const vg=AC.createGain();vg.gain.value=v;n.connect(fl).connect(vg).connect(g);n.start();A.nodes.push(n);if(lfo){const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=lfo;lg.gain.value=v*.7;l.connect(lg).connect(vg.gain);l.start();A.nodes.push(l)}};
  if(sp.wind)nz('lowpass',sp.wind[0]*1.6,sp.wind[1]*1.8,0,.07);
  if(sp.water)nz('bandpass',sp.water[0],sp.water[1]*1.8,.8,.3);
- (sp.drone||[]).forEach((f,i)=>{for(const dt of [-4,4]){const o=AC.createOscillator(),v=AC.createGain();o.type=i?'sine':'triangle';o.frequency.value=f*2;o.detune.value=dt;v.gain.value=.016;o.connect(v).connect(g);o.start();A.nodes.push(o)}});
  for(const [t,a,b,cond] of sp.ev||[]){const loop=()=>{A.timers.push(setTimeout(()=>{if(AMB!==A)return;if(!cond||cond())EV[t](g);loop()},rnd(a,b)*1000))};loop()}
  if(sp.heart){const beat=()=>{if(AMB!==A)return;const iv=sp.heart();if(iv)EV.heart(g);A.timers.push(setTimeout(beat,(iv||.4)*1000))};beat()}}
 function ambFor(force){if(!S)return;const k=S.scene+(SET.snd&&SET.amb?'1':'0')+(C.soundKey?C.soundKey(S):'');if(!force&&k===ambKey)return;ambKey=k;const s=sc();ambStart(s.sound&&s.sound())}
@@ -397,7 +396,8 @@ function pause(){BACK='pause';const nc=Object.keys(S.cards||{}).length;
  overlay(`<div class="pause"><p class="muted" style="margin:0">${C.title.replace(' · ',': ')} · ${DL(C.id,S.diff)}</p><h2>Duraklatıldı</h2><p class="pstat">Puan <b>${S.score}</b></p>
 <div class="menu"><button class="btn pri" data-k="close">Devam et</button>
 <div class="hrow">${C.noBook?'':'<button class="btn" data-k="pbook">Defter</button>'}${(C.questions||[]).length?`<button class="btn" data-k="pboard">Pano${nc?` · ${nc}`:''}</button>`:''}</div>
-<div class="hrow"><button class="btn" data-k="psnd">Ses: ${SET.snd?'açık':'kapalı'}</button><button class="btn" data-k="sets">Ayarlar</button></div>
+<div class="hrow"><button class="btn" data-k="pmus">Müzik: ${EK.muzik.label()}</button><button class="btn" data-k="psnd">Ses: ${SET.snd?'açık':'kapalı'}</button></div>
+<div class="hrow"><button class="btn" data-k="sets">Ayarlar</button></div>
 <div class="hrow"><button class="btn" data-k="play">Bölümler</button><button class="btn" data-k="menu">Ana menü</button></div>
 <button class="btn ghost" data-k="pguide">Nasıl oynanır?</button></div>
 <p class="muted" style="text-align:center;margin-top:10px">İlerlemen kendiliğinden kaydediliyor.</p></div>`)}
@@ -550,7 +550,7 @@ function guide(i,from){const o=GUIDE[i],n=GUIDE.length,last=i+1>=n;SFX.page();GF
 let GFROM='menu';
 function guideDone(){SET.tut=1;save();if(GFROM==='start'){GFROM='menu';return closeOv()}if(GFROM==='pause'){GFROM='menu';return pause()}menu()}
 function sets(){const fz=SET.fz||0,seg=(k,v,opts)=>`<div class="seg">${opts.map(([x,n])=>`<button class="tab${v===x?' on':''}" data-k="${k}:${x}">${n}</button>`).join('')}</div>`;
- overlay(`<div style="height:4vh"></div><h2>Ayarlar</h2><p class="muted" style="margin:0 0 6px">Görünüm</p>${seg('thm',SET.thm||'dark',[['dark','Gece (koyu)'],['light','Gündüz (açık)']])}<div class="menu" style="margin-top:10px"><button class="btn" data-k="snd">Ses: ${SET.snd?'açık':'kapalı'}</button><button class="btn" data-k="amb">Ortam sesi: ${SET.amb?'açık':'kapalı'}</button><button class="btn" data-k="stest">Sesi dene<small>Duymuyorsan telefonun ses düzeyini aç</small></button><button class="btn" data-k="q">Görüntü: ${SET.q?'yüksek':'düşük'}<small>Eski telefonlarda düşük seç</small></button></div>${XA.setsExtra?XA.setsExtra():''}
+ overlay(`<div style="height:4vh"></div><h2>Ayarlar</h2><p class="muted" style="margin:0 0 6px">Görünüm</p>${seg('thm',SET.thm||'dark',[['dark','Gece (koyu)'],['light','Gündüz (açık)']])}<div class="menu" style="margin-top:10px"><button class="btn" data-k="snd">Ses: ${SET.snd?'açık':'kapalı'}</button><button class="btn" data-k="mus">Müzik: ${EK.muzik.label()}</button><button class="btn" data-k="amb">Ortam sesi: ${SET.amb?'açık':'kapalı'}</button><button class="btn" data-k="stest">Sesi dene<small>Duymuyorsan telefonun ses düzeyini aç</small></button><button class="btn" data-k="q">Görüntü: ${SET.q?'yüksek':'düşük'}<small>Eski telefonlarda düşük seç</small></button></div>${XA.setsExtra?XA.setsExtra():''}
 <h3>Erişilebilirlik</h3><p class="muted" style="margin:0 0 6px">Yazı boyutu</p>${seg('afz',fz,[[0,'Normal'],[1,'Büyük'],[2,'En büyük']])}
 <div class="menu" style="margin-top:10px"><button class="btn" data-k="cb">Renk körü desteği: ${SET.cb?'açık':'kapalı'}<small>Renklerin yanına şekil ve numara koyar; boya karışımında yakınlık göstergesi açar</small></button>
 <button class="btn" data-k="rm">Hareketi azalt: ${SET.rm?'açık':'kapalı'}<small>Titreyen, süzülen süs animasyonlarını durdurur</small></button><button class="btn" data-k="jump">Ani tuzak görüntüleri: ${SET.jump===0?'kapalı':'açık'}<small>Usta patikalarında tuzağa basınca ekranı kaplayan yaratık. Kapalıyken yalnız kırmızı bir parlama olur.</small></button></div>
@@ -566,7 +566,7 @@ function act(k){unlock();const i=k.indexOf(':'),a=i<0?k:k.slice(0,i),b=i<0?'':k.
  switch(a){
   case 'go':return go(b);
   case 'hint':return hint(b);case 'sec':return secret(b);
-  case 'book':return book();case 'pause':return pause();case 'pbook':return book();case 'pboard':return board();case 'psnd':SET.snd^=1;save();if(SET.snd)unlock();else HA&&HA.pause();ambFor(true);return pause();case 'pguide':return guide(0,'pause');case 'close':return closeOv();case 'menu':return menu();
+  case 'book':return book();case 'pause':return pause();case 'pbook':return book();case 'pboard':return board();case 'psnd':SET.snd^=1;save();if(SET.snd)unlock();else HA&&HA.pause();ambFor(true);return pause();case 'pmus':EK.muzik.cycle();return pause();case 'pguide':return guide(0,'pause');case 'close':return closeOv();case 'menu':return menu();
   case 'lflip':S.ltr.flip[+b]^=1;SFX.page();return lcheck();
   case 'lup':{const o=S.ltr.ord,p=+b;[o[p-1],o[p]]=[o[p],o[p-1]];SFX.page();return lcheck()}
   case 'card':S.sel=S.sel===b?null:b;SFX.click();return render();
@@ -598,6 +598,7 @@ function act(k){unlock();const i=k.indexOf(':'),a=i<0?k:k.slice(0,i),b=i<0?'':k.
   case 'code':{const v=($('codeIn').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,10);if(v.length<3)return toast('Vaka kodu en az 3 karakter olmalı.');return startCase(v,CODED)}
   case 'snd':SET.snd^=1;save();if(SET.snd)unlock();else HA&&HA.pause();ambFor(true);return sets();
   case 'stest':unlock();SFX.good();setTimeout(()=>{SFX.note(0);SFX.note(2)},600);return toast(SET.snd?'Ses çalınıyor… Duymuyorsan telefonun ses düzeyini aç.':'Ses kapalı: önce sesi aç.');
+  case 'mus':EK.muzik.cycle();return sets();
   case 'amb':SET.amb^=1;save();ambFor(true);return sets();
   case 'lens':{const [l,ret]=b.split(':');SFX.click();setLens(l);return ret==='book'?book():render()}
   case 'refill':return refill();
@@ -635,6 +636,6 @@ return{kit,Art,SFX,sleep,toast,pts,gain,hud,card,board,gainLens,setLens,ambFor,g
  get S(){return S},get cb(){return !!SET.cb},get L(){return [lx,ly]},get P(){return P},get busy(){return busy},set busy(v){busy=v},
  add(def){autoRanks(def);CASES[def.id]=def;ORDER.push(def.id)},
  on(n,f){(HOOK[n]=HOOK[n]||[]).push(f)},emit,XA,save:()=>save(),act:k=>act(k),closeOv:()=>closeOv(),book:()=>book(),get C(){return C},paused:()=>paused(),isSolved:id=>isSolved(id),tierOf:id=>tierOf(id),inTier:t=>inTier(t),
- get CASES(){return CASES},get SET(){return SET},RNG,DIFF, setGenel(L){GENEL=Array.isArray(L)?L:[]}, // çevrimiçi genel sıralama buraya gelecek // denge testi ve araçlar için
+ get CASES(){return CASES},get SET(){return SET},get AC(){return AC},RNG,DIFF, setGenel(L){GENEL=Array.isArray(L)?L:[]}, // çevrimiçi genel sıralama buraya gelecek // denge testi ve araçlar için
  start(){if(hot&&hot.ready)hot.ready(boot);else boot(null)}};
 })();
