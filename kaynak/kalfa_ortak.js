@@ -226,6 +226,7 @@ addEventListener('pointerup',()=>{const d=dg;dg=null;if(d&&d.n&&dragOK()&&M[E.CA
 const person=(x,y,s,head,C,glow)=>{const st=`stroke="${glow||'#fff'}" stroke-width="1.2"`;return `<g transform="translate(${x},${y}) scale(${s})"><path d="M-26 0 Q-32 -60 -14 -84 Q0 -94 14 -84 Q32 -60 26 0Z" fill="${C.INK}" ${st}/><circle cx="0" cy="-100" r="15" fill="${C.INK}" ${st}/>${head||''}</g>`};
 
 // ---------- vaka kurucu ----------
+// Yerde need:['a','b'] varsa o yerler çözülmeden açılmaz; lock o sırada gösterilen kısa sözdür.
 // sp: {id,title,C,HN,HLOC,stations:[{k,n,m,p,rule,done(o),msg,card,gain,scene:{…}}],final:{m,rule,sky,art,toast},map,cards,questions,T,…}
 const make=sp=>{const C=sp.C,HID=Object.keys(sp.HN),L=sp.stations,F={...sp.final,k:'final',n:null},sky=`<rect width="600" height="800" fill="url(#sky)"/>`;
  const at=()=>S().scene==='saklanma'?F:L.find(l=>l.k===S().scene),st=q=>S().st.z[q.k];
@@ -246,9 +247,9 @@ const make=sp=>{const C=sp.C,HID=Object.keys(sp.HN),L=sp.stations,F={...sp.final
   fragments:[...new Set(L.flatMap(l=>l.gain||[]))],puzzles:[...L.map(l=>l.k),'q1','q2','q3','final'],runes:[],letterFr:['m1','m2','m3'],letterTitle:sp.letterTitle,cards:sp.cards,questions:sp.questions,startLenses:['mavi','kirmizi'],
   onLetter:()=>E.card('mektup'),onEnter:n=>{if(n!=='map')K.entry(sp.entry[0],sp.entry[1])},fixState:s=>{s.st.asked=s.st.asked||{};s.st.bad=s.st.bad||{}},
   lenses:sp.lenses,inkLens:'mavi',oilRate:.13,oilPanelAt:70,soundKey:s=>L.filter(l=>s.done[l.k]).length+(s.done.final?'d':''),secrets:sp.secrets,ranks:[[1500,'Efsane Fenerci'],[1000,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],endText:sp.endText,teaser:sp.teaser,
-  generate(R,lv='normal'){const li={kolay:0,normal:1,usta:2}[lv],o={hide:R.pick(HID)};[...L,F].forEach(q=>o[q.k]=M[q.m].gen(R,li,q.p));do{o.ltrOrd=R.shuffle([0,1,2])}while(o.ltrOrd.join()==='0,1,2');do{o.ltrFlip=[0,1,2].map(()=>R.int(2))}while(!o.ltrFlip.some(Boolean));return o},
+  generate(R,lv='normal'){const li={kolay:0,normal:1,usta:2}[lv],o={hide:R.pick(HID)};[...L,F].forEach(q=>o[q.k]=M[q.m].gen(R,li,q.p,o));do{o.ltrOrd=R.shuffle([0,1,2])}while(o.ltrOrd.join()==='0,1,2');do{o.ltrFlip=[0,1,2].map(()=>R.int(2))}while(!o.ltrFlip.some(Boolean));return o},
   freshState:o=>({z:init(o),bad:{},asked:{},...(sp.state||{})}),letter:()=>sp.letter,ink:o=>sp.ink(o),evidence:(o,s)=>`<h3>Çözülen yerler</h3><p>${L.filter(l=>s.done[l.k]).map(l=>l.n).join(' · ')||'<span class="muted">Henüz yok.</span>'}</p>`,
-  hints,kx:Object.fromEntries([...L.map(l=>[l.k,l.m]),['saklanma',F.m]]),
+  hints,kc:C,redirect:n=>{const q=L.find(l=>l.k===n),e=q&&(q.need||[]).find(k=>!S().done[k]);if(!e)return null;setTimeout(()=>E.toast(q.lock),60);return 'map'},kx:Object.fromEntries([...L.map(l=>[l.k,l.m]),['saklanma',F.m]]),
   actions:{z,zbas:()=>{const q=at();if(!q||S().done[q.k])return;S().st.z[q.k]=M[q.m].init(P()[q.k]);E.renderUI()},hideout:()=>{if(!qs())return;E.go('saklanma');setTimeout(()=>E.toast(`${sp.HN[P().hide]}… ${F.toast}`),700)},talk:b=>K.talk(+b,sp.T),ask:b=>K.ask(b,sp.T),...(sp.actions||{})}})};
 E.kx={M,make,person,T,COL,H:{Z,tick,plate,btn,SHP,DR,DN,dragging:()=>!!(dg&&dg.n>1),drag:()=>!!(dg&&dg.n)}};
 })();

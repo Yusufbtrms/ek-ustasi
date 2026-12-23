@@ -45,5 +45,5 @@ X.make({id:'vaka25',title:'Vaka 25 · Çılgın Mucit',C,HN,back:'Makineye dön'
  lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık görünmez mürekkebi gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık yağ izlerini gösterir.'}},
  secrets:{fare25:{name:'Tamirci fare',msg:'Sırtında yedek parça taşıyor. Evin asıl ustası o.'},kuru:{name:'Unutulmuş kurabiye',msg:'Makineden çıkmış. Tadı biraz vida.'},robotcuk:{name:'Küçük robot',msg:'Mavi ışıkta uyandı! +1 ateş böceği.',reward:s=>s.ff+=1},yay:{name:'Kaçan yay',msg:'Boing!'}},
  badges:[{id:'uzamsal',n:'Üç Boyutlu Kafa',d:'Küp tezgâhını hiç yanılmadan çöz.',g:'eye',t:s=>!s.st.bad.kup},{id:'mucit',n:'Yılın Mucidi',d:'Çılgın Mucit’i Usta denemesinde çöz.',g:'star',t:s=>s.diff==='usta'}],
- endText:'Nezih artık ayağına bir zil bağlayıp uyuyor. Zil her gece çalıyor.',teaser:'Makinenin altından eski bir fotoğraf çıktı. Bugüne kadar gezdiğin bütün yerler tek karede duruyordu. Yolun devamı yakında…'});
+ endText:'Nezih artık ayağına bir zil bağlayıp uyuyor. Zil her gece çalıyor.',teaser:'Makinenin altından eski bir fotoğraf çıktı. Kasabanın çatıları görünüyordu. Bacaların birinde pelerinli bir gölge duruyordu ve sana bakıyordu.'});
 })();
