@@ -129,7 +129,7 @@ Genel sıralama şimdilik yalnızca bu cihazdaki oyuncuyu içerir; çevrimiçi s
 > **Deneme sürümü:** Şu an bütün bölümler açık (`kaynak/motor.js` içinde `OPENALL=true`). Yayından önce `false` yapılınca kilitler geri gelir.
 Bölümler zorluğa göre üç seviyeye ayrılır; her bölüm kendi seviyesinde oynanır.
 - **Çırak** (puan ×0,7): Fenerci'nin çıraklığı. Öğretmen Nazım her bölümde bir şey öğretir; bölümler kısa, yağ yavaş biter. 10 bölüm.
-- **Kalfa** (puan ×1): Oyunun asıl vakaları (Vaka 1–15). Çırak'ın ilk 5 bölümü bitince açılır; ya da "Bu türü biliyorum, Kalfa'dan başla" ile hemen açılır. En çok bölüm bu seviyede olacak.
+- **Kalfa** (puan ×1): Oyunun asıl vakaları (Vaka 1–20). Çırak'ın ilk 5 bölümü bitince açılır; ya da "Bu türü biliyorum, Kalfa'dan başla" ile hemen açılır. En çok bölüm bu seviyede olacak.
 - **Usta** (puan ×1,5): **Lonca Arşivi**, Fenerciler Loncası'nın kapanmamış eski dosyaları. Ayrıntılar aşağıda, "Usta: Lonca Arşivi" bölümünde.
 
 **Usta denemesi:** Çözülmüş bir Kalfa vakası, bölüm sayfasından daha zor bulmacalarla yeniden oynanabilir (puan ×1,5): uzun diziler, 5×5 mantık çizelgesi, değişmeyen şifre tahtası, sahte delikli harita, 6 kavşaklı kanal, yağ hızlı biter. Aynı kod Usta denemesinde farklı bulmacalar verir.
@@ -375,7 +375,7 @@ Bütün vakaları tek bir kişi yönetiyordu: Usta. İzler ilk vakanın köyüne
 - Panoda üç soru: Usta kim, ne istiyordu, nerede?
 - Özel rozetler: **Şafak Fenercisi** (finali Usta seviyesinde çöz) ve **Kilit Ustası** (kasayı ilk denemede aç).
 
-## Vaka 11–15: Bağımsız vakalar
+## Vaka 11–20: Bağımsız vakalar
 "Son Fener"den sonra gelen, ana hikâyeye bağlı olmayan vakalar. Her biri kendi içinde başlar ve biter. Hepsi ortak kurucuyu kullanır (`kaynak/kalfa_ortak.js`): vaka dosyasında yalnız hikâye, çizim, kanıt ve hangi yerde hangi bulmacanın olduğu yazar. Bulmacalar koda göre değişir ve çözümü olduğu üretilirken denetlenir.
 
 ### Vaka 11: Şekerci Dükkânı
@@ -409,6 +409,33 @@ Oyuncak kırmızısı ve tereyağı sarısı. Oyuncakları çalıştıran altın
 - Tren düzenleri hazır bankadan gelir (her zorlukta 30): kolay 5–6, normal 9–11, Usta 14 ve üstü hamle.
 - Rozetler: **Programcı**, **Oyuncak Ustası**.
 
+> Vaka 16'dan sonra ek getirme oyunu yok. Kelime oyunları bambaşka türlerden: çark, zincir, kelime avı, çapraz bulmaca gibi.
+
+### Vaka 16: Lunapark Gecesi
+Mor gece, pembe ve sarı ışıklar. Atlıkarıncanın altın atı Uğur kayıp.
+- **Farklı giriş:** Harita dönen bir dönme dolap; çözülen her yerde dolap döner.
+- **Bulmacalar:** tersten okunan kelimeler, harf çarkı (parmakla çizilir), ikiye bölünmüş kelimelerle kart eşleme, renk sırası tahmini, dondurma ayırma; finalde kayan parçalı resim. Aksiyon: **Ördek avı**.
+
+### Vaka 17: Gece Radyosu
+Petrol yeşili ve turuncu. Gece yayınına her gece gizli bir ses karışıyor.
+- **Farklı giriş:** Harita bir radyo; ◀ ▶ ile kanal gezilir.
+- **Bulmacalar:** kelime zinciri, harf tahmini, ünlü harfleri silinmiş kelimeler, kablo bağlama, büyük-küçük ses masası; finalde kelime kilidi (kaç harf yerinde?). Aksiyon: **Frekans kaçıyor**.
+
+### Vaka 18: Orman Kampı
+Kampın yemekleri her gece kayboluyor.
+- **Farklı giriş:** Haritada her çözümle gündüzden geceye geçilir.
+- **Bulmacalar:** cümlede saklı hayvan, hedef sayı, çadır yerleştirme, çanta sığdırma, atasözü dizme; finalde bütün harflerin kullanıldığı harf yumağı. Aksiyon: **Ateşi koru**.
+
+### Vaka 19: Büyük Maç
+Çim yeşili, lacivert ve kırmızı. Kupa maçtan önce kayıp.
+- **Farklı giriş:** Harita futbol sahası; top yerler arasında paslaşır, çözülen her yer skora yazılır.
+- **Bulmacalar:** hece birleştirme, kelimeleri dörderli gruplama, tek çizgi pas, kelime avı, bayrak boyama; finalde topları iterek yerine götürme. Aksiyon: **Kaleci sensin**.
+
+### Vaka 20: Sabah Baskısı
+Gazete kâğıdı ve mürekkep. İlk sayfa bomboş çıktı.
+- **Farklı giriş:** Harita boş bir gazete sayfası; çözdükçe dolar.
+- **Bulmacalar:** yazım yanlışı avı, iki ipucu tek kelime, yırtık manşet şeritleri, sayfa bölme, kâğıt ruloları; finalde çapraz bulmaca. Aksiyon: **Son baskı**.
+
 ## Telefona kurmak
 - **iPhone (Safari):** Paylaş → Ana Ekrana Ekle
 - **Android (Chrome):** Menü → Uygulamayı yükle / Ana ekrana ekle
@@ -424,9 +451,10 @@ Oyuncak kırmızısı ve tereyağı sarısı. Oyuncakları çalıştıran altın
 | `kaynak/merak.js` | Merak bağları: her bölümün merak sorusu ve "Önceki bölümde" özeti. |
 | `kaynak/rehber.js` | Öğretici: gösterici tur motoru, ilk giriş ve Çırak 1–4 turları, Görevler, Takıldın mı?, Fenerci Adayı Belgesi. |
 | `kaynak/usta1.js` | Usta 1 (Lonca Arşivi): Kâtibin Son Sayfası. |
-| `kaynak/aksiyon.js` | Aksiyon anları motoru: Kalfa vakalarının ve Usta kapılarının 24 kısa oyunu; dokunma, zorluk, kayıp ve "Kolay geç". |
+| `kaynak/aksiyon.js` | Aksiyon anları motoru: Kalfa vakalarının ve Usta kapılarının 29 kısa oyunu; dokunma, zorluk, kayıp ve "Kolay geç". |
 | `kaynak/kalfa_ortak.js` | Kalfa 11 ve sonrası: 17 bulmaca mekaniği ve vaka kurucu. |
 | `kaynak/kalfa_ortak2.js` | Kalfa 14–15 için 10 mekanik daha. |
+| `kaynak/kalfa_ortak3.js` | Kalfa 16–20 için 22 mekanik: 17'si ek konusu olmayan kelime oyunu. |
 | `kaynak/kalfa_aksiyon.js` | Hangi Kalfa vakasında hangi aksiyon anının, hangi yerden önce oynanacağı. |
 | `kaynak/usta_ortak.js` | Usta ortak parçaları: atlas (sayfalı harita), kapı sahnesi, tuzak yaratıkları, konuşma düzeni, kuşkulu kartları, mektup. |
 | `kaynak/usta2.js` | Usta 2: Çalmayan Çan. |
@@ -445,7 +473,7 @@ Oyuncak kırmızısı ve tereyağı sarısı. Oyuncakları çalıştıran altın
 | `kaynak/vaka8.js` | Vaka 8'in hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka9.js` | Vaka 9'un hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka10.js` | Vaka 10'un (final) hikâyesi, sahneleri ve bulmacaları. |
-| `kaynak/vaka11.js` – `vaka15.js` | Bağımsız vakalar: hikâye, çizim, kanıtlar ve hangi yerde hangi bulmaca. |
+| `kaynak/vaka11.js` – `vaka20.js` | Bağımsız vakalar: hikâye, çizim, kanıtlar ve hangi yerde hangi bulmaca. |
 | `kaynak/sayfa.html` | Sayfa iskeleti ve görünüm (CSS). |
 | `build.py` | Kaynak dosyaları tek dosyalık `index.html` içinde birleştirir. |
 | `index.html` | Oynanan dosya (üretilir, elle düzenlenmez). |

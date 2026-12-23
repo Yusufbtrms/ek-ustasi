@@ -56,5 +56,5 @@ X.make({id:'vaka15',title:'Vaka 15 · Oyuncak Fabrikası',C,HN,back:'Banda dön'
  lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık görünmez mürekkebi gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık yağ izlerini gösterir.'}},
  secrets:{fare15:{name:'Kurmalı fare',msg:'Anahtarsız da olsa iki adım attı.'},topac:{name:'Eski topaç',msg:'Kırk yıldır dönmeyi bekliyor.'},kus15:{name:'Teneke kuş',msg:'Mavi ışıkta öten teneke kuş! +1 ateş böceği.',reward:s=>s.ff+=1},ayicik:{name:'Unutulan ayıcık',msg:'Etiketinde yazıyor: "Beni eve götür."'}},
  badges:[{id:'programci',n:'Programcı',d:'Robotu ilk çalıştırmada yıldıza ulaştır.',g:'star',t:s=>!s.st.bad.robot},{id:'oyuncakci',n:'Oyuncak Ustası',d:"Oyuncak Fabrikası'nı Usta denemesinde çöz.",g:'three',t:s=>s.diff==='usta'}],
- endText:'Altın anahtar yerinde dönüyor. Fabrika artık Oyuncak Müzesi ve bekçisi yine İdris.',teaser:"Teneke kuş son kez öttü ve ağzından küçük bir kâğıt düştü: \"Arşivde kapanmamış dosyalar var.\""});
+ endText:'Altın anahtar yerinde dönüyor. Fabrika artık Oyuncak Müzesi ve bekçisi yine İdris.',teaser:"Teneke kuş son kez öttü ve ağzından bir bilet düştü: \"Lunapark, bu gece son gösteri.\""});
 })();
