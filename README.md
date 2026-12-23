@@ -87,6 +87,9 @@ Kalfa vakalarında, Pano'daki soruları çözüp **son yere** (değirmen, kanal,
 | 8 · Cam Sera | Arı sürüsü | Çiçeğe uçan arılara dokunup kov, 14 sn koru. |
 | 9 · Ebru Atölyesi | Son damla | Halka altına gelince "Damlat" (5 isabet). |
 | 10 · Son Fener | Son kovalamaca | "Koş" ile arayı kapat; fıçı gelince "Zıpla". |
+| 11 · Şekerci Dükkânı | Şeker yağmuru | Kavanozu gezdir, 10 şeker yakala, biberden kaç. |
+| 12 · Balon Şenliği | Dar geçit | "Ateşle" ile yüksel, kayaların arasından 7 geçit geç. |
+| 13 · Suskun Orkestra | Son prova | Nota sarı çizgiye gelince altındaki tuşa bas (12 nota). |
 
 - **Zorluk:** Kolay denemede oyun biraz yavaş, Usta denemesinde biraz hızlıdır.
 - **Kaybedince** ekran sarsılır, −15 puan, yeniden denenir. İki kayıptan sonra **Kolay geç** (−30 puan) çıkar.
@@ -124,7 +127,7 @@ Genel sıralama şimdilik yalnızca bu cihazdaki oyuncuyu içerir; çevrimiçi s
 > **Deneme sürümü:** Şu an bütün bölümler açık (`kaynak/motor.js` içinde `OPENALL=true`). Yayından önce `false` yapılınca kilitler geri gelir.
 Bölümler zorluğa göre üç seviyeye ayrılır; her bölüm kendi seviyesinde oynanır.
 - **Çırak** (puan ×0,7): Fenerci'nin çıraklığı. Öğretmen Nazım her bölümde bir şey öğretir; bölümler kısa, yağ yavaş biter. 10 bölüm.
-- **Kalfa** (puan ×1): Oyunun asıl vakaları (Vaka 1–10). Çırak'ın ilk 5 bölümü bitince açılır; ya da "Bu türü biliyorum, Kalfa'dan başla" ile hemen açılır. En çok bölüm bu seviyede olacak.
+- **Kalfa** (puan ×1): Oyunun asıl vakaları (Vaka 1–13). Çırak'ın ilk 5 bölümü bitince açılır; ya da "Bu türü biliyorum, Kalfa'dan başla" ile hemen açılır. En çok bölüm bu seviyede olacak.
 - **Usta** (puan ×1,5): **Lonca Arşivi**, Fenerciler Loncası'nın kapanmamış eski dosyaları. Ayrıntılar aşağıda, "Usta: Lonca Arşivi" bölümünde.
 
 **Usta denemesi:** Çözülmüş bir Kalfa vakası, bölüm sayfasından daha zor bulmacalarla yeniden oynanabilir (puan ×1,5): uzun diziler, 5×5 mantık çizelgesi, değişmeyen şifre tahtası, sahte delikli harita, 6 kavşaklı kanal, yağ hızlı biter. Aynı kod Usta denemesinde farklı bulmacalar verir.
@@ -370,6 +373,27 @@ Bütün vakaları tek bir kişi yönetiyordu: Usta. İzler ilk vakanın köyüne
 - Panoda üç soru: Usta kim, ne istiyordu, nerede?
 - Özel rozetler: **Şafak Fenercisi** (finali Usta seviyesinde çöz) ve **Kilit Ustası** (kasayı ilk denemede aç).
 
+## Vaka 11–13: Bağımsız vakalar
+"Son Fener"den sonra gelen, ana hikâyeye bağlı olmayan vakalar. Her biri kendi içinde başlar ve biter. Üçü de ortak kurucuyu kullanır (`kaynak/kalfa_ortak.js`): vaka dosyasında yalnız hikâye, çizim, kanıt ve hangi yerde hangi bulmacanın olduğu yazar. Bulmacalar koda göre değişir ve çözümü olduğu üretilirken denetlenir.
+
+### Vaka 11: Şekerci Dükkânı
+Gül pembesi, nane ve karamel. Yüz yıllık gül lokumu tarifi bayramdan bir gece önce kilitli çekmeceden kayboldu.
+- **Farklı giriş:** Harita dükkânın rafları; çözülen yerin kavanozu şekerle dolar.
+- **Bulmacalar:** şekerleri tüplerde renge ayırma, kutuyu boşluksuz doldurma, aynı şekerleri iple bağlama (parmakla çizilir), fiyat hesabı, **isim tamlaması ekleri** (gül reçel-i, elma pasta-sı); finalde çuval itme.
+- Rozetler: **Kutu Ustası**, **Tarifçi**.
+
+### Vaka 12: Balon Şenliği
+Gök mavisi ve mercan. Yarış sabahı dev balon Turna yerinde yok.
+- **Farklı giriş:** Balonla üç kat arasında yüksel ve alçal; her katta başka yerler var.
+- **Bulmacalar:** tek çizgide halat germe (parmakla çizilir), sepeti ağırlık × uzaklık ile dengeleme, komşu parçaları farklı renge boyama, **sıra sayısı ekleri** (altı-ncı, dörd-üncü), rüzgâr katmanlarıyla bayrağa inme; finalde sayılardan fırtına bulutlarını bulma.
+- Rozetler: **Balon Pilotu**, **Fırtına Avcısı**.
+
+### Vaka 13: Suskun Orkestra
+Bordo kadife ve altın. Gece Senfonisi'nin son sayfası kayıp.
+- **Farklı giriş:** Karanlık sahne; çözülen her çalgının üstüne ışık vurur ve arka plan ezgisine yeni bir ses katılır.
+- **Bulmacalar:** ölçüleri dört vuruşa tamamlama, dalgaları üst üste getirerek akort, siyah-beyaz tuşlar, delikli müzik kutusu kartları, **kelime merdiveni** (SAZ → KAZ → KAR); finalde solistleri satır, sütun ve renge göre yerleştirme.
+- Rozetler: **Keskin Kulak**, **Maestro**.
+
 ## Telefona kurmak
 - **iPhone (Safari):** Paylaş → Ana Ekrana Ekle
 - **Android (Chrome):** Menü → Uygulamayı yükle / Ana ekrana ekle
@@ -385,7 +409,8 @@ Bütün vakaları tek bir kişi yönetiyordu: Usta. İzler ilk vakanın köyüne
 | `kaynak/merak.js` | Merak bağları: her bölümün merak sorusu ve "Önceki bölümde" özeti. |
 | `kaynak/rehber.js` | Öğretici: gösterici tur motoru, ilk giriş ve Çırak 1–4 turları, Görevler, Takıldın mı?, Fenerci Adayı Belgesi. |
 | `kaynak/usta1.js` | Usta 1 (Lonca Arşivi): Kâtibin Son Sayfası. |
-| `kaynak/aksiyon.js` | Aksiyon anları motoru: Kalfa vakalarının ve Usta kapılarının 19 kısa oyunu; dokunma, zorluk, kayıp ve "Kolay geç". |
+| `kaynak/aksiyon.js` | Aksiyon anları motoru: Kalfa vakalarının ve Usta kapılarının 22 kısa oyunu; dokunma, zorluk, kayıp ve "Kolay geç". |
+| `kaynak/kalfa_ortak.js` | Kalfa 11 ve sonrası: 17 bulmaca mekaniği ve vaka kurucu. |
 | `kaynak/kalfa_aksiyon.js` | Hangi Kalfa vakasında hangi aksiyon anının, hangi yerden önce oynanacağı. |
 | `kaynak/usta_ortak.js` | Usta ortak parçaları: atlas (sayfalı harita), kapı sahnesi, tuzak yaratıkları, konuşma düzeni, kuşkulu kartları, mektup. |
 | `kaynak/usta2.js` | Usta 2: Çalmayan Çan. |

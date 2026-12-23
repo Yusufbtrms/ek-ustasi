@@ -201,6 +201,33 @@ Object.assign(GATES,{
    u+=`<g opacity=".85">${U.person(Math.min(560,200+g.gap*3.4),600,.42,'#8a6a9a')}</g>`;
    if(g.b)u+=`<g transform="translate(${g.b.x.toFixed(0)},585)"><ellipse rx="22" ry="16" fill="#6a4a2a" stroke="#3a2a1a" stroke-width="3" transform="rotate(${(g.t*400)%360})"/></g>`;
    return u+U.person(150,g.j>0?520:600,.42,U.GOLD)+BTN(40,700,250,82,'Koş','k')+BTN(310,700,250,82,'Zıpla','z')}}});
+
+// ---------- Kalfa 11–13 ----------
+Object.assign(GATES,{
+ // Kalfa 11: raftan düşen şekerleri kavanoza topla, biberden kaç.
+ seker:{n:'Şeker yağmuru',r:'Raf devrildi! Kavanozu ◀ ▶ ile gezdir, <b>10 şeker</b> yakala. <b>Kırmızı biberden</b> kaç!',
+  init:z=>({t:0,p:2,n:0,miss:0,f:[],sp:.3,z}),
+  tick(g,dt){g.t+=dt;if(g.t>32)return 'lose';g.sp-=dt;if(g.sp<=0){let l=Math.floor(rnd()*5);if(g.f.length){const q=g.f[g.f.length-1].l;l=Math.max(0,Math.min(4,q+Math.floor(rnd()*5)-2))}g.f.push({l,y:270,b:rnd()<.25});g.sp=(.95-Math.min(.3,g.t*.015))/g.z}
+   for(const f of g.f){f.y+=(215+g.t*5)*g.z*dt;if(f.y>=610&&!f.k){f.k=1;if(f.l===g.p){if(f.b){g.miss++;E.SFX.bad()}else{g.n++;E.SFX.tone(500+g.n*30,.08,'triangle',.05)}}else if(!f.b){g.miss++;E.SFX.tone(180,.1,'sine',.05)}if(g.n>=10)return 'win';if(g.miss>=4)return 'lose'}}g.f=g.f.filter(f=>f.y<660&&!(f.k&&f.l===g.p))},
+  tap(g,a){g.p=cl(g.p+ +a,0,4)},
+  draw(g){let u=BAR(g.n/10,'#9ff3c0')+T(300,252,`Şeker ${g.n}/10 · Hata ${g.miss}/4`,{s:17});for(const f of g.f)u+=f.b?`<path transform="translate(${100+f.l*100},${f.y.toFixed(0)})" d="M-6 -20 Q22 -14 12 14 Q6 26 -8 28 Q4 6 -14 -8Z" fill="#e02a1a" stroke="#fff" stroke-width="2"/>`:`<g transform="translate(${100+f.l*100},${f.y.toFixed(0)}) rotate(${(f.y*1.3%360).toFixed(0)})"><path d="M-30 -11 L-13 0 L-30 11Z M30 -11 L13 0 L30 11Z" fill="#ffd0e0"/><circle r="15" fill="${['#ff8ab0','#8ae0c0','#ffd860'][f.l%3]}" stroke="#fff" stroke-width="2"/></g>`;
+   u+=`<g transform="translate(${100+g.p*100},640)"><path d="M-42 -40 V20 Q-42 34 -28 34 H28 Q42 34 42 20 V-40" fill="#ffffff40" stroke="#fff" stroke-width="5"/>${Array.from({length:g.n},(_,i)=>`<circle cx="${-24+i%4*16}" cy="${22-Math.floor(i/4)*15}" r="7" fill="#ff8ab0"/>`).join('')}</g>`;return u+BTN(40,700,250,82,'◀','-1')+BTN(310,700,250,82,'▶','1')}},
+ // Kalfa 12: balonu kayaların arasından geçir.
+ balon:{n:'Dar geçit',r:'Kayalıktan geç! <b>Ateşle</b>\'ye basınca balon yükselir, bırakınca alçalır. 7 geçit.',
+  init:z=>({t:0,y:470,v:0,n:0,hp:2,o:[{x:720,c:470}],z}),
+  tick(g,dt){g.t+=dt;g.v=Math.min(170,g.v+260*dt);g.y=cl(g.y+g.v*dt,290,665);g.inv=Math.max(0,(g.inv||0)-dt);const gap=112;if(g.y>=665||g.y<=290)g.v*=.3;if(g.y>=665&&!g.inv){g.hp--;g.inv=1.2;g.v=-150;E.SFX.bad();if(g.hp<=0)return 'lose'}
+   for(const o of g.o){o.x-=135*g.z*dt;if(Math.abs(o.x-160)<44&&Math.abs(g.y-o.c)>gap-26&&!g.inv){g.hp--;g.inv=1.3;E.SFX.bad();if(g.hp<=0)return 'lose'}if(o.x<100&&!o.k){o.k=1;g.n++;E.SFX.tone(500+g.n*50,.1,'triangle',.05);if(g.n>=7)return 'win'}}
+   const l=g.o[g.o.length-1];if(l.x<450)g.o.push({x:l.x+270,c:cl(l.c+(rnd()-.5)*230,390,560)});g.o=g.o.filter(o=>o.x>-60)},
+  tap(g){g.v=Math.max(-170,g.v-125);E.SFX.tone(140,.15,'sawtooth',.03)},
+  draw(g){let u=BAR(g.n/7,'#9ff3c0')+T(300,252,`Geçit ${g.n}/7 · Can ${'♥'.repeat(Math.max(0,g.hp))}`,{s:17});for(const o of g.o)u+=`<path d="M${o.x-34} 268 L${o.x-24} ${o.c-128} L${o.x} ${o.c-112} L${o.x+24} ${o.c-130} L${o.x+34} 268Z M${o.x-36} 696 L${o.x-22} ${o.c+130} L${o.x} ${o.c+112} L${o.x+22} ${o.c+128} L${o.x+36} 696Z" fill="#8a7a6a" stroke="#d8c8b0" stroke-width="3"/>`;
+   return u+`<g transform="translate(160,${g.y.toFixed(0)})" opacity="${g.inv&&Math.sin(g.t*30)>0?.4:1}"><path d="M0 -40 Q32 -40 30 -10 Q24 12 9 20 H-9 Q-24 12 -30 -10 Q-32 -40 0 -40Z" fill="#e0603a" stroke="#fff" stroke-width="2.5"/><path d="M0 -40 Q14 -14 5 20 H-5 Q-14 -14 0 -40Z" fill="#ffd84a"/><rect x="-8" y="25" width="16" height="12" rx="2" fill="#a87040" stroke="#fff"/>${g.v<0?'<path d="M-4 24 Q0 10 4 24Z" fill="#fff080"/>':''}</g>`+BTN(150,704,300,82,'Ateşle','a')}},
+ // Kalfa 13: notalar çizgiye gelince aynı tuşa bas.
+ nota:{n:'Son prova',r:'Notalar iniyor. Nota <b>sarı çizgiye gelince altındaki tuşa</b> bas. 12 nota.',
+  init:z=>({t:0,n:0,miss:0,f:[],sp:.5,z}),
+  tick(g,dt){g.t+=dt;g.sp-=dt;if(g.sp<=0){g.f.push({l:Math.floor(rnd()*3),y:270});g.sp=(1-Math.min(.35,g.t*.02))/g.z}for(const f of g.f)f.y+=(200+g.t*5)*g.z*dt;if(g.f.length&&g.f[0].y>685){g.f.shift();g.miss++;E.SFX.bad();if(g.miss>=3)return 'lose'}},
+  tap(g,a){a=+a;const i=g.f.findIndex(f=>f.l===a&&Math.abs(f.y-630)<58);if(i>=0){g.f.splice(i,1);g.n++;g.hl=[a,g.t];E.SFX.tone([330,392,494][a],.3,'sine',.09);if(g.n>=12)return 'win'}else{g.miss++;E.SFX.bad();if(g.miss>=3)return 'lose'}},
+  draw(g){let u=BAR(g.n/12,'#9ff3c0')+T(300,252,`Nota ${g.n}/12 · Hata ${g.miss}/3`,{s:17});u+=[0,1,2].map(i=>`<rect x="${48+i*172}" y="268" width="160" height="424" rx="8" fill="${g.hl&&g.hl[0]===i&&g.t-g.hl[1]<.2?'#ffe08a55':'#ffffff14'}"/>`).join('')+`<rect x="44" y="624" width="512" height="12" rx="6" fill="${U.GOLD}"/>`;
+   u+=g.f.map(f=>`<g transform="translate(${128+f.l*172},${f.y.toFixed(0)})"><ellipse rx="22" ry="16" transform="rotate(-18)" fill="${['#ff9ab0','#9ad8ff','#b8f0b0'][f.l]}" stroke="#fff" stroke-width="3"/><path d="M20 -6 V-56 Q38 -44 32 -26" stroke="#fff" stroke-width="4" fill="none"/></g>`).join('');return u+['●','▲','■'].map((c,i)=>BTN(48+i*172,704,160,82,c,''+i,['#7a2a3a','#2a4a6a','#2a5a34'][i])).join('')}}});
 AK.GATES=GATES;AK.T=T;AK.BTN=BTN;
 // Dokunmalar: data-gt taşıyan öğeye pointerdown. "start" sahnedeki oyunu başlatır, ötekiler oyuna gider.
 document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('[data-gt]');if(!t)return;const sv=document.getElementById('svg');let x=0,y=0;try{const p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(sv.getScreenCTM().inverse());x=q.x;y=q.y}catch(_){}
@@ -217,7 +244,7 @@ AK.mount=(def,o)=>{const GD=GATES[o.gate];if(!GD)throw new Error('Aksiyon yok: '
   const st=S().st;st[o.fk]=(st[o.fk]||0)+1;o.lose();G=null;setTimeout(()=>{E.toast('Olmadı! Yeniden dene.');E.render()},800)};
  const start=()=>{if(S().scene!==sn)return;AK.pend=null;G=GD.init(ez());G.lx=300;G.ly=450;AK.cur={get g(){return G},tap:(a,x,y)=>{if(!G||G.over)return;const r=GD.tap(G,a,x,y);if(r)end(r);else redraw()}};E.renderUI();E.panel();loop()};
  sc[sn]={dark:GD.lamp?.5:0,sky:(o.sky||['#0a1020','#14203a','#24304a']).map(c=>c),sound:()=>({drone:[73.4,110],ev:[['creak',4,8]]}),
-  art:()=>`<rect width="600" height="800" fill="url(#sky)"/><path d="M0 300 Q120 250 220 290 T420 280 T600 300 V800 H0Z" fill="${o.ground||'#0a0c10'}" opacity=".85"/>`,
+  art:()=>`<rect width="600" height="800" fill="url(#sky)"/><rect width="600" height="800" fill="#0a0c14" opacity=".55"/><path d="M0 300 Q120 250 220 290 T420 280 T600 300 V800 H0Z" fill="${o.ground||'#0a0c10'}" opacity=".85"/>`,
   ui:()=>{const pl=o.place&&o.place();let u=`<rect x="120" y="150" width="360" height="40" rx="20" fill="#1a1410d0" stroke="${U.GOLD}"/>${T(300,177,GD.n+(pl?' · '+pl:''),{s:16,f:'Cinzel,serif',w:700})}`;
    if(!G){AK.pend=start;return u+`<foreignObject x="70" y="300" width="460" height="160"><div xmlns="http://www.w3.org/1999/xhtml" style="font:600 20px/1.45 Inter,sans-serif;color:${U.PARCH};text-align:center">${GD.r}</div></foreignObject>`+BTN(170,520,260,84,'Başla','start','#3a2a10')}
    return u+`<g id="gatel">${GD.draw(G)}</g>`},
