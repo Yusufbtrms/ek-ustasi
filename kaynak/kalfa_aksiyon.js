@@ -1,0 +1,4 @@
+// Kalfa vakalarının aksiyon anları: [vaka, final yeri, oyun]. Oyunlar kaynak/aksiyon.js içinde.
+[['vaka1','kapi','kurt'],['vaka2','kanal','tirman'],['vaka3','saklama','izsur'],['vaka4','saklanma','golge'],['vaka5','saklanma','buz'],
+ ['vaka6','saklanma','isaret'],['vaka7','saklanma','ruzgar'],['vaka8','saklanma','ari'],['vaka9','saklanma','damla'],['vaka10','saklanma','kovala']]
+ .forEach(([id,at,gate])=>EK.CASES[id]&&EK.ak.kalfa(EK.CASES[id],{at,gate}));

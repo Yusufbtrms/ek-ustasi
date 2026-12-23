@@ -72,6 +72,27 @@ Arkadaş geri bildirimi: "çok yazı var, sürükleyicilik önemli". Buna göre:
 - **Daha sade giriş:** bölüme girerken açılış sayfaları çıkmaz, oyun hemen başlar. Durum çubuğunda ve duraklatma menüsünde süre puanı yazmaz; puanlama **Nasıl oynanır**'ın son sayfasında anlatılır.
   - Çırak bölümlerinin sonları "— U." imzası ve Nazım'ın tuhaflıklarıyla (tebeşir tozu, kırmızı mürekkep) Kalfa'ya merak taşır.
 
+## Kalfa aksiyon anları
+Kalfa vakalarında, Pano'daki soruları çözüp **son yere** (değirmen, kanal, depo…) ilk kez gidince önce kısa bir aksiyon anı oynanır. Her vakada başka bir oyun var; hikâyeye bağlı ve 10–15 saniye sürer (`kaynak/aksiyon.js`, `kaynak/kalfa_aksiyon.js`):
+
+| Vaka | Aksiyon anı | Ne yapılır |
+|---|---|---|
+| 1 · Değirmencinin Kaybı | Kurdun gölgesi | Kurt arkasını dönünce "İlerle"; bakınca dur. |
+| 2 · Kuyudaki Ses | Taşkın | Su yükselirken "Tırman"; ip kırmızı sallanınca bekle. |
+| 3 · Kayıp Harfler | Hırsızın izi | Belirip kaybolan izlere hemen dokun (10 iz). |
+| 4 · Gölge Tiyatrosu | Perdedeki gölge | Perdedeki gölgeyi veren kuklayı hızlı seç (6 tur). |
+| 5 · Rasathane | Çatlayan buz | Buz kırılmadan yandaki sağlam buza atla, 14 sn dayan. |
+| 6 · Sisli Fener | Kaçakçı işaretleri | Fenerini denizdeki ışıkların üstüne götür (6 işaret). |
+| 7 · Kum Saati | Kum fırtınası | Ok hangi yönü gösterirse o düğmeye bas (8 rüzgâr). |
+| 8 · Cam Sera | Arı sürüsü | Çiçeğe uçan arılara dokunup kov, 14 sn koru. |
+| 9 · Ebru Atölyesi | Son damla | Halka altına gelince "Damlat" (5 isabet). |
+| 10 · Son Fener | Son kovalamaca | "Koş" ile arayı kapat; fıçı gelince "Zıpla". |
+
+- **Zorluk:** Kolay denemede oyun biraz yavaş, Usta denemesinde biraz hızlıdır.
+- **Kaybedince** ekran sarsılır, −15 puan, yeniden denenir. İki kayıptan sonra **Kolay geç** (−30 puan) çıkar.
+- Bir kez kazanınca o vakada bir daha oynanmaz; son yere doğrudan girilir.
+- Usta kapıları da aynı motoru kullanır.
+
 ## Puan tablosu
 Dört sekme:
 - **Bölümler:** seviyelere göre gruplu; her bölümün en iyi süresi, en iyi puanı ve Usta denemesi puanı, toplam puan, çözülen vaka. Tablonun hemen üstündeki **Sıralama** satırı, toplam puanınla genel sıralamada kaçıncı olduğunu gösterir; dokununca Genel sekmesi açılır.
@@ -150,7 +171,7 @@ Usta dosyaları **Kalfa hikâyesinden bağımsızdır**: her dosya kendi başın
 - **Her dosya başka görünür:** istasyon işaretleri dosyaya özgüdür (Usta 1 açık kitap, Usta 2 çan, Usta 3 mühürlü zarf, Usta 4 pusula); Usta 5'in haritası ve giriş şekli bambaşkadır (aşağıda).
 - **Atlas (Usta 1–4):** Usta haritası tek ekran değil, çevrilen bir atlas. Her dosyada üç sayfa var (ör. Çalmayan Çan: Kasaba meydanı, Ocak ağzı, Yeraltı galerisi); her sayfada iki istasyon, kendi çizimi ve sayfa çevirme animasyonu. Üçüncü sayfa (saklanma yeri) Pano'daki üç çıkarım bitince açılır. Sayfalar sağ/sol kenardaki kıvrık köşeden çevrilir.
 - **İstasyonlara doğrudan girilir.** Eski patikalar (taşlardan adım adım geçmek: iz, sayı, simge ezberi, kelime) her dosyada aynı olduğu için kaldırıldı.
-- **Kapı: her dosyaya özgü aksiyon anı.** Saklanma yerine girmeden önce bir kez oynanır; her dosyada başka bir oyun (`kaynak/usta_ortak.js`, `GATES`):
+- **Kapı: her dosyaya özgü aksiyon anı.** Saklanma yerine girmeden önce bir kez oynanır; her dosyada başka bir oyun (`kaynak/aksiyon.js`):
 
   | Dosya | Kapı | Ne yapılır |
   |---|---|---|
@@ -364,7 +385,9 @@ Bütün vakaları tek bir kişi yönetiyordu: Usta. İzler ilk vakanın köyüne
 | `kaynak/merak.js` | Merak bağları: her bölümün merak sorusu ve "Önceki bölümde" özeti. |
 | `kaynak/rehber.js` | Öğretici: gösterici tur motoru, ilk giriş ve Çırak 1–4 turları, Görevler, Takıldın mı?, Fenerci Adayı Belgesi. |
 | `kaynak/usta1.js` | Usta 1 (Lonca Arşivi): Kâtibin Son Sayfası. |
-| `kaynak/usta_ortak.js` | Usta ortak parçaları: atlas (sayfalı harita), kapı aksiyon oyunları, tuzak yaratıkları, konuşma düzeni, kuşkulu kartları, mektup. |
+| `kaynak/aksiyon.js` | Aksiyon anları motoru: Kalfa vakalarının ve Usta kapılarının 19 kısa oyunu; dokunma, zorluk, kayıp ve "Kolay geç". |
+| `kaynak/kalfa_aksiyon.js` | Hangi Kalfa vakasında hangi aksiyon anının, hangi yerden önce oynanacağı. |
+| `kaynak/usta_ortak.js` | Usta ortak parçaları: atlas (sayfalı harita), kapı sahnesi, tuzak yaratıkları, konuşma düzeni, kuşkulu kartları, mektup. |
 | `kaynak/usta2.js` | Usta 2: Çalmayan Çan. |
 | `kaynak/usta3.js` | Usta 3: Mühürlü Mektuplar. |
 | `kaynak/usta4.js` | Usta 4: Haritacının Mirası. |
