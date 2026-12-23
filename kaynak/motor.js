@@ -363,7 +363,7 @@ function badges(){const B=SET.badges||{},L=allBadges(),n=L.filter(b=>B[b.id]).le
 const LVL=[[0,'Kıvılcım'],[1500,'Mum'],[3500,'Kandil'],[6000,'Fener'],[9000,'Deniz Feneri']];
 function lvl(){const st=SET.stars||{},tot=ORDER.reduce((a,id)=>a+Math.max(0,...DIFF.map(d=>st[id+':'+d[0]]||0)),0);let i=0;while(LVL[i+1]&&tot>=LVL[i+1][0])i++;const nx=LVL[i+1];return{tot,name:LVL[i][1],nx,p:nx?(tot-LVL[i][0])/(nx[0]-LVL[i][0]):1}}
 const A_STARS=y0=>{as=7;let o='';for(let i=0;i<40;i++)o+=`<circle cx="${(arnd()*340).toFixed(0)}" cy="${(y0+arnd()*(500-y0)).toFixed(0)}" r="${(arnd()+.4).toFixed(1)}" fill="#e8f4ff" opacity="${(arnd()*.5+.2).toFixed(2)}"/>`;return o};
-const NPOS=[[95,395],[245,300],[105,200],[240,100],[110,10],[245,-90],[105,-190],[240,-290],[110,-390],[245,-490],[110,-590],[245,-690],[105,-790],[240,-890],[110,-990],[245,-1090],[105,-1190],[240,-1290],[110,-1390],[245,-1490],[110,-1590]];
+const NPOS=[[95,395],[245,300],[105,200],[240,100],[110,10],[245,-90],[105,-190],[240,-290],[110,-390],[245,-490],[110,-590],[245,-690],[105,-790],[240,-890],[110,-990],[245,-1090],[105,-1190],[240,-1290],[110,-1390],[245,-1490],[110,-1590],[240,-1690],[105,-1790],[245,-1890],[110,-1990],[240,-2090]];
 function caseMap(){SFX.page();const st=SET.stars||{},L=lvl(),TT=tierOf(MC||C.id),TO=inTier(TT),last=CASES[TO[TO.length-1]],N=[...TO.map(id=>({id,d:CASES[id]})),last.next?{soon:last.next}:null].filter(Boolean).slice(0,NPOS.length);
  const y0=NPOS[N.length-1][1]-50;
  let path='';N.forEach((_,i)=>{if(i){const [a,b]=NPOS[i-1],[c,d]=NPOS[i];path+=`<path d="M${a} ${b} Q${(a+c)/2+(i%2?40:-40)} ${(b+d)/2} ${c} ${d}" stroke="#ffcf6b55" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/>`}});

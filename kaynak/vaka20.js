@@ -44,5 +44,5 @@ X.make({id:'vaka20',title:'Vaka 20 · Sabah Baskısı',C,HN,back:'Sayfaya dön',
  lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık görünmez mürekkebi gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık mürekkep damlalarını gösterir.'}},
  secrets:{fare20:{name:'Matbaa faresi',msg:'Haberleri herkesten önce kemiriyor.'},kalem20:{name:'Kırmızı kalem',msg:'Kırk yıldır yanlış arıyor, hiç yorulmadı.'},ucak20:{name:'Kâğıt uçak',msg:'Mavi ışıkta uçan bir kâğıt uçak! +1 ateş böceği.',reward:s=>s.ff+=1},cay20:{name:'Soğumuş çay',msg:'Baskı gecesinin vazgeçilmezi.'}},
  badges:[{id:'duzeltmen',n:'Keskin Kalem',d:'Yanlışları tek bir hata yapmadan bul.',g:'eye',t:s=>!s.st.bad.duzelti},{id:'basyazar',n:'Başyazar',d:'Sabah Baskısı’nı Usta denemesinde çöz.',g:'crown',t:s=>s.diff==='usta'}],
- endText:'Gazete tükendi. Kasabada herkes aynı haberi konuşuyor: doğruyu söyleyen küçük stajyeri.',teaser:'Kalfa vakaları tamam. Çekmecende bir not: "Arşivde kapanmamış dosyalar var."'});
+ endText:'Gazete tükendi. Kasabada herkes aynı haberi konuşuyor: doğruyu söyleyen küçük stajyeri.',teaser:'İkinci baskının manşeti seni çağırıyor: "Uzay Kampı’nda ay taşı kayboldu. Kalkışa saatler kaldı!"'});
 })();

@@ -97,6 +97,11 @@ Kalfa vakalarında, Pano'daki soruları çözüp **son yere** (değirmen, kanal,
 | 18 · Orman Kampı | Ateşi koru | Damlalara ateşe düşmeden dokun. |
 | 19 · Büyük Maç | Kaleci sensin | Topun gittiği yere atla, 8 kurtarış yap. |
 | 20 · Sabah Baskısı | Son baskı | Boş sayfa kalıbın altına gelince "Bas". |
+| 21 · Uzay Kampı | Yumuşak iniş | Motorla yavaşla, 3 kez yumuşak in. |
+| 22 · Sihirbazlar Kulübü | Hangi şapkada? | Karışan şapkalardan tavşanlı olanı gözle takip et. |
+| 23 · Korsan Adası | Ateş serbest | Gülle geç varır: geminin gideceği yere nişan al. |
+| 24 · Buz Oteli | Slalom | Bayrakların arasından kay. |
+| 25 · Çılgın Mucit | Dişli ayırma | Dişliyi rengine göre ayır; kutular yer değiştirir. |
 
 - **Zorluk:** Kolay denemede oyun biraz yavaş, Usta denemesinde biraz hızlıdır.
 - **Kaybedince** ekran sarsılır, −15 puan, yeniden denenir. İki kayıptan sonra **Kolay geç** (−30 puan) çıkar.
@@ -134,7 +139,7 @@ Genel sıralama şimdilik yalnızca bu cihazdaki oyuncuyu içerir; çevrimiçi s
 > **Deneme sürümü:** Şu an bütün bölümler açık (`kaynak/motor.js` içinde `OPENALL=true`). Yayından önce `false` yapılınca kilitler geri gelir.
 Bölümler zorluğa göre üç seviyeye ayrılır; her bölüm kendi seviyesinde oynanır.
 - **Çırak** (puan ×0,7): Fenerci'nin çıraklığı. Öğretmen Nazım her bölümde bir şey öğretir; bölümler kısa, yağ yavaş biter. 10 bölüm.
-- **Kalfa** (puan ×1): Oyunun asıl vakaları (Vaka 1–20). Çırak'ın ilk 5 bölümü bitince açılır; ya da "Bu türü biliyorum, Kalfa'dan başla" ile hemen açılır. En çok bölüm bu seviyede olacak.
+- **Kalfa** (puan ×1): Oyunun asıl vakaları (Vaka 1–25). Çırak'ın ilk 5 bölümü bitince açılır; ya da "Bu türü biliyorum, Kalfa'dan başla" ile hemen açılır. En çok bölüm bu seviyede olacak.
 - **Usta** (puan ×1,5): **Lonca Arşivi**, Fenerciler Loncası'nın kapanmamış eski dosyaları. Ayrıntılar aşağıda, "Usta: Lonca Arşivi" bölümünde.
 
 **Usta denemesi:** Çözülmüş bir Kalfa vakası, bölüm sayfasından daha zor bulmacalarla yeniden oynanabilir (puan ×1,5): uzun diziler, 5×5 mantık çizelgesi, değişmeyen şifre tahtası, sahte delikli harita, 6 kavşaklı kanal, yağ hızlı biter. Aynı kod Usta denemesinde farklı bulmacalar verir.
@@ -380,7 +385,7 @@ Bütün vakaları tek bir kişi yönetiyordu: Usta. İzler ilk vakanın köyüne
 - Panoda üç soru: Usta kim, ne istiyordu, nerede?
 - Özel rozetler: **Şafak Fenercisi** (finali Usta seviyesinde çöz) ve **Kilit Ustası** (kasayı ilk denemede aç).
 
-## Vaka 11–20: Bağımsız vakalar
+## Vaka 11–25: Bağımsız vakalar
 "Son Fener"den sonra gelen, ana hikâyeye bağlı olmayan vakalar. Her biri kendi içinde başlar ve biter. Hepsi ortak kurucuyu kullanır (`kaynak/kalfa_ortak.js`): vaka dosyasında yalnız hikâye, çizim, kanıt ve hangi yerde hangi bulmacanın olduğu yazar. Bulmacalar koda göre değişir ve çözümü olduğu üretilirken denetlenir.
 
 ### Vaka 11: Şekerci Dükkânı
@@ -441,8 +446,30 @@ Gazete kâğıdı ve mürekkep. İlk sayfa bomboş çıktı.
 - **Farklı giriş:** Harita boş bir gazete sayfası; çözdükçe dolar.
 - **Bulmacalar:** yazım yanlışı avı, iki ipucu tek kelime, yırtık manşet şeritleri, sayfa bölme, kâğıt ruloları; finalde çapraz bulmaca. Aksiyon: **Son baskı**.
 
+**Kalfa 21'den sonraki kural:** her vakada en fazla bir kelime oyunu, en az iki yepyeni mekanik; eski bir mekanik en erken beş vaka sonra döner. Her vaka farklı becerileri çalıştırır (uzamsal, mantık, hafıza, dikkat, sayı, yaratıcı).
+
+### Vaka 21 · Uzay Kampı
+- Kalkışa az kala ay taşı kayıp. Harita bir fırlatma rampası: çözülen her yer rokete bir parça takar.
+- **Bulmacalar:** eksik şekil, kaç kule görünüyor, akıldan yol çizme, robot, radar; finalde her renge bir yıldız. Aksiyon: **Yumuşak iniş**.
+
+### Vaka 22 · Sihirbazlar Kulübü
+- Tavşan Pamuk şapkaya girdi, çıkmadı. Harita bir sihir masası: çözülen kart döner, şapkadan yeni bir şey çıkar.
+- **Bulmacalar:** göz yanılması, kuralı kendin bul, filmi geriye sar, katlanmış kâğıt, halka kulesi; finalde ışık karışımı. Aksiyon: **Hangi şapkada?**
+
+### Vaka 23 · Korsan Adası
+- Sandıktan altın yerine reçel çıktı. Harita bir hazine haritası: gemi rotada ilerler.
+- **Bulmacalar:** nehir geçme, gömülü tuzaklar, yalancı korsanlar, üstünden atlama, rüzgâr; finalde siluet doldurma. Aksiyon: **Ateş serbest**.
+
+### Vaka 24 · Buz Oteli
+- Buz Kraliçesi'nin tacı kayıp. Harita otelin cephesi: çözülen odanın ışığı yanar.
+- **Bulmacalar:** rafta ne değişti, kalabalıkta kişi bulma, toplam karesi, iglo tünelleri, domino; finalde buzda kayma. Aksiyon: **Slalom**.
+
+### Vaka 25 · Çılgın Mucit
+- Kilitli evden plan kayboldu. Harita tek bir makine: çözülen parça dönmeye başlar, sonunda ampul yanar.
+- **Bulmacalar:** sembollerin değeri, küplere başka yerden bakma, tek kibrit, denge, harf çarkı; finalde top düzeneği. Aksiyon: **Dişli ayırma**.
+
 ## Müzik
-Her bölümün ve ana menünün kendi parçası var (41 parça). Ses dosyası yok; hepsi oyun sırasında üretilir (`kaynak/muzik.js`), bu yüzden çevrimdışı da çalar.
+Her bölümün ve ana menünün kendi parçası var (46 parça). Ses dosyası yok; hepsi oyun sırasında üretilir (`kaynak/muzik.js`), bu yüzden çevrimdışı da çalar.
 - **Bölümün havası:** Lunapark'ta panayır valsi, Gece Radyosu'nda funk, Büyük Maç'ta samba, Orman Kampı'nda ukulele, Kum Saati'nde ud, Gece Treni'nde tren ritmi, Fener Bayramı'nda dokuz sekizlik.
 - **Ana göre değişir:** haritada tam çalar, bulmacada kısılıp yumuşar, aksiyon anında hızlanır, dinleme bulmacalarında susar.
 - **Suskun Orkestra:** çözülen her çalgı müziğe bir katman ekler.
@@ -464,9 +491,10 @@ Her bölümün ve ana menünün kendi parçası var (41 parça). Ses dosyası yo
 | `kaynak/merak.js` | Merak bağları: her bölümün merak sorusu ve "Önceki bölümde" özeti. |
 | `kaynak/rehber.js` | Öğretici: gösterici tur motoru, ilk giriş ve Çırak 1–4 turları, Görevler, Takıldın mı?, Fenerci Adayı Belgesi. |
 | `kaynak/usta1.js` | Usta 1 (Lonca Arşivi): Kâtibin Son Sayfası. |
-| `kaynak/aksiyon.js` | Aksiyon anları motoru: Kalfa vakalarının ve Usta kapılarının 29 kısa oyunu; dokunma, zorluk, kayıp ve "Kolay geç". |
+| `kaynak/aksiyon.js` | Aksiyon anları motoru: Kalfa vakalarının ve Usta kapılarının 34 kısa oyunu; dokunma, zorluk, kayıp ve "Kolay geç". |
 | `kaynak/kalfa_ortak.js` | Kalfa 11 ve sonrası: 17 bulmaca mekaniği ve vaka kurucu. |
 | `kaynak/kalfa_ortak2.js` | Kalfa 14–15 için 10 mekanik daha. |
+| `kaynak/kalfa_ortak4.js` | Kalfa 21–25 için 23 mekanik; hiçbiri kelime oyunu değil. |
 | `kaynak/kalfa_ortak3.js` | Kalfa 16–20 için 22 mekanik: 17'si ek konusu olmayan kelime oyunu. |
 | `kaynak/kalfa_aksiyon.js` | Hangi Kalfa vakasında hangi aksiyon anının, hangi yerden önce oynanacağı. |
 | `kaynak/usta_ortak.js` | Usta ortak parçaları: atlas (sayfalı harita), kapı sahnesi, tuzak yaratıkları, konuşma düzeni, kuşkulu kartları, mektup. |
@@ -486,8 +514,8 @@ Her bölümün ve ana menünün kendi parçası var (41 parça). Ses dosyası yo
 | `kaynak/vaka8.js` | Vaka 8'in hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka9.js` | Vaka 9'un hikâyesi, sahneleri ve bulmacaları. |
 | `kaynak/vaka10.js` | Vaka 10'un (final) hikâyesi, sahneleri ve bulmacaları. |
-| `kaynak/vaka11.js` – `vaka20.js` | Bağımsız vakalar: hikâye, çizim, kanıtlar ve hangi yerde hangi bulmaca. |
-| `kaynak/muzik.js` | Müzik: 41 parça, 21 çalgı, 22 ritim ve çalma motoru. |
+| `kaynak/vaka11.js` – `vaka25.js` | Bağımsız vakalar: hikâye, çizim, kanıtlar ve hangi yerde hangi bulmaca. |
+| `kaynak/muzik.js` | Müzik: 46 parça, 21 çalgı, 22 ritim ve çalma motoru. |
 | `kaynak/sayfa.html` | Sayfa iskeleti ve görünüm (CSS). |
 | `build.py` | Kaynak dosyaları tek dosyalık `index.html` içinde birleştirir. |
 | `index.html` | Oynanan dosya (üretilir, elle düzenlenmez). |
