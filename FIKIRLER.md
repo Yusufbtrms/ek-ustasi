@@ -10,7 +10,7 @@ Burada yalnızca fikirler durur. "Yapalım" denmeden hiçbiri oyuna eklenmez. Ye
 - Her sezonun kendi havası olur. Sahne aralarında eski parşömen ve büyü çemberi havasında **geçiş kartları** çıkar.
 - Oynanış da sezona göre biraz değişir, farklı türler karışır.
 
-### Öneriler (henüz karar değil)
+### Kabul edilen fikirler (yapım zamanı belli değil)
 - **Sezon gücü:** her sezonda bir ana yenilik olur ve sezon boyunca gelişir. Fantastik: rün birleştirme. Okyanus: derinlik ve hava. Uzay: yerçekimi.
 - **Geçiş kartı işe yarar:** 3–4 saniye, tek kısa bilgi, dokununca geçilir. Bazı kartlardaki ayrıntı sonraki bir bulmacada lazım olur. Kartlar bir kitapta birikir.
 - **Yol arkadaşı:** fantastik sezonda bir ejderha yumurtası bulunur, bölüm bölüm büyür.
@@ -20,8 +20,35 @@ Burada yalnızca fikirler durur. "Yapalım" denmeden hiçbiri oyuna eklenmez. Ye
 - **Başka sezonlar:** kayıp çöl uygarlığı · buharlı makineler şehri · rüyalar âlemi · hareket hâlindeki gece treni.
 - Görseller ve adlar özgün olacak; örnek resimden yalnız hava alınacak.
 
+### Hazır 47 bölümün sezonlara dağılımı (öneri)
+Hepsi tek "Kasaba" sezonu olmayacak. Bulmacalara dokunulmaz; yalnız sıra, açılış ve kapanış sözleri ile geçiş kartları değişir. Kayıtlı ilerleme korunur.
+
+| Sezon | Bölümler | Ortak hikâye |
+|---|---|---|
+| 1. Fener Köyü | Çırak 1–10 | Çıraklık, ilk fenerden son sınava (hazır) |
+| 2. Usta'nın Gölgesi | Vaka 1–10 | Bütün vakaları yöneten gizli kişi (hazır) |
+| 3. Şehrin Işıkları | Vaka 11, 13, 15, 16, 17, 19, 20, 22, 26 | Bağ kurulacak: her vakada aynı gizemli davetiye |
+| 4. Büyük Keşif | Vaka 25, 12, 18, 27, 23, 14, 24, 21 | Bağ kurulacak: mucidin makinesiyle göl, ada, deniz altı, buz ve uzay; her durakta bir parça |
+| 5. Lonca Arşivi | Usta 1–10 | Kırk yıllık sır (hazır) |
+| 6. Ejderha Çağı | yeni, 10 bölüm | Kayıp prenses ve ejderha yumurtası |
+
+Okyanus ve uzay daha sonra kendi büyük sezonlarını alabilir.
+
+### Oynanış tarzı nasıl değişir (öneri)
+- **Yolculuk:** yeni sezonlarda yerler listeden seçilmez; kahraman sahnede ilerler, önüne engel çıkar.
+- **Sezon gücü:** her bölümde kullanılan tek araç. Ejderha Çağı'nda rünler: ateş + su = buhar gibi. Bölüm başına en çok bir yeni rün.
+- **Seçim:** aynı engel farklı rünlerle geçilebilir; seçim yolu ve bulunan ipucunu değiştirir.
+- **Kalıcı çanta:** bulunan rünler ve büyüyen ejderha sonraki bölüme taşınır.
+- **Soru panosu yerine** sezona uygun karar anı (ör. kime güveneceksin?).
+- Eski sezonların oynanışı aynı kalır; yalnız geçiş kartı ve sezon hikâyesi eklenir.
+- Çırak, Kalfa, Usta bölüm sekmesi olmaktan çıkar, oyuncunun kazandığı unvan olur.
+
+### Önerilen yapım sırası
+1. Sezon ekranı, geçiş kartları ve 47 bölümün dağılımı.
+2. Ejderha Çağı'ndan tek deneme bölümü; hissi beğenilirse kalan dokuzu.
+
 ### Karar bekleyen
-- Hazır 47 bölüm nereye oturacak? Öneri: hepsi "1. Sezon: Kasaba" olur, fantastik sezon 10 bölümle ikinci sezon olur. Toplam 57, yani 60 bölüm hedefine yakın.
+- Yukarıdaki dağılım uygun mu?
 
 ## Daha önce konuşulanlar
 - **Çevrimiçi:** aynı kodla meydan okuma bağlantısı · hayalet yarışı · canlı düello (özel, adım adım vaka çözme oyunlarıyla) · 3'e 3 takım, sohbetle, vakayı rakipten hızlı çözme · iki kişilik ortak vaka.
