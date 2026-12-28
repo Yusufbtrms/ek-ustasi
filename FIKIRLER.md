@@ -20,7 +20,7 @@ Burada yalnızca fikirler durur. "Yapalım" denmeden hiçbiri oyuna eklenmez. Ye
 - **Başka sezonlar:** kayıp çöl uygarlığı · buharlı makineler şehri · rüyalar âlemi · hareket hâlindeki gece treni.
 - Görseller ve adlar özgün olacak; örnek resimden yalnız hava alınacak.
 
-### Hazır 47 bölümün sezonlara dağılımı (öneri)
+### Hazır 47 bölümün sezonlara dağılımı (karar verildi, 28 Aralık 2026)
 Hepsi tek "Kasaba" sezonu olmayacak. Bulmacalara dokunulmaz; yalnız sıra, açılış ve kapanış sözleri ile geçiş kartları değişir. Kayıtlı ilerleme korunur.
 
 | Sezon | Bölümler | Ortak hikâye |
@@ -48,7 +48,8 @@ Okyanus ve uzay daha sonra kendi büyük sezonlarını alabilir.
 2. Ejderha Çağı'ndan tek deneme bölümü; hissi beğenilirse kalan dokuzu.
 
 ### Karar bekleyen
-- Yukarıdaki dağılım uygun mu?
+- Yapıma ne zaman başlanacak? (Önce sezon ekranı, sonra Ejderha Çağı deneme bölümü.)
+- Yeni oynanış tarzı: deneme bölümü oynandıktan sonra kesinleşecek.
 
 ## Daha önce konuşulanlar
 - **Çevrimiçi:** aynı kodla meydan okuma bağlantısı · hayalet yarışı · canlı düello (özel, adım adım vaka çözme oyunlarıyla) · 3'e 3 takım, sohbetle, vakayı rakipten hızlı çözme · iki kişilik ortak vaka.
