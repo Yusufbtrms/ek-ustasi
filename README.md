@@ -471,6 +471,9 @@ Gazete kâğıdı ve mürekkep. İlk sayfa bomboş çıktı.
 ### Sezonlar
 Bölümler `kaynak/sezon.js` içindeki sezonlara ayrılır: Fener Köyü, Usta'nın Gölgesi, Şehrin Işıkları, Büyük Keşif, Lonca Arşivi ve (yakında) Ejderha Çağı. Bu dosya sırayı, kapak resimlerini, geçiş kartı sözlerini (`f`), davetiyenin sözlerini (`soz`) ve makinenin parçalarını (`par`) tutar. Zorluk, puan çarpanı ve kilitler bölümün kendi seviyesinden (`tier`) gelir; dosya adları ve kayıt anahtarları değişmedi. Yeni bölüm eklerken kimliğini bir sezonun `ids` listesine, sözünü de `f` listesine yazmak gerekir. Çırak, Kalfa, Usta, Baş Usta ve Ek Ustası artık toplam puanla kazanılan unvanlardır.
 
+### Ejderha Çağı (deneme)
+Bu sezonda harita yoktur: `EK.ej.yol()` tek bir uzun sahnede kahramanı yürütür, engeller `DUR` listesindeki yerlerde durur ve `ETKI` içindeki kurallarla aşılır. Üç rün ikişer ikişer birleşir (buhar, buz, köz yeli). Dikenlerde ve nehirde yapılan iki seçim dört ejderhadan hangisinin doğacağını belirler; ejderha `SET.ejder` içinde saklanır ve sonraki bölümlere taşınacaktır. Soru panosu yerine kamp ateşinde karar vardır: yolda görülen üç ipucunu doğru anlatan yolcuya güvenilir. Yanlış seçim oyunu bitirmez, kafes yoluna sokar. `sezon.js` içindeki `dev:1` sezonun yarım olduğunu belirtir.
+
 ### Büyük oyunlar (Kalfa 26'dan sonra)
 Büyük oyun, vakanın bir yeridir ve kısa aksiyonun yerine geçer. Önceki bulmacaların cevabı oyunun içinde işe yarar; oyunun ganimeti sonraki yeri açar. Yer tanımında `need` (önce çözülmesi gerekenler) ve `lock` (kilitliyken gösterilen söz) kullanılır. Oyun sabit adımla ilerler ve hamleleri kaydeder: aynı kod ve aynı hamleler aynı sonucu verir (`EK.buyuk.replay`). İlerideki hayalet yarışı bunun üstüne kurulacak.
 
@@ -512,6 +515,8 @@ Her bölümün ve ana menünün kendi parçası var (48 parça). Ses dosyası yo
 | `kaynak/aksiyon.js` | Aksiyon anları motoru: Kalfa vakalarının ve Usta kapılarının 34 kısa oyunu; dokunma, zorluk, kayıp ve "Kolay geç". |
 | `kaynak/kalfa_ortak.js` | Kalfa 11 ve sonrası: 17 bulmaca mekaniği ve vaka kurucu. |
 | `kaynak/kalfa_ortak2.js` | Kalfa 14–15 için 10 mekanik daha. |
+| `kaynak/ejder_ortak.js` | Ejderha Çağı'nın ortak parçaları: yürüme döngüsü, rün tahtası ve birleşimler, kahraman, yumurta, dört ejderha. |
+| `kaynak/ejder1.js` | Ejderha Çağı 1: Sıcak Yumurta (deneme bölümü). |
 | `kaynak/sezon.js` | Sezonlar: sıra, kapaklar, geçiş kartları, sezon hikâyesi. |
 | `kaynak/buyuk.js` | Büyük oyunların ortak döngüsü (`EK.buyuk.baslat`), çatı koşusu ve Kalfa 26'nın bulmacaları. |
 | `kaynak/buyuk2.js` | Olta oyunu ve Kalfa 27'nin bulmacaları. |

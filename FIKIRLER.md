@@ -49,7 +49,7 @@ Okyanus ve uzay daha sonra kendi büyük sezonlarını alabilir.
 2. Ejderha Çağı'ndan tek deneme bölümü; hissi beğenilirse kalan dokuzu.
 
 ### Karar bekleyen
-- Ejderha Çağı deneme bölümüne ne zaman başlanacak?
+- Ejderha Çağı deneme bölümü hazır (28 Aralık 2026). Kalan dokuzu, oynanıp beğenilirse yapılacak.
 - Yeni oynanış tarzı: deneme bölümü oynandıktan sonra kesinleşecek.
 
 ## Daha önce konuşulanlar

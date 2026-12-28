@@ -49,7 +49,9 @@ window.SEZON=[
   hik:'Loncanın kapanmamış dosyaları önünde. Eski suçlar, yalancı tanıklar ve hepsinin arkasında tek bir ad: Fenerci.',
   son:'Son dosya da kapandı. Boşalan rafın arkasından bir parşömen düştü. Mühründe bir ejderha, altında tek satır vardı: <b>"Prenses kaybolmadı."</b>',
   f:['Geceyi bekleyen, geceden korkutabilir de.','Rakamlar gizlenirse çan da susar.','Her mektup yerine ulaşır. Taşıyan isterse.','Miras, sabırsız olana haritadan önce görünür.','Kurucunun adını en çok, koltuğunda oturan düşünür.','Derine inen, emri de derinden alır.','Bir gazeteyi en dikkatli rakibi okur.','Şifa veren el, zehrin ölçüsünü de bilir.','Kartlarını gizleyen, yolcuyu da gizler.','Haberi yazdıran, haberin ta kendisi olabilir.']},
- {k:'s6',ad:'Ejderha Çağı',alt:'Kayıp bir prenses, sıcak bir yumurta.',c:'#ffb050',ids:[],yakin:1}
+ {k:'s6',ad:'Ejderha Çağı',alt:'Kayıp bir prenses, sıcak bir yumurta.',c:'#ffb050',kart:'Eski çağdan bir ses',ids:['ejder1'],dev:1,
+  hik:'Sıcak yumurta seni eski çağa götürdü. Burada harita yok: <b>yürü</b>, önüne çıkanı <b>rünlerle</b> aş. Bu bir <b>deneme bölümü</b>; devamı hazırlanıyor.',
+  f:['Kurdeleyi, izi ve ayı unutma. Yalancı, birini mutlaka karıştırır.']}
 ].map(s=>({...s,art:ART[s.k],amb:AMB[s.k],ik:IK[s.k]}));
 window.SEZON.parca=(k,c)=>(PC[k]||'').replace(/"C"/g,`"${c}"`);
 })();

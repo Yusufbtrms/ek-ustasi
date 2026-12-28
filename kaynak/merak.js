@@ -48,5 +48,6 @@ window.MERAK={
  usta7:{q:'Matbaayı kim yaktı? O haber neden basılmasın istendi?',r:'Şantajın sırrı çözüldü. Sıradaki dosya: <b>Yanan Matbaa</b>.'},
  usta8:{q:'Dokuz kadehten hangisi zehirliydi?',r:'Matbaa yangını çözüldü. Sıradaki dosya: <b>Son Akşam Yemeği</b>.'},
  usta9:{q:'Kurye saat 02.00\'de trenden nasıl kayboldu?',r:'Zehirleyen bulundu. Sıradaki dosya: <b>Gece Treni</b>.'},
- usta10:{q:'Fenerci\'nin yüzü kimin?',r:'Kurye Melih\'in izi bulundu. Bütün izler <b>eski fener kulesinde</b> birleşiyor…'}
+ usta10:{q:'Fenerci\'nin yüzü kimin?',r:'Kurye Melih\'in izi bulundu. Bütün izler <b>eski fener kulesinde</b> birleşiyor…'},
+ ejder1:{q:'Yumurtanın içindeki kim? Onu sana kim gönderdi?',r:'Son dosya kapandı. Mühürde bir ejderha ve tek satır vardı: <b>"Prenses kaybolmadı."</b>'}
 };
