@@ -51,5 +51,5 @@ X.make({id:'vaka27',title:'Vaka 27 · Sisli Göl',C,HN,back:'Göle dön',goal:'m
  lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık görünmez mürekkebi gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık mum damlalarını gösterir.'}},
  secrets:{kurbaga:{name:'Nilüferdeki kurbağa',msg:'Her şeyi gördü. "Vrak" dedi.'},fincan27:{name:'Unutulan fincan',msg:'İçindeki çay üç gündür soğuyor.'},mavibalik:{name:'Işıklı balık',msg:'Mavi ışıkta göz kırptı! +1 ateş böceği.',reward:s=>s.ff+=1},ordek:{name:'Lastik ördek',msg:'Gölün en eski sakini.'}},
  badges:[{id:'usta_olta',n:'Usta Oltacı',d:'Üç bohçayı da ilk denemede çıkar.',g:'eye',t:s=>!s.st.bad.olta},{id:'yilansiz',n:'Yılanlar Uyurken',d:'Hiçbir yılan balığına değmeden üç bohçayı çıkar.',g:'eye',t:s=>s.st.z.olta.ts===0},{id:'golustasi',n:'Gölün Ustası',d:'Sisli Göl’ü Usta denemesinde çöz.',g:'star',t:s=>s.diff==='usta'}],
- endText:'Kulenin kapısında yeni bir yazı var: "Kıran korkmasın, çorba getirsin."',teaser:'Oltanın ucunda bir şey daha vardı: müze damgalı, mühürlü bir çerçeve. Tablodaki kadın sana göz kırptı. Müze bu gece kapalı olmalıydı. Yolun devamı yakında…'});
+ endText:'Kulenin kapısında yeni bir yazı var: "Kıran korkmasın, çorba getirsin."',teaser:'Oltanın ucuna son anda bir şişe takıldı. İçinde bir ada resmi vardı. Kokladın: tuz, reçel ve biraz barut…'});
 })();

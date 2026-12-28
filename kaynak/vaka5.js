@@ -285,7 +285,7 @@ EK.add({
  secrets:{kartal:{name:'Kartal',msg:'Karın üstünde süzülen bir kartalın gölgesi.'},kuyruklu:{name:'Kuyruklu yıldız',msg:'Mavi ışıkta gökte soluk bir kuyruklu yıldız!'},balik:{name:'Buzun altındaki balık',msg:'Mavi ışıkta buzun altında yüzen bir balık.'},keci:{name:'Damdaki keçi',msg:'Kulübenin damında bir keçi: +1 ateş böceği.',reward:s=>s.ff+=1}},
  ranks:[[1500,'Efsane Fenerci'],[1000,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
  endText:'Büyük teleskop yeniden gökyüzüne bakıyor. Nüket Hanım ilk gözlemini sana adadı: kataloğa yeni bir yıldız, "Fenerci" adıyla yazıldı.',
- teaser:'Rıfat\'ın sandığında bir harita daha vardı: deniz kıyısında, sisin içinde bir deniz feneri. Yeni vaka yakında.',
+ teaser:'Rıfat\'ın sandığında bir harita daha vardı: deniz kıyısında, sisin içinde bir deniz feneri.',
  next:'Sisli Fener',
  generate(R,lv='normal'){const o={};o.hide=R.pick(HIDES);o.easy=lv==='kolay'?1:0;o.usta=lv==='usta'?1:0;const li={kolay:0,normal:1,usta:2}[lv];
   // takımyıldız

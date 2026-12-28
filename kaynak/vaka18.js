@@ -49,5 +49,5 @@ X.make({id:'vaka18',title:'Vaka 18 · Orman Kampı',C,HN,back:'Kampa dön',goal:
  lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık görünmez mürekkebi gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık toynak izlerini gösterir.'}},
  secrets:{kirpi:{name:'Meraklı kirpi',msg:'Sırtına bir elma takmış, o da hırsız mı?'},mantar18:{name:'Benekli mantar',msg:'Güzel ama yenmez!'},sincap18:{name:'Mavi sincap',msg:'Mavi ışıkta beliren sincap! +1 ateş böceği.',reward:s=>s.ff+=1},baykus18:{name:'Gece bekçisi baykuş',msg:'Her şeyi gördü, hiçbir şey söylemiyor.'}},
  badges:[{id:'izci',n:'İz Sürücü',d:'Atasözlerini hiç yanılmadan diz.',g:'leaf',t:s=>!s.st.bad.ates},{id:'kampci',n:'Baş İzci',d:'Orman Kampı’nı Usta denemesinde çöz.',g:'compass',t:s=>s.diff==='usta'}],
- endText:'Fındık iyileşti ve annesine kavuştu. Ama her akşam kampın kenarına gelip bir elma bekliyor.',teaser:'Kamp radyosunda spiker bağırıyor: "Finale bir saat kaldı ve kupa ortada yok!"'});
+ endText:'Fındık iyileşti ve annesine kavuştu. Ama her akşam kampın kenarına gelip bir elma bekliyor.',teaser:'Yavrunun yuvasından ıslak bir anahtar çıktı. Üstünde yosun, ucunda bir etiket vardı: "Sisli Göl, iskele üç."'});
 })();

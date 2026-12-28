@@ -233,7 +233,7 @@ EK.add({
  secrets:{guvercin:{name:'Güvercin',msg:'Pencerenin pervazında bir güvercin.'},balik9:{name:'Tekne balığı',msg:'Mavi ışıkta teknenin suyunda küçük bir balık.'},fare:{name:'Kâğıt faresi',msg:'Rafın altında kâğıt kemiren bir fare: +1 ateş böceği.',reward:s=>s.ff+=1},orumcek:{name:'Örümcek',msg:'Mavi ışıkta tezgâhın köşesinde bir örümcek ağı.'}},
  ranks:[[1500,'Efsane Fenerci'],[1000,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
  endText:'Defter atölyesine döndü. Arka sayfadaki imza bütün vakaları tek bir kişiye bağlıyor: Usta.',
- teaser:'Usta kim? Bütün izler ilk vakanın köyüne, eski değirmene çıkıyor. Son vaka yakında.',
+ teaser:'Usta kim? Bütün izler ilk vakanın köyüne, eski değirmene çıkıyor.',
  next:'Son Fener',
  generate(R,lv='normal'){const o={};o.hide=R.pick(HIDES);const li={kolay:0,normal:1,usta:2}[lv];
   // katla-del

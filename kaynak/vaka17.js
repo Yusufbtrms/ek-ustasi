@@ -45,5 +45,5 @@ X.make({id:'vaka17',title:'Vaka 17 · Gece Radyosu',C,HN,back:'Radyoya dön',goa
  lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık görünmez mürekkebi gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık tozdaki izleri gösterir.'}},
  secrets:{plak17:{name:'Çizik plak',msg:'Hep aynı yerde takılıyor: "sev… sev… sev…"'},kus17:{name:'Stüdyo kanaryası',msg:'Saat başını ondan iyi bilen yok.'},orumcek17:{name:'Kablo örümceği',msg:'Mavi ışıkta parlayan örümcek! +1 ateş böceği.',reward:s=>s.ff+=1},kahve17:{name:'Gece kahvesi',msg:'Hâlâ sıcak. Demek biri uyanık.'}},
  badges:[{id:'spiker',n:'Altın Ses',d:'Canlı yayında hiç hakkın bitmesin.',g:'star',t:s=>!s.st.bad.yayin},{id:'frekans',n:'Frekans Ustası',d:'Gece Radyosu’nu Usta denemesinde çöz.',g:'compass',t:s=>s.diff==='usta'}],
- endText:'Gece yarısı programı artık en çok dinlenen saat. İlk konuk sensin.',teaser:'Yayına bir çocuk bağlandı: "Orman kampındayız. Her gece yemeklerimiz kayboluyor!"'});
+ endText:'Gece yarısı programı artık en çok dinlenen saat. İlk konuk sensin.',teaser:'Tam yayın biterken spiker bağırdı: "Finale bir saat kaldı ve kupa ortada yok!"'});
 })();

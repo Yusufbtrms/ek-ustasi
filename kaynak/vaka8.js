@@ -238,7 +238,7 @@ EK.add({
  secrets:{kelebek:{name:'Kelebek',msg:'Seranın dışında bir kelebek.'},ugur:{name:'Uğur böceği',msg:'Mavi ışıkta yaprağın altında bir uğur böceği.'},salyangoz:{name:'Salyangoz',msg:'Boruların üstünde ağır ağır giden bir salyangoz: +1 ateş böceği.',reward:s=>s.ff+=1},kurbaga:{name:'Kurbağa',msg:'Masanın altında bir kurbağa vıraklıyor.'}},
  ranks:[[1500,'Efsane Fenerci'],[1000,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
  endText:'Sümbül yeniden saksısında. Cemil\'in cebinden çıkan kâğıtta ebru desenli bir zarf vardı: "Kâğıt atölyesine, Usta\'ya."',
- teaser:'Ebru desenli zarf seni eski bir kâğıt atölyesine çağırıyor. Yeni vaka yakında.',
+ teaser:'Ebru desenli zarf seni eski bir kâğıt atölyesine çağırıyor.',
  next:'Ebru Atölyesi',
  generate(R,lv='normal'){const o={};o.hide=R.pick(HIDES);const li={kolay:0,normal:1,usta:2}[lv];
   // nonogram

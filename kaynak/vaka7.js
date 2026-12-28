@@ -245,7 +245,7 @@ EK.add({
  secrets:{akrep:{name:'Akrep',msg:'Taşın gölgesinde bir akrep. Dikkat!'},kertenkele:{name:'Kertenkele',msg:'Mavi ışıkta kuyu taşında serinleyen bir kertenkele.'},kedi7:{name:'Çarşı kedisi',msg:'Baharat çuvallarının arasında bir kedi: +1 ateş böceği.',reward:s=>s.ff+=1},tilki:{name:'Çöl tilkisi',msg:'Çadırın dibinde kocaman kulaklı bir çöl tilkisi.'}},
  ranks:[[1500,'Efsane Fenerci'],[1000,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
  endText:'Kum yeniden akıyor. Ferhat\'ın heybesinden çıkan notta Mahir\'e bir sonraki iş yazıyordu: "Cam serada büyüyen çiçek."',
- teaser:'Ferhat\'ın notunda bir botanik bahçesinin camlı serası geçiyor. Yeni vaka yakında.',
+ teaser:'Ferhat\'ın notunda bir botanik bahçesinin camlı serası geçiyor.',
  next:'Cam Sera',
  generate(R,lv='normal'){const o={};o.hide=R.pick(HIDES);const li={kolay:0,normal:1,usta:2}[lv];
   // halı

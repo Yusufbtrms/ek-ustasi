@@ -14,6 +14,7 @@ Burada yalnızca fikirler durur. "Yapalım" denmeden hiçbiri oyuna eklenmez. Ye
 - **Sezon gücü:** her sezonda bir ana yenilik olur ve sezon boyunca gelişir. Fantastik: rün birleştirme. Okyanus: derinlik ve hava. Uzay: yerçekimi.
 - **Geçiş kartı işe yarar:** 3–4 saniye, tek kısa bilgi, dokununca geçilir. Bazı kartlardaki ayrıntı sonraki bir bulmacada lazım olur. Kartlar bir kitapta birikir.
 - **Yol arkadaşı:** fantastik sezonda bir ejderha yumurtası bulunur, bölüm bölüm büyür.
+- **Sezonların bağı (oyunda):** 3. sezonun sonunda yumurta, 4. sezonun sonunda pusula, 5. sezonun sonunda "Prenses kaybolmadı" notu çıkıyor; üçü de Ejderha Çağı'na bağlanır.
 - **Şaşırtan son:** prenses kaçırılmamıştır, ejderhayı koruyordur.
 - **Sezon finali:** öğrenilen her şeyi isteyen büyük bir son bölüm.
 - **Büyük gizem:** her sezonun sonunda ortak gizemden bir parça çıkar.
@@ -44,11 +45,11 @@ Okyanus ve uzay daha sonra kendi büyük sezonlarını alabilir.
 - Çırak, Kalfa, Usta bölüm sekmesi olmaktan çıkar, oyuncunun kazandığı unvan olur.
 
 ### Önerilen yapım sırası
-1. Sezon ekranı, geçiş kartları ve 47 bölümün dağılımı.
+1. ~~Sezon ekranı, geçiş kartları ve 47 bölümün dağılımı.~~ Yapıldı (28 Aralık 2026).
 2. Ejderha Çağı'ndan tek deneme bölümü; hissi beğenilirse kalan dokuzu.
 
 ### Karar bekleyen
-- Yapıma ne zaman başlanacak? (Önce sezon ekranı, sonra Ejderha Çağı deneme bölümü.)
+- Ejderha Çağı deneme bölümüne ne zaman başlanacak?
 - Yeni oynanış tarzı: deneme bölümü oynandıktan sonra kesinleşecek.
 
 ## Daha önce konuşulanlar

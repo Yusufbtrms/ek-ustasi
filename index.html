@@ -378,6 +378,20 @@ html:has(#ov.full:not([hidden])),html:has(#ov.full:not([hidden])) body{overflow:
 #tour .hand.drag{animation:hDrag 1.8s ease-in-out infinite}@keyframes hDrag{0%{transform:translate(0,0)}50%{transform:translate(140px,-10px)}100%{transform:translate(0,0)}}
 body.rm #tour .hand{animation:none}
 #tour .bub p{font-size:calc(16px*var(--fz))}#tour .bub h4{font-size:calc(15px*var(--fz))}
+/* sezonlar */
+.sezl{display:grid;gap:11px}.sezc,.sezh{position:relative;display:block;width:100%;height:124px;border-radius:18px;overflow:hidden;border:1.5px solid color-mix(in srgb,var(--sc) 45%,transparent);background:#0a1226;color:#fff;text-align:left;padding:0;font:inherit}.sezc{cursor:pointer;transition:transform .15s}.sezc:active{transform:scale(.98)}.sezc.on{border-color:var(--sc);box-shadow:0 0 22px color-mix(in srgb,var(--sc) 35%,transparent)}
+.sart{position:absolute;inset:0;width:100%;height:100%}.sezc::after,.sezh::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#060a18ee 0,#060a18b8 42%,#060a1800 78%)}.sci{position:absolute;z-index:1;left:16px;top:0;bottom:0;width:64%;display:flex;flex-direction:column;justify-content:center;gap:2px}.sci small{font:700 calc(11.5px*var(--fz)) Inter;color:var(--sc)}.sci b{font:700 calc(21px*var(--fz)) Cinzel,serif;line-height:1.15}.sci em{font:500 calc(13px*var(--fz)) Inter;color:#dfe8f6}
+.sbar{height:5px;border-radius:3px;background:#ffffff2e;margin-top:7px;max-width:170px;overflow:hidden}.sbar i{display:block;height:100%;background:var(--sc)}.scs{position:absolute;z-index:1;right:10px;top:10px;padding:4px 10px;border-radius:10px;background:#060a18cc;font:700 calc(12px*var(--fz)) Inter;color:#fff}.sezc.kil .sart,.sezc.yak .sart{filter:saturate(.55) brightness(.8)}
+.sezh{height:132px;margin-bottom:10px}.shik{margin:0 0 10px}.sbit{width:100%;margin:4px 0 12px}
+.stop{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 14px;padding:12px;border-radius:14px;background:#ffffff0a;border:1px solid #ffffff1c}.stop.soz span{padding:3px 9px;border-radius:8px;border:1px dashed #ffffff40;color:#a8b6cc;font:600 calc(15px*var(--fz)) Georgia,serif}.stop.soz .on{background:#f6e8c6;color:#3a2410;border-color:#f6e8c6}.stop.par{display:grid;grid-template-columns:repeat(4,1fr)}.stop.par span{display:grid;justify-items:center;gap:2px}.stop.par svg{width:34px;height:34px}.stop.par small{font:600 calc(11.5px*var(--fz)) Inter;color:#a8b6cc;text-align:center}.stop.par .on small{color:#fff}.stop .yeni{animation:syeni .7s .3s both}@keyframes syeni{from{transform:scale(.2);opacity:0}60%{transform:scale(1.25)}to{transform:none;opacity:1}}
+.skaz>small{display:block;text-align:center;margin:8px 0 6px;font:600 calc(14px*var(--fz)) Inter}
+/* geçiş kartı */
+#gecis,.gecson{position:fixed;inset:0;z-index:90;display:grid;place-items:center;align-content:center;gap:16px;width:100%;border:0;padding:18px;background:radial-gradient(circle at 50% 40%,#2a1a0ef2,#0a0608fa);cursor:pointer;font:inherit;color:inherit}#gecis{animation:gac .3s both}.gecson{pointer-events:none;animation:gkap .35s both}@keyframes gac{from{opacity:0}}@keyframes gkap{to{opacity:0;transform:scale(1.06)}}
+.gkart{width:min(100%,380px);margin:0 auto;border-radius:16px;overflow:hidden;border:2px solid #b8863a;box-shadow:0 18px 60px #000a;background:#f0dcb0}#gecis .gkart{animation:gkal .6s cubic-bezier(.2,.9,.3,1.1) both}@keyframes gkal{from{transform:translateY(40px) rotate(-2deg) scale(.94);opacity:0}}.gart{position:relative;height:140px;border-bottom:3px solid #b8863a}
+.gkag{position:relative;padding:62px 22px 24px;text-align:center;color:#3a2410;background:radial-gradient(circle at 20% 15%,#fff4d680,transparent 40%),radial-gradient(circle at 85% 90%,#b8803a55,transparent 45%),#f0dcb0;box-shadow:inset 0 0 46px #a8703a66}.gamb{position:absolute;left:50%;top:-56px;width:112px;height:112px;margin-left:-56px;background:#f0dcb0;border-radius:50%;box-shadow:0 0 0 3px #b8863a}.gdon{animation:gdon 14s linear infinite;transform-origin:0 0}@keyframes gdon{to{transform:rotate(360deg)}}
+.gkag small{display:block;font:700 calc(12.5px*var(--fz)) Inter;color:#7a4a1c}.gkag h2{margin:4px 0 0;font:700 calc(25px*var(--fz)) Cinzel,serif;color:#3a2410;text-shadow:none;line-height:1.2}.gciz{display:block;height:9px;margin:12px auto;width:150px;background:radial-gradient(circle at 50% 50%,#8a5a24 0 3px,transparent 3.5px),linear-gradient(#8a5a24,#8a5a24) 0 50%/58px 1.5px no-repeat,linear-gradient(#8a5a24,#8a5a24) 100% 50%/58px 1.5px no-repeat}.gkag p{margin:6px 0 0;font:500 calc(18px*var(--fz))/1.45 Georgia,serif;color:#3a2410}
+.gbar{width:120px;height:4px;border-radius:2px;background:#ffffff26;overflow:hidden}.gbar i{display:block;height:100%;background:#ffcf6b;animation:gbar 4.2s linear both}@keyframes gbar{from{width:0}to{width:100%}}body.rm #gecis,body.rm .gecson,body.rm .gkart,body.rm .gdon,body.rm .stop .yeni{animation:none}
+body.light .stop{background:#fffcf5;border-color:#d8bf94}body.light .stop.soz span{border-color:#b89a6a}body.light .stop.soz span,body.light .stop.par small{color:#7a6a54}body.light .stop.par .on small{color:#3a2410}body.light .stop.soz .on{color:#3a2410}
 </style>
 </head>
 <body>
@@ -403,6 +417,64 @@ body.rm #tour .hand{animation:none}
 </div>
 <div id="ov" hidden><div id="ovbg"></div><div class="box" id="box" role="dialog" aria-modal="true" tabindex="-1"></div></div>
 <div id="rot">Telefonunu dik tut<br><span style="font:500 14px Inter;color:#9fb3c8">Bu vaka dik ekranda oynanıyor.</span></div>
+<script>
+// Sezonlar: bölümlerin hangi sezona ait olduğu, kapak resimleri, geçiş kartı sözleri ve sezon boyu toplanan parçalar.
+// Zorluk, puan ve kilit kuralları bölümün kendi seviyesinden (tier) gelir; sezon yalnız sırayı ve görünüşü belirler.
+// f: her bölümün geçiş kartında görünen söz. Vakanın çözümüne üstü kapalı, doğru bir ipucudur.
+(()=>{
+const st=(n,h)=>[...Array(n)].map((_,i)=>`<circle cx="${(i*97+23)%360}" cy="${(i*41+9)%h}" r="${.7+i%3*.5}" fill="#fff" opacity="${.4+i%3*.2}"/>`).join('');
+const ev=(x,y,w,h,c,l='#ffd98a')=>`<path d="M${x} ${y} V${y-h} L${x+w/2} ${y-h-w*.45} L${x+w} ${y-h} V${y}Z" fill="${c}"/><rect x="${x+w*.36}" y="${y-h*.62}" width="${w*.28}" height="${w*.3}" fill="${l}"/>`;
+const bina=(x,w,h,c)=>`<rect x="${x}" y="${150-h}" width="${w}" height="${h}" fill="${c}"/>`+[...Array(Math.floor(h/22))].map((_,i)=>[0,1].map(j=>(i+j+x)%3?`<rect x="${x+w*.2+j*w*.36}" y="${158-h+i*21}" width="${w*.22}" height="10" fill="#ffe08a"/>`:'').join('')).join('');
+const ART={
+ s1:`<rect width="360" height="150" fill="#24406a"/>${st(22,80)}<circle cx="300" cy="34" r="17" fill="#fff0c0"/><path d="M0 104 Q90 66 190 100 T360 88 V150 H0Z" fill="#1c5a58"/><path d="M0 126 Q120 100 360 122 V150 H0Z" fill="#123c40"/>${ev(196,120,34,24,'#0c2430')}${ev(238,116,42,30,'#0c2430')}${ev(290,122,32,22,'#0c2430')}<g transform="translate(168,118)"><path d="M0 0 V-46" stroke="#0c2430" stroke-width="4"/><circle cy="-52" r="22" fill="#ffcf6b" opacity=".3"/><path d="M-7 -60 H7 L5 -44 H-5Z" fill="#ffcf6b"/></g>`,
+ s2:`<rect width="360" height="150" fill="#3a1c34"/><circle cx="270" cy="62" r="50" fill="#d8683a"/><path d="M0 112 L60 86 L130 110 L220 80 L360 112 V150 H0Z" fill="#240f26"/><g transform="translate(270,128)" fill="#12060f"><path d="M-46 22 Q-42 -50 -12 -62 H12 Q42 -50 46 22Z"/><circle cy="-74" r="16"/><path d="M-30 -80 H30 M-17 -82 L-13 -106 H13 L17 -82Z" stroke="#12060f" stroke-width="6"/></g><circle cx="264" cy="54" r="2.6" fill="#ffcf6b"/><circle cx="276" cy="54" r="2.6" fill="#ffcf6b"/>`,
+ s3:`<rect width="360" height="150" fill="#2a2466"/><path d="M0 90 H360 V150 H0Z" fill="#c8508a" opacity=".5"/>${st(24,60)}${bina(-6,40,44,'#221a56')}${bina(38,30,66,'#181240')}${bina(74,44,38,'#221a56')}${bina(122,26,72,'#221a56')}${bina(150,34,60,'#181240')}${bina(188,40,86,'#221a56')}${bina(232,30,54,'#181240')}${bina(266,44,100,'#221a56')}${bina(314,42,70,'#181240')}<path d="M140 40 Q240 74 360 26" stroke="#fff" stroke-width="1.5" fill="none"/>${[[165,48,'#ff6a6a'],[195,56,'#ffd84a'],[228,59,'#6ae08a'],[262,57,'#6ac0ff'],[298,48,'#ff8ad0'],[332,37,'#ffd84a']].map(([x,y,c])=>`<circle cx="${x}" cy="${y+4}" r="5" fill="${c}"/>`).join('')}`,
+ s4:`<rect width="360" height="150" fill="#5ab0c8"/><circle cx="318" cy="32" r="16" fill="#fff2c0"/><path d="M0 100 L70 64 L130 96 L210 54 L290 98 L360 72 V150 H0Z" fill="#3a8a80"/><rect y="112" width="360" height="38" fill="#1c6a94"/><path d="M0 118 q15 -6 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" stroke="#a8e0ec" stroke-width="3" fill="none"/><g transform="translate(250,62)"><path d="M-26 -10 Q-26 -44 0 -44 Q26 -44 26 -10 Q18 10 7 18 H-7 Q-18 10 -26 -10Z" fill="#e8743a" stroke="#143044" stroke-width="3"/><path d="M-9 -42 Q-14 -10 -5 18 M9 -42 Q14 -10 5 18" stroke="#ffe08a" stroke-width="4" fill="none"/><path d="M-7 18 V28 M7 18 V28" stroke="#143044" stroke-width="2"/><rect x="-14" y="28" width="28" height="16" rx="4" fill="#a86a3a" stroke="#143044" stroke-width="3"/><circle cx="20" cy="36" r="8" fill="none" stroke="#143044" stroke-width="4" stroke-dasharray="4 2.3"/></g>`,
+ s5:`<rect width="360" height="150" fill="#1a1c2a"/>${[0,1,2].map(r=>`<rect x="130" y="${38+r*40}" width="230" height="5" fill="#6a4a30"/>${[...Array(13)].map((_,i)=>{const h=24+(i*7+r*5)%9;return `<rect x="${136+i*17}" y="${38+r*40-h}" width="13" height="${h}" fill="${['#7a2a34','#2a4a5a','#8a6a34','#3a3a5a'][(i+r)%4]}"/>`}).join('')}`).join('')}<path d="M288 0 L196 150 H360 V60Z" fill="#ffdf90" opacity=".16"/><g transform="translate(262,82) rotate(-28)" fill="none" stroke="#ffcf6b" stroke-width="7"><circle cx="-26" r="13"/><path d="M-12 0 H36 M24 0 V13 M34 0 V13"/></g>`,
+ s6:`<rect width="360" height="150" fill="#4a1c14"/><rect width="360" height="150" fill="#c8843a" opacity=".35"/><circle cx="262" cy="70" r="58" fill="none" stroke="#ffcf6b" stroke-width="2" opacity=".7"/><circle cx="262" cy="70" r="46" fill="none" stroke="#ffcf6b" stroke-width="1.5" opacity=".6"/><path d="M262 24 L302 93 H222Z M262 116 L222 47 H302Z" fill="none" stroke="#ffcf6b" stroke-width="1.5" opacity=".55"/><path d="M0 150 V118 L40 92 L70 120 L112 78 L150 122 L360 128 V150Z" fill="#1c0a0c"/><circle cx="262" cy="78" r="44" fill="#ffb050" opacity=".35"/><path d="M262 36 Q292 66 288 92 Q282 116 262 116 Q242 116 236 92 Q232 66 262 36Z" fill="#e8743a" stroke="#1c0a0c" stroke-width="4"/><path d="M246 66 q8 8 16 0 q8 8 16 0 M241 82 q10 9 21 0 q11 9 21 0 M243 98 q9 8 19 0 q10 8 19 0" stroke="#7a2414" stroke-width="3" fill="none"/><path d="M258 38 L268 52 L259 60 L270 72" stroke="#fff2b0" stroke-width="3.5" fill="none"/><path d="M226 128 Q262 98 298 128 Q262 140 226 128Z" fill="#1c0a0c"/><g transform="translate(160,44) scale(.5)" fill="#1c0a0c"><path d="M-4 0 Q-30 -34 -62 -26 Q-44 -14 -42 0 Q-28 -6 -18 6 L-26 34 L-36 42 L-20 40 L-4 22 Q20 20 30 4 Q38 -6 52 -6 L62 0 L58 -10 L48 -16 L46 -24 L40 -16 Q24 -14 16 -2 Q18 -34 48 -48 Q8 -52 -4 0Z"/></g>`};
+// Kartın üstünde dönen amblem (yarıçap 60)
+const halka=(c,s)=>`<g fill="none" stroke="${c}"><circle r="58" stroke-width="2.5"/><circle r="50" stroke-width="1.2"/>${[...Array(12)].map((_,i)=>`<path d="M0 -58 V-50" stroke-width="2" transform="rotate(${i*30})"/>`).join('')}${s||''}</g>`;
+const AMB={
+ s1:c=>halka(c,'<circle r="34" stroke-width="1.5" stroke-dasharray="3 6"/>'),s2:c=>halka(c,'<path d="M0 -50 L43 25 H-43Z" stroke-width="1.5"/>'),s3:c=>halka(c,'<path d="M0 -50 L12 -14 L48 -15 L19 7 L30 41 L0 20 L-30 41 L-19 7 L-48 -15 L-12 -14Z" stroke-width="1.5"/>'),
+ s4:c=>halka(c,'<path d="M0 -50 L8 -8 L50 0 L8 8 L0 50 L-8 8 L-50 0 L-8 -8Z" stroke-width="1.5"/>'),s5:c=>halka(c,'<rect x="-34" y="-34" width="68" height="68" stroke-width="1.5"/><rect x="-34" y="-34" width="68" height="68" stroke-width="1.5" transform="rotate(45)"/>'),s6:c=>halka(c,'<path d="M0 -50 L43 25 H-43Z M0 50 L-43 -25 H43Z" stroke-width="1.5"/>')};
+const IK={
+ s1:'<path d="M-13 -18 H13 L10 20 H-10Z" fill="#ffcf6b" stroke="#3a2410" stroke-width="4"/><path d="M-8 -18 Q0 -34 8 -18 M0 -16 V18" stroke="#3a2410" stroke-width="4" fill="none"/>',
+ s2:'<path d="M-22 -4 H22 M-12 -6 L-9 -24 H9 L12 -6Z" fill="#3a2410" stroke="#3a2410" stroke-width="5" stroke-linecap="round"/><path d="M-13 6 Q0 26 13 6" stroke="#3a2410" stroke-width="5" fill="none"/>',
+ s3:'<rect x="-25" y="-17" width="50" height="34" rx="4" fill="#fff" stroke="#3a2410" stroke-width="4"/><path d="M-24 -15 L0 5 L24 -15" stroke="#3a2410" stroke-width="4" fill="none"/><circle cy="5" r="6" fill="#d8386a"/>',
+ s4:'<circle r="24" fill="#fff" stroke="#3a2410" stroke-width="4"/><path d="M12 -14 L5 5 L-12 14 L-5 -5Z" fill="#e8743a" stroke="#3a2410" stroke-width="3"/>',
+ s5:'<g fill="none" stroke="#3a2410" stroke-width="6"><circle cx="-12" r="10"/><path d="M-2 0 H25 M14 0 V11 M23 0 V11"/></g>',
+ s6:'<path d="M0 -26 Q22 -4 18 12 Q12 28 0 28 Q-12 28 -18 12 Q-22 -4 0 -26Z" fill="#d8683a" stroke="#3a2410" stroke-width="4"/><path d="M-14 4 L-6 -4 L2 6 L10 -4 L15 4" stroke="#3a2410" stroke-width="3" fill="none"/>'};
+const PC={cark:'<circle r="15" fill="none" stroke="C" stroke-width="7" stroke-dasharray="6 4"/><circle r="9" fill="none" stroke="C" stroke-width="4"/>',pervane:'<path d="M0 0 Q-20 -6 -18 -20 Q-4 -18 0 0 Q6 -20 20 -18 Q18 -4 0 0 Q20 6 18 20 Q4 18 0 0 Q-6 20 -20 18 Q-18 4 0 0Z" fill="C"/>',recine:'<path d="M0 -20 Q16 2 12 10 Q8 20 0 20 Q-8 20 -12 10 Q-16 2 0 -20Z" fill="C"/>',mercek:'<circle cx="-3" cy="-3" r="13" fill="none" stroke="C" stroke-width="5"/><path d="M7 7 L18 18" stroke="C" stroke-width="7"/>',dumen:'<circle r="11" fill="none" stroke="C" stroke-width="5"/><path d="M0 -21 V21 M-21 0 H21 M-15 -15 L15 15 M15 -15 L-15 15" stroke="C" stroke-width="3.5"/>',saat:'<path d="M-15 12 A18 18 0 1 1 15 12" fill="none" stroke="C" stroke-width="5"/><path d="M0 2 L9 -9" stroke="C" stroke-width="5"/>',buz:'<path d="M0 -20 V20 M-17 -10 L17 10 M17 -10 L-17 10" stroke="C" stroke-width="5"/>',anten:'<path d="M0 20 V-4 M-10 20 H10" stroke="C" stroke-width="5"/><circle cy="-8" r="5" fill="C"/><path d="M-12 -20 A17 17 0 0 0 -12 4 M12 -20 A17 17 0 0 1 12 4" fill="none" stroke="C" stroke-width="4"/>'};
+const V=(...n)=>n.map(i=>'vaka'+i),D=(p,n)=>[...Array(n)].map((_,i)=>p+(i+1));
+window.SEZON=[
+ {k:'s1',ad:'Fener Köyü',alt:'İlk fenerin, ilk sırların.',c:'#ffcf6b',kart:'Nazım’ın öğüdü',ids:D('cirak',10),
+  hik:'Küçük bir köyde fenerini ilk kez yakıyorsun. Her çözdüğün sırla çıraklığın ilerliyor.',
+  son:'Köyün sokaklarını artık karanlıkta da tanıyorsun. Ama bütün notların altındaki o imza aklından çıkmıyor: "U."',
+  f:['Karanlıkta acele eden, aradığının yanından geçer.','Toprak her ayağı hatırlar. Patileri de.','Rüzgâr kâğıdı yırtar ama yazıyı silemez.','Aç insan kapı çalar. Çok aç insan kavanoz açar.','Tatlı satanın da acı bir sırrı olabilir.','Üşüyen kuzu, rüzgâr almayan taşı arar.','Kulenin merdivenini en iyi, orada büyüyen bilir.','Rengi göze çarpmayan kuş en kolay gözden kaçar.','Sahte altın en çok alışveriş telaşında saklanır.','Eli isli olan, dokunduğu yerde iz bırakır.']},
+ {k:'s2',ad:'Usta’nın Gölgesi',alt:'Bütün ipler tek elde.',c:'#ff9a6a',kart:'Gölgenin fısıltısı',ids:V(1,2,3,4,5,6,7,8,9,10),
+  hik:'Ayrı ayrı görünen on vaka, hep aynı imzaya çıkıyor: Usta. Kim olduğunu bulana kadar iz sürüyorsun.',
+  son:'Gölgenin bir yüzü varmış, hem de çok tanıdık. Köyde şafak söktü. Uzaktan ilk kez şehrin ışıkları göründü.',
+  f:['Dolunayda uluyan her şey kurt değildir.','Susuz kuyu konuşuyorsa, içinde biri vardır.','Bir harf değişir, isim değişir. İsim değişir, tapu değişir.','Gölge, sahibinden uzağa gidemez.','Işık sönünce yürüyen, karanlığı bekliyordu.','Batan gemiden kazanan, bazen en çok ağlayandır.','İki saat birbirinin aynıysa, biri yalan söylüyordur.','Nadir çiçeğe en çok bakan, onu en çok seven olmayabilir.','Kâğıt yok edilir ama hesap kapanmaz.','Dersi veren, sonunu da bilir.']},
+ {k:'s3',ad:'Şehrin Işıkları',alt:'Seni kim davet ediyor?',c:'#ff8ad0',kart:'Şehrin fısıltısı',ids:V(11,13,15,16,17,19,20,22,26),
+  hik:'Şehirde her vakanın sonunda eline imzasız bir davetiyenin <b>tek bir sözü</b> geçiyor. Dokuz söz tamamlanınca ne yazacak?',
+  soz:['Bütün','ışıklar','sönünce','tiyatronun','perdesi','yalnız','senin','için','açılır.'],
+  son:'O gece şehrin bütün ışıkları söndü. Boş tiyatroda perde ağır ağır açıldı. Yardım ettiğin herkes oradaydı ve ayakta alkışlıyordu. Sahnenin ortasında küçük bir sandık vardı. İçindeki <b>sıcak, pullu yumurta</b> hafifçe kıpırdadı.',
+  f:['Çalınan her şey satılmaz. Bazısı satılmasın diye alınır.','Alkışı alan, besteyi yazan olmayabilir.','Kapının sahibi, anahtarı en kolay saklayandır.','Bazı atların değeri dışında değil, içindedir.','Gündüz kimsenin görmediği kişi, gece herkese seslenir.','Kaybı ilk duyuran, onu ilk bulmak da ister.','Boş bir sayfa, yalan bir haberden iyidir.','Yaşlı bir yıldız en çok uykuyu özler.','Kanatlılar parlak ve dönen şeylerden korkar.']},
+ {k:'s4',ad:'Büyük Keşif',alt:'Göl, ada, deniz dibi, buz ve uzay.',c:'#7fe0d0',kart:'Seyir defteri',ids:V(25,12,18,27,23,14,24,21),
+  hik:'Mucit Nezih’in makinesi eksik. Her durakta <b>bir parçasını</b> buluyorsun. Sekiz parça tamamlanınca ne işe yaradığı anlaşılacak.',
+  par:[['cark','Çark'],['pervane','Pervane'],['recine','Reçine'],['mercek','Mercek'],['dumen','Dümen'],['saat','Derinlik saati'],['buz','Soğutucu'],['anten','Anten']],
+  son:'Sekizinci parça yerine oturdu ve makine ilk kez gürledi. Bu bir kahve makinesi değilmiş: <b>bir pusulaymış</b>. İğnesi haritada olmayan bir yeri gösteriyor. O yerin üstünde kanatlı bir şey uçuyor.',
+  f:['Kilitli evden kimse çıkmadıysa, içeride kalana bak.','Yüksekten bakan, vadide saklananı görür.','Çikolata her karna iyi gelmez.','Özenle sarılan şey, çöpe atılmamıştır.','Herkesin payı eşitse kimse sandığa bakmaz.','Sessizlik bazen suçtan değil, korkudandır.','Eriyen bir eserin altında imza kalmaz.','Kırılanı saklayan, belki onarmaya çalışıyordur.']},
+ {k:'s5',ad:'Lonca Arşivi',alt:'Kırk yıllık sır. En zor dosyalar.',c:'#c8b0ff',kart:'Arşiv notu',ids:D('usta',10),
+  hik:'Loncanın kapanmamış dosyaları önünde. Eski suçlar, yalancı tanıklar ve hepsinin arkasında tek bir ad: Fenerci.',
+  son:'Son dosya da kapandı. Boşalan rafın arkasından bir parşömen düştü. Mühründe bir ejderha, altında tek satır vardı: <b>"Prenses kaybolmadı."</b>',
+  f:['Geceyi bekleyen, geceden korkutabilir de.','Rakamlar gizlenirse çan da susar.','Her mektup yerine ulaşır. Taşıyan isterse.','Miras, sabırsız olana haritadan önce görünür.','Kurucunun adını en çok, koltuğunda oturan düşünür.','Derine inen, emri de derinden alır.','Bir gazeteyi en dikkatli rakibi okur.','Şifa veren el, zehrin ölçüsünü de bilir.','Kartlarını gizleyen, yolcuyu da gizler.','Haberi yazdıran, haberin ta kendisi olabilir.']},
+ {k:'s6',ad:'Ejderha Çağı',alt:'Kayıp bir prenses, sıcak bir yumurta.',c:'#ffb050',ids:[],yakin:1}
+].map(s=>({...s,art:ART[s.k],amb:AMB[s.k],ik:IK[s.k]}));
+window.SEZON.parca=(k,c)=>(PC[k]||'').replace(/"C"/g,`"${c}"`);
+})();
+
+</script>
 <script>
 // Ek Ustası: oyun motoru. Vakadan bağımsız: durum, kayıt, ses, fener, sahne çizimi, defter, puan, menü.
 window.EK=(()=>{
@@ -457,10 +529,14 @@ const tierOf=id=>(CASES[id]&&CASES[id].tier)||'kalfa';
 const inTier=t=>ORDER.filter(id=>tierOf(id)===t);
 const isSolved=id=>!!(SET.solved&&SET.solved[id]);
 const OPENALL=true; // DENEME: bütün bölümler açık. Yayından önce false yap.
+// Sezonlar (sezon.js): görünen sıra ve bölüm numarası buradan gelir; seviye yalnız zorluk ve kilit içindir.
+const SEZ=window.SEZON||[];
+const sezOf=id=>SEZ.find(s=>s.ids.includes(id))||SEZ[0],inSez=k=>SEZ.find(s=>s.k===k).ids.filter(id=>CASES[id]),sezNo=s=>SEZ.indexOf(s)+1,bolNo=id=>inSez(sezOf(id).k).indexOf(id)+1;
+const SEQ=()=>SEZ.flatMap(s=>s.ids).filter(id=>CASES[id]),sezPos=id=>`${sezNo(sezOf(id))}. sezon · Bölüm ${bolNo(id)}`,sezBit=s=>s.ids.length>0&&inSez(s.k).every(isSolved);
 const kalfaOpen=()=>{if(OPENALL)return true;const c=inTier('cirak').slice(0,5);return !!SET.skipC||c.every(isSolved)};
 const ustaOpen=()=>OPENALL||inTier('kalfa').filter(isSolved).length>=5;
 const unlocked=id=>{if(OPENALL)return true;const d=CASES[id],t=tierOf(id);if(t==='kalfa'&&!kalfaOpen())return false;if(t==='usta'&&inTier('kalfa').filter(isSolved).length<ustaNeed(id))return false;return !d.requires||isSolved(d.requires)};
-const lockMsg=id=>{const t=tierOf(id),d=CASES[id];if(t==='kalfa'&&!kalfaOpen())return "Kalfa vakaları Çırak'ın 5. bölümü bitince açılır.";if(t==='usta'&&inTier('kalfa').filter(isSolved).length<ustaNeed(id))return `Bu Usta dosyası ${ustaNeed(id)} Kalfa vakası çözünce açılır.`;return d.requires?`Kilitli. Önce şunu çöz: ${CASES[d.requires].title.split(' · ')[1]||CASES[d.requires].title}.`:'Bu vaka kilitli.'};
+const lockMsg=id=>{const t=tierOf(id),d=CASES[id];if(t==='kalfa'&&!kalfaOpen())return `Bu sezon, ${SEZ[0].ad} sezonunun ilk 5 bölümü bitince açılır.`;if(t==='usta'&&inTier('kalfa').filter(isSolved).length<ustaNeed(id))return `Bu dosya, 2, 3 ve 4. sezonlardan ${ustaNeed(id)} vaka çözünce açılır.`;return d.requires?`Kilitli. Önce şunu çöz: ${CASES[d.requires].title.split(' · ')[1]||CASES[d.requires].title}.`:'Bu vaka kilitli.'};
 // Puan çarpanı ve seviye adı: Usta denemesi ×1,5; yoksa bölümün seviyesi. (Eski kayıtlardaki "kolay" ×0,7 kalır.)
 // Denge: rütbe eşikleri bölümün azami puanından (bulmaca×100 + mektup 50 + gizli×150) hesaplanır.
 // Çırak: en üst = azami, orta = azami×0,75. Kalfa/Usta: en üst = azami−50, orta = azami×0,65.
@@ -484,7 +560,7 @@ const TR=id=>TRULE[tierOf(id)]||TRULE.kalfa;
 // Usta dosyaları Kalfa ilerlemesiyle açılır: n. dosya için en az 4+n Kalfa vakası çözülmüş olmalı (ve önceki dosya).
 const ustaNeed=id=>Math.min(10,4+inTier('usta').indexOf(id)+1);
 const MUL=(id,z)=>z==='usta'?1.5:z==='kolay'?.7:TM(tierOf(id))[2];
-const DL=(id,z)=>z==='usta'&&tierOf(id)!=='usta'?'Usta denemesi':z==='kolay'?'Kolay':TM(tierOf(id))[1];
+const DL=(id,z)=>z==='usta'&&tierOf(id)!=='usta'?'Usta denemesi':z==='kolay'?'Kolay':{cirak:'Başlangıç',kalfa:'Normal',usta:'Zor'}[tierOf(id)];
 const bestN=id=>{const st=SET.stars||{};return Math.max(st[id+':normal']||0,st[id+':kolay']||0)};
 const hot=window.claude&&window.claude.hot;
 const KEY='ek-ustasi-v2';
@@ -629,7 +705,7 @@ const fmtT=ms=>{const t=Math.floor((ms||0)/1000),h=Math.floor(t/3600),m=Math.flo
 function paused(){if(document.body.classList.contains('touring'))return true;const ov=$('ov');if(ov.hidden)return false;return ov.classList.contains('full')||!!$('box').querySelector('.pause,.op')}
 function tickT(){const el=$('hTime');if(!S||!el)return;if(S.started&&!S.final&&document.visibilityState==='visible'&&!paused()){S.pt=(S.pt||0)+1000}el.textContent=fmtT(S.final&&S.final.ms!=null?S.final.ms:S.pt);const tbe=$('hTb');if(tbe&&C){const v=S.final?S.final.tb:tbAt(S.pt||0,C.id,S.diff);tbe.textContent=v?'+'+v:'';tbe.parentNode.classList.toggle('nob',!v)}}
 setInterval(tickT,1000);
-function closeOv(){if(!S.started)return;$('ov').hidden=true;voiceUpdate();emit('close')}
+function closeOv(){if(!S.started)return;$('ov').hidden=true;gecKapat();voiceUpdate();emit('close')}
 function secret(id){const el=$('hid').querySelector(`[data-h="${id}"]`);if(!el||el.dataset.vis!=='1')return toast('Burada bir şey var gibi… Fenerini tam üstüne getir.');
  const hh=curH.find(x=>x.id===id);if(hh&&hh.kind==='card'){card(hh.card);return render()}
  if(hh&&hh.kind==='find'){S.got[id]=1;SFX.secret();hh.on&&hh.on();return render()}
@@ -697,10 +773,10 @@ function chosen(k){const x=C.choices.opts.find(o=>o.k===k);if(!x)return;S.cho=k;
 // ---------- Lonca Müzesi ----------
 let MZT=null;
 const muzName=id=>CASES[id].title.split(' · ')[1];
-function muze(t){SFX.page();MZT=t||MZT||'usta';const sec=SET.secs||{},ch=SET.choices||{};
+function muze(t){SFX.page();MZT=t||MZT||sezOf(C.id).k;const sec=SET.secs||{},ch=SET.choices||{};
  const nv=ORDER.filter(isSolved).length,ns=Object.values(sec).reduce((a,v)=>a+v.length,0),nc=Object.keys(ch).filter(k=>CASES[k]).length;
- const tabs=`<div class="tabs d3 tiers">${TIERS.filter(x=>inTier(x[0]).length).map(([k,n])=>`<button class="tab${MZT===k?' on':''}" data-k="muzt:${k}">${k==='usta'?'Arşiv':n} salonu<small>${inTier(k).filter(isSolved).length}/${inTier(k).length}</small></button>`).join('')}</div>`;
- const L=inTier(MZT);
+ const tabs=`<div class="tabs d3 tiers">${SEZ.filter(x=>x.ids.length).map(({k,ad})=>`<button class="tab${MZT===k?' on':''}" data-k="muzt:${k}">${ad}<small>${inSez(k).filter(isSolved).length}/${inSez(k).length}</small></button>`).join('')}</div>`;
+ const L=inSez(MZT);
  const vit=L.map((id,i)=>{const d=CASES[id],ok=isSolved(id),ck=d.choices&&ch[id],sv=(sec[id]||[]).length,nsec=Object.keys(d.secrets||{}).length;
   return `<button class="vit${ok?'':' off'}" data-k="${ok?'muz:'+id:'muzx'}"><span class="vg"><svg class="th" viewBox="0 0 80 80">${d.thumb||DEFTH}</svg>${ok?'':'<em>?</em>'}</span><b>${ok?muzName(id):'???'}</b><small>${ok?`${sec[id]?`${sv}/${nsec} gizli`:'vitrinde'}${d.choices?(ck?' · karar verildi':' · karar bekliyor'):''}`:`Bölüm ${i+1} · kapalı`}</small></button>`}).join('');
  overlay(`<h2>Lonca Müzesi</h2><p class="muted">Kapattığın her dosya buraya bir vitrin olarak girer. Karanlık vitrinler henüz çözülmemiş dosyalar.</p><div class="mzs"><span><b>${nv}</b>vitrin</span><span><b>${ns}</b>gizli nokta</span><span><b>${nc}</b>karar</span></div>${tabs}<div class="vits">${vit}</div><div class="row" style="margin-top:12px"><button class="btn pri" data-k="menu">Menüye dön</button></div>`,1)}
@@ -710,35 +786,35 @@ function muzOne(id){const d=CASES[id];if(!d||!isSolved(id))return;SFX.page();con
  const S2=Object.entries(d.secrets||{}).map(([k,v])=>sec&&sec.includes(k)?`<li>${v.name}</li>`:`<li class="off">???</li>`).join('');
  const bd=(d.badges||[]).map(b=>{const bb={...b,id:id+':'+b.id};return `<div class="bdgc${B[bb.id]?'':' off'}">${medal(bb,B[bb.id],38)}<div><b>${B[bb.id]?b.n:'???'}</b><small>${b.d}</small></div></div>`}).join('');
  let cho='';if(d.choices){const x=ch&&d.choices.opts.find(o=>o.k===ch);cho=`<h3>Karar</h3>${x?`<p><b>${x.n}.</b> ${x.d}</p>`:'<p class="muted">Bu dosyada henüz karar vermedin. Dosyayı yeniden oynayıp sonunda seçebilirsin.</p>'}`}
- overlay(`<div class="sh"><svg class="th" viewBox="0 0 80 80">${d.thumb||DEFTH}</svg><div><small>${TM(tierOf(id))[1]} · ${d.region||''}</small><h2>${muzName(id)}</h2></div></div>
+ overlay(`<div class="sh"><svg class="th" viewBox="0 0 80 80">${d.thumb||DEFTH}</svg><div><small>${sezPos(id)} · ${d.region||''}</small><h2>${muzName(id)}</h2></div></div>
  ${d.endText?`<p class="plq">${d.endText}</p>`:''}
  <div class="score">${R?`<span>Unvan</span><span>${R[1]}</span>`:''}${sc}${bestT(id)?`<span>En iyi süre</span><span>${fmtT(bestT(id))}</span>`:''}</div>
  <h3>Gizli noktalar</h3>${sec?'':'<p class="muted">Bu dosyayı müze açılmadan önce kapattın. Yeniden oynarsan bulduğun noktalar buraya işlenir.</p>'}<ul class="mzl">${S2}</ul>
  ${bd?`<h3>Rozet</h3><div class="bdgs">${bd}</div>`:''}${cho}
- <div class="row" style="margin-top:12px"><button class="btn pri" data-k="muzt:${tierOf(id)}">Vitrinlere dön</button><button class="btn" data-k="case:${id}">Yeniden oyna</button></div>`,1)}
+ <div class="row" style="margin-top:12px"><button class="btn pri" data-k="muzt:${sezOf(id).k}">Vitrinlere dön</button><button class="btn" data-k="case:${id}">Yeniden oyna</button></div>`,1)}
 // ---------- son ----------
 // Merak kartı: sıradaki bölümün silueti ve merak sorusu. Bölüm bitince bir sonrakini merak ettirir.
-function hookCard(id){const d=CASES[id],ok=unlocked(id),t=tierOf(id),q=MQ(id)||d.blurb||'';
- return `<button class="hook${ok?'':' lk'}" data-k="case:${id}"><span class="hs"><svg class="th" viewBox="0 0 80 80">${d.thumb||DEFTH}</svg></span><span class="hi"><small>Sıradaki · ${TM(t)[1]} ${inTier(t).indexOf(id)+1} · ${d.title.split(' · ')[1]||d.title}</small><b>${q}</b><em>${ok?'Öğrenmek için oyna ›':lockMsg(id)}</em></span></button>`}
+function hookCard(id){const d=CASES[id],ok=unlocked(id),q=MQ(id)||d.blurb||'';
+ return `<button class="hook${ok?'':' lk'}" data-k="case:${id}"><span class="hs"><svg class="th" viewBox="0 0 80 80">${d.thumb||DEFTH}</svg></span><span class="hi"><small>Sıradaki · ${d.title.split(' · ')[1]||d.title}</small><b>${q}</b><em>${ok?'Öğrenmek için oyna ›':lockMsg(id)}</em></span></button>`}
 function ending(){const mins=Math.max(1,Math.round((S.pt||0)/60000)),sec=Object.keys(S.sec).length,ns=Object.keys(C.secrets).length,np=C.puzzles.filter(k=>S.done[k]).length;
  const dz=DF(S.diff);
  if(!S.final){const tb=tbAt(S.pt||0,C.id,dz[0]),raw=S.score+tb,mu=MUL(C.id,dz[0]),tot=Math.round(raw*mu);S.score=tot;S.final={tb,mins,ms:S.pt||0,raw,mult:mu,total:tot};SET.solved[C.id]=1;SET.secs=SET.secs||{};{const sv=SET.secs[C.id]=SET.secs[C.id]||[];Object.keys(S.sec).forEach(k=>{if(!sv.includes(k))sv.push(k)})}if(S.cho){SET.choices=SET.choices||{};SET.choices[C.id]=S.cho}prof().games=(prof().games||0)+1;SET.stars=SET.stars||{};const sk=C.id+':'+dz[0];SET.stars[sk]=Math.max(SET.stars[sk]||0,tot);SET.times=SET.times||{};if(S.pt&&(!SET.times[sk]||S.pt<SET.times[sk]))SET.times[sk]=S.pt;
   LB.forEach(e=>delete e.me);LB.push({s:tot,c:S.code,k:C.id,z:dz[0],d:new Date().toLocaleDateString('tr-TR'),t:Date.now(),n:prof().name||'',me:1});LB.sort((a,b)=>b.s-a.s);const lk=e=>(e.k||'vaka1')+(e.z||'normal'),old=Date.now()-40*864e5;LB=LB.filter((e,i,a)=>a.filter(x=>lk(x)===lk(e)).indexOf(e)<8||lbT(e)>old).slice(0,400)}
  if(!S.final.badges){S.final.badges=checkBadges();if(S.final.badges.length)setTimeout(()=>{SFX.secret();toast('Yeni rozet!')},500)}
  const NB=allBadges().filter(b=>S.final.badges.includes(b.id));
- const LBC=LB.filter(e=>(e.k||'vaka1')===C.id&&(e.z||'normal')===dz[0]).slice(0,8),nx=ORDER[ORDER.indexOf(C.id)+1];
+ const LBC=LB.filter(e=>(e.k||'vaka1')===C.id&&(e.z||'normal')===dz[0]).slice(0,8),SQ=SEQ(),nx=SQ[SQ.indexOf(C.id)+1],SZ=sezOf(C.id),sbit=sezBit(SZ);
  const F=S.final,T=F.total,R=C.ranks.find(r=>(F.raw||T)>=r[0])[1];hud();save();
- const unl=[];if(tierOf(C.id)==='cirak'&&inTier('cirak').indexOf(C.id)===4)unl.push('Kalfa vakaları açıldı!');if(tierOf(C.id)==='kalfa'&&dz[0]!=='usta')unl.push('Bu vakanın Usta denemesi açıldı.');
+ const unl=[];if(tierOf(C.id)==='cirak'&&inTier('cirak').indexOf(C.id)===4)unl.push('Yeni sezonlar açıldı!');if(tierOf(C.id)==='kalfa'&&dz[0]!=='usta')unl.push('Bu vakanın Usta denemesi açıldı.');
  const best=(SET.stars||{})[C.id+':'+dz[0]]||T,bmsg=best>T?`En iyin: ${best}`:'Yeni en iyi puanın!';
  overlay(`<div class="endv"><p class="muted" style="margin:0">Vaka çözüldü · ${C.title.split(' · ')[1]}</p><div class="rank">${R}</div>
  <div class="etot"><b>${T}</b><span>puan · ${bmsg}</span></div>
  <p class="esum">${np} bulmaca · ${sec}/${ns} gizli nokta · süre ${fmtT(F.ms!=null?F.ms:F.mins*60000)}${S.miss?` · ${S.miss} hata`:''}${S.hints?` · ${S.hints} ipucu`:''}</p>
  ${NB.length?`<div class="echips">${NB.slice(0,3).map(b=>`<span class="echip">${medal(b,1,26)}${b.n}</span>`).join('')}${NB.length>3?`<span class="echip more">+${NB.length-3} rozet</span>`:''}</div>`:''}
  ${S.cho&&C.choices?`<p class="echo"><b>Kararın:</b> ${(C.choices.opts.find(x=>x.k===S.cho)||{}).n||''}</p>`:''}
- ${unl.length?`<p class="eunl">${unl.join(' ')}</p>`:''}${XA.endExtra?XA.endExtra(C,S):''}
+ ${unl.length?`<p class="eunl">${unl.join(' ')}</p>`:''}${XA.endExtra?XA.endExtra(C,S):''}${sezKazan(C.id)}
  ${sec===ns&&ns?`<p class="esec"><b>Gizli sayfa:</b> ${C.teaser}</p>`:''}
- ${nx?hookCard(nx):''}
- <div class="row ebtn"><button class="btn ${nx&&unlocked(nx)?'':'pri'}" data-k="play">Bölümler</button><button class="btn" data-k="menu">Menü</button></div>
+ ${sbit?`<button class="btn pri sbit" data-k="sezson:${SZ.k}">Sezonun sonunu gör<small>${SZ.ad} tamamlandı</small></button>`:''}${nx?hookCard(nx):''}
+ <div class="row ebtn"><button class="btn ${nx&&unlocked(nx)?'':'pri'}" data-k="sez:${SZ.k}">Bölümler</button><button class="btn" data-k="menu">Menü</button></div>
  <details class="code"><summary>Puan dökümü</summary><div class="score"><span>Çözülen bulmacalar (${np})</span><span>+${np*100}</span>${C.letterFr.length?`<span>Birleşen mektup</span><span>+${S.ltr.ok?50:0}</span>`:''}<span>Gizli noktalar (${sec}/${ns})</span><span>+${sec*150}</span><span>Hatalar (${S.miss})</span><span>−${S.pen}</span><span>İpuçları (${S.hints})</span><span>−${S.hints*TR(C.id).hint}</span><span>Süre puanı (${fmtT(F.ms!=null?F.ms:F.mins*60000)} · hedef ${fmtM(parMs(C.id,dz[0]))})</span><span>+${F.tb}</span>${F.raw?`<span>Seviye: ${DL(C.id,dz[0])}</span><span>×${String(F.mult).replace('.',',')}</span>`:''}<span class="t">Toplam</span><span class="t">${T}</span></div>${NB.length?`<p class="muted">${NB.map(b=>`<b>${b.n}:</b> ${b.d}`).join('<br>')}</p>`:''}${sec===ns?'':'<p class="muted">Bütün gizli noktaları bulursan gizli bir sayfa açılır.</p>'}<p class="muted tbst">Süre basamakları: ${tbSteps(C.id,dz[0]).map(([t,v])=>`${fmtM(t)} içinde +${v}`).join(' · ')} · sonrası 0.</p></details>
  <details class="code"><summary>Sıralama (bu cihaz)</summary><table class="lb"><tr><th>#</th><th>Kod</th><th>Tarih</th><th>Puan</th></tr>${LBC.map((e,i)=>`<tr class="${e.me?'me':''}"><td>${i+1}</td><td>${e.c||'—'}</td><td>${e.d}</td><td>${e.s}</td></tr>`).join('')}</table><p class="muted">Vaka kodun <b>${S.code}</b>. Arkadaşına ver, aynı vakayı o da çözsün; puanlarınızı karşılaştırın.</p><div class="row"><button class="btn" data-k="new">Aynı vakayı yeni kodla oyna</button></div></details></div>`)}
 
@@ -756,21 +832,21 @@ const BADGES=[
  {id:'gizli',n:'Gölge Avcısı',d:'Bir vakada bütün gizli noktaları bul.',g:'eye',t:s=>Object.keys(C.secrets).length>0&&Object.keys(s.sec).length===Object.keys(C.secrets).length},
  {id:'hizli',n:'Rüzgâr Gibi',d:'Bir vakayı 15 dakikadan kısa sürede çöz.',g:'clock',t:s=>s.final.mins<15},
  {id:'yag',n:'Hiç Sönmeyen',d:'Fenerin yağı hiç bitmeden bir vaka çöz.',g:'drop',t:s=>!s.dark},
- {id:'usta',n:'Usta Eli',d:'Bir Kalfa vakasını Usta denemesinde çöz.',g:'tas',t:s=>s.diff==='usta'},
+ {id:'usta',n:'Usta Eli',d:'Bir vakayı Usta denemesinde çöz.',g:'tas',t:s=>s.diff==='usta'},
  {id:'efsane',n:'Efsane',d:'Bir vakada Efsane Fenerci rütbesi al.',g:'crown',t:s=>tierOf(C.id)!=='cirak'&&(s.final.raw||s.final.total)>=C.ranks[0][0]},
- {id:'uc',n:'İki Fener',d:'Bir Kalfa vakasını hem normal hem Usta denemesinde çöz.',g:'three',t:()=>!!(bestN(C.id)&&SET.stars[C.id+':usta'])},
- {id:'karar',n:'Vicdan Defteri',d:'Karar isteyen bütün Usta dosyalarında bir karar ver.',g:'eye',t:()=>{const L=inTier('usta').filter(id=>CASES[id].choices);return L.length>0&&L.every(id=>(SET.choices||{})[id])}},
+ {id:'uc',n:'İki Fener',d:'Bir vakayı hem normal hem Usta denemesinde çöz.',g:'three',t:()=>!!(bestN(C.id)&&SET.stars[C.id+':usta'])},
+ {id:'karar',n:'Vicdan Defteri',d:'Lonca Arşivi’nde karar isteyen bütün dosyalarda bir karar ver.',g:'eye',t:()=>{const L=inTier('usta').filter(id=>CASES[id].choices);return L.length>0&&L.every(id=>(SET.choices||{})[id])}},
  {id:'hepsi',n:'Bütün Yollar',d:'Açık olan bütün vakaları çöz.',g:'map',t:()=>ORDER.every(id=>SET.solved[id])}];
 const allBadges=()=>[...BADGES,...ORDER.flatMap(id=>(CASES[id].badges||[]).map(b=>({...b,id:id+':'+b.id,cs:CASES[id].title.split(' · ')[0]})))];
 function checkBadges(){SET.badges=SET.badges||{};const got=[];for(const b of allBadges()){if(SET.badges[b.id])continue;if(b.id.includes(':')&&!b.id.startsWith(C.id+':'))continue;let ok=0;try{ok=b.t(S)}catch(e){}if(ok){SET.badges[b.id]=new Date().toLocaleDateString('tr-TR');got.push(b.id)}}return got}
 const medal=(b,on,sz=46)=>`<svg viewBox="-24 -24 48 48" width="${sz}" height="${sz}" aria-hidden="true"><circle r="21" fill="${on?'#3a2a10':'#111827'}" stroke="${on?'#ffb547':'#3a4a5a'}" stroke-width="2"/><circle r="16" fill="none" stroke="${on?'#ffcf6b55':'#ffffff10'}"/><path d="${BG[b.g]||BG.star}" fill="none" stroke="${on?'#ffe08a':'#55657a'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 function badges(){const B=SET.badges||{},L=allBadges(),n=L.filter(b=>B[b.id]).length;SFX.page();
  overlay(`<h2>Rozetler · ${n}/${L.length}</h2><p class="muted">Rozetler vaka bitince kazanılır. Her vakanın kendine özel bir rozeti de var.</p><div class="bdgs">${L.map(b=>`<div class="bdgc${B[b.id]?'':' off'}">${medal(b,B[b.id])}<div><b>${b.n}</b>${b.cs?`<i>${b.cs}</i>`:''}<small>${b.d}</small>${B[b.id]?`<em>${B[b.id]}</em>`:''}</div></div>`).join('')}</div><div class="row" style="margin-top:12px"><button class="btn pri" data-k="menu">Menüye dön</button></div>`,1)}
-const LVL=[[0,'Kıvılcım'],[1500,'Mum'],[3500,'Kandil'],[6000,'Fener'],[9000,'Deniz Feneri']];
+const LVL=[[0,'Çırak'],[3000,'Kalfa'],[12000,'Usta'],[28000,'Baş Usta'],[45000,'Ek Ustası']];
 function lvl(){const st=SET.stars||{},tot=ORDER.reduce((a,id)=>a+Math.max(0,...DIFF.map(d=>st[id+':'+d[0]]||0)),0);let i=0;while(LVL[i+1]&&tot>=LVL[i+1][0])i++;const nx=LVL[i+1];return{tot,name:LVL[i][1],nx,p:nx?(tot-LVL[i][0])/(nx[0]-LVL[i][0]):1}}
 const A_STARS=y0=>{as=7;let o='';for(let i=0;i<40;i++)o+=`<circle cx="${(arnd()*340).toFixed(0)}" cy="${(y0+arnd()*(500-y0)).toFixed(0)}" r="${(arnd()+.4).toFixed(1)}" fill="#e8f4ff" opacity="${(arnd()*.5+.2).toFixed(2)}"/>`;return o};
 const NPOS=[[95,395],[245,300],[105,200],[240,100],[110,10],[245,-90],[105,-190],[240,-290],[110,-390],[245,-490],[110,-590],[245,-690],[105,-790],[240,-890],[110,-990],[245,-1090],[105,-1190],[240,-1290],[110,-1390],[245,-1490],[110,-1590],[240,-1690],[105,-1790],[245,-1890],[110,-1990],[240,-2090],[105,-2190],[240,-2290]];
-function caseMap(){SFX.page();const st=SET.stars||{},L=lvl(),TT=tierOf(MC||C.id),TO=inTier(TT),last=CASES[TO[TO.length-1]],N=[...TO.map(id=>({id,d:CASES[id]})),last.next?{soon:last.next}:null].filter(Boolean).slice(0,NPOS.length);
+function caseMap(){SFX.page();const st=SET.stars||{},L=lvl(),SZ=sezOf(MC||C.id),TT=tierOf(SZ.ids[0]),N=inSez(SZ.k).map(id=>({id,d:CASES[id]})).slice(0,NPOS.length);
  const y0=NPOS[N.length-1][1]-50;
  let path='';N.forEach((_,i)=>{if(i){const [a,b]=NPOS[i-1],[c,d]=NPOS[i];path+=`<path d="M${a} ${b} Q${(a+c)/2+(i%2?40:-40)} ${(b+d)/2} ${c} ${d}" stroke="#ffcf6b55" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/>`}});
  const nodes=N.map((n,i)=>{const [x,y]=NPOS[i];if(n.soon)return `<g opacity=".6"><circle cx="${x}" cy="${y}" r="26" fill="#0b1020" stroke="#55657a" stroke-dasharray="4 4"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="20" fill="#7f8fa8" font-family="Cinzel,serif">?</text><text x="${x}" y="${y+44}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="13" fill="#9fb0c8">${n.soon}</text><text x="${x}" y="${y+59}" text-anchor="middle" font-size="11" fill="#7f8fa8" font-family="Inter">yakında</text></g>`;
@@ -778,9 +854,9 @@ function caseMap(){SFX.page();const st=SET.stars||{},L=lvl(),TT=tierOf(MC||C.id)
   return `<g data-k="case:${n.id}" style="cursor:pointer"${u?'':' opacity=".5"'}><circle cx="${x}" cy="${y}" r="40" fill="transparent"/><circle cx="${x}" cy="${y}" r="${cur?34:30}" fill="${col}" opacity=".18"/><circle cx="${x}" cy="${y}" r="24" fill="#0b1020" stroke="${col}" stroke-width="${cur?3:2}"/><text x="${x}" y="${y+7}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="19" fill="${col}">${i+1}</text>
 <text x="${x}" y="${y+44}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="13.5" fill="#e8f2ff">${n.d.title.split(' · ')[1]}</text><text x="${x}" y="${y+58}" text-anchor="middle" font-family="Inter" font-size="10.5" fill="#9fb0c8">${n.d.region||''}</text>
 ${(TT==='kalfa'?['normal','usta']:['normal']).map((d,j,A)=>{const on=d==='normal'?bestN(n.id):st[n.id+':'+d];return `<g transform="translate(${x-(A.length-1)*11+j*22},${y+72})"><circle r="${on?7:5}" fill="${on?'#ffcf6b':'#1a2236'}" stroke="${on?'#fff3cf':'#3a4a5a'}"${on?' filter="url(#gl)"':''}/></g>`}).join('')}${u?'':`<text x="${x+30}" y="${y-22}" font-size="16">🔒</text>`}</g>`}).join('');
- overlay(`<h2>Vaka haritası · ${TM(TT)[1]}</h2><div class="lvl"><div><b>Fenerci rütbesi: ${L.name}</b><small>${L.tot} puan${L.nx?` · ${L.nx[1]} için ${L.nx[0]-L.tot} puan daha`:''}</small></div><span class="lb2"><i style="width:${Math.round(L.p*100)}%"></i></span></div>
+ overlay(`<h2>Harita · ${SZ.ad}</h2><div class="lvl"><div><b>Unvanın: ${L.name}</b><small>${L.tot} puan${L.nx?` · ${L.nx[1]} için ${L.nx[0]-L.tot} puan daha`:''}</small></div><span class="lb2"><i style="width:${Math.round(L.p*100)}%"></i></span></div>
 <svg class="cmap" viewBox="0 ${y0} 340 ${500-y0}"><defs><radialGradient id="cmg"><stop offset="0" stop-color="#1a2a4a"/><stop offset="1" stop-color="#060a18"/></radialGradient></defs><rect x="0" y="${y0}" width="340" height="${500-y0}" rx="14" fill="url(#cmg)"/>${A_STARS(y0)}${path}${nodes}</svg>
-<p class="muted">${TT==='kalfa'?'Her vakanın altındaki iki fener: vakayı çözünce ilki, Usta denemesini çözünce ikincisi yanar.':'Vakayı çözünce altındaki fener yanar.'} Rütben her vakadaki en iyi puanınla yükselir. Bir vakaya dokun, seç.</p><div class="row"><button class="btn pri" data-k="menu">Menüye dön</button><button class="btn" data-k="badges">Rozetler</button></div>`,1)}
+<p class="muted">${TT==='kalfa'?'Her vakanın altındaki iki fener: vakayı çözünce ilki, Usta denemesini çözünce ikincisi yanar.':'Vakayı çözünce altındaki fener yanar.'} Unvanın her vakadaki en iyi puanınla yükselir. Bir vakaya dokun, seç.</p><div class="row"><button class="btn pri" data-k="menu">Menüye dön</button><button class="btn" data-k="badges">Rozetler</button></div>`,1)}
 
 // ---------- menü ----------
 // ---------- giriş ekranı ve bölümler ----------
@@ -814,20 +890,21 @@ const MI={muze:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9 L12 3.
  bd:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8.5 14l-2 7 5.5-3 5.5 3-2-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="9" r="2.4" fill="currentColor"/></svg>',
  set:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>'};
 const MQ=id=>((window.MERAK||{})[id]||{}).q||'',MR=id=>((window.MERAK||{})[id]||{}).r||'';
-const prevOf=id=>{const L=inTier(tierOf(id)),i=L.indexOf(id);return i>0?L[i-1]:(tierOf(id)==='kalfa'?inTier('cirak').slice(-1)[0]:null)};
-function nextCase(){return ORDER.find(id=>!isSolved(id)&&unlocked(id))}
+const prevOf=id=>{const L=SEQ(),i=L.indexOf(id);return i>0?L[i-1]:null};
+// Sıradaki vaka: oynadığın sezonda kaldığın yer, yoksa baştan ilk çözülmemiş vaka.
+function nextCase(){const f=id=>!isSolved(id)&&unlocked(id),L=SEQ();if(isSolved(C.id)){const Z=inSez(sezOf(C.id).k),n=Z.slice(Z.indexOf(C.id)+1).find(f)||Z.find(f);if(n)return n}return L.find(f)}
 function menu(){BACK='menu';MC=MC||C.id;const cur=S.started&&!S.final,L=lvl(),nb=Object.keys(SET.badges||{}).length,tp=Object.values(SET.stars||{}).reduce((a,b)=>a+b,0),ns=ORDER.filter(isSolved).length;
  const pp=prof(),nx=nextCase(),day=Math.floor(Date.now()/864e5),soz=SOZ[day%SOZ.length];
  const big=(k,d,ey,tt,sub,cta)=>`<button class="nextc" data-k="${k}"><svg class="th" viewBox="0 0 80 80">${d.thumb||DEFTH}</svg><span class="ni"><small>${ey}</small><b>${tt}</b><em>${sub}</em></span><span class="go">${cta}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></button>`;
- const tierPos=id=>{const t=tierOf(id),i=inTier(t).indexOf(id);return `${TM(t)[1]} ${i+1}`};
- const hero=cur?big('close',C,'Yarım kaldı · '+tierPos(C.id),C.title.split(' · ')[1]||C.title,`${DL(C.id,S.diff)} · ${S.score||0} puan`,'Devam')
-  :nx?big('next:'+nx,CASES[nx],(ns?'Sıradaki · ':'İlk vakan · ')+tierPos(nx),CASES[nx].title.split(' · ')[1],MQ(nx)||CASES[nx].region||TM(tierOf(nx))[3],ns?'Başla':'Oyna')
+ const tierPos=sezPos;
+ const hero=cur?big('close',C,'Yarım kaldı · Bölüm '+bolNo(C.id),C.title.split(' · ')[1]||C.title,`${DL(C.id,S.diff)} · ${S.score||0} puan`,'Devam')
+  :nx?big('next:'+nx,CASES[nx],ns?tierPos(nx):'İlk vakan',CASES[nx].title.split(' · ')[1],MQ(nx)||CASES[nx].region||TM(tierOf(nx))[3],ns?'Başla':'Oyna')
   :`<button class="nextc done" data-k="play"><span class="ni"><small>Bütün vakalar çözüldü</small><b>Usta zorluğunda yeniden dene</b><em>Daha yüksek puan, yeni kodlar</em></span></button>`;
- const rk=`<div class="rank" data-k="cmap" role="button" tabindex="0"><span class="rn">${L.name}</span><span class="bar"><i style="width:${Math.round(L.p*100)}%"></i></span><span class="rx">${L.nx?`${L.tot} / ${L.nx[0]} · ${L.nx[1]}`:L.tot+' puan · en yüksek rütbe'}</span></div>`;
+ const rk=`<div class="rank" data-k="cmap" role="button" tabindex="0"><span class="rn">${L.name}</span><span class="bar"><i style="width:${Math.round(L.p*100)}%"></i></span><span class="rx">${L.nx?`${L.tot} / ${L.nx[0]} · ${L.nx[1]}`:L.tot+' puan · en yüksek unvan'}</span></div>`;
  overlay(`<div class="title nt"><button class="pchip" data-k="prof">${avSvg(pp.av,34)}<span>${pp.name?escH(pp.name):'Profil'}<small>${L.name}</small></span></button><div class="logo">${LOGO}<h1>Ek Ustası</h1><p>Fenerin ışığında gizemler, kelimelerde sırlar.</p>${rk}</div>
 <div class="soz"><span class="f">${NFACE}</span><p><b>Öğretmen Nazım:</b> ${soz}</p></div>
 <div class="menu msheet">${hero}
-<button class="modec" data-k="play"><span class="mi">${MODEI.solo}</span><span class="ni"><small>Tek başına</small><b>Tekli mod</b><em>${ns}/${ORDER.length} vaka çözüldü</em></span><span class="go"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></button><button class="modec soon" data-k="multi"><span class="mi">${MODEI.multi}</span><span class="ni"><small>Arkadaşlarınla</small><b>Çok oyunculu</b><em>Düello ve ortak vaka</em></span><span class="st lock">Yakında</span></button>
+<button class="modec" data-k="play"><span class="mi">${MODEI.solo}</span><span class="ni"><small>Tek başına</small><b>Sezonlar</b><em>${ns}/${ORDER.length} vaka çözüldü</em></span><span class="go"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></button><button class="modec soon" data-k="multi"><span class="mi">${MODEI.multi}</span><span class="ni"><small>Arkadaşlarınla</small><b>Çok oyunculu</b><em>Düello ve ortak vaka</em></span><span class="st lock">Yakında</span></button>
 <div class="hrow dock"><button class="btn" data-k="muze">${MI.muze}<b>Müze</b><small>${ns} vitrin</small></button><button class="btn" data-k="scores">${MI.sc}<b>Puan</b><small>${tp}</small></button><button class="btn" data-k="cmap">${MI.map}<b>Harita</b><small>${L.name}</small></button><button class="btn" data-k="badges">${MI.bd}<b>Rozetler</b><small>${nb}/${allBadges().length}</small></button><button class="btn" data-k="sets">${MI.set}<b>Ayarlar</b><small>Ses, tema</small></button></div>
 <div class="mfoot"><button class="btn ghost" data-k="guide">Nasıl oynanır?</button></div></div></div>`,1);emit('menu')}
 const MODEI={muze:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 14 L20 5 L36 14Z" fill="#9ff3d0"/><rect x="7" y="16" width="4" height="15" fill="#9ff3d0"/><rect x="18" y="16" width="4" height="15" fill="#9ff3d0"/><rect x="29" y="16" width="4" height="15" fill="#9ff3d0"/><rect x="4" y="32" width="32" height="4" fill="#9ff3d0"/></svg>',solo:'<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="13" r="7" fill="#ffcf6b"/><path d="M7 36 Q8 22 20 22 Q32 22 33 36Z" fill="#ffcf6b"/></svg>',
@@ -845,10 +922,10 @@ function scores(tab){tab=tab||'bolum';const st=SET.stars||{},nm=id=>CASES[id]?CA
  const tabs=`<div class="tabs d4">${[['bolum','Bölümler','Bölüm puanı'],['genel','Genel','İlk 10'],['hafta','Haftalık','Çoklu mod'],['ay','Aylık','Çoklu mod']].map(([k,n,t])=>`<button class="tab${k===tab?' on':''}" data-k="scores:${k}">${n}<small>${t}</small></button>`).join('')}</div>`;
  const online=GENEL.length>0,solo=`<p class="muted">${online?'':'Genel sıralama çevrimiçi olunca bütün oyuncularla dolacak; şimdilik yalnızca sen varsın.'}</p>`;
  if(tab==='bolum'){let rows='';
-  for(const [tk,tn] of TIERS){const L=inTier(tk);if(!L.length)continue;rows+=`<tr class="th2"><td colspan="5">${tn}</td></tr>`+L.map((id,i)=>{const a=bestN(id),u=st[id+':usta']||0;return `<tr class="${a||u?'':'off'}"><td>${i+1}</td><td>${nm(id)}</td><td class="tt">${bestT(id)?fmtT(bestT(id)):'—'}</td><td>${a||'—'}</td><td>${tk==='kalfa'?(u||'—'):''}</td></tr>`}).join('')}
+  for(const {k:sk,ad:tn} of SEZ){const L=inSez(sk),tk=L.length?tierOf(L[0]):'';if(!L.length)continue;rows+=`<tr class="th2"><td colspan="5">${tn}</td></tr>`+L.map((id,i)=>{const a=bestN(id),u=st[id+':usta']||0;return `<tr class="${a||u?'':'off'}"><td>${i+1}</td><td>${nm(id)}</td><td class="tt">${bestT(id)?fmtT(bestT(id)):'—'}</td><td>${a||'—'}</td><td>${tk==='kalfa'?(u||'—'):''}</td></tr>`}).join('')}
   body=`<div class="sumb"><div><b>${tot}</b><small>toplam puan</small></div><div><b>${ORDER.filter(isSolved).length}/${ORDER.length}</b><small>çözülen vaka</small></div><div><b>${Object.keys(st).filter(k=>st[k]&&k.endsWith(':usta')).length}</b><small>Usta denemesi</small></div></div>
 <button class="srank" data-k="scores:genel"><span>Sıralama</span><b>${G.rank}.</b><small>genel sıralamada · ${tot} puan</small><i aria-hidden="true">›</i></button>
-<table class="lb sc"><tr><th>#</th><th>Bölüm</th><th>Süre</th><th>Puan</th><th>Usta</th></tr>${rows}</table><p class="muted">Her bölümdeki en iyi puanın tutulur; Kalfa vakalarında Usta denemesinin puanı ayrı yazılır. Puan çarpanı: Çırak ×0,7, Kalfa ×1, Usta ×1,5.</p>`}
+<table class="lb sc"><tr><th>#</th><th>Bölüm</th><th>Süre</th><th>Puan</th><th>Usta</th></tr>${rows}</table><p class="muted">Her bölümdeki en iyi puanın tutulur; Usta denemesinin puanı ayrı yazılır. Puan çarpanı: 1. sezon ×0,7 · 2, 3 ve 4. sezon ×1 · 5. sezon ×1,5.</p>`}
  else if(tab==='genel'){const top=G.L.slice(0,10),row=(e,i)=>`<tr class="${e.me?'me':''}${i<3?' top':''}"><td>${i+1}</td><td><span class="gn">${avSvg(e.av||0,24)}${escH(e.n)}</span></td><td>${e.s}</td></tr>`;
   body=`<p class="muted" style="margin-top:0">Bütün bölümlerdeki en iyi puanlarının toplamına göre ilk 10 oyuncu.</p><table class="lb gl"><tr><th>#</th><th>Oyuncu</th><th>Puan</th></tr>${top.map(row).join('')}${G.rank>10?`<tr class="gap"><td colspan="3">…</td></tr>`+row(G.L[G.rank-1],G.rank-1):''}</table>${solo}`}
  else{const t0=since(tab),E=LB.filter(e=>e.m&&lbT(e)>=t0).sort((a,b)=>b.s-a.s),sum=E.reduce((a,e)=>a+e.s,0),per=tab==='hafta'?'Bu hafta':'Bu ay';
@@ -856,32 +933,48 @@ function scores(tab){tab=tab||'bolum';const st=SET.stars||{},nm=id=>CASES[id]?CA
 <table class="lb"><tr><th>#</th><th>Bölüm</th><th>Tarih</th><th>Puan</th></tr>${E.slice(0,15).map((e,i)=>`<tr class="${i<3?'top':''}"><td>${i+1}</td><td>${nm(e.k||'vaka1')}</td><td>${(e.d||'').slice(0,5)}</td><td>${e.s}</td></tr>`).join('')}</table>`
   :`<div class="emptyb">${MODEI.multi}<b>${tab==='hafta'?'Haftalık':'Aylık'} sıralama çok oyunculu modla gelecek</b><p>Bu sıralamaya yalnızca çok oyunculu modda kazandığın puanlar girer (${tab==='hafta'?'her pazartesi':'her ayın başında'} sıfırlanır). Tekli moddaki bölüm puanların «Bölümler» ve «Genel» sekmelerinde.</p></div>`}
  overlay(`<h2>Puan tablosu</h2><p class="muted" style="margin-top:-6px">${escH(prof().name||'İsimsiz Fenerci')} · ${lvl().name}</p>${tabs}${body}<div class="row"><button class="btn" data-k="menu">Geri</button></div>`,1)}
-let TAB=null;
-function pick(t){MC=MC||C.id;if(t)TAB=t;if(!TAB){TAB=tierOf(MC);if(TAB==='cirak'&&SET.skipC&&!(S&&S.started)){TAB='kalfa';MC=inTier('kalfa')[0]}}const st=SET.stars||{},L=inTier(TAB),last=L.length?CASES[L[L.length-1]]:null;
- const tabs=`<div class="tabs d3 tiers">${TIERS.map(([k,n,m,d])=>{const c=inTier(k),sv=c.filter(isSolved).length,lk=k==='kalfa'?!kalfaOpen():k==='usta'?!ustaOpen():false;return `<button class="tab${k===TAB?' on':''}${lk?' lock':''}" data-k="tier:${k}">${n}<small>${c.length?sv+'/'+c.length+' çözüldü':'Yakında'}${lk?' · kilitli':''}</small></button>`}).join('')}</div>`;
- let cards=L.map((id,i)=>{const d=CASES[id],[stt,sk]=statusOf(id),sel=id===MC&&unlocked(id),a=bestN(id),u=st[id+':usta']||0;
-  const lamps=`<i class="${a?'on':''}" title="Çözüldü"></i>${TAB==='kalfa'?`<i class="${u?'on':''}" title="Usta denemesi"></i>`:''}`;
+// ---------- sezonlar ----------
+const sezAcik=s=>s.ids.length>0&&(tierOf(s.ids[0])==='cirak'||(tierOf(s.ids[0])==='kalfa'?kalfaOpen():ustaOpen()));
+const sezArt=s=>`<svg class="sart" viewBox="0 0 360 150" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${s.art}</svg>`;
+// Sezon kapakları
+function pick(t){MC=MC||C.id;if(t)return sezon(t);const cur=S&&S.started&&!S.final?sezOf(S.case).k:(nextCase()?sezOf(nextCase()).k:'');
+ overlay(`<h2>Sezonlar</h2><div class="sezl">${SEZ.map((s,i)=>{const L=inSez(s.k),n=L.filter(isSolved).length,a=sezAcik(s);
+  return `<button class="sezc${s.yakin?' yak':a?'':' kil'}${s.k===cur?' on':''}" style="--sc:${s.c}" data-k="${s.yakin?'sezyak':'sez:'+s.k}">${sezArt(s)}<span class="sci"><small>${i+1}. sezon${s.k===cur?' · buradasın':''}</small><b>${s.ad}</b><em>${s.alt}</em>${s.yakin?'':`<span class="sbar"><i style="width:${Math.round(n/L.length*100)}%"></i></span>`}</span><span class="scs">${s.yakin?'Yakında':a?`${n}/${L.length}${n===L.length?' ✓':''}`:'Kilitli'}</span></button>`}).join('')}</div><div class="row" style="margin-top:12px"><button class="btn" data-k="menu">Geri</button></div>`,1);
+ $('box').scrollTop=0;const on=document.querySelector('#ov .sezc.on');on&&on.scrollIntoView&&on.scrollIntoView({block:'nearest'})}
+// Sezon boyunca toplananlar: davetiyenin sözleri ya da makinenin parçaları
+function sezTop(s,yeni){const L=inSez(s.k);if(s.soz)return `<div class="stop soz">${s.soz.map((w,i)=>`<span class="${isSolved(L[i])?'on':''}${L[i]===yeni?' yeni':''}">${isSolved(L[i])?w:'···'}</span>`).join(' ')}</div>`;
+ if(s.par)return `<div class="stop par">${s.par.map(([k,n],i)=>{const o=isSolved(L[i]);return `<span class="${o?'on':''}${L[i]===yeni?' yeni':''}"><svg viewBox="-26 -26 52 52" aria-hidden="true">${SEZ.parca(k,o?s.c:'#5a6a80')}</svg><small>${o?n:'?'}</small></span>`}).join('')}</div>`;return ''}
+function sezKazan(id){const s=sezOf(id),i=inSez(s.k).indexOf(id);if(!s.soz&&!s.par)return '';return `<div class="skaz"><small>${s.soz?`Davetiyenin yeni sözü: <b>${s.soz[i]}</b>`:`Makinenin yeni parçası: <b>${s.par[i][1]}</b>`}</small>${sezTop(s,id)}</div>`}
+function sezon(k){const s=SEZ.find(x=>x.k===k);if(!s||!s.ids.length)return pick();const st=SET.stars||{},L=inSez(k),kal=tierOf(L[0])==='kalfa',a=sezAcik(s),n=L.filter(isSolved).length;
+ const cards=L.map((id,i)=>{const d=CASES[id],[stt,sk]=statusOf(id),sel=id===MC&&unlocked(id),a=bestN(id),u=st[id+':usta']||0;
+  const lamps=`<i class="${a?'on':''}" title="Çözüldü"></i>${kal?`<i class="${u?'on':''}" title="Usta denemesi"></i>`:''}`;
   return `<button class="chap${sel?' on':''}${sk==='lock'?' lock':''}" data-k="case:${id}"><svg class="th" viewBox="0 0 80 80">${d.thumb||DEFTH}</svg><span class="ci"><small>Bölüm ${i+1} · ${d.region||''}</small><b>${d.title.split(' · ')[1]}</b><span class="lamps">${lamps}${a||u?`<em class="bp">${Math.max(a,u)} puan</em>`:''}${bestT(id)?`<em class="bt" title="En iyi süre">${CLK}${fmtT(bestT(id))}</em>`:''}</span></span><em class="st ${sk}">${stt}</em></button>`}).join('');
- if(last&&last.next)cards+=`<div class="chap soon"><svg class="th" viewBox="0 0 80 80">${DEFTH}</svg><span class="ci"><small>Bölüm ${L.length+1}</small><b>${TAB==='cirak'?'Yeni çırak vakaları':last.next}</b><span class="lamps"><i></i></span></span><em class="st lock">Yakında</em></div>`;
- let note='';
- if(TAB==='cirak'&&kalfaOpen()&&inTier('cirak').slice(0,5).every(isSolved))cards+=`<button class="btn pri" style="width:100%;margin-top:4px" data-k="tier:kalfa">Kalfa vakalarına geç: ${CASES[inTier('kalfa')[0]].title.split(' · ')[1]}</button>`;
- if(TAB==='kalfa'&&!kalfaOpen())note=`<div class="emptyb small">Kalfa vakaları, Çırak'ın ilk 5 bölümünü bitirince açılır.<br><button class="btn" style="margin-top:10px" data-k="skipc">Bu türü biliyorum, Kalfa'dan başla</button></div>`;
- if(TAB==='usta'){const ud=inTier('kalfa').filter(isSolved);note=(!ustaOpen()?`<div class="emptyb small"><b>Lonca Arşivi</b>Fenerciler Loncası'nın kapanmamış eski dosyaları. İlk dosya 5 Kalfa vakası çözünce açılır; sonraki her dosya için bir Kalfa vakası daha.</div>`:'')+(L.length?'':`<div class="emptyb small"><b>Usta vakaları yakında</b>Daha uzun, iç içe bulmacalı vakalar burada açılacak.</div>`)+`<h3>Usta denemeleri</h3><p class="muted">Çözdüğün Kalfa vakalarını daha zor bulmacalarla yeniden oyna (puan ×1,5).</p>`+(ud.length?`<div class="chaps">${ud.map(id=>{const d=CASES[id],u=st[id+':usta']||0;return `<button class="chap" data-k="case:${id}"><svg class="th" viewBox="0 0 80 80">${d.thumb||DEFTH}</svg><span class="ci"><small>Kalfa · ${d.region||''}</small><b>${d.title.split(' · ')[1]}</b><span class="lamps"><i class="${u?'on':''}"></i>${u?`<em class="bp">${u} puan</em>`:''}</span></span><em class="st ${u?'ok':'new'}">${u?'Çözüldü':'Dene'}</em></button>`}).join('')}</div>`:`<p class="emptyb small">Bir Kalfa vakasını çözünce Usta denemesi burada açılır.</p>`)}
- overlay(`<h2>Tekli mod</h2>${tabs}<p class="muted">${TM(TAB)[3]} · puan ×${String(TM(TAB)[2]).replace('.',',')}</p>${TAB==='usta'&&L.length?`<h3>Lonca Arşivi</h3><div class="chaps">${cards}</div>${note}`:`${note}<div class="chaps">${cards}</div>`}<div class="row" style="margin-top:12px"><button class="btn" data-k="menu">Geri</button></div>`,1);
- const on=document.querySelector('#ov .chap.on');on&&on.scrollIntoView&&on.scrollIntoView({block:'center'});emit('pick',TAB)}
+ const note=a?'':kal?`<div class="emptyb small">${SEZ[0].ad} sezonunun ilk 5 bölümü bitince açılır.<br><button class="btn" style="margin-top:10px" data-k="skipc">Bu türü biliyorum, şimdi aç</button></div>`:`<div class="emptyb small">İlk dosya, 2, 3 ve 4. sezonlardan 5 vaka çözünce açılır. Sonraki her dosya için bir vaka daha.</div>`;
+ overlay(`<div class="sezp" style="--sc:${s.c}"><div class="sezh">${sezArt(s)}<span class="sci"><small>${sezNo(s)}. sezon · ${n}/${L.length}</small><b>${s.ad}</b></span></div><p class="shik">${s.hik}</p>${sezTop(s)}${sezBit(s)?`<button class="btn pri sbit" data-k="sezson:${k}">Sezonun sonu</button>`:''}${note}<div class="chaps">${cards}</div></div><div class="row" style="margin-top:12px"><button class="btn" data-k="play">Sezonlar</button><button class="btn" data-k="menu">Menü</button></div>`,1);
+ $('box').scrollTop=0;const on=document.querySelector('#ov .chap.on');if(on&&on.scrollIntoView&&L.indexOf(MC)>1)on.scrollIntoView({block:'center'});emit('pick',tierOf(L[0]))}
+// Kart çizimi: geçiş kartı ve sezon sonu aynı kâğıdı kullanır.
+const kart=(s,ust,bas,alt,met)=>`<div class="gkart" style="--sc:${s.c}"><div class="gart">${sezArt(s)}</div><div class="gkag"><svg class="gamb" viewBox="-64 -64 128 128" aria-hidden="true"><g class="gdon">${s.amb('#8a5a24')}</g>${s.ik}</svg><small>${ust}</small><h2>${bas}</h2><i class="gciz"></i><small class="gk2">${alt}</small><p>${met}</p></div></div>`;
+function sezSon(k){const s=SEZ.find(x=>x.k===k);if(!s||!sezBit(s))return pick();SFX.secret();const i=SEZ.indexOf(s),nx=SEZ[i+1];
+ overlay(`${kart(s,`${i+1}. sezonun sonu`,s.ad,s.soz?s.soz.join(' '):s.par?'Makine tamamlandı':'Bir perde kapandı',s.son)}<div class="menu" style="margin-top:14px">${nx?`<button class="btn pri" data-k="${nx.yakin?'play':'sez:'+nx.k}">${nx.yakin?'Sezonlara dön':'Sıradaki sezon'}<small>${nx.ad}${nx.yakin?' yakında':''}</small></button>`:''}<button class="btn" data-k="sez:${k}">Bölümlere dön</button></div>`,1)}
+// Geçiş kartı: bölüm başlarken kısa bir an görünür, dokununca geçilir. Süre sayacı bu sırada durur (#ov açık sayılır).
+let GEC=null;
+function gecis(id,son){const s=sezOf(id),i=bolNo(id)-1,g=document.createElement('button');g.id='gecis';g.dataset.k='close';g.setAttribute('aria-label','Kartı geç');
+ g.innerHTML=kart(s,`${s.ad} · Bölüm ${i+1}`,CASES[id].title.split(' · ')[1],s.kart,`“${s.f[i]}”`)+'<span class="gbar"><i></i></span>';document.body.appendChild(g);$('box').innerHTML='';$('ov').hidden=false;SFX.page();
+ GEC={g,son,t:setTimeout(()=>GEC&&GEC.g===g&&act('close'),4200)}}
+function gecKapat(){if(!GEC)return;const {g,son,t}=GEC;GEC=null;clearTimeout(t);g.removeAttribute('id');g.className='gecson';delete g.dataset.k;setTimeout(()=>g.remove(),350);son()}
 // İlk kez Tekli mod: yeni mi, deneyimli mi?
-function firstRun(){overlay(`<div style="height:8vh"></div><h2>Oyuna yeni misin?</h2><p>Ek Ustası'nda haritada dolaşıp bulmacalar çözer, ipuçlarını birleştirip gizemi çıkarırsın. Çırak bölümleri bunu adım adım öğretir.</p>
-<div class="menu"><button class="btn pri" data-k="yeni:c">Çırak'tan başla<small>Önerilen: kısa, kolay vakalarla ısın</small></button><button class="btn" data-k="yeni:k">Bu türü biliyorum, Kalfa'dan başla<small>Çırak bölümlerine istediğin zaman dönebilirsin</small></button></div>`,1)}
+function firstRun(){overlay(`<div style="height:8vh"></div><h2>Oyuna yeni misin?</h2><p>Ek Ustası'nda haritada dolaşıp bulmacalar çözer, ipuçlarını birleştirip gizemi çıkarırsın. İlk sezon bunu adım adım öğretir.</p>
+<div class="menu"><button class="btn pri" data-k="yeni:c">1. sezondan başla<small>Önerilen: kısa, kolay vakalarla ısın</small></button><button class="btn" data-k="yeni:k">Bu türü biliyorum, 2. sezondan başla<small>İlk sezona istediğin zaman dönebilirsin</small></button></div>`,1)}
 // Bölüme dokununca: tanıtım ve başlat. Kalfa vakası çözüldüyse Usta denemesi de açılır.
 let CODED='normal';
-function sheet(id){MC=id;CODED='normal';const d=CASES[id],t=tierOf(id),i=inTier(t).indexOf(id),st=SET.stars||{},[,sk]=statusOf(id),a=bestN(id),u=st[id+':usta']||0,canU=t==='kalfa'&&isSolved(id);
+function sheet(id){MC=id;CODED='normal';const d=CASES[id],t=tierOf(id),st=SET.stars||{},[,sk]=statusOf(id),a=bestN(id),u=st[id+':usta']||0,canU=t==='kalfa'&&isSolved(id);
  const go=sk==='go';
- overlay(`<div class="sh"><svg class="th" viewBox="0 0 80 80">${d.thumb||DEFTH}</svg><div><small>${TM(t)[1]} · Bölüm ${i+1} · ${d.region||''}</small><h2>${d.title.split(' · ')[1]}</h2></div></div>${(()=>{const pv=prevOf(id);return pv&&isSolved(pv)&&MR(id)?`<p class="recap"><small>Önceki bölümde</small>${MR(id)}</p>`:''})()}<p>${d.blurb||''}</p>${XA.sheetExtra?XA.sheetExtra(id):''}
+ overlay(`<div class="sh"><svg class="th" viewBox="0 0 80 80">${d.thumb||DEFTH}</svg><div><small>${sezPos(id)} · ${d.region||''}</small><h2>${d.title.split(' · ')[1]}</h2></div></div>${(()=>{const pv=prevOf(id);return pv&&isSolved(pv)&&MR(id)?`<p class="recap"><small>Önceki bölümde</small>${MR(id)}</p>`:''})()}<p>${d.blurb||''}</p>${XA.sheetExtra?XA.sheetExtra(id):''}
 ${a||u?`<p class="sline">${a?`En iyi puanın: <b>${a}</b>`:''}${u?` · Usta: <b>${u}</b>`:''}</p>`:''}
-<div class="menu">${go?`<button class="btn pri" data-k="close">Devam et<small>${DL(id,S.diff)} · kod ${S.code}</small></button>`:''}<button class="btn ${go?'':'pri'}" data-k="new">${go||a?'Baştan başla':'Başla'}${a?'':`<small>${t==='kalfa'?'Kalfa vakası':TM(t)[1]+' bölümü'}</small>`}</button>
+<div class="menu">${go?`<button class="btn pri" data-k="close">Devam et<small>${DL(id,S.diff)} · kod ${S.code}</small></button>`:''}<button class="btn ${go?'':'pri'}" data-k="new">${go||a?'Baştan başla':'Başla'}${a?'':`<small>${sezOf(id).ad}</small>`}</button>
 ${canU?`<button class="btn amb" data-k="newu">Usta denemesi<small>Aynı vaka, daha zor bulmacalar · puan ×1,5</small></button>`:''}
 <details class="code"><summary>Arkadaşından vaka kodu mu aldın?</summary><div class="row" style="flex-wrap:nowrap;margin-top:8px"><input id="codeIn" maxlength="10" placeholder="Vaka kodu" autocomplete="off" autocapitalize="characters" aria-label="Vaka kodu"><button class="btn" data-k="code">Kodla oyna</button></div><p class="muted">Aynı kodla herkes aynı bulmacaları çözer.</p></details>
-<button class="btn" data-k="play">Bölümlere dön</button></div>`,1);emit('sheet',id)}
+<button class="btn" data-k="sez:${sezOf(id).k}">Bölümlere dön</button></div>`,1);emit('sheet',id)}
 // ---------- oyuncu profili ----------
 // Takma ad + simge, istatistikler ve kayıt yedeği (kod ile dışa/içe aktarma). Hepsi SET.prof içinde.
 const escH=t=>String(t??'').replace(/[&<>"'`]/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -962,7 +1055,7 @@ function sets(){const fz=SET.fz||0,seg=(k,v,opts)=>`<div class="seg">${opts.map(
 <button class="btn" data-k="rm">Hareketi azalt: ${SET.rm?'açık':'kapalı'}<small>Titreyen, süzülen süs animasyonlarını durdurur</small></button><button class="btn" data-k="jump">Ani tuzak görüntüleri: ${SET.jump===0?'kapalı':'açık'}<small>Usta patikalarında tuzağa basınca ekranı kaplayan yaratık. Kapalıyken yalnız kırmızı bir parlama olur.</small></button></div>
 <p class="muted">Ses gerektiren bulmacaların hepsinde görsel bir karşılık var (ışık, gösterge, halka); sesi kapalı da oynayabilirsin. İlerlemen her hamlede bu cihaza kendiliğinden kaydedilir.</p>
 <div class="menu"><button class="btn pri" data-k="${BACK}">Geri</button></div>`,1)}
-function startCase(code,dk){NEWD=dk||'normal';if(MC&&MC!==C.id){if(!unlocked(MC))return;C=CASES[MC]}stopVoice();S=fresh(code);S.started=1;S.t0=Date.now();setSub();$('ov').hidden=true;go(C.start);emit('start',C.id);if(!SET.tut&&tierOf(C.id)!=='cirak'&&!Object.keys(SET.solved||{}).length)return guide(0,'start');}
+function startCase(code,dk){NEWD=dk||'normal';if(MC&&MC!==C.id){if(!unlocked(MC))return;C=CASES[MC]}stopVoice();S=fresh(code);S.started=1;S.t0=Date.now();setSub();$('ov').hidden=true;go(C.start);gecis(C.id,()=>{emit('start',C.id);if(!SET.tut&&tierOf(C.id)!=='cirak'&&!Object.keys(SET.solved||{}).length)guide(0,'start')})}
 // Bölüm girişi: her vakanın kendi resimli kısa hikâyesi.
 function opening(i){const L=C.opening,o=L[i],n=L.length,last=i+1>=n;SFX.page();const pv=prevOf(C.id),rc=i===0&&pv&&isSolved(pv)&&MR(C.id);
  overlay(`<div class="op">${rc?`<p class="recap"><small>Önceki bölümde</small>${rc}</p>`:''}<svg viewBox="0 0 300 170" aria-hidden="true">${o.art}</svg><p>${o.t}</p><div class="dots">${L.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><div class="row">${last?'':'<button class="btn" data-k="close">Atla</button>'}<button class="btn pri" data-k="${last?'close':'op:'+(i+1)}">${last?'Başla':'İleri'}</button></div></div>`)}
@@ -983,10 +1076,10 @@ function act(k){unlock();const i=k.indexOf(':'),a=i<0?k:k.slice(0,i),b=i<0?'':k.
   case 'bans':{const [q,v]=b.split(':');S.bd.ans[q]=v;SFX.click();return board()}
   case 'bev':{const q=S.bd.q;if(!q)return;const e=S.bd.ev[q]=S.bd.ev[q]||[],j=e.indexOf(b),need=C.questions.find(x=>x.id===q).need;if(j>=0)e.splice(j,1);else{if(e.length>=need)e.shift();e.push(b)}SFX.page();return board()}
   case 'bsub':return bsub(b);
-  case 'case':{if(!unlocked(b)){SFX.bad();return toast(lockMsg(b))}SFX.page();TAB=tierOf(b);return sheet(b)}
-  case 'tier':SFX.click();return pick(b);
-  case 'skipc':SET.skipC=1;save();SFX.good();toast('Kalfa vakaları açıldı.');return pick('kalfa');
-  case 'yeni':SET.askedC=1;if(b==='k'){SET.skipC=1;TAB='kalfa';MC=inTier('kalfa')[0]}else{TAB='cirak';MC=inTier('cirak')[0]}save();SFX.page();return pick();
+  case 'case':{if(!unlocked(b)){SFX.bad();return toast(lockMsg(b))}SFX.page();return sheet(b)}
+  case 'sez':SFX.page();return sezon(b);case 'sezson':return sezSon(b);case 'sezyak':SFX.click();return toast('Ejderha Çağı hazırlanıyor.');
+  case 'skipc':SET.skipC=1;save();SFX.good();toast('Sezonlar açıldı.');return pick('s2');
+  case 'yeni':SET.askedC=1;{const k=b==='k'?'s2':'s1';if(b==='k')SET.skipC=1;MC=inSez(k)[0];save();SFX.page();return sezon(k)}
   case 'newu':if(!isSolved(MC)||tierOf(MC)!=='kalfa')return;return startCase(newCode(),'usta');
   case 'cmap':return caseMap();case 'badges':return badges();
   case 'diff':CODED=b;return;
@@ -997,7 +1090,7 @@ function act(k){unlock();const i=k.indexOf(':'),a=i<0?k:k.slice(0,i),b=i<0?'':k.
   case 'pexp':return profExp();case 'pcopy':return profCopy();case 'pimp':return profImp();case 'pchk':return profChk();case 'pdo':return profDo();
   case 'guide':return guide(0,'menu');case 'gd':return guide(+b);case 'gdone':return guideDone();
   case 'op':return opening(+b);
-  case 'next':if(!unlocked(b))return pick();SFX.page();TAB=tierOf(b);MC=b;return sheet(b);
+  case 'next':if(!unlocked(b))return pick();SFX.page();MC=b;return sheet(b);
   case 'play':SFX.page();{const p=prof();if(!p.name&&!p.skip){PE=null;return profEdit(1)}}if(inTier('cirak').length&&!SET.askedC&&!SET.skipC&&!ORDER.some(isSolved))return firstRun();return pick();case 'sets':SFX.page();return sets();
   case 'new':return startCase(newCode());
   case 'daily':return startCase(dailyCode());
@@ -1043,7 +1136,8 @@ return{kit,Art,SFX,sleep,toast,pts,gain,hud,card,board,gainLens,setLens,ambFor,g
  add(def){autoRanks(def);CASES[def.id]=def;ORDER.push(def.id)},
  on(n,f){(HOOK[n]=HOOK[n]||[]).push(f)},emit,XA,save:()=>save(),act:k=>act(k),closeOv:()=>closeOv(),book:()=>book(),get C(){return C},paused:()=>paused(),isSolved:id=>isSolved(id),tierOf:id=>tierOf(id),inTier:t=>inTier(t),
  get CASES(){return CASES},get SET(){return SET},get AC(){return AC},RNG,DIFF, setGenel(L){GENEL=Array.isArray(L)?L:[]}, // çevrimiçi genel sıralama buraya gelecek // denge testi ve araçlar için
- start(){if(hot&&hot.ready)hot.ready(boot);else boot(null)}};
+// Başlıkta sezon içindeki bölüm numarası görünsün
+ start(){SEZ.forEach(s=>inSez(s.k).forEach((id,i)=>{const d=CASES[id];d.title=`${i+1}. Bölüm · ${d.title.split(' · ')[1]}`}));if(hot&&hot.ready)hot.ready(boot);else boot(null)}};
 })();
 
 </script>
@@ -3408,7 +3502,7 @@ EK.add({
   leylek:{name:'Leylek yuvası',msg:'Konağın bacasında uyuyan bir leylek.'},kayik:{name:'Batık kayık',msg:'Mavi ışıkta suyun dibinde eski bir kayık: +1 ateş böceği.',reward:s=>s.ff+=1}},
  ranks:[[1500,'Efsane Fenerci'],[1000,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
  endText:'Cemil anasına kavuştu, Hatice\'nin kuyusu sustu. Muhtar köy meclisine hesap verecek.',
- teaser:'Bakır paraların üstünde tuhaf harfler var. Hiçbiri alfabede yok… "Kayıp Harfler" yakında.',
+ teaser:'Bakır paraların üstünde tuhaf harfler var. Hiçbiri alfabede yok…',
  opening:[{art:`<rect width="300" height="170" fill="#0e2a2a"/><circle cx="60" cy="38" r="14" fill="#e8fff4"/><path d="M0 170 V128 H300 V170Z" fill="#06181a"/>${[20,40,60,240,262,284].map((x,i)=>`<path d="M${x} 132 Q${x+(i%2?6:-6)} 100 ${x+2} 80" stroke="#1a4a3a" stroke-width="3" fill="none"/>`).join('')}<g transform="translate(150,128)"><ellipse cy="0" rx="46" ry="12" fill="#1a3a36" stroke="#7fe0b8"/><path d="M-46 0 V-30 H46 V0" fill="#24443e"/><ellipse cy="-30" rx="46" ry="12" fill="#06181a" stroke="#7fe0b8"/><path d="M-40 -30 V-80 H40 V-30" stroke="#4a3020" stroke-width="4" fill="none"/><path d="M-44 -80 H44" stroke="#4a3020" stroke-width="5"/></g><text x="150" y="70" text-anchor="middle" fill="#7fe0b8" font-size="14" font-family="Georgia" font-style="italic">"Su… su…"</text>`,t:'Kuyucu <b>Hatice</b>\'nin kuyusundan iki gecedir bir ses yükseliyor: <i>"Su… su…"</i> Köylüler cin diyor.'},
  {art:`<rect width="300" height="170" fill="#123a34"/><rect y="120" width="300" height="50" fill="#06181a"/><g transform="translate(110,120)"><path d="M-18 0 Q-22 -46 -10 -62 Q0 -70 10 -62 Q22 -46 18 0Z" fill="#06181a" stroke="#7fe0b8"/><circle cy="-76" r="11" fill="#06181a" stroke="#7fe0b8"/></g><g transform="translate(200,90) rotate(-20)"><path d="M-30 6 L20 -4 Q34 -8 38 4 Q34 14 20 10 L-30 12Z" fill="#c9a46a" stroke="#ffe8b0"/><circle cx="36" cy="4" r="12" fill="#c9a46a" opacity=".3"/></g><text x="230" y="50" fill="#9ff3d0" font-size="18" font-family="Georgia">♪</text>`,t:'Hatice\'nin çırağı Cemil iki gündür yok. Bu vakada elinde bir <b>Dinleme borusu</b> var: fenerini gezdirerek sesin nereden geldiğini bulursun. Kulaklıkla daha iyi.'}],
  next:'Kayıp Harfler',
@@ -3716,7 +3810,7 @@ EK.add({
  secrets:{kedi:{name:'Tentedeki kedi',msg:'Tentenin üstünde uyuklayan bir kedi.'},leke:{name:'Mürekkep lekesi',msg:'Mavi ışıkta duvarda "F." imzalı bir mürekkep lekesi.'},tuy:{name:'Güvercin tüyü',msg:'Bembeyaz bir güvercin tüyü: +1 ateş böceği.',reward:s=>s.ff+=1},muhur:{name:'Kâtibin mührü',msg:'Kırmızı ışıkta mum mühür: "F".'}},
  ranks:[[1500,'Efsane Fenerci'],[1000,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
  endText:'Çarşının tabelaları yeniden tamam; her dükkânın altında sahibinin adı yazıyor. Kâtip Ferit kasaba meclisine hesap verecek.',
- teaser:'Kâtibin defterinin son sayfasında bir çizim: perdenin arkasında oynayan gölgeler. "Gölge Tiyatrosu" yakında.',
+ teaser:'Kâtibin defterinin son sayfasında bir çizim: perdenin arkasında oynayan gölgeler.',
  next:'Gölge Tiyatrosu',
  intro:`<h2>Kayıp Harfler</h2><p>Yazıcılar Çarşısı'nda her gece tabelalardan harfler çalınıyor.</p>`,
  generate(R,lv='normal'){const o={};o.hide=R.pick(HIDES);o.easy=lv==='kolay'?1:0;o.usta=lv==='usta'?1:0;
@@ -4057,7 +4151,7 @@ EK.add({
  secrets:{balon:{name:'Kaçan balon',msg:'Perdenin kenarına takılmış kırmızı bir balon.'},at:{name:'Tahta at',msg:'Mavi ışıkta tepedeki direkte küçük, oyma bir tahta at.'},yansima:{name:'Aynadaki yüz',msg:'Kırmızı ışıkta aynada biri sana göz kırpıyor…'},fare:{name:'Sandık faresi',msg:'Kuklaların arasında bir fare: +1 ateş böceği.',reward:s=>s.ff+=1}},
  ranks:[[1500,'Efsane Fenerci'],[1000,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
  endText:'Panayırda çalınan her şey sahibine döndü. Kadri Ağa göl kıyısının yeni muhtarına hesap verecek; Bekir\'in perdesi yeniden kuruldu.',
- teaser:'Bekir sana eski bir tasvir uzatıyor: "Bunu dağdaki rasathaneden aldım. Orada da gölgeler tuhaf…" Yeni vaka yakında.',
+ teaser:'Bekir sana eski bir tasvir uzatıyor: "Bunu dağdaki rasathaneden aldım. Orada da gölgeler tuhaf…"',
  next:'Rasathane',
  generate(R,lv='normal'){const o={};o.hide=R.pick(HIDES);o.easy=lv==='kolay'?1:0;o.usta=lv==='usta'?1:0;const li={kolay:0,normal:1,usta:2}[lv];
   // perde: gölge hizalama
@@ -4393,7 +4487,7 @@ EK.add({
  secrets:{kartal:{name:'Kartal',msg:'Karın üstünde süzülen bir kartalın gölgesi.'},kuyruklu:{name:'Kuyruklu yıldız',msg:'Mavi ışıkta gökte soluk bir kuyruklu yıldız!'},balik:{name:'Buzun altındaki balık',msg:'Mavi ışıkta buzun altında yüzen bir balık.'},keci:{name:'Damdaki keçi',msg:'Kulübenin damında bir keçi: +1 ateş böceği.',reward:s=>s.ff+=1}},
  ranks:[[1500,'Efsane Fenerci'],[1000,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
  endText:'Büyük teleskop yeniden gökyüzüne bakıyor. Nüket Hanım ilk gözlemini sana adadı: kataloğa yeni bir yıldız, "Fenerci" adıyla yazıldı.',
- teaser:'Rıfat\'ın sandığında bir harita daha vardı: deniz kıyısında, sisin içinde bir deniz feneri. Yeni vaka yakında.',
+ teaser:'Rıfat\'ın sandığında bir harita daha vardı: deniz kıyısında, sisin içinde bir deniz feneri.',
  next:'Sisli Fener',
  generate(R,lv='normal'){const o={};o.hide=R.pick(HIDES);o.easy=lv==='kolay'?1:0;o.usta=lv==='usta'?1:0;const li={kolay:0,normal:1,usta:2}[lv];
   // takımyıldız
@@ -4995,7 +5089,7 @@ EK.add({
  secrets:{akrep:{name:'Akrep',msg:'Taşın gölgesinde bir akrep. Dikkat!'},kertenkele:{name:'Kertenkele',msg:'Mavi ışıkta kuyu taşında serinleyen bir kertenkele.'},kedi7:{name:'Çarşı kedisi',msg:'Baharat çuvallarının arasında bir kedi: +1 ateş böceği.',reward:s=>s.ff+=1},tilki:{name:'Çöl tilkisi',msg:'Çadırın dibinde kocaman kulaklı bir çöl tilkisi.'}},
  ranks:[[1500,'Efsane Fenerci'],[1000,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
  endText:'Kum yeniden akıyor. Ferhat\'ın heybesinden çıkan notta Mahir\'e bir sonraki iş yazıyordu: "Cam serada büyüyen çiçek."',
- teaser:'Ferhat\'ın notunda bir botanik bahçesinin camlı serası geçiyor. Yeni vaka yakında.',
+ teaser:'Ferhat\'ın notunda bir botanik bahçesinin camlı serası geçiyor.',
  next:'Cam Sera',
  generate(R,lv='normal'){const o={};o.hide=R.pick(HIDES);const li={kolay:0,normal:1,usta:2}[lv];
   // halı
@@ -5292,7 +5386,7 @@ EK.add({
  secrets:{kelebek:{name:'Kelebek',msg:'Seranın dışında bir kelebek.'},ugur:{name:'Uğur böceği',msg:'Mavi ışıkta yaprağın altında bir uğur böceği.'},salyangoz:{name:'Salyangoz',msg:'Boruların üstünde ağır ağır giden bir salyangoz: +1 ateş böceği.',reward:s=>s.ff+=1},kurbaga:{name:'Kurbağa',msg:'Masanın altında bir kurbağa vıraklıyor.'}},
  ranks:[[1500,'Efsane Fenerci'],[1000,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
  endText:'Sümbül yeniden saksısında. Cemil\'in cebinden çıkan kâğıtta ebru desenli bir zarf vardı: "Kâğıt atölyesine, Usta\'ya."',
- teaser:'Ebru desenli zarf seni eski bir kâğıt atölyesine çağırıyor. Yeni vaka yakında.',
+ teaser:'Ebru desenli zarf seni eski bir kâğıt atölyesine çağırıyor.',
  next:'Ebru Atölyesi',
  generate(R,lv='normal'){const o={};o.hide=R.pick(HIDES);const li={kolay:0,normal:1,usta:2}[lv];
   // nonogram
@@ -5571,7 +5665,7 @@ EK.add({
  secrets:{guvercin:{name:'Güvercin',msg:'Pencerenin pervazında bir güvercin.'},balik9:{name:'Tekne balığı',msg:'Mavi ışıkta teknenin suyunda küçük bir balık.'},fare:{name:'Kâğıt faresi',msg:'Rafın altında kâğıt kemiren bir fare: +1 ateş böceği.',reward:s=>s.ff+=1},orumcek:{name:'Örümcek',msg:'Mavi ışıkta tezgâhın köşesinde bir örümcek ağı.'}},
  ranks:[[1500,'Efsane Fenerci'],[1000,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
  endText:'Defter atölyesine döndü. Arka sayfadaki imza bütün vakaları tek bir kişiye bağlıyor: Usta.',
- teaser:'Usta kim? Bütün izler ilk vakanın köyüne, eski değirmene çıkıyor. Son vaka yakında.',
+ teaser:'Usta kim? Bütün izler ilk vakanın köyüne, eski değirmene çıkıyor.',
  next:'Son Fener',
  generate(R,lv='normal'){const o={};o.hide=R.pick(HIDES);const li={kolay:0,normal:1,usta:2}[lv];
   // katla-del
@@ -6207,7 +6301,7 @@ X.make({id:'vaka11',title:'Vaka 11 · Şekerci Dükkânı',C,HN,back:'Raflara d�
  lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık görünmez mürekkebi gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık gül suyu izlerini gösterir.'}},
  secrets:{kedi11:{name:'Dükkânın kedisi',msg:'Tezgâhın üstünde lokum bekleyen kedi.'},fare11:{name:'Şeker faresi',msg:'Mavi ışıkta şeker yürüten bir fare. +1 ateş böceği.',reward:s=>s.ff+=1},serce:{name:'Vitrindeki serçe',msg:'Susam peşinde bir serçe.'},ari11:{name:'Gül arısı',msg:'Gül reçelinin kokusuna gelen arı.'}},
  badges:[{id:'kutucu',n:'Kutu Ustası',d:"Şekerci Dükkânı'nı Usta denemesinde çöz.",g:'check',t:s=>s.diff==='usta'},{id:'tarifci',n:'Tarifçi',d:'Tarif defterini hiç yanlış yapmadan tamamla.',g:'leaf',t:s=>!s.st.bad.tarif}],
- endText:'Gül lokumu tarifi duvardaki yerinde. Dükkân bayram sabahı her zamanki gibi elle yapılmış lokumla açıldı.',teaser:"Şakir Usta'nın verdiği lokum kutusunun altında bir bilet var: balon şenliği, tek kişilik."});
+ endText:'Gül lokumu tarifi duvardaki yerinde. Dükkân bayram sabahı her zamanki gibi elle yapılmış lokumla açıldı.',teaser:'Lokum kutusunun altında ince bir zarf vardı. Bir konser bileti ve tek bir söz: “Bütün”. Seni kim çağırıyor?'});
 })();
 
 </script>
@@ -6271,7 +6365,7 @@ X.make({id:'vaka12',title:'Vaka 12 · Balon Şenliği',C,HN,back:'Balona dön',g
  lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık görünmez mürekkebi gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık toz izlerini gösterir.'}},
  secrets:{tavsan:{name:'Tarla tavşanı',msg:'Balonların gölgesinde bir tavşan.'},keci12:{name:'Yamaç keçisi',msg:'Köyün en iyi manzarası onun.'},turna:{name:'Gerçek turna',msg:'Balona adını veren kuş! +1 ateş böceği.',reward:s=>s.ff+=1},kirlangic:{name:'Kırlangıç',msg:'Mavi ışıkta rüzgârı ölçen kırlangıç.'}},
  badges:[{id:'pilot',n:'Balon Pilotu',d:"Rüzgâr Kulesi'nde balonu hiç düşürmeden bayrağa ulaştır.",g:'compass',t:s=>!s.st.bad.ruzgar},{id:'firtina',n:'Fırtına Avcısı',d:"Balon Şenliği'ni Usta denemesinde çöz.",g:'sun2',t:s=>s.diff==='usta'}],
- endText:'Turna yeniden gökyüzünde. Kuzey vadisindeki gizli taş ocağı kapatıldı.',teaser:'Balonun sepetinde unutulmuş bir davetiye: "Gece Senfonisi, ilk ve belki son kez."'});
+ endText:'Turna yeniden gökyüzünde. Kuzey vadisindeki gizli taş ocağı kapatıldı.',teaser:'Balondan aşağıya bakarken ormanda bir çocuk gördün. Kamp çadırının önünde yardım bayrağı sallıyordu.'});
 })();
 
 </script>
@@ -6331,7 +6425,7 @@ X.make({id:'vaka13',title:'Vaka 13 · Suskun Orkestra',C,HN,back:'Sahneye dön',
  lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık görünmez mürekkebi gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık mum izlerini gösterir.'}},
  secrets:{yarasa13:{name:'Tiyatro yarasası',msg:'Yirmi yıldır her oyunu bedava izliyor.'},orumcek13:{name:'Telli örümcek',msg:'Mavi ışıkta beşinci teli geren örümcek.'},balerin:{name:'Minik balerin',msg:'Müzik kutusunun kayıp balerini! +1 ateş böceği.',reward:s=>s.ff+=1},fare13:{name:'Kulis faresi',msg:'Eski afişlerden yuva yapmış.'}},
  badges:[{id:'kulak',n:'Keskin Kulak',d:'Müzik kutusunu ilk denemede çal.',g:'star',t:s=>!s.st.bad.kutu},{id:'maestro',n:'Maestro',d:"Suskun Orkestra'yı Usta denemesinde çöz.",g:'crown',t:s=>s.diff==='usta'}],
- endText:"Gece Senfonisi yüz yıl sonra gerçek bestecisinin adıyla çalındı: Nesrin.",teaser:"Son sayfanın kenarında kurşun kalemle bir harita çizilmiş. Nesrin başka neler saklamış olabilir?"});
+ endText:"Gece Senfonisi yüz yıl sonra gerçek bestecisinin adıyla çalındı: Nesrin.",teaser:'Kulisin kapısında kurmalı bir teneke kuş seni bekliyordu. Kanadında bir fabrika adresi yazıyordu.'});
 })();
 
 </script>
@@ -6512,7 +6606,7 @@ X.make({id:'vaka14',title:'Vaka 14 · Derin Mavi',C,HN,back:'İstasyona dön',go
  lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık görünmez mürekkebi gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık ıslak izleri gösterir.'}},
  secrets:{ahtapot:{name:'Meraklı ahtapot',msg:'Sekiz koluyla camı siliyor.'},yengec14:{name:'Köprü yengeci',msg:'Kaptanlığa hep yan yan yaklaşıyor.'},denizati:{name:'Denizatı',msg:'Mavi ışıkta parlayan bir denizatı! +1 ateş böceği.',reward:s=>s.ff+=1},denizyildizi:{name:'Denizyıldızı',msg:'Dilek tutabilirsin, bu da yıldız sayılır.'}},
  badges:[{id:'sonarci',n:'Derin Kulak',d:'Sonar odasını sesin hiç bitmeden çöz.',g:'drop2',t:s=>!s.st.bad.sonar},{id:'kaptan14',n:'Derin Kaptan',d:"Derin Mavi'yi Usta denemesinde çöz.",g:'crown',t:s=>s.diff==='usta'}],
- endText:"Kaset yerinde. Mavi Nine'nin Cemile'ye eşlik ettiği şarkı artık her akşam istasyonda çalıyor.",teaser:'Kıyıya dönen denizaltının posta kutusunda kurmalı bir teneke kuş var. Kanadında bir fabrika adresi yazıyor.'});
+ endText:"Kaset yerinde. Mavi Nine'nin Cemile'ye eşlik ettiği şarkı artık her akşam istasyonda çalıyor.",teaser:'Denizaltı kuzeyde su üstüne çıktı. Buzun üstünde ışıl ışıl bir otel vardı ve yavaş yavaş eriyordu.'});
 })();
 
 </script>
@@ -6902,7 +6996,7 @@ X.make({id:'vaka17',title:'Vaka 17 · Gece Radyosu',C,HN,back:'Radyoya dön',goa
  lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık görünmez mürekkebi gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık tozdaki izleri gösterir.'}},
  secrets:{plak17:{name:'Çizik plak',msg:'Hep aynı yerde takılıyor: "sev… sev… sev…"'},kus17:{name:'Stüdyo kanaryası',msg:'Saat başını ondan iyi bilen yok.'},orumcek17:{name:'Kablo örümceği',msg:'Mavi ışıkta parlayan örümcek! +1 ateş böceği.',reward:s=>s.ff+=1},kahve17:{name:'Gece kahvesi',msg:'Hâlâ sıcak. Demek biri uyanık.'}},
  badges:[{id:'spiker',n:'Altın Ses',d:'Canlı yayında hiç hakkın bitmesin.',g:'star',t:s=>!s.st.bad.yayin},{id:'frekans',n:'Frekans Ustası',d:'Gece Radyosu’nu Usta denemesinde çöz.',g:'compass',t:s=>s.diff==='usta'}],
- endText:'Gece yarısı programı artık en çok dinlenen saat. İlk konuk sensin.',teaser:'Yayına bir çocuk bağlandı: "Orman kampındayız. Her gece yemeklerimiz kayboluyor!"'});
+ endText:'Gece yarısı programı artık en çok dinlenen saat. İlk konuk sensin.',teaser:'Tam yayın biterken spiker bağırdı: "Finale bir saat kaldı ve kupa ortada yok!"'});
 })();
 
 </script>
@@ -6958,7 +7052,7 @@ X.make({id:'vaka18',title:'Vaka 18 · Orman Kampı',C,HN,back:'Kampa dön',goal:
  lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık görünmez mürekkebi gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık toynak izlerini gösterir.'}},
  secrets:{kirpi:{name:'Meraklı kirpi',msg:'Sırtına bir elma takmış, o da hırsız mı?'},mantar18:{name:'Benekli mantar',msg:'Güzel ama yenmez!'},sincap18:{name:'Mavi sincap',msg:'Mavi ışıkta beliren sincap! +1 ateş böceği.',reward:s=>s.ff+=1},baykus18:{name:'Gece bekçisi baykuş',msg:'Her şeyi gördü, hiçbir şey söylemiyor.'}},
  badges:[{id:'izci',n:'İz Sürücü',d:'Atasözlerini hiç yanılmadan diz.',g:'leaf',t:s=>!s.st.bad.ates},{id:'kampci',n:'Baş İzci',d:'Orman Kampı’nı Usta denemesinde çöz.',g:'compass',t:s=>s.diff==='usta'}],
- endText:'Fındık iyileşti ve annesine kavuştu. Ama her akşam kampın kenarına gelip bir elma bekliyor.',teaser:'Kamp radyosunda spiker bağırıyor: "Finale bir saat kaldı ve kupa ortada yok!"'});
+ endText:'Fındık iyileşti ve annesine kavuştu. Ama her akşam kampın kenarına gelip bir elma bekliyor.',teaser:'Yavrunun yuvasından ıslak bir anahtar çıktı. Üstünde yosun, ucunda bir etiket vardı: "Sisli Göl, iskele üç."'});
 })();
 
 </script>
@@ -7064,7 +7158,7 @@ X.make({id:'vaka20',title:'Vaka 20 · Sabah Baskısı',C,HN,back:'Sayfaya dön',
  lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık görünmez mürekkebi gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık mürekkep damlalarını gösterir.'}},
  secrets:{fare20:{name:'Matbaa faresi',msg:'Haberleri herkesten önce kemiriyor.'},kalem20:{name:'Kırmızı kalem',msg:'Kırk yıldır yanlış arıyor, hiç yorulmadı.'},ucak20:{name:'Kâğıt uçak',msg:'Mavi ışıkta uçan bir kâğıt uçak! +1 ateş böceği.',reward:s=>s.ff+=1},cay20:{name:'Soğumuş çay',msg:'Baskı gecesinin vazgeçilmezi.'}},
  badges:[{id:'duzeltmen',n:'Keskin Kalem',d:'Yanlışları tek bir hata yapmadan bul.',g:'eye',t:s=>!s.st.bad.duzelti},{id:'basyazar',n:'Başyazar',d:'Sabah Baskısı’nı Usta denemesinde çöz.',g:'crown',t:s=>s.diff==='usta'}],
- endText:'Gazete tükendi. Kasabada herkes aynı haberi konuşuyor: doğruyu söyleyen küçük stajyeri.',teaser:'İkinci baskının manşeti seni çağırıyor: "Uzay Kampı’nda ay taşı kayboldu. Kalkışa saatler kaldı!"'});
+ endText:'Gazete tükendi. Kasabada herkes aynı haberi konuşuyor: doğruyu söyleyen küçük stajyeri.',teaser:'Taze gazetenin arasından bir davetiye düştü. İçi boştu. Kapattın, tekrar açtın: "Sihirbazlar Kulübü’ne hoş geldin."'});
 })();
 
 </script>
@@ -7394,7 +7488,7 @@ X.make({id:'vaka21',title:'Vaka 21 · Uzay Kampı',C,HN,back:'Rampaya dön',goal
  lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık görünmez mürekkebi gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık ay tozunu gösterir.'}},
  secrets:{uydu:{name:'Kayıp uydu',msg:'1998’den beri "Eve dönebilir miyim?" diye soruyor.'},uzayli:{name:'Utangaç misafir',msg:'Mavi ışıkta el salladı! +1 ateş böceği.',reward:s=>s.ff+=1},kuyruk:{name:'Kuyruklu yıldız',msg:'Dilek tutma hakkın bir.'},vida:{name:'Fazla vida',msg:'Umarım önemli bir yerin değildir.'}},
  badges:[{id:'rota',n:'Sağlam Hafıza',d:'Yıldız haritasını hiç yanılmadan çiz.',g:'eye',t:s=>!s.st.bad.harita},{id:'komutan',n:'Uçuş Komutanı',d:'Uzay Kampı’nı Usta denemesinde çöz.',g:'star',t:s=>s.diff==='usta'}],
- endText:'Roket yörüngeye oturdu. Tarık artık müzeyi eldivenle siliyor.',teaser:'Kampın kapısında bir davetiye seni bekliyordu. Açtın, içi boştu. Kapattın, tekrar açtın: "Sihirbazlar Kulübü’ne hoş geldin."'});
+ endText:'Roket yörüngeye oturdu. Tarık artık müzeyi eldivenle siliyor.',teaser:'Roket yükselirken telsize yaşlı bir ses karıştı: "Lonca Arşivi’nde kapanmamış dosyalar var. Seni bekliyorlar."'});
 })();
 
 </script>
@@ -7447,7 +7541,7 @@ X.make({id:'vaka22',title:'Vaka 22 · Sihirbazlar Kulübü',C,HN,back:'Masaya d�
  lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık görünmez mürekkebi gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık pati izlerini gösterir.'}},
  secrets:{guvercin:{name:'Kaçak güvercin',msg:'Ceketin kolundan çıkmış, geri dönmek istemiyor.'},cifte:{name:'Çözülmeyen halkalar',msg:'Mavi ışıkta birbirinden ayrıldılar! +1 ateş böceği.',reward:s=>s.ff+=1},turna:{name:'Kâğıt turna',msg:'Bin tane katlarsan dileğin olurmuş. Bu ilki.'},asa:{name:'Yedek asa',msg:'"Hop!" dedin. Hiçbir şey olmadı. Belki de oldu.'}},
  badges:[{id:'kesif',n:'Kural Avcısı',d:'Gizemli kutunun sınavını ilk seferde geç.',g:'eye',t:s=>!s.st.bad.kutu},{id:'sihirbaz',n:'Büyük Sihirbaz',d:'Sihirbazlar Kulübü’nü Usta denemesinde çöz.',g:'star',t:s=>s.diff==='usta'}],
- endText:'Kulüp seni üye yaptı. Kartında adın yazıyor; ama yalnız geceleri görünüyor.',teaser:'Üyelik kartının arkasında bir ada resmi vardı. Kokladın: tuz, reçel ve biraz barut…'});
+ endText:'Kulüp seni üye yaptı. Kartında adın yazıyor; ama yalnız geceleri görünüyor.',teaser:'Üyelik kartının arkasında kasabanın çatıları vardı. Bacaların birinde pelerinli bir gölge duruyordu ve sana bakıyordu.'});
 })();
 
 </script>
@@ -7502,7 +7596,7 @@ X.make({id:'vaka23',title:'Vaka 23 · Korsan Adası',C,HN,back:'Haritaya dön',g
  lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık görünmez mürekkebi gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık kumdaki izleri gösterir.'}},
  secrets:{yunus:{name:'Meraklı yunus',msg:'Geminin arkasından geliyor. Balık bekliyor.'},'martı23':{name:'Hırsız martı',msg:'Aradığın hırsız bu değil. O yalnız simit çalar.'},fare23:{name:'Gemi faresi',msg:'Mavi ışıkta parlayan bir fare! +1 ateş böceği.',reward:s=>s.ff+=1},yengec:{name:'Yan yan yengeç',msg:'Düz yürümeyi hiç denememiş.'}},
  badges:[{id:'kayikci',n:'Usta Kayıkçı',d:'Kayık iskelesini hiç yanılmadan geç.',g:'eye',t:s=>!s.st.bad.kayik},{id:'korsan',n:'Kaptan Köşkü',d:'Korsan Adası’nı Usta denemesinde çöz.',g:'star',t:s=>s.diff==='usta'}],
- endText:'Geminin yeni kuralı direğe yazıldı: "Altın da reçel de ortaktır."',teaser:'Rüzgâr kuzeye döndü ve bir şişe daha getirdi. İçi buz gibiydi: "Otelimiz erimeden yetişin!"'});
+ endText:'Geminin yeni kuralı direğe yazıldı: "Altın da reçel de ortaktır."',teaser:'Dönüş yolunda dalgaların altından bir telsiz sesi geldi: "Burası deniz altı istasyonu. Balinanın şarkısı kayboldu!"'});
 })();
 
 </script>
@@ -7556,7 +7650,7 @@ X.make({id:'vaka24',title:'Vaka 24 · Buz Oteli',C,HN,back:'Otele dön',goal:'ta
  lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık görünmez mürekkebi gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık kardaki izleri gösterir.'}},
  secrets:{penguen:{name:'Yolunu şaşıran penguen',msg:'Yanlış kutba geldiğini kimse söyleyemiyor.'},kakao:{name:'Yetmiş birinci fincan',msg:'Okan bunu görmesin.'},kardelen:{name:'Buz kardeleni',msg:'Mavi ışıkta açtı! +1 ateş böceği.',reward:s=>s.ff+=1},balik24:{name:'Kızgın balık',msg:'Üşüdüğü için turuncuymuş.'}},
  badges:[{id:'keskin24',n:'Keskin Göz',d:'Kayak pistinde kimseyi karıştırma.',g:'eye',t:s=>!s.st.bad.pist},{id:'buzkral',n:'Kuzeyin Efendisi',d:'Buz Oteli’ni Usta denemesinde çöz.',g:'star',t:s=>s.diff==='usta'}],
- endText:'Otel bahara kadar ayakta kaldı. Erirken bile herkes heykelin altındaki adı okudu.',teaser:'Dönüşte posta kutundan bir vida, iki yay ve bir not döküldü: "Makinem çalışıyor. Ama ne işe yaradığını unuttum!"'});
+ endText:'Otel bahara kadar ayakta kaldı. Erirken bile herkes heykelin altındaki adı okudu.',teaser:'Eriyen duvarın içinden donmuş bir gazete çıktı. Manşeti şuydu: "Uzay Kampı’nda ay taşı kayboldu!"'});
 })();
 
 </script>
@@ -7608,7 +7702,7 @@ X.make({id:'vaka25',title:'Vaka 25 · Çılgın Mucit',C,HN,back:'Makineye dön'
  lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık görünmez mürekkebi gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık yağ izlerini gösterir.'}},
  secrets:{fare25:{name:'Tamirci fare',msg:'Sırtında yedek parça taşıyor. Evin asıl ustası o.'},kuru:{name:'Unutulmuş kurabiye',msg:'Makineden çıkmış. Tadı biraz vida.'},robotcuk:{name:'Küçük robot',msg:'Mavi ışıkta uyandı! +1 ateş böceği.',reward:s=>s.ff+=1},yay:{name:'Kaçan yay',msg:'Boing!'}},
  badges:[{id:'uzamsal',n:'Üç Boyutlu Kafa',d:'Küp tezgâhını hiç yanılmadan çöz.',g:'eye',t:s=>!s.st.bad.kup},{id:'mucit',n:'Yılın Mucidi',d:'Çılgın Mucit’i Usta denemesinde çöz.',g:'star',t:s=>s.diff==='usta'}],
- endText:'Nezih artık ayağına bir zil bağlayıp uyuyor. Zil her gece çalıyor.',teaser:'Makinenin altından eski bir fotoğraf çıktı. Kasabanın çatıları görünüyordu. Bacaların birinde pelerinli bir gölge duruyordu ve sana bakıyordu.'});
+ endText:'Nezih artık ayağına bir zil bağlayıp uyuyor. Zil her gece çalıyor.',teaser:'Makinenin iğnesi titredi ve bir vadiyi gösterdi. Eksik parçalardan biri orada olmalı: rüzgârın hiç durmadığı yerde.'});
 })();
 
 </script>
@@ -7963,7 +8057,7 @@ X.make({id:'vaka26',title:'Vaka 26 · Çatıların Hırsızı',C,HN,back:'Çatı
  lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık görünmez mürekkebi gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık kiremit tozunu gösterir.'}},
  secrets:{kedi26:{name:'Çatı kedisi',msg:'Bütün kestirmeleri biliyor. Söylemiyor.'},dugme26:{name:'Kopuk düğme',msg:'Mualla’nın kaybettiği üç yüzüncü düğme.'},fanus:{name:'Işıklı fanus',msg:'Mavi ışıkta içi doldu! +1 ateş böceği.',reward:s=>s.ff+=1},corap26:{name:'Tek çorap',msg:'Öbür teki başka bir vakanın konusu.'}},
  badges:[{id:'nefes',n:'Kesintisiz Koşu',d:'Kovalamacayı hiç düşmeden bitir.',g:'eye',t:s=>!s.st.bad.kosu},{id:'tuyavi',n:'Tüy Avcısı',d:'Kovalamacada en az 30 tüy topla.',g:'eye',t:s=>s.st.z.kosu.ty>=30},{id:'catikrali',n:'Çatıların Efendisi',d:'Çatıların Hırsızı’nı Usta denemesinde çöz.',g:'star',t:s=>s.diff==='usta'}],
- endText:'Kasabanın yeni kuralı: "Leylek varken horoz susar."',teaser:'Bir leylek pencerene ıslak bir anahtar bıraktı. Üstünde yosun, ucunda bir etiket vardı: "Sisli Göl, iskele üç."'});
+ endText:'Kasabanın yeni kuralı: "Leylek varken horoz susar."',teaser:'Sabah posta kutundan bir vida, iki yay ve bir not döküldü: "Makinem çalışıyor. Ama ne işe yaradığını unuttum!"'});
 })();
 
 </script>
@@ -8021,7 +8115,7 @@ X.make({id:'vaka27',title:'Vaka 27 · Sisli Göl',C,HN,back:'Göle dön',goal:'m
  lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık görünmez mürekkebi gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık mum damlalarını gösterir.'}},
  secrets:{kurbaga:{name:'Nilüferdeki kurbağa',msg:'Her şeyi gördü. "Vrak" dedi.'},fincan27:{name:'Unutulan fincan',msg:'İçindeki çay üç gündür soğuyor.'},mavibalik:{name:'Işıklı balık',msg:'Mavi ışıkta göz kırptı! +1 ateş böceği.',reward:s=>s.ff+=1},ordek:{name:'Lastik ördek',msg:'Gölün en eski sakini.'}},
  badges:[{id:'usta_olta',n:'Usta Oltacı',d:'Üç bohçayı da ilk denemede çıkar.',g:'eye',t:s=>!s.st.bad.olta},{id:'yilansiz',n:'Yılanlar Uyurken',d:'Hiçbir yılan balığına değmeden üç bohçayı çıkar.',g:'eye',t:s=>s.st.z.olta.ts===0},{id:'golustasi',n:'Gölün Ustası',d:'Sisli Göl’ü Usta denemesinde çöz.',g:'star',t:s=>s.diff==='usta'}],
- endText:'Kulenin kapısında yeni bir yazı var: "Kıran korkmasın, çorba getirsin."',teaser:'Oltanın ucunda bir şey daha vardı: müze damgalı, mühürlü bir çerçeve. Tablodaki kadın sana göz kırptı. Müze bu gece kapalı olmalıydı. Yolun devamı yakında…'});
+ endText:'Kulenin kapısında yeni bir yazı var: "Kıran korkmasın, çorba getirsin."',teaser:'Oltanın ucuna son anda bir şişe takıldı. İçinde bir ada resmi vardı. Kokladın: tuz, reçel ve biraz barut…'});
 })();
 
 </script>
@@ -10218,7 +10312,7 @@ window.MERAK={
  cirak8:{q:'Güvercinin taşıdığı mesajı yolda kim değiştirdi?',r:'Kule saati çalışıyor. Ama mektupta yine o imza: <b>— U.</b>'},
  cirak9:{q:'Pazara sahte altını kim soktu?',r:'Doğru mesaj yola çıktı. Not <b>kırmızı mürekkeple</b> yazılmıştı… Nazım\'ınki gibi.'},
  cirak10:{q:'Sınav günü tapu defteri nereye kayboldu?',r:'Sahte paralar ayrıldı. Nazım paraları <b>bakmadan</b> cebine attı…'},
- vaka1:{q:'Değirmenci nereye kayboldu? Ormandaki uluma kimin?',r:'Kalfa belgeni aldın. Ama Nazım\'ın imzası notlardaki <b>U</b>\'ya çok benziyordu…'},
+ vaka1:{q:'Değirmenci nereye kayboldu? Ormandaki uluma kimin?',r:'Çıraklık sınavını geçtin. Ama Nazım\'ın imzası notlardaki <b>U</b>\'ya çok benziyordu…'},
  vaka2:{q:'Kuyudan gelen "Su… su…" sesi kimin?',r:'Değirmenciyi kurtardın. Günlüğünde bir isim vardı: <b>Kuyucu Hatice</b>.'},
  vaka3:{q:'Tabelalardan harfleri kim çalıyor? Neden önce isimler?',r:'Cemil kuyudan çıktı. Bakır paralarda <b>alfabede olmayan</b> harfler vardı…'},
  vaka4:{q:'Gölge oyuncusu kayıp. Peki perdede her gece kim oynuyor?',r:'Harf hırsızı yakalandı. Kâtibin defterinde <b>gölge çizimleri</b> vardı…'},
@@ -10229,23 +10323,23 @@ window.MERAK={
  vaka9:{q:'Kayıp defterin arka sayfalarında kimin hesapları var?',r:'Gece Sümbülü kurtuldu. Ebru desenli bir zarf seni <b>yeni bir atölyeye</b> çağırıyor…'},
  vaka10:{q:'Usta kim? Bütün izler ilk köye çıkıyor…',r:'Mahir, Ferhat, Lale, Rüstem… hepsi tek bir kişiye çalışıyormuş: <b>Usta</b>.'},
  vaka11:{q:'Kilitli çekmeceden yüz yıllık tarif nasıl çıktı?',r:'Köyde şafak söktü, Usta yakalandı. Yolun şimdi <b>küçük bir şekerci dükkânına</b> düşüyor.'},
- vaka12:{q:'Koca bir balon bir gecede nereye saklanır?',r:'Lokum tarifi yerine asıldı. Kutunun altından bir <b>şenlik bileti</b> çıktı.'},
- vaka13:{q:'Senfoninin son sayfasında görülmesi istenmeyen ne vardı?',r:'Turna yeniden uçtu. Sepetinde bir <b>konser davetiyesi</b> unutulmuş.'},
- vaka14:{q:'Kimsenin çıkmadığı bir yerden balinanın şarkısı nasıl kayboldu?',r:'Senfoni gerçek adıyla çalındı. Yeni yolun aşağıya iniyor: <b>denizin dibine</b>.'},
- vaka15:{q:'Bütün oyuncaklar neden aynı anda durdu?',r:"Mavi Nine'nin şarkısı bulundu. Postadan <b>kurmalı bir teneke kuş</b> çıktı."},
+ vaka12:{q:'Koca bir balon bir gecede nereye saklanır?',r:'Makine çalıştı ama eksik. İğnesi <b>rüzgârlı bir vadiyi</b> gösteriyor.'},
+ vaka13:{q:'Senfoninin son sayfasında görülmesi istenmeyen ne vardı?',r:'Lokum tarifi yerine asıldı. Kutunun altından bir <b>konser bileti</b> çıktı.'},
+ vaka14:{q:'Kimsenin çıkmadığı bir yerden balinanın şarkısı nasıl kayboldu?',r:'Altınlar paylaşıldı. Dalgaların altından <b>bir telsiz sesi</b> geliyor.'},
+ vaka15:{q:'Bütün oyuncaklar neden aynı anda durdu?',r:'Senfoni gerçek adıyla çalındı. Kulisin kapısında <b>kurmalı bir teneke kuş</b> vardı.'},
  vaka16:{q:'Ağır bir altın at kimse görmeden nasıl kaybolur?',r:'Oyuncaklar uyandı. Yolun şimdi <b>ışıl ışıl bir lunaparka</b> düşüyor.'},
  vaka17:{q:'Gece yarısı konuşan o ses kimin?',r:'Uğur yerine döndü. Radyoda <b>tanımadığın bir ses</b> var.'},
- vaka18:{q:'Çikolataya dokunmayan hırsız ne arıyor?',r:'Gizli ses bulundu. Yayına bir çocuk bağlandı: <b>orman kampında</b> yemekler kayboluyor.'},
- vaka19:{q:'Kupa, herkesin gözü önünden nasıl gitti?',r:'Fındık annesine kavuştu. Kasabada final günü ama <b>kupa ortada yok</b>.'},
+ vaka18:{q:'Çikolataya dokunmayan hırsız ne arıyor?',r:'Balon yeniden uçtu. Yukarıdan <b>yardım bayrağı sallayan</b> bir çocuk gördün.'},
+ vaka19:{q:'Kupa, herkesin gözü önünden nasıl gitti?',r:'Gizli ses bulundu. Yayında son dakika haberi var: final günü <b>kupa ortada yok</b>.'},
  vaka20:{q:'İlk sayfa neden bomboş çıktı?',r:'Kupa bulundu. Ertesi sabah <b>gazetenin ilk sayfası boş</b> çıktı.'},
- vaka21:{q:'Ay taşı kalkıştan önce nereye düştü?',r:'Gazete basıldı. Manşette bir haber: <b>Uzay Kampı’nın ay taşı</b> kayıp!'},
- vaka22:{q:'Şapkaya giren tavşan neden çıkmadı?',r:'Roket havalandı. Kapında <b>içi boş bir davetiye</b> bekliyor.'},
- vaka23:{q:'Sandıktaki altın nasıl reçele dönüştü?',r:'Pamuk emekli oldu. Üyelik kartının arkasında <b>bir ada resmi</b> var.'},
- vaka24:{q:'Erimeyen tek şey neydi?',r:'Altınlar paylaşıldı. Rüzgâr kuzeyden <b>buz gibi bir şişe</b> getirdi.'},
- vaka25:{q:'Kilitli evden plan nasıl çıktı?',r:'Kraliçe tacını taktı. Posta kutundan <b>bir vida, iki yay ve bir not</b> döküldü.'},
- vaka26:{q:'Gölge neden yalnız rüzgâr horozlarını topluyor?',r:'Makine kahve yaptı. Altından çıkan fotoğrafta <b>çatıda koşan bir gölge</b> var.'},
- vaka27:{q:'Birisi suya neden üç bohça attı?',r:'Defne’nin leyleği pencereye <b>ıslak bir anahtar</b> bıraktı. Üstü yosun doluydu.'},
- usta1:{q:'Kırk yıl önce kilitli odadan bir kâtip nasıl kayboldu?',r:'Kalfa vakalarını kapattın. Lonca Arşivi\'nin <b>kapanmamış dosyaları</b> seni bekliyor.'},
+ vaka21:{q:'Ay taşı kalkıştan önce nereye düştü?',r:'Kraliçe tacını taktı. Buzun içindeki gazetede bir manşet: <b>ay taşı kayıp!</b>'},
+ vaka22:{q:'Şapkaya giren tavşan neden çıkmadı?',r:'Gazete basıldı. Arasından <b>içi boş bir davetiye</b> düştü.'},
+ vaka23:{q:'Sandıktaki altın nasıl reçele dönüştü?',r:'Fener yeniden yandı. Oltana <b>içinde ada resmi olan bir şişe</b> takıldı.'},
+ vaka24:{q:'Erimeyen tek şey neydi?',r:'Balinanın şarkısı bulundu. Denizaltı kuzeyde, <b>buzdan bir otelin</b> önünde su üstüne çıktı.'},
+ vaka25:{q:'Kilitli evden plan nasıl çıktı?',r:'Şehrin son sırrı da çözüldü. Posta kutundan <b>bir vida, iki yay ve bir not</b> döküldü.'},
+ vaka26:{q:'Gölge neden yalnız rüzgâr horozlarını topluyor?',r:'Pamuk emekli oldu. Üyelik kartının arkasında <b>çatıda duran bir gölge</b> var.'},
+ vaka27:{q:'Birisi suya neden üç bohça attı?',r:'Yavru annesine kavuştu. Yuvasından <b>ıslak bir anahtar</b> çıktı.'},
+ usta1:{q:'Kırk yıl önce kilitli odadan bir kâtip nasıl kayboldu?',r:'Büyük yolculuk bitti. Lonca Arşivi\'nin <b>kapanmamış dosyaları</b> seni bekliyor.'},
  usta2:{q:'Tokmağı olmayan çan dün gece nasıl çaldı?',r:'Kâtibin sırrı çözüldü. Sıradaki dosyada bir <b>çan çizimi</b> var…'},
  usta3:{q:'Elli yıllık posta çantasından hangi mektup çalındı?',r:'Çan sustu. Üçüncü dosyada <b>hiç açılmamış</b> mektuplar var…'},
  usta4:{q:'Haritanın kayıp son parçası neyi gösteriyor?',r:'Mektubun sırrı çözüldü. Dördüncü dosyada <b>yırtık bir harita</b> var…'},
@@ -10335,7 +10429,7 @@ const fresh=()=>!Object.keys(SET().solved||{}).length;
 E.on('menu',()=>{if(!fresh()||(S()&&S().started&&!S().final))return;T.run('menu',[
  {inOv:1,at:'#ov .nextc',h:'Merhaba!',t:'Ben Öğretmen Nazım. <b>Buradan başla.</b>',do:'Oyna\'ya dokun',hand:'tap',wait:W(0,/^(play|next:)/)}],{ctx:()=>!!document.querySelector('#ov:not([hidden]) .title'),delay:700})});
 E.on('pick',tab=>{if(!fresh()||tab!=='cirak')return;T.run('liste',[
- {inOv:1,at:'#ov .chap',t:'İlk vakan burada.',do:'Dokun',hand:'tap',wait:W(0,/^case:/)}],{ctx:()=>!!document.querySelector('#ov:not([hidden]) .tiers')})});
+ {inOv:1,at:'#ov .chap',t:'İlk vakan burada.',do:'Dokun',hand:'tap',wait:W(0,/^case:/)}],{ctx:()=>!!document.querySelector('#ov:not([hidden]) .sezp')})});
 E.on('sheet',id=>{if(!fresh()||E.tierOf(id)!=='cirak')return;T.run('sheet',[
  {inOv:1,at:'#ov [data-k="new"]',t:'Hazır mısın?',do:'Başla\'ya dokun',hand:'tap',wait:W('new')}],{ctx:()=>!!document.querySelector('#ov:not([hidden]) .sh')})});
 
@@ -10447,7 +10541,7 @@ X.sheetExtra=id=>LEARN[id]?`<div class="learn"><b>Bu bölümde öğreneceklerin<
 
 // ---------------- Çırak 4 sonu: Fenerci Adayı belgesi ----------------
 const ADAY=['cirak1','cirak2','cirak3','cirak4'];
-if(E.CASES.cirak4){const c=E.CASES.cirak4;c.badges=c.badges||[];c.badges.push({id:'aday',n:'Fenerci Adayı',d:'Çırak 1–4 ile temel eğitimi bitir.',g:'crown',t:()=>ADAY.every(E.isSolved)})}
+if(E.CASES.cirak4){const c=E.CASES.cirak4;c.badges=c.badges||[];c.badges.push({id:'aday',n:'Fenerci Adayı',d:'İlk dört bölümle temel eğitimi bitir.',g:'crown',t:()=>ADAY.every(E.isSolved)})}
 const SEAL=`<svg class="seal" viewBox="-30 -30 60 60" aria-hidden="true"><circle r="26" fill="#a8322a"/><circle r="20" fill="none" stroke="#e8b0a0" stroke-width="1.5" stroke-dasharray="3 2"/><path d="M0 -12 V-8 M-6 -8 H6 L8 10 H-8Z" fill="#f6e0c0"/></svg>`;
 X.endExtra=(c,s)=>{if(c.id!=='cirak4'||!ADAY.every(E.isSolved))return '';const p=(SET().prof||{}).name;
  return `<div class="cert"><p style="margin:0;font:700 11px Inter;letter-spacing:2px;color:#8a5a2a">FENERCİLER LONCASI</p><h3>Fenerci Adayı Belgesi</h3><p>${p?`<b>${p.replace(/[<>&"]/g,'')}</b>`:'Bu belgenin sahibi'}, çıraklığın ilk dört dersini başarıyla bitirdi:</p>

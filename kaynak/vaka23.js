@@ -48,5 +48,5 @@ X.make({id:'vaka23',title:'Vaka 23 · Korsan Adası',C,HN,back:'Haritaya dön',g
  lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık görünmez mürekkebi gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık kumdaki izleri gösterir.'}},
  secrets:{yunus:{name:'Meraklı yunus',msg:'Geminin arkasından geliyor. Balık bekliyor.'},'martı23':{name:'Hırsız martı',msg:'Aradığın hırsız bu değil. O yalnız simit çalar.'},fare23:{name:'Gemi faresi',msg:'Mavi ışıkta parlayan bir fare! +1 ateş böceği.',reward:s=>s.ff+=1},yengec:{name:'Yan yan yengeç',msg:'Düz yürümeyi hiç denememiş.'}},
  badges:[{id:'kayikci',n:'Usta Kayıkçı',d:'Kayık iskelesini hiç yanılmadan geç.',g:'eye',t:s=>!s.st.bad.kayik},{id:'korsan',n:'Kaptan Köşkü',d:'Korsan Adası’nı Usta denemesinde çöz.',g:'star',t:s=>s.diff==='usta'}],
- endText:'Geminin yeni kuralı direğe yazıldı: "Altın da reçel de ortaktır."',teaser:'Rüzgâr kuzeye döndü ve bir şişe daha getirdi. İçi buz gibiydi: "Otelimiz erimeden yetişin!"'});
+ endText:'Geminin yeni kuralı direğe yazıldı: "Altın da reçel de ortaktır."',teaser:'Dönüş yolunda dalgaların altından bir telsiz sesi geldi: "Burası deniz altı istasyonu. Balinanın şarkısı kayboldu!"'});
 })();

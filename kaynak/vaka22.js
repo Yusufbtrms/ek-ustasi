@@ -46,5 +46,5 @@ X.make({id:'vaka22',title:'Vaka 22 · Sihirbazlar Kulübü',C,HN,back:'Masaya d�
  lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık görünmez mürekkebi gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık pati izlerini gösterir.'}},
  secrets:{guvercin:{name:'Kaçak güvercin',msg:'Ceketin kolundan çıkmış, geri dönmek istemiyor.'},cifte:{name:'Çözülmeyen halkalar',msg:'Mavi ışıkta birbirinden ayrıldılar! +1 ateş böceği.',reward:s=>s.ff+=1},turna:{name:'Kâğıt turna',msg:'Bin tane katlarsan dileğin olurmuş. Bu ilki.'},asa:{name:'Yedek asa',msg:'"Hop!" dedin. Hiçbir şey olmadı. Belki de oldu.'}},
  badges:[{id:'kesif',n:'Kural Avcısı',d:'Gizemli kutunun sınavını ilk seferde geç.',g:'eye',t:s=>!s.st.bad.kutu},{id:'sihirbaz',n:'Büyük Sihirbaz',d:'Sihirbazlar Kulübü’nü Usta denemesinde çöz.',g:'star',t:s=>s.diff==='usta'}],
- endText:'Kulüp seni üye yaptı. Kartında adın yazıyor; ama yalnız geceleri görünüyor.',teaser:'Üyelik kartının arkasında bir ada resmi vardı. Kokladın: tuz, reçel ve biraz barut…'});
+ endText:'Kulüp seni üye yaptı. Kartında adın yazıyor; ama yalnız geceleri görünüyor.',teaser:'Üyelik kartının arkasında kasabanın çatıları vardı. Bacaların birinde pelerinli bir gölge duruyordu ve sana bakıyordu.'});
 })();

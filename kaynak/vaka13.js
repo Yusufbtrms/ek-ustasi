@@ -53,5 +53,5 @@ X.make({id:'vaka13',title:'Vaka 13 · Suskun Orkestra',C,HN,back:'Sahneye dön',
  lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık görünmez mürekkebi gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık mum izlerini gösterir.'}},
  secrets:{yarasa13:{name:'Tiyatro yarasası',msg:'Yirmi yıldır her oyunu bedava izliyor.'},orumcek13:{name:'Telli örümcek',msg:'Mavi ışıkta beşinci teli geren örümcek.'},balerin:{name:'Minik balerin',msg:'Müzik kutusunun kayıp balerini! +1 ateş böceği.',reward:s=>s.ff+=1},fare13:{name:'Kulis faresi',msg:'Eski afişlerden yuva yapmış.'}},
  badges:[{id:'kulak',n:'Keskin Kulak',d:'Müzik kutusunu ilk denemede çal.',g:'star',t:s=>!s.st.bad.kutu},{id:'maestro',n:'Maestro',d:"Suskun Orkestra'yı Usta denemesinde çöz.",g:'crown',t:s=>s.diff==='usta'}],
- endText:"Gece Senfonisi yüz yıl sonra gerçek bestecisinin adıyla çalındı: Nesrin.",teaser:"Son sayfanın kenarında kurşun kalemle bir harita çizilmiş. Nesrin başka neler saklamış olabilir?"});
+ endText:"Gece Senfonisi yüz yıl sonra gerçek bestecisinin adıyla çalındı: Nesrin.",teaser:'Kulisin kapısında kurmalı bir teneke kuş seni bekliyordu. Kanadında bir fabrika adresi yazıyordu.'});
 })();

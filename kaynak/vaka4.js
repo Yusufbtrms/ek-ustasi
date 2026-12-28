@@ -282,7 +282,7 @@ EK.add({
  secrets:{balon:{name:'Kaçan balon',msg:'Perdenin kenarına takılmış kırmızı bir balon.'},at:{name:'Tahta at',msg:'Mavi ışıkta tepedeki direkte küçük, oyma bir tahta at.'},yansima:{name:'Aynadaki yüz',msg:'Kırmızı ışıkta aynada biri sana göz kırpıyor…'},fare:{name:'Sandık faresi',msg:'Kuklaların arasında bir fare: +1 ateş böceği.',reward:s=>s.ff+=1}},
  ranks:[[1500,'Efsane Fenerci'],[1000,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
  endText:'Panayırda çalınan her şey sahibine döndü. Kadri Ağa göl kıyısının yeni muhtarına hesap verecek; Bekir\'in perdesi yeniden kuruldu.',
- teaser:'Bekir sana eski bir tasvir uzatıyor: "Bunu dağdaki rasathaneden aldım. Orada da gölgeler tuhaf…" Yeni vaka yakında.',
+ teaser:'Bekir sana eski bir tasvir uzatıyor: "Bunu dağdaki rasathaneden aldım. Orada da gölgeler tuhaf…"',
  next:'Rasathane',
  generate(R,lv='normal'){const o={};o.hide=R.pick(HIDES);o.easy=lv==='kolay'?1:0;o.usta=lv==='usta'?1:0;const li={kolay:0,normal:1,usta:2}[lv];
   // perde: gölge hizalama

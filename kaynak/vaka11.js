@@ -56,5 +56,5 @@ X.make({id:'vaka11',title:'Vaka 11 · Şekerci Dükkânı',C,HN,back:'Raflara d�
  lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık görünmez mürekkebi gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık gül suyu izlerini gösterir.'}},
  secrets:{kedi11:{name:'Dükkânın kedisi',msg:'Tezgâhın üstünde lokum bekleyen kedi.'},fare11:{name:'Şeker faresi',msg:'Mavi ışıkta şeker yürüten bir fare. +1 ateş böceği.',reward:s=>s.ff+=1},serce:{name:'Vitrindeki serçe',msg:'Susam peşinde bir serçe.'},ari11:{name:'Gül arısı',msg:'Gül reçelinin kokusuna gelen arı.'}},
  badges:[{id:'kutucu',n:'Kutu Ustası',d:"Şekerci Dükkânı'nı Usta denemesinde çöz.",g:'check',t:s=>s.diff==='usta'},{id:'tarifci',n:'Tarifçi',d:'Tarif defterini hiç yanlış yapmadan tamamla.',g:'leaf',t:s=>!s.st.bad.tarif}],
- endText:'Gül lokumu tarifi duvardaki yerinde. Dükkân bayram sabahı her zamanki gibi elle yapılmış lokumla açıldı.',teaser:"Şakir Usta'nın verdiği lokum kutusunun altında bir bilet var: balon şenliği, tek kişilik."});
+ endText:'Gül lokumu tarifi duvardaki yerinde. Dükkân bayram sabahı her zamanki gibi elle yapılmış lokumla açıldı.',teaser:'Lokum kutusunun altında ince bir zarf vardı. Bir konser bileti ve tek bir söz: “Bütün”. Seni kim çağırıyor?'});
 })();

@@ -53,5 +53,5 @@ X.make({id:'vaka14',title:'Vaka 14 · Derin Mavi',C,HN,back:'İstasyona dön',go
  lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık görünmez mürekkebi gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık ıslak izleri gösterir.'}},
  secrets:{ahtapot:{name:'Meraklı ahtapot',msg:'Sekiz koluyla camı siliyor.'},yengec14:{name:'Köprü yengeci',msg:'Kaptanlığa hep yan yan yaklaşıyor.'},denizati:{name:'Denizatı',msg:'Mavi ışıkta parlayan bir denizatı! +1 ateş böceği.',reward:s=>s.ff+=1},denizyildizi:{name:'Denizyıldızı',msg:'Dilek tutabilirsin, bu da yıldız sayılır.'}},
  badges:[{id:'sonarci',n:'Derin Kulak',d:'Sonar odasını sesin hiç bitmeden çöz.',g:'drop2',t:s=>!s.st.bad.sonar},{id:'kaptan14',n:'Derin Kaptan',d:"Derin Mavi'yi Usta denemesinde çöz.",g:'crown',t:s=>s.diff==='usta'}],
- endText:"Kaset yerinde. Mavi Nine'nin Cemile'ye eşlik ettiği şarkı artık her akşam istasyonda çalıyor.",teaser:'Kıyıya dönen denizaltının posta kutusunda kurmalı bir teneke kuş var. Kanadında bir fabrika adresi yazıyor.'});
+ endText:"Kaset yerinde. Mavi Nine'nin Cemile'ye eşlik ettiği şarkı artık her akşam istasyonda çalıyor.",teaser:'Denizaltı kuzeyde su üstüne çıktı. Buzun üstünde ışıl ışıl bir otel vardı ve yavaş yavaş eriyordu.'});
 })();

@@ -48,5 +48,5 @@ X.make({id:'vaka21',title:'Vaka 21 · Uzay Kampı',C,HN,back:'Rampaya dön',goal
  lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık görünmez mürekkebi gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık ay tozunu gösterir.'}},
  secrets:{uydu:{name:'Kayıp uydu',msg:'1998’den beri "Eve dönebilir miyim?" diye soruyor.'},uzayli:{name:'Utangaç misafir',msg:'Mavi ışıkta el salladı! +1 ateş böceği.',reward:s=>s.ff+=1},kuyruk:{name:'Kuyruklu yıldız',msg:'Dilek tutma hakkın bir.'},vida:{name:'Fazla vida',msg:'Umarım önemli bir yerin değildir.'}},
  badges:[{id:'rota',n:'Sağlam Hafıza',d:'Yıldız haritasını hiç yanılmadan çiz.',g:'eye',t:s=>!s.st.bad.harita},{id:'komutan',n:'Uçuş Komutanı',d:'Uzay Kampı’nı Usta denemesinde çöz.',g:'star',t:s=>s.diff==='usta'}],
- endText:'Roket yörüngeye oturdu. Tarık artık müzeyi eldivenle siliyor.',teaser:'Kampın kapısında bir davetiye seni bekliyordu. Açtın, içi boştu. Kapattın, tekrar açtın: "Sihirbazlar Kulübü’ne hoş geldin."'});
+ endText:'Roket yörüngeye oturdu. Tarık artık müzeyi eldivenle siliyor.',teaser:'Roket yükselirken telsize yaşlı bir ses karıştı: "Lonca Arşivi’nde kapanmamış dosyalar var. Seni bekliyorlar."'});
 })();

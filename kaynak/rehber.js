@@ -74,7 +74,7 @@ const fresh=()=>!Object.keys(SET().solved||{}).length;
 E.on('menu',()=>{if(!fresh()||(S()&&S().started&&!S().final))return;T.run('menu',[
  {inOv:1,at:'#ov .nextc',h:'Merhaba!',t:'Ben Öğretmen Nazım. <b>Buradan başla.</b>',do:'Oyna\'ya dokun',hand:'tap',wait:W(0,/^(play|next:)/)}],{ctx:()=>!!document.querySelector('#ov:not([hidden]) .title'),delay:700})});
 E.on('pick',tab=>{if(!fresh()||tab!=='cirak')return;T.run('liste',[
- {inOv:1,at:'#ov .chap',t:'İlk vakan burada.',do:'Dokun',hand:'tap',wait:W(0,/^case:/)}],{ctx:()=>!!document.querySelector('#ov:not([hidden]) .tiers')})});
+ {inOv:1,at:'#ov .chap',t:'İlk vakan burada.',do:'Dokun',hand:'tap',wait:W(0,/^case:/)}],{ctx:()=>!!document.querySelector('#ov:not([hidden]) .sezp')})});
 E.on('sheet',id=>{if(!fresh()||E.tierOf(id)!=='cirak')return;T.run('sheet',[
  {inOv:1,at:'#ov [data-k="new"]',t:'Hazır mısın?',do:'Başla\'ya dokun',hand:'tap',wait:W('new')}],{ctx:()=>!!document.querySelector('#ov:not([hidden]) .sh')})});
 
@@ -186,7 +186,7 @@ X.sheetExtra=id=>LEARN[id]?`<div class="learn"><b>Bu bölümde öğreneceklerin<
 
 // ---------------- Çırak 4 sonu: Fenerci Adayı belgesi ----------------
 const ADAY=['cirak1','cirak2','cirak3','cirak4'];
-if(E.CASES.cirak4){const c=E.CASES.cirak4;c.badges=c.badges||[];c.badges.push({id:'aday',n:'Fenerci Adayı',d:'Çırak 1–4 ile temel eğitimi bitir.',g:'crown',t:()=>ADAY.every(E.isSolved)})}
+if(E.CASES.cirak4){const c=E.CASES.cirak4;c.badges=c.badges||[];c.badges.push({id:'aday',n:'Fenerci Adayı',d:'İlk dört bölümle temel eğitimi bitir.',g:'crown',t:()=>ADAY.every(E.isSolved)})}
 const SEAL=`<svg class="seal" viewBox="-30 -30 60 60" aria-hidden="true"><circle r="26" fill="#a8322a"/><circle r="20" fill="none" stroke="#e8b0a0" stroke-width="1.5" stroke-dasharray="3 2"/><path d="M0 -12 V-8 M-6 -8 H6 L8 10 H-8Z" fill="#f6e0c0"/></svg>`;
 X.endExtra=(c,s)=>{if(c.id!=='cirak4'||!ADAY.every(E.isSolved))return '';const p=(SET().prof||{}).name;
  return `<div class="cert"><p style="margin:0;font:700 11px Inter;letter-spacing:2px;color:#8a5a2a">FENERCİLER LONCASI</p><h3>Fenerci Adayı Belgesi</h3><p>${p?`<b>${p.replace(/[<>&"]/g,'')}</b>`:'Bu belgenin sahibi'}, çıraklığın ilk dört dersini başarıyla bitirdi:</p>

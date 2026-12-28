@@ -57,5 +57,5 @@ X.make({id:'vaka12',title:'Vaka 12 · Balon Şenliği',C,HN,back:'Balona dön',g
  lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık görünmez mürekkebi gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık toz izlerini gösterir.'}},
  secrets:{tavsan:{name:'Tarla tavşanı',msg:'Balonların gölgesinde bir tavşan.'},keci12:{name:'Yamaç keçisi',msg:'Köyün en iyi manzarası onun.'},turna:{name:'Gerçek turna',msg:'Balona adını veren kuş! +1 ateş böceği.',reward:s=>s.ff+=1},kirlangic:{name:'Kırlangıç',msg:'Mavi ışıkta rüzgârı ölçen kırlangıç.'}},
  badges:[{id:'pilot',n:'Balon Pilotu',d:"Rüzgâr Kulesi'nde balonu hiç düşürmeden bayrağa ulaştır.",g:'compass',t:s=>!s.st.bad.ruzgar},{id:'firtina',n:'Fırtına Avcısı',d:"Balon Şenliği'ni Usta denemesinde çöz.",g:'sun2',t:s=>s.diff==='usta'}],
- endText:'Turna yeniden gökyüzünde. Kuzey vadisindeki gizli taş ocağı kapatıldı.',teaser:'Balonun sepetinde unutulmuş bir davetiye: "Gece Senfonisi, ilk ve belki son kez."'});
+ endText:'Turna yeniden gökyüzünde. Kuzey vadisindeki gizli taş ocağı kapatıldı.',teaser:'Balondan aşağıya bakarken ormanda bir çocuk gördün. Kamp çadırının önünde yardım bayrağı sallıyordu.'});
 })();

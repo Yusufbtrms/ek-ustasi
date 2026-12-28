@@ -269,7 +269,7 @@ EK.add({
  secrets:{kedi:{name:'Tentedeki kedi',msg:'Tentenin üstünde uyuklayan bir kedi.'},leke:{name:'Mürekkep lekesi',msg:'Mavi ışıkta duvarda "F." imzalı bir mürekkep lekesi.'},tuy:{name:'Güvercin tüyü',msg:'Bembeyaz bir güvercin tüyü: +1 ateş böceği.',reward:s=>s.ff+=1},muhur:{name:'Kâtibin mührü',msg:'Kırmızı ışıkta mum mühür: "F".'}},
  ranks:[[1500,'Efsane Fenerci'],[1000,'Usta Fenerci'],[-1e9,'Çırak Fenerci']],
  endText:'Çarşının tabelaları yeniden tamam; her dükkânın altında sahibinin adı yazıyor. Kâtip Ferit kasaba meclisine hesap verecek.',
- teaser:'Kâtibin defterinin son sayfasında bir çizim: perdenin arkasında oynayan gölgeler. "Gölge Tiyatrosu" yakında.',
+ teaser:'Kâtibin defterinin son sayfasında bir çizim: perdenin arkasında oynayan gölgeler.',
  next:'Gölge Tiyatrosu',
  intro:`<h2>Kayıp Harfler</h2><p>Yazıcılar Çarşısı'nda her gece tabelalardan harfler çalınıyor.</p>`,
  generate(R,lv='normal'){const o={};o.hide=R.pick(HIDES);o.easy=lv==='kolay'?1:0;o.usta=lv==='usta'?1:0;

@@ -51,10 +51,14 @@ const tierOf=id=>(CASES[id]&&CASES[id].tier)||'kalfa';
 const inTier=t=>ORDER.filter(id=>tierOf(id)===t);
 const isSolved=id=>!!(SET.solved&&SET.solved[id]);
 const OPENALL=true; // DENEME: bütün bölümler açık. Yayından önce false yap.
+// Sezonlar (sezon.js): görünen sıra ve bölüm numarası buradan gelir; seviye yalnız zorluk ve kilit içindir.
+const SEZ=window.SEZON||[];
+const sezOf=id=>SEZ.find(s=>s.ids.includes(id))||SEZ[0],inSez=k=>SEZ.find(s=>s.k===k).ids.filter(id=>CASES[id]),sezNo=s=>SEZ.indexOf(s)+1,bolNo=id=>inSez(sezOf(id).k).indexOf(id)+1;
+const SEQ=()=>SEZ.flatMap(s=>s.ids).filter(id=>CASES[id]),sezPos=id=>`${sezNo(sezOf(id))}. sezon · Bölüm ${bolNo(id)}`,sezBit=s=>s.ids.length>0&&inSez(s.k).every(isSolved);
 const kalfaOpen=()=>{if(OPENALL)return true;const c=inTier('cirak').slice(0,5);return !!SET.skipC||c.every(isSolved)};
 const ustaOpen=()=>OPENALL||inTier('kalfa').filter(isSolved).length>=5;
 const unlocked=id=>{if(OPENALL)return true;const d=CASES[id],t=tierOf(id);if(t==='kalfa'&&!kalfaOpen())return false;if(t==='usta'&&inTier('kalfa').filter(isSolved).length<ustaNeed(id))return false;return !d.requires||isSolved(d.requires)};
-const lockMsg=id=>{const t=tierOf(id),d=CASES[id];if(t==='kalfa'&&!kalfaOpen())return "Kalfa vakaları Çırak'ın 5. bölümü bitince açılır.";if(t==='usta'&&inTier('kalfa').filter(isSolved).length<ustaNeed(id))return `Bu Usta dosyası ${ustaNeed(id)} Kalfa vakası çözünce açılır.`;return d.requires?`Kilitli. Önce şunu çöz: ${CASES[d.requires].title.split(' · ')[1]||CASES[d.requires].title}.`:'Bu vaka kilitli.'};
+const lockMsg=id=>{const t=tierOf(id),d=CASES[id];if(t==='kalfa'&&!kalfaOpen())return `Bu sezon, ${SEZ[0].ad} sezonunun ilk 5 bölümü bitince açılır.`;if(t==='usta'&&inTier('kalfa').filter(isSolved).length<ustaNeed(id))return `Bu dosya, 2, 3 ve 4. sezonlardan ${ustaNeed(id)} vaka çözünce açılır.`;return d.requires?`Kilitli. Önce şunu çöz: ${CASES[d.requires].title.split(' · ')[1]||CASES[d.requires].title}.`:'Bu vaka kilitli.'};
 // Puan çarpanı ve seviye adı: Usta denemesi ×1,5; yoksa bölümün seviyesi. (Eski kayıtlardaki "kolay" ×0,7 kalır.)
 // Denge: rütbe eşikleri bölümün azami puanından (bulmaca×100 + mektup 50 + gizli×150) hesaplanır.
 // Çırak: en üst = azami, orta = azami×0,75. Kalfa/Usta: en üst = azami−50, orta = azami×0,65.
@@ -78,7 +82,7 @@ const TR=id=>TRULE[tierOf(id)]||TRULE.kalfa;
 // Usta dosyaları Kalfa ilerlemesiyle açılır: n. dosya için en az 4+n Kalfa vakası çözülmüş olmalı (ve önceki dosya).
 const ustaNeed=id=>Math.min(10,4+inTier('usta').indexOf(id)+1);
 const MUL=(id,z)=>z==='usta'?1.5:z==='kolay'?.7:TM(tierOf(id))[2];
-const DL=(id,z)=>z==='usta'&&tierOf(id)!=='usta'?'Usta denemesi':z==='kolay'?'Kolay':TM(tierOf(id))[1];
+const DL=(id,z)=>z==='usta'&&tierOf(id)!=='usta'?'Usta denemesi':z==='kolay'?'Kolay':{cirak:'Başlangıç',kalfa:'Normal',usta:'Zor'}[tierOf(id)];
 const bestN=id=>{const st=SET.stars||{};return Math.max(st[id+':normal']||0,st[id+':kolay']||0)};
 const hot=window.claude&&window.claude.hot;
 const KEY='ek-ustasi-v2';
@@ -223,7 +227,7 @@ const fmtT=ms=>{const t=Math.floor((ms||0)/1000),h=Math.floor(t/3600),m=Math.flo
 function paused(){if(document.body.classList.contains('touring'))return true;const ov=$('ov');if(ov.hidden)return false;return ov.classList.contains('full')||!!$('box').querySelector('.pause,.op')}
 function tickT(){const el=$('hTime');if(!S||!el)return;if(S.started&&!S.final&&document.visibilityState==='visible'&&!paused()){S.pt=(S.pt||0)+1000}el.textContent=fmtT(S.final&&S.final.ms!=null?S.final.ms:S.pt);const tbe=$('hTb');if(tbe&&C){const v=S.final?S.final.tb:tbAt(S.pt||0,C.id,S.diff);tbe.textContent=v?'+'+v:'';tbe.parentNode.classList.toggle('nob',!v)}}
 setInterval(tickT,1000);
-function closeOv(){if(!S.started)return;$('ov').hidden=true;voiceUpdate();emit('close')}
+function closeOv(){if(!S.started)return;$('ov').hidden=true;gecKapat();voiceUpdate();emit('close')}
 function secret(id){const el=$('hid').querySelector(`[data-h="${id}"]`);if(!el||el.dataset.vis!=='1')return toast('Burada bir şey var gibi… Fenerini tam üstüne getir.');
  const hh=curH.find(x=>x.id===id);if(hh&&hh.kind==='card'){card(hh.card);return render()}
  if(hh&&hh.kind==='find'){S.got[id]=1;SFX.secret();hh.on&&hh.on();return render()}
@@ -291,10 +295,10 @@ function chosen(k){const x=C.choices.opts.find(o=>o.k===k);if(!x)return;S.cho=k;
 // ---------- Lonca Müzesi ----------
 let MZT=null;
 const muzName=id=>CASES[id].title.split(' · ')[1];
-function muze(t){SFX.page();MZT=t||MZT||'usta';const sec=SET.secs||{},ch=SET.choices||{};
+function muze(t){SFX.page();MZT=t||MZT||sezOf(C.id).k;const sec=SET.secs||{},ch=SET.choices||{};
  const nv=ORDER.filter(isSolved).length,ns=Object.values(sec).reduce((a,v)=>a+v.length,0),nc=Object.keys(ch).filter(k=>CASES[k]).length;
- const tabs=`<div class="tabs d3 tiers">${TIERS.filter(x=>inTier(x[0]).length).map(([k,n])=>`<button class="tab${MZT===k?' on':''}" data-k="muzt:${k}">${k==='usta'?'Arşiv':n} salonu<small>${inTier(k).filter(isSolved).length}/${inTier(k).length}</small></button>`).join('')}</div>`;
- const L=inTier(MZT);
+ const tabs=`<div class="tabs d3 tiers">${SEZ.filter(x=>x.ids.length).map(({k,ad})=>`<button class="tab${MZT===k?' on':''}" data-k="muzt:${k}">${ad}<small>${inSez(k).filter(isSolved).length}/${inSez(k).length}</small></button>`).join('')}</div>`;
+ const L=inSez(MZT);
  const vit=L.map((id,i)=>{const d=CASES[id],ok=isSolved(id),ck=d.choices&&ch[id],sv=(sec[id]||[]).length,nsec=Object.keys(d.secrets||{}).length;
   return `<button class="vit${ok?'':' off'}" data-k="${ok?'muz:'+id:'muzx'}"><span class="vg"><svg class="th" viewBox="0 0 80 80">${d.thumb||DEFTH}</svg>${ok?'':'<em>?</em>'}</span><b>${ok?muzName(id):'???'}</b><small>${ok?`${sec[id]?`${sv}/${nsec} gizli`:'vitrinde'}${d.choices?(ck?' · karar verildi':' · karar bekliyor'):''}`:`Bölüm ${i+1} · kapalı`}</small></button>`}).join('');
  overlay(`<h2>Lonca Müzesi</h2><p class="muted">Kapattığın her dosya buraya bir vitrin olarak girer. Karanlık vitrinler henüz çözülmemiş dosyalar.</p><div class="mzs"><span><b>${nv}</b>vitrin</span><span><b>${ns}</b>gizli nokta</span><span><b>${nc}</b>karar</span></div>${tabs}<div class="vits">${vit}</div><div class="row" style="margin-top:12px"><button class="btn pri" data-k="menu">Menüye dön</button></div>`,1)}
@@ -304,35 +308,35 @@ function muzOne(id){const d=CASES[id];if(!d||!isSolved(id))return;SFX.page();con
  const S2=Object.entries(d.secrets||{}).map(([k,v])=>sec&&sec.includes(k)?`<li>${v.name}</li>`:`<li class="off">???</li>`).join('');
  const bd=(d.badges||[]).map(b=>{const bb={...b,id:id+':'+b.id};return `<div class="bdgc${B[bb.id]?'':' off'}">${medal(bb,B[bb.id],38)}<div><b>${B[bb.id]?b.n:'???'}</b><small>${b.d}</small></div></div>`}).join('');
  let cho='';if(d.choices){const x=ch&&d.choices.opts.find(o=>o.k===ch);cho=`<h3>Karar</h3>${x?`<p><b>${x.n}.</b> ${x.d}</p>`:'<p class="muted">Bu dosyada henüz karar vermedin. Dosyayı yeniden oynayıp sonunda seçebilirsin.</p>'}`}
- overlay(`<div class="sh"><svg class="th" viewBox="0 0 80 80">${d.thumb||DEFTH}</svg><div><small>${TM(tierOf(id))[1]} · ${d.region||''}</small><h2>${muzName(id)}</h2></div></div>
+ overlay(`<div class="sh"><svg class="th" viewBox="0 0 80 80">${d.thumb||DEFTH}</svg><div><small>${sezPos(id)} · ${d.region||''}</small><h2>${muzName(id)}</h2></div></div>
  ${d.endText?`<p class="plq">${d.endText}</p>`:''}
  <div class="score">${R?`<span>Unvan</span><span>${R[1]}</span>`:''}${sc}${bestT(id)?`<span>En iyi süre</span><span>${fmtT(bestT(id))}</span>`:''}</div>
  <h3>Gizli noktalar</h3>${sec?'':'<p class="muted">Bu dosyayı müze açılmadan önce kapattın. Yeniden oynarsan bulduğun noktalar buraya işlenir.</p>'}<ul class="mzl">${S2}</ul>
  ${bd?`<h3>Rozet</h3><div class="bdgs">${bd}</div>`:''}${cho}
- <div class="row" style="margin-top:12px"><button class="btn pri" data-k="muzt:${tierOf(id)}">Vitrinlere dön</button><button class="btn" data-k="case:${id}">Yeniden oyna</button></div>`,1)}
+ <div class="row" style="margin-top:12px"><button class="btn pri" data-k="muzt:${sezOf(id).k}">Vitrinlere dön</button><button class="btn" data-k="case:${id}">Yeniden oyna</button></div>`,1)}
 // ---------- son ----------
 // Merak kartı: sıradaki bölümün silueti ve merak sorusu. Bölüm bitince bir sonrakini merak ettirir.
-function hookCard(id){const d=CASES[id],ok=unlocked(id),t=tierOf(id),q=MQ(id)||d.blurb||'';
- return `<button class="hook${ok?'':' lk'}" data-k="case:${id}"><span class="hs"><svg class="th" viewBox="0 0 80 80">${d.thumb||DEFTH}</svg></span><span class="hi"><small>Sıradaki · ${TM(t)[1]} ${inTier(t).indexOf(id)+1} · ${d.title.split(' · ')[1]||d.title}</small><b>${q}</b><em>${ok?'Öğrenmek için oyna ›':lockMsg(id)}</em></span></button>`}
+function hookCard(id){const d=CASES[id],ok=unlocked(id),q=MQ(id)||d.blurb||'';
+ return `<button class="hook${ok?'':' lk'}" data-k="case:${id}"><span class="hs"><svg class="th" viewBox="0 0 80 80">${d.thumb||DEFTH}</svg></span><span class="hi"><small>Sıradaki · ${d.title.split(' · ')[1]||d.title}</small><b>${q}</b><em>${ok?'Öğrenmek için oyna ›':lockMsg(id)}</em></span></button>`}
 function ending(){const mins=Math.max(1,Math.round((S.pt||0)/60000)),sec=Object.keys(S.sec).length,ns=Object.keys(C.secrets).length,np=C.puzzles.filter(k=>S.done[k]).length;
  const dz=DF(S.diff);
  if(!S.final){const tb=tbAt(S.pt||0,C.id,dz[0]),raw=S.score+tb,mu=MUL(C.id,dz[0]),tot=Math.round(raw*mu);S.score=tot;S.final={tb,mins,ms:S.pt||0,raw,mult:mu,total:tot};SET.solved[C.id]=1;SET.secs=SET.secs||{};{const sv=SET.secs[C.id]=SET.secs[C.id]||[];Object.keys(S.sec).forEach(k=>{if(!sv.includes(k))sv.push(k)})}if(S.cho){SET.choices=SET.choices||{};SET.choices[C.id]=S.cho}prof().games=(prof().games||0)+1;SET.stars=SET.stars||{};const sk=C.id+':'+dz[0];SET.stars[sk]=Math.max(SET.stars[sk]||0,tot);SET.times=SET.times||{};if(S.pt&&(!SET.times[sk]||S.pt<SET.times[sk]))SET.times[sk]=S.pt;
   LB.forEach(e=>delete e.me);LB.push({s:tot,c:S.code,k:C.id,z:dz[0],d:new Date().toLocaleDateString('tr-TR'),t:Date.now(),n:prof().name||'',me:1});LB.sort((a,b)=>b.s-a.s);const lk=e=>(e.k||'vaka1')+(e.z||'normal'),old=Date.now()-40*864e5;LB=LB.filter((e,i,a)=>a.filter(x=>lk(x)===lk(e)).indexOf(e)<8||lbT(e)>old).slice(0,400)}
  if(!S.final.badges){S.final.badges=checkBadges();if(S.final.badges.length)setTimeout(()=>{SFX.secret();toast('Yeni rozet!')},500)}
  const NB=allBadges().filter(b=>S.final.badges.includes(b.id));
- const LBC=LB.filter(e=>(e.k||'vaka1')===C.id&&(e.z||'normal')===dz[0]).slice(0,8),nx=ORDER[ORDER.indexOf(C.id)+1];
+ const LBC=LB.filter(e=>(e.k||'vaka1')===C.id&&(e.z||'normal')===dz[0]).slice(0,8),SQ=SEQ(),nx=SQ[SQ.indexOf(C.id)+1],SZ=sezOf(C.id),sbit=sezBit(SZ);
  const F=S.final,T=F.total,R=C.ranks.find(r=>(F.raw||T)>=r[0])[1];hud();save();
- const unl=[];if(tierOf(C.id)==='cirak'&&inTier('cirak').indexOf(C.id)===4)unl.push('Kalfa vakaları açıldı!');if(tierOf(C.id)==='kalfa'&&dz[0]!=='usta')unl.push('Bu vakanın Usta denemesi açıldı.');
+ const unl=[];if(tierOf(C.id)==='cirak'&&inTier('cirak').indexOf(C.id)===4)unl.push('Yeni sezonlar açıldı!');if(tierOf(C.id)==='kalfa'&&dz[0]!=='usta')unl.push('Bu vakanın Usta denemesi açıldı.');
  const best=(SET.stars||{})[C.id+':'+dz[0]]||T,bmsg=best>T?`En iyin: ${best}`:'Yeni en iyi puanın!';
  overlay(`<div class="endv"><p class="muted" style="margin:0">Vaka çözüldü · ${C.title.split(' · ')[1]}</p><div class="rank">${R}</div>
  <div class="etot"><b>${T}</b><span>puan · ${bmsg}</span></div>
  <p class="esum">${np} bulmaca · ${sec}/${ns} gizli nokta · süre ${fmtT(F.ms!=null?F.ms:F.mins*60000)}${S.miss?` · ${S.miss} hata`:''}${S.hints?` · ${S.hints} ipucu`:''}</p>
  ${NB.length?`<div class="echips">${NB.slice(0,3).map(b=>`<span class="echip">${medal(b,1,26)}${b.n}</span>`).join('')}${NB.length>3?`<span class="echip more">+${NB.length-3} rozet</span>`:''}</div>`:''}
  ${S.cho&&C.choices?`<p class="echo"><b>Kararın:</b> ${(C.choices.opts.find(x=>x.k===S.cho)||{}).n||''}</p>`:''}
- ${unl.length?`<p class="eunl">${unl.join(' ')}</p>`:''}${XA.endExtra?XA.endExtra(C,S):''}
+ ${unl.length?`<p class="eunl">${unl.join(' ')}</p>`:''}${XA.endExtra?XA.endExtra(C,S):''}${sezKazan(C.id)}
  ${sec===ns&&ns?`<p class="esec"><b>Gizli sayfa:</b> ${C.teaser}</p>`:''}
- ${nx?hookCard(nx):''}
- <div class="row ebtn"><button class="btn ${nx&&unlocked(nx)?'':'pri'}" data-k="play">Bölümler</button><button class="btn" data-k="menu">Menü</button></div>
+ ${sbit?`<button class="btn pri sbit" data-k="sezson:${SZ.k}">Sezonun sonunu gör<small>${SZ.ad} tamamlandı</small></button>`:''}${nx?hookCard(nx):''}
+ <div class="row ebtn"><button class="btn ${nx&&unlocked(nx)?'':'pri'}" data-k="sez:${SZ.k}">Bölümler</button><button class="btn" data-k="menu">Menü</button></div>
  <details class="code"><summary>Puan dökümü</summary><div class="score"><span>Çözülen bulmacalar (${np})</span><span>+${np*100}</span>${C.letterFr.length?`<span>Birleşen mektup</span><span>+${S.ltr.ok?50:0}</span>`:''}<span>Gizli noktalar (${sec}/${ns})</span><span>+${sec*150}</span><span>Hatalar (${S.miss})</span><span>−${S.pen}</span><span>İpuçları (${S.hints})</span><span>−${S.hints*TR(C.id).hint}</span><span>Süre puanı (${fmtT(F.ms!=null?F.ms:F.mins*60000)} · hedef ${fmtM(parMs(C.id,dz[0]))})</span><span>+${F.tb}</span>${F.raw?`<span>Seviye: ${DL(C.id,dz[0])}</span><span>×${String(F.mult).replace('.',',')}</span>`:''}<span class="t">Toplam</span><span class="t">${T}</span></div>${NB.length?`<p class="muted">${NB.map(b=>`<b>${b.n}:</b> ${b.d}`).join('<br>')}</p>`:''}${sec===ns?'':'<p class="muted">Bütün gizli noktaları bulursan gizli bir sayfa açılır.</p>'}<p class="muted tbst">Süre basamakları: ${tbSteps(C.id,dz[0]).map(([t,v])=>`${fmtM(t)} içinde +${v}`).join(' · ')} · sonrası 0.</p></details>
  <details class="code"><summary>Sıralama (bu cihaz)</summary><table class="lb"><tr><th>#</th><th>Kod</th><th>Tarih</th><th>Puan</th></tr>${LBC.map((e,i)=>`<tr class="${e.me?'me':''}"><td>${i+1}</td><td>${e.c||'—'}</td><td>${e.d}</td><td>${e.s}</td></tr>`).join('')}</table><p class="muted">Vaka kodun <b>${S.code}</b>. Arkadaşına ver, aynı vakayı o da çözsün; puanlarınızı karşılaştırın.</p><div class="row"><button class="btn" data-k="new">Aynı vakayı yeni kodla oyna</button></div></details></div>`)}
 
@@ -350,21 +354,21 @@ const BADGES=[
  {id:'gizli',n:'Gölge Avcısı',d:'Bir vakada bütün gizli noktaları bul.',g:'eye',t:s=>Object.keys(C.secrets).length>0&&Object.keys(s.sec).length===Object.keys(C.secrets).length},
  {id:'hizli',n:'Rüzgâr Gibi',d:'Bir vakayı 15 dakikadan kısa sürede çöz.',g:'clock',t:s=>s.final.mins<15},
  {id:'yag',n:'Hiç Sönmeyen',d:'Fenerin yağı hiç bitmeden bir vaka çöz.',g:'drop',t:s=>!s.dark},
- {id:'usta',n:'Usta Eli',d:'Bir Kalfa vakasını Usta denemesinde çöz.',g:'tas',t:s=>s.diff==='usta'},
+ {id:'usta',n:'Usta Eli',d:'Bir vakayı Usta denemesinde çöz.',g:'tas',t:s=>s.diff==='usta'},
  {id:'efsane',n:'Efsane',d:'Bir vakada Efsane Fenerci rütbesi al.',g:'crown',t:s=>tierOf(C.id)!=='cirak'&&(s.final.raw||s.final.total)>=C.ranks[0][0]},
- {id:'uc',n:'İki Fener',d:'Bir Kalfa vakasını hem normal hem Usta denemesinde çöz.',g:'three',t:()=>!!(bestN(C.id)&&SET.stars[C.id+':usta'])},
- {id:'karar',n:'Vicdan Defteri',d:'Karar isteyen bütün Usta dosyalarında bir karar ver.',g:'eye',t:()=>{const L=inTier('usta').filter(id=>CASES[id].choices);return L.length>0&&L.every(id=>(SET.choices||{})[id])}},
+ {id:'uc',n:'İki Fener',d:'Bir vakayı hem normal hem Usta denemesinde çöz.',g:'three',t:()=>!!(bestN(C.id)&&SET.stars[C.id+':usta'])},
+ {id:'karar',n:'Vicdan Defteri',d:'Lonca Arşivi’nde karar isteyen bütün dosyalarda bir karar ver.',g:'eye',t:()=>{const L=inTier('usta').filter(id=>CASES[id].choices);return L.length>0&&L.every(id=>(SET.choices||{})[id])}},
  {id:'hepsi',n:'Bütün Yollar',d:'Açık olan bütün vakaları çöz.',g:'map',t:()=>ORDER.every(id=>SET.solved[id])}];
 const allBadges=()=>[...BADGES,...ORDER.flatMap(id=>(CASES[id].badges||[]).map(b=>({...b,id:id+':'+b.id,cs:CASES[id].title.split(' · ')[0]})))];
 function checkBadges(){SET.badges=SET.badges||{};const got=[];for(const b of allBadges()){if(SET.badges[b.id])continue;if(b.id.includes(':')&&!b.id.startsWith(C.id+':'))continue;let ok=0;try{ok=b.t(S)}catch(e){}if(ok){SET.badges[b.id]=new Date().toLocaleDateString('tr-TR');got.push(b.id)}}return got}
 const medal=(b,on,sz=46)=>`<svg viewBox="-24 -24 48 48" width="${sz}" height="${sz}" aria-hidden="true"><circle r="21" fill="${on?'#3a2a10':'#111827'}" stroke="${on?'#ffb547':'#3a4a5a'}" stroke-width="2"/><circle r="16" fill="none" stroke="${on?'#ffcf6b55':'#ffffff10'}"/><path d="${BG[b.g]||BG.star}" fill="none" stroke="${on?'#ffe08a':'#55657a'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 function badges(){const B=SET.badges||{},L=allBadges(),n=L.filter(b=>B[b.id]).length;SFX.page();
  overlay(`<h2>Rozetler · ${n}/${L.length}</h2><p class="muted">Rozetler vaka bitince kazanılır. Her vakanın kendine özel bir rozeti de var.</p><div class="bdgs">${L.map(b=>`<div class="bdgc${B[b.id]?'':' off'}">${medal(b,B[b.id])}<div><b>${b.n}</b>${b.cs?`<i>${b.cs}</i>`:''}<small>${b.d}</small>${B[b.id]?`<em>${B[b.id]}</em>`:''}</div></div>`).join('')}</div><div class="row" style="margin-top:12px"><button class="btn pri" data-k="menu">Menüye dön</button></div>`,1)}
-const LVL=[[0,'Kıvılcım'],[1500,'Mum'],[3500,'Kandil'],[6000,'Fener'],[9000,'Deniz Feneri']];
+const LVL=[[0,'Çırak'],[3000,'Kalfa'],[12000,'Usta'],[28000,'Baş Usta'],[45000,'Ek Ustası']];
 function lvl(){const st=SET.stars||{},tot=ORDER.reduce((a,id)=>a+Math.max(0,...DIFF.map(d=>st[id+':'+d[0]]||0)),0);let i=0;while(LVL[i+1]&&tot>=LVL[i+1][0])i++;const nx=LVL[i+1];return{tot,name:LVL[i][1],nx,p:nx?(tot-LVL[i][0])/(nx[0]-LVL[i][0]):1}}
 const A_STARS=y0=>{as=7;let o='';for(let i=0;i<40;i++)o+=`<circle cx="${(arnd()*340).toFixed(0)}" cy="${(y0+arnd()*(500-y0)).toFixed(0)}" r="${(arnd()+.4).toFixed(1)}" fill="#e8f4ff" opacity="${(arnd()*.5+.2).toFixed(2)}"/>`;return o};
 const NPOS=[[95,395],[245,300],[105,200],[240,100],[110,10],[245,-90],[105,-190],[240,-290],[110,-390],[245,-490],[110,-590],[245,-690],[105,-790],[240,-890],[110,-990],[245,-1090],[105,-1190],[240,-1290],[110,-1390],[245,-1490],[110,-1590],[240,-1690],[105,-1790],[245,-1890],[110,-1990],[240,-2090],[105,-2190],[240,-2290]];
-function caseMap(){SFX.page();const st=SET.stars||{},L=lvl(),TT=tierOf(MC||C.id),TO=inTier(TT),last=CASES[TO[TO.length-1]],N=[...TO.map(id=>({id,d:CASES[id]})),last.next?{soon:last.next}:null].filter(Boolean).slice(0,NPOS.length);
+function caseMap(){SFX.page();const st=SET.stars||{},L=lvl(),SZ=sezOf(MC||C.id),TT=tierOf(SZ.ids[0]),N=inSez(SZ.k).map(id=>({id,d:CASES[id]})).slice(0,NPOS.length);
  const y0=NPOS[N.length-1][1]-50;
  let path='';N.forEach((_,i)=>{if(i){const [a,b]=NPOS[i-1],[c,d]=NPOS[i];path+=`<path d="M${a} ${b} Q${(a+c)/2+(i%2?40:-40)} ${(b+d)/2} ${c} ${d}" stroke="#ffcf6b55" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/>`}});
  const nodes=N.map((n,i)=>{const [x,y]=NPOS[i];if(n.soon)return `<g opacity=".6"><circle cx="${x}" cy="${y}" r="26" fill="#0b1020" stroke="#55657a" stroke-dasharray="4 4"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="20" fill="#7f8fa8" font-family="Cinzel,serif">?</text><text x="${x}" y="${y+44}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="13" fill="#9fb0c8">${n.soon}</text><text x="${x}" y="${y+59}" text-anchor="middle" font-size="11" fill="#7f8fa8" font-family="Inter">yakında</text></g>`;
@@ -372,9 +376,9 @@ function caseMap(){SFX.page();const st=SET.stars||{},L=lvl(),TT=tierOf(MC||C.id)
   return `<g data-k="case:${n.id}" style="cursor:pointer"${u?'':' opacity=".5"'}><circle cx="${x}" cy="${y}" r="40" fill="transparent"/><circle cx="${x}" cy="${y}" r="${cur?34:30}" fill="${col}" opacity=".18"/><circle cx="${x}" cy="${y}" r="24" fill="#0b1020" stroke="${col}" stroke-width="${cur?3:2}"/><text x="${x}" y="${y+7}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="19" fill="${col}">${i+1}</text>
 <text x="${x}" y="${y+44}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="13.5" fill="#e8f2ff">${n.d.title.split(' · ')[1]}</text><text x="${x}" y="${y+58}" text-anchor="middle" font-family="Inter" font-size="10.5" fill="#9fb0c8">${n.d.region||''}</text>
 ${(TT==='kalfa'?['normal','usta']:['normal']).map((d,j,A)=>{const on=d==='normal'?bestN(n.id):st[n.id+':'+d];return `<g transform="translate(${x-(A.length-1)*11+j*22},${y+72})"><circle r="${on?7:5}" fill="${on?'#ffcf6b':'#1a2236'}" stroke="${on?'#fff3cf':'#3a4a5a'}"${on?' filter="url(#gl)"':''}/></g>`}).join('')}${u?'':`<text x="${x+30}" y="${y-22}" font-size="16">🔒</text>`}</g>`}).join('');
- overlay(`<h2>Vaka haritası · ${TM(TT)[1]}</h2><div class="lvl"><div><b>Fenerci rütbesi: ${L.name}</b><small>${L.tot} puan${L.nx?` · ${L.nx[1]} için ${L.nx[0]-L.tot} puan daha`:''}</small></div><span class="lb2"><i style="width:${Math.round(L.p*100)}%"></i></span></div>
+ overlay(`<h2>Harita · ${SZ.ad}</h2><div class="lvl"><div><b>Unvanın: ${L.name}</b><small>${L.tot} puan${L.nx?` · ${L.nx[1]} için ${L.nx[0]-L.tot} puan daha`:''}</small></div><span class="lb2"><i style="width:${Math.round(L.p*100)}%"></i></span></div>
 <svg class="cmap" viewBox="0 ${y0} 340 ${500-y0}"><defs><radialGradient id="cmg"><stop offset="0" stop-color="#1a2a4a"/><stop offset="1" stop-color="#060a18"/></radialGradient></defs><rect x="0" y="${y0}" width="340" height="${500-y0}" rx="14" fill="url(#cmg)"/>${A_STARS(y0)}${path}${nodes}</svg>
-<p class="muted">${TT==='kalfa'?'Her vakanın altındaki iki fener: vakayı çözünce ilki, Usta denemesini çözünce ikincisi yanar.':'Vakayı çözünce altındaki fener yanar.'} Rütben her vakadaki en iyi puanınla yükselir. Bir vakaya dokun, seç.</p><div class="row"><button class="btn pri" data-k="menu">Menüye dön</button><button class="btn" data-k="badges">Rozetler</button></div>`,1)}
+<p class="muted">${TT==='kalfa'?'Her vakanın altındaki iki fener: vakayı çözünce ilki, Usta denemesini çözünce ikincisi yanar.':'Vakayı çözünce altındaki fener yanar.'} Unvanın her vakadaki en iyi puanınla yükselir. Bir vakaya dokun, seç.</p><div class="row"><button class="btn pri" data-k="menu">Menüye dön</button><button class="btn" data-k="badges">Rozetler</button></div>`,1)}
 
 // ---------- menü ----------
 // ---------- giriş ekranı ve bölümler ----------
@@ -408,20 +412,21 @@ const MI={muze:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9 L12 3.
  bd:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8.5 14l-2 7 5.5-3 5.5 3-2-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="9" r="2.4" fill="currentColor"/></svg>',
  set:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>'};
 const MQ=id=>((window.MERAK||{})[id]||{}).q||'',MR=id=>((window.MERAK||{})[id]||{}).r||'';
-const prevOf=id=>{const L=inTier(tierOf(id)),i=L.indexOf(id);return i>0?L[i-1]:(tierOf(id)==='kalfa'?inTier('cirak').slice(-1)[0]:null)};
-function nextCase(){return ORDER.find(id=>!isSolved(id)&&unlocked(id))}
+const prevOf=id=>{const L=SEQ(),i=L.indexOf(id);return i>0?L[i-1]:null};
+// Sıradaki vaka: oynadığın sezonda kaldığın yer, yoksa baştan ilk çözülmemiş vaka.
+function nextCase(){const f=id=>!isSolved(id)&&unlocked(id),L=SEQ();if(isSolved(C.id)){const Z=inSez(sezOf(C.id).k),n=Z.slice(Z.indexOf(C.id)+1).find(f)||Z.find(f);if(n)return n}return L.find(f)}
 function menu(){BACK='menu';MC=MC||C.id;const cur=S.started&&!S.final,L=lvl(),nb=Object.keys(SET.badges||{}).length,tp=Object.values(SET.stars||{}).reduce((a,b)=>a+b,0),ns=ORDER.filter(isSolved).length;
  const pp=prof(),nx=nextCase(),day=Math.floor(Date.now()/864e5),soz=SOZ[day%SOZ.length];
  const big=(k,d,ey,tt,sub,cta)=>`<button class="nextc" data-k="${k}"><svg class="th" viewBox="0 0 80 80">${d.thumb||DEFTH}</svg><span class="ni"><small>${ey}</small><b>${tt}</b><em>${sub}</em></span><span class="go">${cta}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></button>`;
- const tierPos=id=>{const t=tierOf(id),i=inTier(t).indexOf(id);return `${TM(t)[1]} ${i+1}`};
- const hero=cur?big('close',C,'Yarım kaldı · '+tierPos(C.id),C.title.split(' · ')[1]||C.title,`${DL(C.id,S.diff)} · ${S.score||0} puan`,'Devam')
-  :nx?big('next:'+nx,CASES[nx],(ns?'Sıradaki · ':'İlk vakan · ')+tierPos(nx),CASES[nx].title.split(' · ')[1],MQ(nx)||CASES[nx].region||TM(tierOf(nx))[3],ns?'Başla':'Oyna')
+ const tierPos=sezPos;
+ const hero=cur?big('close',C,'Yarım kaldı · Bölüm '+bolNo(C.id),C.title.split(' · ')[1]||C.title,`${DL(C.id,S.diff)} · ${S.score||0} puan`,'Devam')
+  :nx?big('next:'+nx,CASES[nx],ns?tierPos(nx):'İlk vakan',CASES[nx].title.split(' · ')[1],MQ(nx)||CASES[nx].region||TM(tierOf(nx))[3],ns?'Başla':'Oyna')
   :`<button class="nextc done" data-k="play"><span class="ni"><small>Bütün vakalar çözüldü</small><b>Usta zorluğunda yeniden dene</b><em>Daha yüksek puan, yeni kodlar</em></span></button>`;
- const rk=`<div class="rank" data-k="cmap" role="button" tabindex="0"><span class="rn">${L.name}</span><span class="bar"><i style="width:${Math.round(L.p*100)}%"></i></span><span class="rx">${L.nx?`${L.tot} / ${L.nx[0]} · ${L.nx[1]}`:L.tot+' puan · en yüksek rütbe'}</span></div>`;
+ const rk=`<div class="rank" data-k="cmap" role="button" tabindex="0"><span class="rn">${L.name}</span><span class="bar"><i style="width:${Math.round(L.p*100)}%"></i></span><span class="rx">${L.nx?`${L.tot} / ${L.nx[0]} · ${L.nx[1]}`:L.tot+' puan · en yüksek unvan'}</span></div>`;
  overlay(`<div class="title nt"><button class="pchip" data-k="prof">${avSvg(pp.av,34)}<span>${pp.name?escH(pp.name):'Profil'}<small>${L.name}</small></span></button><div class="logo">${LOGO}<h1>Ek Ustası</h1><p>Fenerin ışığında gizemler, kelimelerde sırlar.</p>${rk}</div>
 <div class="soz"><span class="f">${NFACE}</span><p><b>Öğretmen Nazım:</b> ${soz}</p></div>
 <div class="menu msheet">${hero}
-<button class="modec" data-k="play"><span class="mi">${MODEI.solo}</span><span class="ni"><small>Tek başına</small><b>Tekli mod</b><em>${ns}/${ORDER.length} vaka çözüldü</em></span><span class="go"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></button><button class="modec soon" data-k="multi"><span class="mi">${MODEI.multi}</span><span class="ni"><small>Arkadaşlarınla</small><b>Çok oyunculu</b><em>Düello ve ortak vaka</em></span><span class="st lock">Yakında</span></button>
+<button class="modec" data-k="play"><span class="mi">${MODEI.solo}</span><span class="ni"><small>Tek başına</small><b>Sezonlar</b><em>${ns}/${ORDER.length} vaka çözüldü</em></span><span class="go"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></button><button class="modec soon" data-k="multi"><span class="mi">${MODEI.multi}</span><span class="ni"><small>Arkadaşlarınla</small><b>Çok oyunculu</b><em>Düello ve ortak vaka</em></span><span class="st lock">Yakında</span></button>
 <div class="hrow dock"><button class="btn" data-k="muze">${MI.muze}<b>Müze</b><small>${ns} vitrin</small></button><button class="btn" data-k="scores">${MI.sc}<b>Puan</b><small>${tp}</small></button><button class="btn" data-k="cmap">${MI.map}<b>Harita</b><small>${L.name}</small></button><button class="btn" data-k="badges">${MI.bd}<b>Rozetler</b><small>${nb}/${allBadges().length}</small></button><button class="btn" data-k="sets">${MI.set}<b>Ayarlar</b><small>Ses, tema</small></button></div>
 <div class="mfoot"><button class="btn ghost" data-k="guide">Nasıl oynanır?</button></div></div></div>`,1);emit('menu')}
 const MODEI={muze:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 14 L20 5 L36 14Z" fill="#9ff3d0"/><rect x="7" y="16" width="4" height="15" fill="#9ff3d0"/><rect x="18" y="16" width="4" height="15" fill="#9ff3d0"/><rect x="29" y="16" width="4" height="15" fill="#9ff3d0"/><rect x="4" y="32" width="32" height="4" fill="#9ff3d0"/></svg>',solo:'<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="13" r="7" fill="#ffcf6b"/><path d="M7 36 Q8 22 20 22 Q32 22 33 36Z" fill="#ffcf6b"/></svg>',
@@ -439,10 +444,10 @@ function scores(tab){tab=tab||'bolum';const st=SET.stars||{},nm=id=>CASES[id]?CA
  const tabs=`<div class="tabs d4">${[['bolum','Bölümler','Bölüm puanı'],['genel','Genel','İlk 10'],['hafta','Haftalık','Çoklu mod'],['ay','Aylık','Çoklu mod']].map(([k,n,t])=>`<button class="tab${k===tab?' on':''}" data-k="scores:${k}">${n}<small>${t}</small></button>`).join('')}</div>`;
  const online=GENEL.length>0,solo=`<p class="muted">${online?'':'Genel sıralama çevrimiçi olunca bütün oyuncularla dolacak; şimdilik yalnızca sen varsın.'}</p>`;
  if(tab==='bolum'){let rows='';
-  for(const [tk,tn] of TIERS){const L=inTier(tk);if(!L.length)continue;rows+=`<tr class="th2"><td colspan="5">${tn}</td></tr>`+L.map((id,i)=>{const a=bestN(id),u=st[id+':usta']||0;return `<tr class="${a||u?'':'off'}"><td>${i+1}</td><td>${nm(id)}</td><td class="tt">${bestT(id)?fmtT(bestT(id)):'—'}</td><td>${a||'—'}</td><td>${tk==='kalfa'?(u||'—'):''}</td></tr>`}).join('')}
+  for(const {k:sk,ad:tn} of SEZ){const L=inSez(sk),tk=L.length?tierOf(L[0]):'';if(!L.length)continue;rows+=`<tr class="th2"><td colspan="5">${tn}</td></tr>`+L.map((id,i)=>{const a=bestN(id),u=st[id+':usta']||0;return `<tr class="${a||u?'':'off'}"><td>${i+1}</td><td>${nm(id)}</td><td class="tt">${bestT(id)?fmtT(bestT(id)):'—'}</td><td>${a||'—'}</td><td>${tk==='kalfa'?(u||'—'):''}</td></tr>`}).join('')}
   body=`<div class="sumb"><div><b>${tot}</b><small>toplam puan</small></div><div><b>${ORDER.filter(isSolved).length}/${ORDER.length}</b><small>çözülen vaka</small></div><div><b>${Object.keys(st).filter(k=>st[k]&&k.endsWith(':usta')).length}</b><small>Usta denemesi</small></div></div>
 <button class="srank" data-k="scores:genel"><span>Sıralama</span><b>${G.rank}.</b><small>genel sıralamada · ${tot} puan</small><i aria-hidden="true">›</i></button>
-<table class="lb sc"><tr><th>#</th><th>Bölüm</th><th>Süre</th><th>Puan</th><th>Usta</th></tr>${rows}</table><p class="muted">Her bölümdeki en iyi puanın tutulur; Kalfa vakalarında Usta denemesinin puanı ayrı yazılır. Puan çarpanı: Çırak ×0,7, Kalfa ×1, Usta ×1,5.</p>`}
+<table class="lb sc"><tr><th>#</th><th>Bölüm</th><th>Süre</th><th>Puan</th><th>Usta</th></tr>${rows}</table><p class="muted">Her bölümdeki en iyi puanın tutulur; Usta denemesinin puanı ayrı yazılır. Puan çarpanı: 1. sezon ×0,7 · 2, 3 ve 4. sezon ×1 · 5. sezon ×1,5.</p>`}
  else if(tab==='genel'){const top=G.L.slice(0,10),row=(e,i)=>`<tr class="${e.me?'me':''}${i<3?' top':''}"><td>${i+1}</td><td><span class="gn">${avSvg(e.av||0,24)}${escH(e.n)}</span></td><td>${e.s}</td></tr>`;
   body=`<p class="muted" style="margin-top:0">Bütün bölümlerdeki en iyi puanlarının toplamına göre ilk 10 oyuncu.</p><table class="lb gl"><tr><th>#</th><th>Oyuncu</th><th>Puan</th></tr>${top.map(row).join('')}${G.rank>10?`<tr class="gap"><td colspan="3">…</td></tr>`+row(G.L[G.rank-1],G.rank-1):''}</table>${solo}`}
  else{const t0=since(tab),E=LB.filter(e=>e.m&&lbT(e)>=t0).sort((a,b)=>b.s-a.s),sum=E.reduce((a,e)=>a+e.s,0),per=tab==='hafta'?'Bu hafta':'Bu ay';
@@ -450,32 +455,48 @@ function scores(tab){tab=tab||'bolum';const st=SET.stars||{},nm=id=>CASES[id]?CA
 <table class="lb"><tr><th>#</th><th>Bölüm</th><th>Tarih</th><th>Puan</th></tr>${E.slice(0,15).map((e,i)=>`<tr class="${i<3?'top':''}"><td>${i+1}</td><td>${nm(e.k||'vaka1')}</td><td>${(e.d||'').slice(0,5)}</td><td>${e.s}</td></tr>`).join('')}</table>`
   :`<div class="emptyb">${MODEI.multi}<b>${tab==='hafta'?'Haftalık':'Aylık'} sıralama çok oyunculu modla gelecek</b><p>Bu sıralamaya yalnızca çok oyunculu modda kazandığın puanlar girer (${tab==='hafta'?'her pazartesi':'her ayın başında'} sıfırlanır). Tekli moddaki bölüm puanların «Bölümler» ve «Genel» sekmelerinde.</p></div>`}
  overlay(`<h2>Puan tablosu</h2><p class="muted" style="margin-top:-6px">${escH(prof().name||'İsimsiz Fenerci')} · ${lvl().name}</p>${tabs}${body}<div class="row"><button class="btn" data-k="menu">Geri</button></div>`,1)}
-let TAB=null;
-function pick(t){MC=MC||C.id;if(t)TAB=t;if(!TAB){TAB=tierOf(MC);if(TAB==='cirak'&&SET.skipC&&!(S&&S.started)){TAB='kalfa';MC=inTier('kalfa')[0]}}const st=SET.stars||{},L=inTier(TAB),last=L.length?CASES[L[L.length-1]]:null;
- const tabs=`<div class="tabs d3 tiers">${TIERS.map(([k,n,m,d])=>{const c=inTier(k),sv=c.filter(isSolved).length,lk=k==='kalfa'?!kalfaOpen():k==='usta'?!ustaOpen():false;return `<button class="tab${k===TAB?' on':''}${lk?' lock':''}" data-k="tier:${k}">${n}<small>${c.length?sv+'/'+c.length+' çözüldü':'Yakında'}${lk?' · kilitli':''}</small></button>`}).join('')}</div>`;
- let cards=L.map((id,i)=>{const d=CASES[id],[stt,sk]=statusOf(id),sel=id===MC&&unlocked(id),a=bestN(id),u=st[id+':usta']||0;
-  const lamps=`<i class="${a?'on':''}" title="Çözüldü"></i>${TAB==='kalfa'?`<i class="${u?'on':''}" title="Usta denemesi"></i>`:''}`;
+// ---------- sezonlar ----------
+const sezAcik=s=>s.ids.length>0&&(tierOf(s.ids[0])==='cirak'||(tierOf(s.ids[0])==='kalfa'?kalfaOpen():ustaOpen()));
+const sezArt=s=>`<svg class="sart" viewBox="0 0 360 150" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${s.art}</svg>`;
+// Sezon kapakları
+function pick(t){MC=MC||C.id;if(t)return sezon(t);const cur=S&&S.started&&!S.final?sezOf(S.case).k:(nextCase()?sezOf(nextCase()).k:'');
+ overlay(`<h2>Sezonlar</h2><div class="sezl">${SEZ.map((s,i)=>{const L=inSez(s.k),n=L.filter(isSolved).length,a=sezAcik(s);
+  return `<button class="sezc${s.yakin?' yak':a?'':' kil'}${s.k===cur?' on':''}" style="--sc:${s.c}" data-k="${s.yakin?'sezyak':'sez:'+s.k}">${sezArt(s)}<span class="sci"><small>${i+1}. sezon${s.k===cur?' · buradasın':''}</small><b>${s.ad}</b><em>${s.alt}</em>${s.yakin?'':`<span class="sbar"><i style="width:${Math.round(n/L.length*100)}%"></i></span>`}</span><span class="scs">${s.yakin?'Yakında':a?`${n}/${L.length}${n===L.length?' ✓':''}`:'Kilitli'}</span></button>`}).join('')}</div><div class="row" style="margin-top:12px"><button class="btn" data-k="menu">Geri</button></div>`,1);
+ $('box').scrollTop=0;const on=document.querySelector('#ov .sezc.on');on&&on.scrollIntoView&&on.scrollIntoView({block:'nearest'})}
+// Sezon boyunca toplananlar: davetiyenin sözleri ya da makinenin parçaları
+function sezTop(s,yeni){const L=inSez(s.k);if(s.soz)return `<div class="stop soz">${s.soz.map((w,i)=>`<span class="${isSolved(L[i])?'on':''}${L[i]===yeni?' yeni':''}">${isSolved(L[i])?w:'···'}</span>`).join(' ')}</div>`;
+ if(s.par)return `<div class="stop par">${s.par.map(([k,n],i)=>{const o=isSolved(L[i]);return `<span class="${o?'on':''}${L[i]===yeni?' yeni':''}"><svg viewBox="-26 -26 52 52" aria-hidden="true">${SEZ.parca(k,o?s.c:'#5a6a80')}</svg><small>${o?n:'?'}</small></span>`}).join('')}</div>`;return ''}
+function sezKazan(id){const s=sezOf(id),i=inSez(s.k).indexOf(id);if(!s.soz&&!s.par)return '';return `<div class="skaz"><small>${s.soz?`Davetiyenin yeni sözü: <b>${s.soz[i]}</b>`:`Makinenin yeni parçası: <b>${s.par[i][1]}</b>`}</small>${sezTop(s,id)}</div>`}
+function sezon(k){const s=SEZ.find(x=>x.k===k);if(!s||!s.ids.length)return pick();const st=SET.stars||{},L=inSez(k),kal=tierOf(L[0])==='kalfa',a=sezAcik(s),n=L.filter(isSolved).length;
+ const cards=L.map((id,i)=>{const d=CASES[id],[stt,sk]=statusOf(id),sel=id===MC&&unlocked(id),a=bestN(id),u=st[id+':usta']||0;
+  const lamps=`<i class="${a?'on':''}" title="Çözüldü"></i>${kal?`<i class="${u?'on':''}" title="Usta denemesi"></i>`:''}`;
   return `<button class="chap${sel?' on':''}${sk==='lock'?' lock':''}" data-k="case:${id}"><svg class="th" viewBox="0 0 80 80">${d.thumb||DEFTH}</svg><span class="ci"><small>Bölüm ${i+1} · ${d.region||''}</small><b>${d.title.split(' · ')[1]}</b><span class="lamps">${lamps}${a||u?`<em class="bp">${Math.max(a,u)} puan</em>`:''}${bestT(id)?`<em class="bt" title="En iyi süre">${CLK}${fmtT(bestT(id))}</em>`:''}</span></span><em class="st ${sk}">${stt}</em></button>`}).join('');
- if(last&&last.next)cards+=`<div class="chap soon"><svg class="th" viewBox="0 0 80 80">${DEFTH}</svg><span class="ci"><small>Bölüm ${L.length+1}</small><b>${TAB==='cirak'?'Yeni çırak vakaları':last.next}</b><span class="lamps"><i></i></span></span><em class="st lock">Yakında</em></div>`;
- let note='';
- if(TAB==='cirak'&&kalfaOpen()&&inTier('cirak').slice(0,5).every(isSolved))cards+=`<button class="btn pri" style="width:100%;margin-top:4px" data-k="tier:kalfa">Kalfa vakalarına geç: ${CASES[inTier('kalfa')[0]].title.split(' · ')[1]}</button>`;
- if(TAB==='kalfa'&&!kalfaOpen())note=`<div class="emptyb small">Kalfa vakaları, Çırak'ın ilk 5 bölümünü bitirince açılır.<br><button class="btn" style="margin-top:10px" data-k="skipc">Bu türü biliyorum, Kalfa'dan başla</button></div>`;
- if(TAB==='usta'){const ud=inTier('kalfa').filter(isSolved);note=(!ustaOpen()?`<div class="emptyb small"><b>Lonca Arşivi</b>Fenerciler Loncası'nın kapanmamış eski dosyaları. İlk dosya 5 Kalfa vakası çözünce açılır; sonraki her dosya için bir Kalfa vakası daha.</div>`:'')+(L.length?'':`<div class="emptyb small"><b>Usta vakaları yakında</b>Daha uzun, iç içe bulmacalı vakalar burada açılacak.</div>`)+`<h3>Usta denemeleri</h3><p class="muted">Çözdüğün Kalfa vakalarını daha zor bulmacalarla yeniden oyna (puan ×1,5).</p>`+(ud.length?`<div class="chaps">${ud.map(id=>{const d=CASES[id],u=st[id+':usta']||0;return `<button class="chap" data-k="case:${id}"><svg class="th" viewBox="0 0 80 80">${d.thumb||DEFTH}</svg><span class="ci"><small>Kalfa · ${d.region||''}</small><b>${d.title.split(' · ')[1]}</b><span class="lamps"><i class="${u?'on':''}"></i>${u?`<em class="bp">${u} puan</em>`:''}</span></span><em class="st ${u?'ok':'new'}">${u?'Çözüldü':'Dene'}</em></button>`}).join('')}</div>`:`<p class="emptyb small">Bir Kalfa vakasını çözünce Usta denemesi burada açılır.</p>`)}
- overlay(`<h2>Tekli mod</h2>${tabs}<p class="muted">${TM(TAB)[3]} · puan ×${String(TM(TAB)[2]).replace('.',',')}</p>${TAB==='usta'&&L.length?`<h3>Lonca Arşivi</h3><div class="chaps">${cards}</div>${note}`:`${note}<div class="chaps">${cards}</div>`}<div class="row" style="margin-top:12px"><button class="btn" data-k="menu">Geri</button></div>`,1);
- const on=document.querySelector('#ov .chap.on');on&&on.scrollIntoView&&on.scrollIntoView({block:'center'});emit('pick',TAB)}
+ const note=a?'':kal?`<div class="emptyb small">${SEZ[0].ad} sezonunun ilk 5 bölümü bitince açılır.<br><button class="btn" style="margin-top:10px" data-k="skipc">Bu türü biliyorum, şimdi aç</button></div>`:`<div class="emptyb small">İlk dosya, 2, 3 ve 4. sezonlardan 5 vaka çözünce açılır. Sonraki her dosya için bir vaka daha.</div>`;
+ overlay(`<div class="sezp" style="--sc:${s.c}"><div class="sezh">${sezArt(s)}<span class="sci"><small>${sezNo(s)}. sezon · ${n}/${L.length}</small><b>${s.ad}</b></span></div><p class="shik">${s.hik}</p>${sezTop(s)}${sezBit(s)?`<button class="btn pri sbit" data-k="sezson:${k}">Sezonun sonu</button>`:''}${note}<div class="chaps">${cards}</div></div><div class="row" style="margin-top:12px"><button class="btn" data-k="play">Sezonlar</button><button class="btn" data-k="menu">Menü</button></div>`,1);
+ $('box').scrollTop=0;const on=document.querySelector('#ov .chap.on');if(on&&on.scrollIntoView&&L.indexOf(MC)>1)on.scrollIntoView({block:'center'});emit('pick',tierOf(L[0]))}
+// Kart çizimi: geçiş kartı ve sezon sonu aynı kâğıdı kullanır.
+const kart=(s,ust,bas,alt,met)=>`<div class="gkart" style="--sc:${s.c}"><div class="gart">${sezArt(s)}</div><div class="gkag"><svg class="gamb" viewBox="-64 -64 128 128" aria-hidden="true"><g class="gdon">${s.amb('#8a5a24')}</g>${s.ik}</svg><small>${ust}</small><h2>${bas}</h2><i class="gciz"></i><small class="gk2">${alt}</small><p>${met}</p></div></div>`;
+function sezSon(k){const s=SEZ.find(x=>x.k===k);if(!s||!sezBit(s))return pick();SFX.secret();const i=SEZ.indexOf(s),nx=SEZ[i+1];
+ overlay(`${kart(s,`${i+1}. sezonun sonu`,s.ad,s.soz?s.soz.join(' '):s.par?'Makine tamamlandı':'Bir perde kapandı',s.son)}<div class="menu" style="margin-top:14px">${nx?`<button class="btn pri" data-k="${nx.yakin?'play':'sez:'+nx.k}">${nx.yakin?'Sezonlara dön':'Sıradaki sezon'}<small>${nx.ad}${nx.yakin?' yakında':''}</small></button>`:''}<button class="btn" data-k="sez:${k}">Bölümlere dön</button></div>`,1)}
+// Geçiş kartı: bölüm başlarken kısa bir an görünür, dokununca geçilir. Süre sayacı bu sırada durur (#ov açık sayılır).
+let GEC=null;
+function gecis(id,son){const s=sezOf(id),i=bolNo(id)-1,g=document.createElement('button');g.id='gecis';g.dataset.k='close';g.setAttribute('aria-label','Kartı geç');
+ g.innerHTML=kart(s,`${s.ad} · Bölüm ${i+1}`,CASES[id].title.split(' · ')[1],s.kart,`“${s.f[i]}”`)+'<span class="gbar"><i></i></span>';document.body.appendChild(g);$('box').innerHTML='';$('ov').hidden=false;SFX.page();
+ GEC={g,son,t:setTimeout(()=>GEC&&GEC.g===g&&act('close'),4200)}}
+function gecKapat(){if(!GEC)return;const {g,son,t}=GEC;GEC=null;clearTimeout(t);g.removeAttribute('id');g.className='gecson';delete g.dataset.k;setTimeout(()=>g.remove(),350);son()}
 // İlk kez Tekli mod: yeni mi, deneyimli mi?
-function firstRun(){overlay(`<div style="height:8vh"></div><h2>Oyuna yeni misin?</h2><p>Ek Ustası'nda haritada dolaşıp bulmacalar çözer, ipuçlarını birleştirip gizemi çıkarırsın. Çırak bölümleri bunu adım adım öğretir.</p>
-<div class="menu"><button class="btn pri" data-k="yeni:c">Çırak'tan başla<small>Önerilen: kısa, kolay vakalarla ısın</small></button><button class="btn" data-k="yeni:k">Bu türü biliyorum, Kalfa'dan başla<small>Çırak bölümlerine istediğin zaman dönebilirsin</small></button></div>`,1)}
+function firstRun(){overlay(`<div style="height:8vh"></div><h2>Oyuna yeni misin?</h2><p>Ek Ustası'nda haritada dolaşıp bulmacalar çözer, ipuçlarını birleştirip gizemi çıkarırsın. İlk sezon bunu adım adım öğretir.</p>
+<div class="menu"><button class="btn pri" data-k="yeni:c">1. sezondan başla<small>Önerilen: kısa, kolay vakalarla ısın</small></button><button class="btn" data-k="yeni:k">Bu türü biliyorum, 2. sezondan başla<small>İlk sezona istediğin zaman dönebilirsin</small></button></div>`,1)}
 // Bölüme dokununca: tanıtım ve başlat. Kalfa vakası çözüldüyse Usta denemesi de açılır.
 let CODED='normal';
-function sheet(id){MC=id;CODED='normal';const d=CASES[id],t=tierOf(id),i=inTier(t).indexOf(id),st=SET.stars||{},[,sk]=statusOf(id),a=bestN(id),u=st[id+':usta']||0,canU=t==='kalfa'&&isSolved(id);
+function sheet(id){MC=id;CODED='normal';const d=CASES[id],t=tierOf(id),st=SET.stars||{},[,sk]=statusOf(id),a=bestN(id),u=st[id+':usta']||0,canU=t==='kalfa'&&isSolved(id);
  const go=sk==='go';
- overlay(`<div class="sh"><svg class="th" viewBox="0 0 80 80">${d.thumb||DEFTH}</svg><div><small>${TM(t)[1]} · Bölüm ${i+1} · ${d.region||''}</small><h2>${d.title.split(' · ')[1]}</h2></div></div>${(()=>{const pv=prevOf(id);return pv&&isSolved(pv)&&MR(id)?`<p class="recap"><small>Önceki bölümde</small>${MR(id)}</p>`:''})()}<p>${d.blurb||''}</p>${XA.sheetExtra?XA.sheetExtra(id):''}
+ overlay(`<div class="sh"><svg class="th" viewBox="0 0 80 80">${d.thumb||DEFTH}</svg><div><small>${sezPos(id)} · ${d.region||''}</small><h2>${d.title.split(' · ')[1]}</h2></div></div>${(()=>{const pv=prevOf(id);return pv&&isSolved(pv)&&MR(id)?`<p class="recap"><small>Önceki bölümde</small>${MR(id)}</p>`:''})()}<p>${d.blurb||''}</p>${XA.sheetExtra?XA.sheetExtra(id):''}
 ${a||u?`<p class="sline">${a?`En iyi puanın: <b>${a}</b>`:''}${u?` · Usta: <b>${u}</b>`:''}</p>`:''}
-<div class="menu">${go?`<button class="btn pri" data-k="close">Devam et<small>${DL(id,S.diff)} · kod ${S.code}</small></button>`:''}<button class="btn ${go?'':'pri'}" data-k="new">${go||a?'Baştan başla':'Başla'}${a?'':`<small>${t==='kalfa'?'Kalfa vakası':TM(t)[1]+' bölümü'}</small>`}</button>
+<div class="menu">${go?`<button class="btn pri" data-k="close">Devam et<small>${DL(id,S.diff)} · kod ${S.code}</small></button>`:''}<button class="btn ${go?'':'pri'}" data-k="new">${go||a?'Baştan başla':'Başla'}${a?'':`<small>${sezOf(id).ad}</small>`}</button>
 ${canU?`<button class="btn amb" data-k="newu">Usta denemesi<small>Aynı vaka, daha zor bulmacalar · puan ×1,5</small></button>`:''}
 <details class="code"><summary>Arkadaşından vaka kodu mu aldın?</summary><div class="row" style="flex-wrap:nowrap;margin-top:8px"><input id="codeIn" maxlength="10" placeholder="Vaka kodu" autocomplete="off" autocapitalize="characters" aria-label="Vaka kodu"><button class="btn" data-k="code">Kodla oyna</button></div><p class="muted">Aynı kodla herkes aynı bulmacaları çözer.</p></details>
-<button class="btn" data-k="play">Bölümlere dön</button></div>`,1);emit('sheet',id)}
+<button class="btn" data-k="sez:${sezOf(id).k}">Bölümlere dön</button></div>`,1);emit('sheet',id)}
 // ---------- oyuncu profili ----------
 // Takma ad + simge, istatistikler ve kayıt yedeği (kod ile dışa/içe aktarma). Hepsi SET.prof içinde.
 const escH=t=>String(t??'').replace(/[&<>"'`]/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -556,7 +577,7 @@ function sets(){const fz=SET.fz||0,seg=(k,v,opts)=>`<div class="seg">${opts.map(
 <button class="btn" data-k="rm">Hareketi azalt: ${SET.rm?'açık':'kapalı'}<small>Titreyen, süzülen süs animasyonlarını durdurur</small></button><button class="btn" data-k="jump">Ani tuzak görüntüleri: ${SET.jump===0?'kapalı':'açık'}<small>Usta patikalarında tuzağa basınca ekranı kaplayan yaratık. Kapalıyken yalnız kırmızı bir parlama olur.</small></button></div>
 <p class="muted">Ses gerektiren bulmacaların hepsinde görsel bir karşılık var (ışık, gösterge, halka); sesi kapalı da oynayabilirsin. İlerlemen her hamlede bu cihaza kendiliğinden kaydedilir.</p>
 <div class="menu"><button class="btn pri" data-k="${BACK}">Geri</button></div>`,1)}
-function startCase(code,dk){NEWD=dk||'normal';if(MC&&MC!==C.id){if(!unlocked(MC))return;C=CASES[MC]}stopVoice();S=fresh(code);S.started=1;S.t0=Date.now();setSub();$('ov').hidden=true;go(C.start);emit('start',C.id);if(!SET.tut&&tierOf(C.id)!=='cirak'&&!Object.keys(SET.solved||{}).length)return guide(0,'start');}
+function startCase(code,dk){NEWD=dk||'normal';if(MC&&MC!==C.id){if(!unlocked(MC))return;C=CASES[MC]}stopVoice();S=fresh(code);S.started=1;S.t0=Date.now();setSub();$('ov').hidden=true;go(C.start);gecis(C.id,()=>{emit('start',C.id);if(!SET.tut&&tierOf(C.id)!=='cirak'&&!Object.keys(SET.solved||{}).length)guide(0,'start')})}
 // Bölüm girişi: her vakanın kendi resimli kısa hikâyesi.
 function opening(i){const L=C.opening,o=L[i],n=L.length,last=i+1>=n;SFX.page();const pv=prevOf(C.id),rc=i===0&&pv&&isSolved(pv)&&MR(C.id);
  overlay(`<div class="op">${rc?`<p class="recap"><small>Önceki bölümde</small>${rc}</p>`:''}<svg viewBox="0 0 300 170" aria-hidden="true">${o.art}</svg><p>${o.t}</p><div class="dots">${L.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><div class="row">${last?'':'<button class="btn" data-k="close">Atla</button>'}<button class="btn pri" data-k="${last?'close':'op:'+(i+1)}">${last?'Başla':'İleri'}</button></div></div>`)}
@@ -577,10 +598,10 @@ function act(k){unlock();const i=k.indexOf(':'),a=i<0?k:k.slice(0,i),b=i<0?'':k.
   case 'bans':{const [q,v]=b.split(':');S.bd.ans[q]=v;SFX.click();return board()}
   case 'bev':{const q=S.bd.q;if(!q)return;const e=S.bd.ev[q]=S.bd.ev[q]||[],j=e.indexOf(b),need=C.questions.find(x=>x.id===q).need;if(j>=0)e.splice(j,1);else{if(e.length>=need)e.shift();e.push(b)}SFX.page();return board()}
   case 'bsub':return bsub(b);
-  case 'case':{if(!unlocked(b)){SFX.bad();return toast(lockMsg(b))}SFX.page();TAB=tierOf(b);return sheet(b)}
-  case 'tier':SFX.click();return pick(b);
-  case 'skipc':SET.skipC=1;save();SFX.good();toast('Kalfa vakaları açıldı.');return pick('kalfa');
-  case 'yeni':SET.askedC=1;if(b==='k'){SET.skipC=1;TAB='kalfa';MC=inTier('kalfa')[0]}else{TAB='cirak';MC=inTier('cirak')[0]}save();SFX.page();return pick();
+  case 'case':{if(!unlocked(b)){SFX.bad();return toast(lockMsg(b))}SFX.page();return sheet(b)}
+  case 'sez':SFX.page();return sezon(b);case 'sezson':return sezSon(b);case 'sezyak':SFX.click();return toast('Ejderha Çağı hazırlanıyor.');
+  case 'skipc':SET.skipC=1;save();SFX.good();toast('Sezonlar açıldı.');return pick('s2');
+  case 'yeni':SET.askedC=1;{const k=b==='k'?'s2':'s1';if(b==='k')SET.skipC=1;MC=inSez(k)[0];save();SFX.page();return sezon(k)}
   case 'newu':if(!isSolved(MC)||tierOf(MC)!=='kalfa')return;return startCase(newCode(),'usta');
   case 'cmap':return caseMap();case 'badges':return badges();
   case 'diff':CODED=b;return;
@@ -591,7 +612,7 @@ function act(k){unlock();const i=k.indexOf(':'),a=i<0?k:k.slice(0,i),b=i<0?'':k.
   case 'pexp':return profExp();case 'pcopy':return profCopy();case 'pimp':return profImp();case 'pchk':return profChk();case 'pdo':return profDo();
   case 'guide':return guide(0,'menu');case 'gd':return guide(+b);case 'gdone':return guideDone();
   case 'op':return opening(+b);
-  case 'next':if(!unlocked(b))return pick();SFX.page();TAB=tierOf(b);MC=b;return sheet(b);
+  case 'next':if(!unlocked(b))return pick();SFX.page();MC=b;return sheet(b);
   case 'play':SFX.page();{const p=prof();if(!p.name&&!p.skip){PE=null;return profEdit(1)}}if(inTier('cirak').length&&!SET.askedC&&!SET.skipC&&!ORDER.some(isSolved))return firstRun();return pick();case 'sets':SFX.page();return sets();
   case 'new':return startCase(newCode());
   case 'daily':return startCase(dailyCode());
@@ -637,5 +658,6 @@ return{kit,Art,SFX,sleep,toast,pts,gain,hud,card,board,gainLens,setLens,ambFor,g
  add(def){autoRanks(def);CASES[def.id]=def;ORDER.push(def.id)},
  on(n,f){(HOOK[n]=HOOK[n]||[]).push(f)},emit,XA,save:()=>save(),act:k=>act(k),closeOv:()=>closeOv(),book:()=>book(),get C(){return C},paused:()=>paused(),isSolved:id=>isSolved(id),tierOf:id=>tierOf(id),inTier:t=>inTier(t),
  get CASES(){return CASES},get SET(){return SET},get AC(){return AC},RNG,DIFF, setGenel(L){GENEL=Array.isArray(L)?L:[]}, // çevrimiçi genel sıralama buraya gelecek // denge testi ve araçlar için
- start(){if(hot&&hot.ready)hot.ready(boot);else boot(null)}};
+// Başlıkta sezon içindeki bölüm numarası görünsün
+ start(){SEZ.forEach(s=>inSez(s.k).forEach((id,i)=>{const d=CASES[id];d.title=`${i+1}. Bölüm · ${d.title.split(' · ')[1]}`}));if(hot&&hot.ready)hot.ready(boot);else boot(null)}};
 })();

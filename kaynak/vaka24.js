@@ -47,5 +47,5 @@ X.make({id:'vaka24',title:'Vaka 24 · Buz Oteli',C,HN,back:'Otele dön',goal:'ta
  lenses:{mavi:{name:'Mavi cam',desc:'Mavi ışık görünmez mürekkebi gösterir.'},kirmizi:{name:'Kırmızı cam',desc:'Kırmızı ışık kardaki izleri gösterir.'}},
  secrets:{penguen:{name:'Yolunu şaşıran penguen',msg:'Yanlış kutba geldiğini kimse söyleyemiyor.'},kakao:{name:'Yetmiş birinci fincan',msg:'Okan bunu görmesin.'},kardelen:{name:'Buz kardeleni',msg:'Mavi ışıkta açtı! +1 ateş böceği.',reward:s=>s.ff+=1},balik24:{name:'Kızgın balık',msg:'Üşüdüğü için turuncuymuş.'}},
  badges:[{id:'keskin24',n:'Keskin Göz',d:'Kayak pistinde kimseyi karıştırma.',g:'eye',t:s=>!s.st.bad.pist},{id:'buzkral',n:'Kuzeyin Efendisi',d:'Buz Oteli’ni Usta denemesinde çöz.',g:'star',t:s=>s.diff==='usta'}],
- endText:'Otel bahara kadar ayakta kaldı. Erirken bile herkes heykelin altındaki adı okudu.',teaser:'Dönüşte posta kutundan bir vida, iki yay ve bir not döküldü: "Makinem çalışıyor. Ama ne işe yaradığını unuttum!"'});
+ endText:'Otel bahara kadar ayakta kaldı. Erirken bile herkes heykelin altındaki adı okudu.',teaser:'Eriyen duvarın içinden donmuş bir gazete çıktı. Manşeti şuydu: "Uzay Kampı’nda ay taşı kayboldu!"'});
 })();
